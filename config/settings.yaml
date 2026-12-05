@@ -1,0 +1,22 @@
+# Initial configuration; schema and normalization rules pending M1.
+dataset:
+  source_url: https://gitlab.com/Rm3UofA/Mentor/Datasets
+  raw_path: data/raw/tables.jsonl
+  processed_path: data/processed/columns.parquet
+  seed: 42
+processing:
+  batch_size: 1000
+  normalization: trim_case_sensitive
+elasticsearch:
+  url: http://localhost:9200
+  index: mentor-columns-v1
+  bulk_size: 1000
+  page_size: 1000
+search:
+  default_k: 10
+  exclude_self: true
+  positive_overlap_only: true
+results:
+  statistics: results/statistics
+  benchmarks: results/benchmarks
+  figures: results/figures

@@ -1,0 +1,10 @@
+# Direct dependency constraints; Windows/Python 3.12 versions in requirements-lock.txt.
+elasticsearch>=8.19,<9
+pyarrow>=17,<24
+duckdb>=1.1,<2
+pandas>=2.2,<4
+matplotlib>=3.9,<4
+jupyterlab>=4,<5
+pytest>=8,<10
+streamlit>=1.40,<2
+PyYAML>=6,<7
