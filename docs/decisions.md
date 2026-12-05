@@ -23,6 +23,12 @@
 
 - **Decisione e fonte:** il gruppo ha richiesto l'implementazione del piano M0 con Python 3.12 e `.venv`, GitHub CLI e nuovo repository pubblico `lucese001/homework5-joinable-table-search`.
 - **Motivazione e alternative:** un interprete dedicato evita di modificare Thonny o Anaconda; l'alternativa Conda non è stata scelta. I vincoli diretti restano in `requirements.txt` e la risoluzione effettiva Windows/Python 3.12 è salvata in `requirements-lock.txt` per riproducibilità.
-- **Conseguenze:** installati Python 3.12.10 e GitHub CLI 2.106.1; dipendenze e test di bootstrap verificati. Il lock non è dichiarato compatibile con altre piattaforme. Repository pubblico creato e primo commit `7ec1db4` pubblicato con hash locale/remoto riconciliato. Nessuna modifica ad API, algoritmi o dati raw; Elasticsearch resta 8.19.0 con heap 2 GB e loopback. Stato tecnico e impedimenti correnti in `docs/environment.md`; la verifica del servizio Elasticsearch resta aperta.
+- **Conseguenze:** installati Python 3.12.10 e GitHub CLI 2.106.1; dipendenze e test di bootstrap verificati. Il lock non è dichiarato compatibile con altre piattaforme. Repository pubblico creato e primo commit `7ec1db4` pubblicato con hash locale/remoto riconciliato. Nessuna modifica ad API, algoritmi o dati raw. Elasticsearch 8.19.0 verificato con heap 2 GB, loopback, cluster green, HTTP 200 e client Python 8.19.3. Evidenze e limiti in `docs/environment.md`; M0 completata.
+
+## 2026-12-05 — Arresto temporaneo dei container preesistenti
+
+- **Decisione e fonte:** l'utente ha autorizzato esplicitamente l'arresto temporaneo di `elasticsearch` e `wikinews-search-engine-elasticsearch-1`, conservando container e volumi.
+- **Motivazione e alternativa:** i due servizi di altri progetti occupavano circa 5,6 GiB e le porte 9200/9201; mantenerli attivi avrebbe rinviato la verifica del servizio M0 per insufficienza di memoria e conflitto sulla porta 9200.
+- **Conseguenze:** arrestati entrambi senza cancellare container, dati o volumi. Il servizio di questo progetto usa un volume dedicato e la porta loopback 9200. I due servizi precedenti restano arrestati; non riavviarli automaticamente mentre tale porta e le risorse sono utilizzate da M0.
 
 Aggiungere nuove decisioni con motivazione, alternative, conseguenze e riferimento al task/PR.

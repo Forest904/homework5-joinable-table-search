@@ -9,7 +9,7 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 
 | Milestone | Finestra proposta | Dipende da | Risultato verificabile |
 |---|---|---|---|
-| M0 — Bootstrap | 5 dic | — | Primo commit disponibile su GitHub e ambiente verificato |
+| M0 — Bootstrap | 5 dic | — | Completata: primo commit su GitHub e ambiente verificato il 5 dicembre 2026 |
 | M1 — Dataset discovery | 5–6 dic | M0 | Schema reale e campione verificati |
 | M2 — Data processing e profiling | 6–7 dic | M1 | Parquet, statistiche e prime figure |
 | M3 — Motore di ricerca | 7–8 dic | M1, M2 per i dati reali | Indice e top-k end-to-end su fixture/campione |
@@ -24,11 +24,11 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 - [x] Registrare l'utilizzabilità di Elasticsearch: confermata dal gruppo il 5 dicembre 2026, senza necessità di ulteriore conferma; decisione in `docs/decisions.md`.
 - [x] Creare struttura directory, README iniziale, `.gitignore`, `.env.example`, configurazione e dipendenze. (Bootstrap ZIP; verifiche statiche e due test di struttura superati.)
 - [x] Inizializzare il repository Git locale, creare il primo commit e pubblicarlo su GitHub; verificare che dataset raw, segreti e artefatti voluminosi siano esclusi. (Repository pubblico `lucese001/homework5-joinable-table-search`; primo commit `7ec1db4`, hash locale/remoto verificato il 5 dicembre 2026; 47 file inclusi dopo controllo delle esclusioni.)
-- [ ] Verificare l'ambiente di sviluppo (Git, Python, ambiente virtuale, dipendenze del progetto, Docker e Compose, disco e RAM); installare quanto manca, fissare le versioni compatibili e documentare gli esiti. Verificare la configurazione Compose, l'avvio di Elasticsearch locale e i test di bootstrap (`python -m pytest tests/test_bootstrap.py`).
+- [x] Verificare l'ambiente di sviluppo (Git, Python, ambiente virtuale, dipendenze del progetto, Docker e Compose, disco e RAM); installare quanto manca, fissare le versioni compatibili e documentare gli esiti. Verificare la configurazione Compose, l'avvio di Elasticsearch locale e i test di bootstrap (`python -m pytest tests/test_bootstrap.py`). (Verifiche completate il 5 dicembre 2026; dettagli e comandi in `docs/environment.md`.)
 
-**Avanzamento verificato (5 dicembre 2026):** primo commit pubblicato su GitHub. Python 3.12.10, `.venv`, dipendenze e GitHub CLI installati; `pip check` riuscito, 2/2 test di bootstrap e 2/2 test della suite superati; 119 versioni esatte salvate in `requirements-lock.txt`. Compose validato e Docker Desktop avviato. Resta la verifica del server Elasticsearch 8.19.0; l'avvio è in attesa della gestione di due container preesistenti che occupano RAM e porta 9200. Evidenze e limiti in `docs/environment.md`.
+**Completamento verificato (5 dicembre 2026):** primo commit pubblicato su GitHub. Python 3.12.10, `.venv`, dipendenze e GitHub CLI installati; `pip check` riuscito, 2/2 test di bootstrap e 2/2 test della suite superati; 119 versioni esatte salvate e riconciliate con l'ambiente in `requirements-lock.txt`. Compose validato e Elasticsearch 8.19.0 avviato: container `healthy`, cluster `green`, HTTP 200, heap effettivo 2 GB e collegamento dal client Python 8.19.3 verificato senza creare indici. Due container preesistenti arrestati temporaneamente con autorizzazione dell'utente, conservando container e volumi. Evidenze, risorse e limiti in `docs/environment.md`.
 
-**Exit gate:** primo commit disponibile su GitHub e ambiente di sviluppo funzionante, con versioni e verifiche documentate e test di bootstrap superati. Il primo requisito è soddisfatto; il secondo resta aperto fino alla verifica di Elasticsearch 8.19.0. Revisione dei documenti, convenzioni Git e assegnazione dei responsabili rientrano nella collaborazione continua e non sono vincoli aggiuntivi per chiudere M0.
+**Exit gate soddisfatto:** primo commit disponibile su GitHub e ambiente di sviluppo funzionante, con versioni e verifiche documentate e test di bootstrap superati. M0 è completata; il prossimo lavoro sui dati è M1. Revisione dei documenti, convenzioni Git e assegnazione dei responsabili rientrano nella collaborazione continua.
 
 ## M1 — Dataset discovery (FR-01/02)
 

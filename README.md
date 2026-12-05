@@ -2,7 +2,7 @@
 
 Progetto di gruppo per Ingegneria dei Dati. Implementazione esplicita di MergeList per trovare colonne con il massimo overlap di valori distinti nel dataset Mentor Tables. **Consegna: 13 dicembre 2026, ore 18:00.**
 
-**Stato: bootstrap (M0).** La struttura e le configurazioni iniziali sono disponibili; parsing, indicizzazione, algoritmo, benchmark e demo devono ancora essere implementati. L'utilizzo di Elasticsearch è confermato dal gruppo (vedere `docs/decisions.md`).
+**Stato: M0 completata il 5 dicembre 2026.** Ambiente Python e dipendenze verificati, Elasticsearch 8.19.0 avviato e primo commit pubblicato su GitHub. Parsing, indicizzazione, algoritmo, benchmark e demo devono ancora essere implementati. Evidenze in [docs/environment.md](docs/environment.md).
 
 ## Documenti di riferimento
 
@@ -53,12 +53,12 @@ Prima dell'avvio verificare almeno **4 GiB di RAM libera sul PC** e almeno **4 G
 
 ```bash
 docker compose config
-docker compose up -d elasticsearch
+docker compose up -d --wait --wait-timeout 180 elasticsearch
 docker compose ps
 curl http://localhost:9200/_cluster/health
 ```
 
-Configurazione di sviluppo a singolo nodo, senza autenticazione, porta pubblicata solo su loopback. Non esporre in rete. L'immagine prevista è 8.19.0, da verificare insieme al client Python 8.x. Heap configurabile da `.env`; aumentarlo solo se la RAM disponibile lo consente. `docker compose down` arresta il servizio preservando il volume dati; non usare `down -v` salvo reset intenzionale.
+Configurazione di sviluppo a singolo nodo, senza autenticazione, porta pubblicata solo su loopback. Non esporre in rete. Verificati server 8.19.0, client Python 8.19.3 e heap 2 GB: container `healthy`, cluster `green`, HTTP 200. La verifica M0 non ha creato indici. Heap configurabile da `.env`; aumentarlo solo se la RAM disponibile lo consente. `docker compose down` arresta il servizio preservando il volume dati; non usare `down -v` salvo reset intenzionale.
 
 ## 4. Primo task con Codex
 
