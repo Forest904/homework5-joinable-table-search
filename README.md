@@ -72,7 +72,7 @@ Grafici previsti: righe per tabella, colonne per tabella, nulli, cardinalità, u
 
 ## 6. Git
 
-Il repository locale è stato inizializzato sul branch `main`. La destinazione pubblica richiesta è `lucese001/homework5-joinable-table-search`; lo stato della pubblicazione è riportato nella roadmap. Da un altro PC, dopo la pubblicazione, usare il clone:
+Il repository pubblico è [lucese001/homework5-joinable-table-search](https://github.com/lucese001/homework5-joinable-table-search), branch `main`. Il primo commit `7ec1db4` è stato pubblicato e verificato il 5 dicembre 2026. Da un altro PC usare il clone:
 
 ```bash
 git clone https://github.com/lucese001/homework5-joinable-table-search.git

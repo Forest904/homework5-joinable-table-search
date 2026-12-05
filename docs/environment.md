@@ -37,6 +37,8 @@ Comandi Python eseguiti con `.venv/Scripts/python.exe`:
 | `docker compose config --quiet` | Exit code 0 con `.env` locale |
 | `docker desktop start --timeout 120` e `docker info` | Avvio riuscito e motore raggiungibile |
 | `gh api user --jq .login` | `lucese001`, usando l'autenticazione già disponibile in Git Credential Manager |
+| Repository e primo push | Repository pubblico `lucese001/homework5-joinable-table-search`, branch `main`; commit `7ec1db4628cb43eda8e9f44172e392bca9bc6853` identico in locale e remoto |
+| Controllo dei 47 file del primo commit | Esclusi raw, `.env`, `.venv`, materiali del corso e artefatti voluminosi; nessun pattern di credenziali rilevato |
 
 I test disponibili verificano soltanto struttura e mapping: non attestano correttezza o prestazioni del motore di ricerca. La prova in memoria usa dati sintetici e non produce statistiche sul corpus.
 
@@ -46,6 +48,5 @@ Il tentativo di login persistente GitHub CLI con le credenziali esistenti è sta
 
 - Risolvere il conflitto con i container Elasticsearch preesistenti, conservandone dati e volumi, e verificare nuovamente la memoria prima di avviare il servizio di questo progetto.
 - Verificare versione e stato HTTP del server e collegamento tramite client Python, senza creare indici.
-- Creare il primo commit e pubblicarlo su GitHub.
 
 L'avvio Docker/Elasticsearch richiede almeno 4 GiB liberi sull'host e almeno 4 GiB disponibili al motore Docker. Dopo che l'utente ha liberato memoria, sono stati rilevati 6,44 GiB liberi prima di avviare Docker Desktop. Il motore ha poi riavviato automaticamente due container Elasticsearch 9.5.6 di altri progetti, con policy `unless-stopped`: `elasticsearch` (porta 9200 occupata, circa 4,2 GiB usati) e `wikinews-search-engine-elasticsearch-1` (porta 9201, circa 1,4 GiB usati). La RAM libera sull'host è scesa sotto 1 GiB. È stata richiesta una decisione sull'arresto temporaneo dei due container; nessun container o volume è stato cancellato e l'Elasticsearch 8.19.0 di questo progetto non è ancora stato avviato.

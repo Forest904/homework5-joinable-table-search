@@ -23,6 +23,6 @@
 
 - **Decisione e fonte:** il gruppo ha richiesto l'implementazione del piano M0 con Python 3.12 e `.venv`, GitHub CLI e nuovo repository pubblico `lucese001/homework5-joinable-table-search`.
 - **Motivazione e alternative:** un interprete dedicato evita di modificare Thonny o Anaconda; l'alternativa Conda non è stata scelta. I vincoli diretti restano in `requirements.txt` e la risoluzione effettiva Windows/Python 3.12 è salvata in `requirements-lock.txt` per riproducibilità.
-- **Conseguenze:** installati Python 3.12.10 e GitHub CLI 2.106.1; dipendenze e test di bootstrap verificati. Il lock non è dichiarato compatibile con altre piattaforme. Nessuna modifica ad API, algoritmi o dati raw; Elasticsearch resta 8.19.0 con heap 2 GB e loopback. Stato tecnico e impedimenti correnti in `docs/environment.md`; le attività M0 restano aperte fino alle rispettive verifiche finali.
+- **Conseguenze:** installati Python 3.12.10 e GitHub CLI 2.106.1; dipendenze e test di bootstrap verificati. Il lock non è dichiarato compatibile con altre piattaforme. Repository pubblico creato e primo commit `7ec1db4` pubblicato con hash locale/remoto riconciliato. Nessuna modifica ad API, algoritmi o dati raw; Elasticsearch resta 8.19.0 con heap 2 GB e loopback. Stato tecnico e impedimenti correnti in `docs/environment.md`; la verifica del servizio Elasticsearch resta aperta.
 
 Aggiungere nuove decisioni con motivazione, alternative, conseguenze e riferimento al task/PR.
