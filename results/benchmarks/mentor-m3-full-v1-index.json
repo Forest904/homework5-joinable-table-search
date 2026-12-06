@@ -1,0 +1,63 @@
+{
+  "compatibility": {
+    "index": "mentor-m3-full-v1",
+    "provenance": {
+      "scope": "full",
+      "normalization": "trim-case-sensitive-v1",
+      "m2_manifest_sha256": "cef64b73a10ba598b12f52d3d97adbfef858e228613b9e68858693832a6362ef",
+      "columns_sha256": "45b074124c0c2e3513135a5b0ce7657b639a0a0d4dde0eee61df274f1c9c0b7e",
+      "corpus_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+      "seed": 42,
+      "table_selection": "all accepted",
+      "table_count": 550271
+    },
+    "mapping_sha256": "b2013ff638861d1bff73e6f3a5a89dbcd89ad0442fb36c0ce444f43151f86132",
+    "code_sha256": "d370109f9987df566b4299b097fd6444c26d758ad836ad89ffec30810b41d7bb",
+    "max_docs": 1000,
+    "max_bytes": 5242880,
+    "expected": {
+      "documents": 2355380,
+      "empty_columns": 114007,
+      "memberships": 25174440,
+      "frequencies": {
+        "Turnout": 341216,
+        "Majority": 233152,
+        "Swing": 111242,
+        "\u2014": 60516,
+        "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+        "First Division": 1658,
+        "League of Ireland": 40,
+        "Third Division": 913
+      }
+    }
+  },
+  "created_at_utc": "2026-12-06T17:04:34.050464+00:00",
+  "elasticsearch": "8.19.0",
+  "index_uuid": "GoI5XKbnRo2BtcI9vI1S5A",
+  "actual": {
+    "documents": 2355380,
+    "empty_columns": 0,
+    "ignored_fields": 0,
+    "frequencies": {
+      "Turnout": 341216,
+      "Majority": 233152,
+      "Swing": 111242,
+      "\u2014": 60516,
+      "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+      "First Division": 1658,
+      "League of Ireland": 40,
+      "Third Division": 913
+    }
+  },
+  "totals": {
+    "bulk_calls": 2356,
+    "retries": 0,
+    "documents_submitted": 2355380
+  },
+  "elapsed_seconds": 407.3178790999955,
+  "unresolved_bulk_errors": 0,
+  "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "refresh_interval_restored": null,
+  "write_blocked": true,
+  "scope_note": "Single progressive correctness run; not an M5 benchmark"
+}

@@ -15,4 +15,12 @@ flowchart TD
   G --> J[Streamlit]
 ```
 
-Un documento = una colonna; `values` è keyword. Recuperare tutti i match per ciascun valore distinto; contare in Python, senza BM25. L'interfaccia backend per le posting list è indipendente dall'algoritmo. Il mapping è provvisorio; verificare limiti dei termini e ID, paginazione, coerenza dell'indice e contratti dopo M1. Nessuna implementazione definitiva è presente.
+Un documento = una colonna non vuota; `values` è keyword. Recuperare tutti i match per ciascun valore distinto; contare in Python, senza BM25. L'interfaccia backend per le posting list è indipendente dall'algoritmo. Motore e indice M3 sono implementati e verificati su fixture, campione M1, 10k, 100k e full: 2.355.380 documenti e 25.174.440 appartenenze riconciliati con M2 il 6 dicembre 2026. Mapping alleggerito, limiti dei termini e ID, paginazione PIT e riconciliazione sono verificati sugli scope eseguiti; 8 query full senza discrepanze con Brute Force. M3 completata; validazione sistematica ulteriore in M4.
+
+`src/postings.py` mantiene un PIT unico per query e recupera solo ID con term filter e `search_after`; `src/mergelist.py` conta in Python e seleziona con heap, poi richiede i metadati finali. `src/brute_force.py` calcola intersezioni indipendenti sui Parquet. Le fasi della ricerca hanno timer disgiunti e log JSONL; caricamenti e test progressivi sono orchestrati da `src/m3.py`. Contratti, evidenze e limiti in `docs/search.md`.
+
+## Pipeline M2 (corpus completo verificato il 6 dicembre 2026)
+
+`src.dataset_reader` legge JSONL rigoroso in streaming, con provenienza per riga. `src.column_extractor` riusa la validazione strutturale di M1 e applica `src.preprocessing` alle celle non header. `src.pipeline` scrive colonne e diagnostici in Parquet con schemi Arrow espliciti e batch limitati; DuckDB individua gli ID globalmente duplicati, esclude tutte le occorrenze in conflitto e riconcilia gli artefatti finali. Le colonne vuote rimangono nel Parquet, mentre record invalidi restano in `tables.parquet` e `rejections.jsonl`.
+
+`analysis.generate_statistics` calcola aggregati e document frequency direttamente dai Parquet con DuckDB, scrivendo su disco; Matplotlib riceve solo dati aggregati per G01–G07. I notebook leggono artefatti prodotti dalle CLI. Il campione e il corpus completo hanno directory distinte. I run compatibili sono riusati dopo verifica degli hash, quelli incompleti o incompatibili non vengono sovrascritti. Schemi, comandi, risorse e limiti in `docs/processing.md`; run completo revisionato: 550.271 tabelle, 2.469.387 colonne, 9.357.185 valori distinti, zero esclusioni. La posting massima `Turnout`, 341.216 colonne, è stata recuperata integralmente nello smoke full M3; dettagli in `docs/search.md`.

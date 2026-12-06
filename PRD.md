@@ -1,7 +1,9 @@
 # PRD — Homework 5: Joinable Table Search
 
-**Versione:** 0.1 · 5 dicembre 2026  
-**Stato:** baseline progettuale; utilizzo di Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).  
+**Versione:** 0.2 · 6 dicembre 2026 (revisione M3 dopo M2)
+**Stato:** revisione progettuale M3 approvata; utilizzo di Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).
+
+**Avanzamento verificato, 6 dicembre 2026:** M3 completata nelle quattro sottofasi, incluso full personale dell'utente. 2.355.380 documenti riconciliati con M2, zero errori bulk/campi ignorati, frequenze di controllo e ID paginati coincidenti; 8 query full senza discrepanze Brute Force (40 sui cinque scope). Evidenze in `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`. Nessuna modifica alla normalizzazione o ai Parquet M2. Questo aggiornamento registra gli esiti e non modifica i requisiti; M4 e M5 restano da eseguire.
 **Consegna:** 13 dicembre 2026, ore 18:00.
 
 ## 1. Contesto e obiettivo
@@ -24,7 +26,7 @@ Elasticsearch si basa su Lucene, ma non equivale all'uso diretto della libreria.
 
 Fonte: [Mentor Datasets](https://gitlab.com/Rm3UofA/Mentor/Datasets), sezione Tables. Il README descrive circa 550.000 tabelle Wikipedia in JSON Lines, derivate da DBpedia. Ogni record contiene celle (`cells`), coordinate (`Coordinates`), testo superficiale (`cleanedText`), flag `isHeader`, dimensioni indicizzate da zero (`maxDimensions`), identificativi e contesto (`referenceContext`). `headersCleaned` è ordinato lessicograficamente: non usarlo come mapping posizionale. `keyColumn` è un'euristica, non una chiave certificata.
 
-Il numero effettivo di record, il formato concreto delle coordinate, la gestione delle celle unite e la rappresentazione dei nulli devono essere verificati sui dati reali. Non assumere che tutte le tabelle siano relazionali o rettangolari.
+La discovery M1 completata il 5 dicembre 2026 ha contato 550.271 righe fisiche e calcolato lo SHA-256 del raw completo. Il campione uniforme di 200 record sull'intero file (seed 42) ha verificato coordinate `row`/`column`, dimensioni come indici massimi inclusivi, header anche dopo la prima riga, stringhe vuote e coordinate senza cella. `headersCleaned` è assente in 19 record campionati: metadato opzionale, non criterio di esclusione. Esempi, regole conservative e limiti sono in `docs/dataset.md`. Il successivo run M2, revisionato il 6 dicembre, ha validato e accettato tutte le 550.271 tabelle, senza ID duplicati o esclusioni: 2.469.387 colonne, 25.174.440 appartenenze distinte e 9.357.185 valori normalizzati distinti. Evidenze globali in `results/statistics/m2-full.json` e `docs/processing.md`; celle unite e anomalie non osservate non vanno inferite. Validità strutturale non garantisce qualità semantica o relazionalità.
 
 Ogni colonna X è rappresentata come insieme di valori distinti. Per una query Q:
 
@@ -60,13 +62,13 @@ Queste convenzioni sono scelte di progetto, non requisiti testuali della consegn
 
 Flusso: Mentor JSONL → lettura streaming → estrazione/normalizzazione → Parquet → Elasticsearch → MergeList → top-k. Da Parquet partono anche DuckDB (analisi) e Brute Force (validazione).
 
-### 3.1 Contratto dei dati intermedi (proposto)
+### 3.1 Contratto dei dati intermedi
 
-- `data/processed/columns.parquet`: una riga per colonna, con `table_id`, `column_id`, `column_index`, `header` (nullable), `source`, `values` (lista di stringhe distinte), `row_count`, `non_null_count`, `distinct_count`, `null_count`, `is_key_column` (nullable). Conservare anche le colonne vuote per la profilazione, pur escludendole dall'indice.
-- `results/statistics/tables.parquet`: una riga per tabella, conteggi strutturali, nulli, celle mancanti, indicatori di qualità e di validità.
-- `results/statistics/values.parquet`: una riga per valore normalizzato e `document_frequency` (numero di colonne distinte che lo contengono), se le risorse lo consentono; altrimenti calcolare aggregazioni esatte a blocchi/disco e dichiarare eventuali campionamenti.
+- `data/processed/m2/v1/{sample,full}/columns.parquet`: una riga per colonna accettata, con `table_id`, `column_id`, `column_index`, `header` (nullable), `source`, `values` (lista di stringhe distinte), `row_count`, `header_count`, `non_null_count`, `distinct_count`, `null_count`, categorie dei mancanti e `is_key_column` (nullable). Conservare anche le colonne vuote per la profilazione, pur escludendole dall'indice.
+- `data/processed/m2/v1/{sample,full}/tables.parquet`: una riga per riga fisica letta, incluse invalide/escluse, con conteggi strutturali ricostruibili, celle mancanti, indicatori di qualità, validità e motivi di esclusione. `rejections.jsonl` registra le esclusioni e la provenienza.
+- `results/statistics/m2/{sample,full}/values.parquet`: una riga per valore normalizzato e `document_frequency` (numero di colonne distinte che lo contengono), calcolata esattamente da DuckDB sul corpus del run, con spill su disco se necessario. Nessuna frequenza sul campione è presentata come globale.
 
-Usare ID stabili (tabella + posizione di colonna). Lo schema definitivo, le unità dei conteggi, i criteri di esclusione e la versione della normalizzazione vanno documentati in `docs/dataset.md` dopo l'ispezione dei record. Conservare il dataset raw immutato per tracciabilità e anteprime.
+Usare ID stabili (tabella + posizione di colonna). Schema, unità dei conteggi, criteri di esclusione e versione della normalizzazione sono documentati in `docs/dataset.md` e `docs/processing.md`; implementazione verificata su fixture, campione e corpus completo M2. Conservare il dataset raw immutato per tracciabilità e anteprime.
 
 ### 3.2 Implementazione di MergeList
 
@@ -78,12 +80,57 @@ for value in distinct(query):
     for column_id in all_matching_columns(value):
         if column_id not in excluded_ids:
             counts[column_id] += 1
-return top_k(counts, order=(-overlap, column_id))
+return heapq.nsmallest(k, counts.items(), key=lambda item: (-item[1], item[0]))
 ```
 
 `all_matching_columns` rappresenta la posting list logica, ottenuta mediante ricerca esatta e recupero completo dei match. Le API ordinarie di Elasticsearch non espongono direttamente le posting list interne di Lucene. Non troncare i risultati alla prima pagina; mantenere una vista coerente dell'indice durante le query e prevenire doppioni. Testare esplicitamente liste che superano la dimensione di una pagina. Niente BM25, embedding, conteggi approssimati o top-k intermedi che alterino l'overlap.
 
 Brute Force deve leggere le stesse colonne elaborate e calcolare direttamente l'intersezione degli insiemi, senza usare il backend o la logica di conteggio di MergeList. È possibile condividere il preprocessing e le regole del ranking, non l'algoritmo di calcolo.
+
+### 3.3 Revisione M3 approvata (6 dicembre 2026)
+
+Le seguenti modifiche sono obbligatorie per M3 e non cambiano la funzione obiettivo o il preprocessing M2.
+
+**A. Recupero completo e leggero.** Un documento per colonna non vuota. Usare `_id = column_id` stabile. Un unico PIT per l'intera query logica, condiviso tra le ricerche dei diversi valori; aggiornare all'ultimo PIT ID restituito e chiuderlo in `finally`. Per ciascun valore distinto usare `term` in contesto filter, `_source: false`, `sort: ["_shard_doc"]`, `search_after` con il cursore dell'ultima hit e `size` configurabile (inizialmente 1.000, proposta da verificare). Iterare tutte le pagine fino a esaurimento, senza limite di 10.000 e senza materializzare l'intera posting list. `track_total_hits: false` nella ricerca ordinaria; conteggi esatti in controlli separati. Recuperare solo gli ID durante il conteggio e i metadati dei vincitori alla fine (ad es. ricerca per ID sul medesimo PIT o lookup Parquet coerente con la stessa versione). Rifiutare risultati parziali, timeout, PIT scaduti e shard failure; non restituire top-k parziali né ricontare pagine. Nessun `_msearch` obbligatorio in questa milestone.
+
+**B. Mapping alleggerito.** Campo `values`: `type: keyword`, `index: true`, `doc_values: false`, `norms: false`, `index_options: docs`. Nessuna analisi linguistica o normalizer aggiuntivo; conservare `_source` per i metadati finali. Evitare `ignore_above` restrittivo anche a livello di indice; controllare eventuali campi `_ignored` e tutti gli errori bulk. M2 riporta massimo 12.705 byte UTF-8 per valore e zero associazioni oltre limite: nessun hashing necessario; verificare il limite di 32.766 byte all'ingresso e fallire esplicitamente se superato. Controllare compatibilità del mapping con la versione Elasticsearch effettiva. Un singolo shard, zero repliche come configurazione locale iniziale; non cambiare il mapping di un indice esistente in modo distruttivo. Trade-off: minore flessibilità per aggregazioni su `values`, risparmio di risorse da misurare, non presunto.
+
+**C. Top-k esatto.** Dopo avere completato tutti i conteggi, usare `heapq.nsmallest(k, counts.items(), key=lambda item: (-item[1], item[0]))` o equivalente, con ordinamento finale deterministico. Per k piccolo rispetto ai candidati C, costo di selezione O(C log k) per k >= 2 (lineare per k=1), senza ridurre il costo delle posting né la memoria O(C) dei contatori. Conservare il sort completo come riferimento di test, non come secondo motore obbligatorio. Brute Force resta indipendente e usa intersezioni dirette.
+
+**D. Colonne vuote e anomalie.** Escludere dall'indice le 114.007 colonne vuote ma mantenerle nei Parquet/statistiche. Esaminare in modo mirato la tabella con 28.999 colonne, i termini `Turnout`, `Majority`, `Swing` e il simbolo `—`, nonché un piccolo campione di header anomali. M2 riporta 78.061 header dopo la prima riga, 77.014 multiple header rows, 38.430 no headers, 27.721 unoccupied coordinates (categorie sovrapponibili; verificare unità dei conteggi nello schema reale). Registrare esempi, ID e conclusioni in `docs/dataset.md` o `docs/decisions.md`; non assumere che si tratti di errori. Nessun filtro aggiuntivo o nuova normalizzazione senza decisione esplicita e nuova versione del corpus.
+
+**E. Caricamento progressivo e riconciliazione.** Fixture → campione deterministico di 10.000 tabelle → 100.000 → full, con indici/versioni isolati per evitare contaminazione. Le dimensioni campione sono obiettivi operativi, non conteggi di colonne prefissati. Leggere Parquet a batch, bulk con limiti configurabili in documenti e byte; usare ID stabili per retry idempotenti, log degli errori per item e controlli di compatibilità con manifest M2, mapping e versione normalizzazione. Su indice nuovo, disabilitare temporaneamente il refresh periodico durante il bulk se opportuno, ripristinare il valore precedente anche in caso di errore, poi refresh esplicito prima delle verifiche. Non cancellare indici esistenti automaticamente; richiedere autorizzazione per operazioni costose/distruttive e per il run full secondo AGENTS. Non serve implementare un sistema di checkpoint distribuito.
+
+| Controllo indice full (prima delle esclusioni query) | Atteso |
+|---|---:|
+| Documenti (`_count`) | 2.355.380 |
+| Colonne vuote indicizzate | 0 |
+| Errori bulk irrisolti / valori ignorati | 0 |
+| `Turnout` | 341.216 |
+| `Majority` | 233.152 |
+| `Swing` | 111.242 |
+| `—` | 60.516 |
+| Discrepanze sui test con Brute Force | 0 |
+
+Per le frequenze usare query esatte/count e confrontare anche un campione deterministico di valori rari, assenti e multi-parola con il Parquet M2. Verificare che il numero di ID realmente paginati per le posting list testate coincida con la frequenza esatta; il solo `_count` non dimostra l'integrità dei valori. Per ogni sottoinsieme derivare i propri conteggi attesi. Se full non fattibile, indicare scope, limite e misure effettive, senza attribuire al campione le statistiche full.
+
+**F. Telemetria per query.** Usare `time.perf_counter()`; registrare dati grezzi in JSONL o CSV e manifest in `results/benchmarks/`. Definizioni:
+
+| Campo | Definizione |
+|---|---|
+| `query_cardinality` | Numero di valori distinti validi dopo normalizzazione |
+| `postings_read` | Numero di hit elaborate prima delle esclusioni query (una per coppia valore-colonna) |
+| `candidate_count` | Numero di ID distinti con overlap positivo dopo esclusioni |
+| `http_requests` | Numero di chiamate API Elasticsearch della query, incluse PIT e metadati; indicare separatamente pagine, eventuali retry e cosa è misurabile |
+| `retrieval_time_ms` | Tempo wall-clock delle chiamate di recupero delle posting e decodifica della risposta |
+| `counting_time_ms` | Tempo di aggiornamento contatori/esclusioni, misurato a blocchi per non cronometrare ogni hit |
+| `ranking_time_ms` | Tempo di selezione e ordinamento top-k |
+| `metadata_time_ms` | Tempo recupero metadati finali |
+| `total_time_ms` | Latenza end-to-end della ricerca, comprese normalizzazione, PIT, recupero, conteggio, ranking e metadati |
+
+Non sommare due volte le fasi: misurare intervalli disgiunti, esplicitare overhead residuo e regola di conteggio delle richieste/retry. Per un indice full coerente, `postings_read = W(Q)` se le esclusioni avvengono in Python dopo il recupero; controllare su query di test. Non dichiarare tempi M2 come benchmark M3. Nessun target numerico di latenza finché non esistono misure ripetute.
+
+**Trade-off e fonti.** Il 79% circa dei valori ha df=1, il 95° percentile è 5, il massimo 341.216: paginazione e traffico HTTP sono criticità diverse. L'uso di PIT richiede contesti server e gestione accurata delle risorse; il recupero dei soli ID rinvia i metadati. L'indice progressivo richiede più tempo/disco rispetto a un solo caricamento, ma consente di verificare errori prima del full. L'instrumentazione ha overhead da limitare e dichiarare. Riferimenti API per Elasticsearch 8.19: [paginazione](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/paginate-search-results.html), [indicizzazione](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/tune-for-indexing-speed.html), [keyword](https://www.elastic.co/guide/en/elasticsearch/reference/8.19/keyword.html).
 
 ## 4. Requisiti funzionali e criteri di accettazione
 
@@ -94,14 +141,15 @@ P0 = essenziale; P1 = estensione ad alto valore; P2 = opzionale.
 | FR-01 | P0 | Lettura Mentor | Lettura JSONL incrementale; record invalidi contati e tracciati; modalità campione ripetibile |
 | FR-02 | P0 | Estrazione colonne | Coordinate, header, nulli e duplicati gestiti secondo regole documentate; fixture con risultati attesi |
 | FR-03 | P0 | Persistenza Parquet | Schema esplicito, ID stabili e rilettura senza perdita dei valori validi |
-| FR-04 | P0 | Indicizzazione | Bulk indexing, conteggio documenti riconciliato, errori segnalati, match esatti verificati |
-| FR-05 | P0 | MergeList | Conteggio esplicito di tutte le posting list logiche, ordinamento deterministico, top-k corretto |
+| FR-04 | P0 | Indicizzazione | Bulk progressivo, mapping leggero, conteggi e frequenze riconciliati, zero errori irrisolti; §3.3 B/D/E |
+| FR-05 | P0 | MergeList | PIT, paginazione completa solo ID, conteggio esplicito, heap top-k deterministico e metadati finali; §3.3 A/C |
 | FR-06 | P0 | Brute Force | Intersezioni dirette indipendenti; output confrontabile con MergeList |
 | FR-07 | P0 | Analisi dataset | Statistiche e grafici obbligatori della sezione 5, generati dai dati reali |
 | FR-08 | P0 | Validazione | Fixture costruite a mano e test differenziali; nessuna discrepanza nei test previsti |
 | FR-09 | P0 | Esperimenti | Valutazione di efficacia ed efficienza con protocollo, query e misure conservate |
 | FR-10 | P0 | Demo | Streamlit consente query, scelta k, risultati ordinati con ID, contesto e overlap |
 | FR-11 | P1 | Anteprima join | Mostrare righe e match dalle tabelle originali; distinguere overlap da cardinalità del join |
+| FR-13 | P0 | Telemetria M3 | Metriche per query e manifest riproducibili secondo §3.3 F |
 | FR-12 | P2 | BiColumns | Esplorare annotazioni semantiche come evidenza ausiliaria, non come ground truth certificata |
 
 ## 5. Analisi statistica e grafici
@@ -163,7 +211,7 @@ Repository con README, PRD, ROADMAP, AGENTS, codice, configurazione, fixture e t
 
 Fuori scope per MVP: ricerca semantica con LLM/embedding, ProbeSet/JOSIE, cluster multinodo, interfaccia web complessa, integrazione sistematica di BiColumns. Nessun requisito di eseguire materialmente tutti i join.
 
-Da verificare: schema reale, dimensioni e qualità dei dati; disponibilità disco/RAM; regole definitive per normalizzazione e nulli; fattibilità del corpus completo; dimensione del campione annotato. Le tecnologie sono confermate dal gruppo; queste sono decisioni operative ancora da validare, non risultati acquisiti.
+M1 ha documentato schema campionato, hash e regole conservative; M2 ha completato validazione e profiling del corpus reale con misure di risorse della pipeline in `docs/processing.md`. M3 ha verificato indicizzazione full, recupero coerente delle posting di controllo e correttezza differenziale negli smoke, con telemetria e risorse del processo Python in `docs/search.md`. Restano validazione sistematica M4, qualità semantica e benchmark ripetuti M5, misure dello spazio indice e del picco complessivo Elasticsearch/Docker; definire il campione annotato e completare il protocollo sperimentale. Gli smoke non sostituiscono queste verifiche.
 
 ## 10. Fonti di riferimento
 

@@ -38,14 +38,14 @@ docs/                          # architettura, dataset, protocollo, decisioni
 - Usare il testo della cella `cleanedText` e le coordinate reali, non la posizione di `headersCleaned` (ordinato lessicograficamente). Escludere gli header secondo il contratto documentato.
 - Matching esatto dei valori normalizzati: campo Elasticsearch `keyword`; vietati tokenizzazione in parole, stemming, BM25, similarità vettoriale nel baseline MergeList.
 - Non dedurre tipi, significato o chiavi a partire da euristiche non validate. Non eliminare automaticamente anni, zero, valori comuni o stringhe sospette; qualsiasi variante deve essere separata e misurata.
-- MergeList recupera la posting list logica completa per ciascun valore distinto della query, incrementa un dizionario `column_id -> overlap`, poi ordina. Una colonna contribuisce al massimo una volta per valore.
+- MergeList recupera la posting list logica completa per ciascun valore distinto della query, incrementa un dizionario `column_id -> overlap`, poi seleziona il top-k esatto tramite heap con ordinamento deterministico. Una colonna contribuisce al massimo una volta per valore.
 - Non troncare le liste per limiti API o per il parametro k. Garantire paginazione completa, vista coerente e assenza di doppioni. Verificare i limiti relativi ai valori molto lunghi; nessuna perdita silenziosa di dati.
 - Brute Force calcola intersezioni direttamente dalle colonne elaborate. Non deve dipendere dal backend o riutilizzare la logica di conteggio di MergeList.
 - Rispettare il contratto di query del PRD (k, risultati positivi, pareggi, auto-match). Se aggiornato con decisione umana, allineare implementazioni, test e documentazione.
 
 ## 4. Regole per dati e performance
 
-Il README di Mentor dichiara circa 550.000 tabelle JSONL, ma non fornisce record reali o statistiche complete. Non inventare nomi dei campi interni di `Coordinates`, dimensioni, distribuzioni, tempi o configurazioni. Ispezionare i file reali prima di implementare parsing definitivo.
+La M2 completa ha verificato 550.271 tabelle, 2.469.387 colonne e 2.355.380 colonne non vuote; leggere manifest, schemi e risultati in `docs/processing.md` prima di M3. Non rigenerare gli artefatti M2. Non inventare nomi dei campi interni di `Coordinates`, dimensioni, distribuzioni, tempi o configurazioni. Ispezionare i file reali prima di implementare parsing definitivo.
 
 - Leggere JSONL una riga per volta; utilizzare batch per scrivere Parquet e indicizzare. Non caricare il corpus completo in una lista Python/Pandas.
 - Non modificare i file raw; registrare record malformati, celle mancanti, nulli e criteri di esclusione. Conservare le statistiche strutturali anche per colonne vuote/non indicizzate.
@@ -53,6 +53,19 @@ Il README di Mentor dichiara circa 550.000 tabelle JSONL, ma non fornisce record
 - DuckDB è destinato alle analisi; non sostituire MergeList con query SQL o aggregazioni Elasticsearch. Usare aggregazioni scalabili e dichiarare eventuali campioni.
 - Non ripetere download, preprocessing completo o reindicizzazione se esistono artefatti validi compatibili. Chiedere prima di operazioni costose o distruttive; non cancellare indici esistenti per default. Usare indici di test isolati.
 - Mantenere configurazione e percorsi esterni al codice. Non esporre Elasticsearch su reti pubbliche o inserire credenziali nei file versionati.
+
+### 4.1 Regole operative M3 (revisione approvata 6 dicembre)
+
+Stato verificato il 6 dicembre 2026: M3 completata, incluso `mentor-m3-full-v1` con 2.355.380 documenti, zero errori irrisolti/campi ignorati e 8 query full senza discrepanze Brute Force. Leggere `docs/search.md` e i manifest `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json`; preservare gli indici compatibili e non ripetere il full per ricostruire risultati già disponibili. Le regole seguenti restano valide per eventuali nuove operazioni autorizzate. M4 mantiene la validazione sistematica, M5 i benchmark; non anticiparle senza richiesta.
+
+- Consultare PRD §3.3 e ROADMAP M3 per criteri dettagliati. Preservare artefatti e codice M1/M2; verificare hash e schema reali, non imporre i path ipotizzati al bootstrap. Se i documenti locali sono più recenti, integrare senza sovrascrivere progressi.
+- Indicizzare solo colonne non vuote, ID stabili `_id = column_id`, mapping keyword alleggerito con `doc_values: false`, `norms: false`, `index_options: docs`. Nessun `ignore_above` che scarti valori reali. Validare byte UTF-8 e loggare errori; niente hashing non necessario. Tenere `_source` per metadati finali.
+- Per tutte le posting list di una query usare la stessa vista PIT; aggiornare il PIT ID, paginare con `_shard_doc` e `search_after`, `_source: false`, filter term e chiusura in `finally`. Mai usare k come page size/limite di risultati. Non restituire risultati parziali per timeout, errori shard o PIT scaduto; non ricontare pagine in retry. Recuperare metadati soltanto per vincitori da snapshot/versione coerente.
+- Incrementare i contatori Python per ogni hit prima di selezionare il top-k via `heapq.nsmallest` con chiave `(-overlap, column_id)`. Esclusioni dopo lettura per mantenere confrontabilità con W(Q). Sort completo consentito come riferimento nei test; Brute Force indipendente. Non sostituire il conteggio con scoring Elasticsearch.
+- Caricare a batch con retry idempotenti ed errori per item; limiti in documenti e byte configurabili. Usare indici separati per fixture, 10k, 100k e full; restore del refresh anche in caso di errore e refresh prima della riconciliazione. Non eseguire full o cancellazioni senza autorizzazione prevista dalle regole sopra.
+- Riconciliare documenti e df con lo scope effettivo. Full atteso: 2.355.380 documenti, Turnout=341.216, Majority=233.152, Swing=111.242, —=60.516; zero errori irrisolti o valori ignorati. Verificare anche campioni rari/assenti e conteggi paginati. Non considerare una semplice verifica `_count` sufficiente.
+- Ispezionare anomalie M2 senza cambiare normalizzazione: tabella da 28.999 colonne, header multipli, valori elettorali frequenti, simbolo `—`. Documentare evidenze e non eliminare valori sulla base della frequenza.
+- Registrare telemetria secondo PRD §3.3 F: cardinalità query, posting lette, candidati, chiamate/pagine, tempi retrieval/counting/ranking/metadata/total. Misurare fasi disgiunte con monotonic clock a blocchi, dichiarare overhead e retry. Non eseguire benchmark definitivi al posto di M5. `_msearch`, filtri dei valori frequenti e nuove strategie di ranking sono fuori scope M3.
 
 ## 5. Qualità del codice e collaborazione
 
@@ -68,7 +81,7 @@ Il README di Mentor dichiara circa 550.000 tabelle JSONL, ma non fornisce record
 
 Usare Pytest. I comandi obiettivo sono `python -m pytest` per la suite completa e `python -m pytest tests/<file>.py` per test mirati, quando l'ambiente e i file esistono. Separare test unitari offline da test di integrazione Elasticsearch mediante marker/configurazione documentati; i test di integrazione devono usare un indice dedicato.
 
-Per ogni modifica funzionale aggiungere o aggiornare test pertinenti. In particolare: fixture manuali con risultati attesi, confronto differenziale Brute Force, test seed fissi, nulli, header, duplicati, match multi-parola esatti, colonne vuote, pareggi, query vuota, auto-match e paginazione oltre la prima pagina. Controllare anche riconciliazione dei documenti indicizzati e gestione errori di bulk.
+Per ogni modifica funzionale aggiungere o aggiornare test pertinenti. In particolare: fixture manuali con risultati attesi, confronto differenziale Brute Force, test seed fissi, nulli, header, duplicati, match multi-parola esatti, colonne vuote, pareggi, query vuota, auto-match e paginazione oltre la prima pagina (in M4 anche oltre 10.000 hit), pareggi heap/sort, page size 1, multipli esatti di pagina, valori lunghi e errori di PIT/shard. Controllare anche riconciliazione dei documenti indicizzati e gestione errori di bulk.
 
 Non modificare la ground truth o indebolire le asserzioni semplicemente per far passare i test. Se un test è errato, dimostrarlo con la specifica e documentare la correzione. Segnalare esplicitamente test falliti, saltati e non eseguibili.
 

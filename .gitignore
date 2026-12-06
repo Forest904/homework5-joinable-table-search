@@ -19,8 +19,14 @@ __pycache__/
 !/data/processed/.gitkeep
 /results/statistics/*
 !/results/statistics/.gitkeep
+!/results/statistics/discovery-prefix.json
+!/results/statistics/discovery-full.json
+!/results/statistics/m2-sample.json
+!/results/statistics/m2-full.json
 /results/benchmarks/raw/
 *.duckdb
 *.duckdb.wal
 # Local teaching materials; not for publication
 /docs/references/course/
+
+!/results/statistics/m3-contracts.json

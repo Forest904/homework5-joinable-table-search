@@ -1,0 +1,95 @@
+{
+  "index": "mentor-m3-sample-v1",
+  "index_uuid": "-9iEyoNRRPiQENkGCIWA_w",
+  "created_at_utc": "2026-12-06T15:44:38.820557+00:00",
+  "provenance": {
+    "scope": "sample",
+    "normalization": "trim-case-sensitive-v1",
+    "m2_manifest_sha256": "cac3269f2662498aeadd1f85cff713fd75ef7fc80c13535234178339793b6bcd",
+    "columns_sha256": "7ae1d8bd09690af2dd8fa32458df1e0befd1f0376767f5379e90f57155d32843",
+    "corpus_sha256": "7bd0deb1ba536dc657741963fff4825f8be35b88d48f35200a2d5d37a681c8d7",
+    "seed": 42,
+    "table_selection": "all accepted",
+    "table_count": 200
+  },
+  "page_size": 17,
+  "queries_checked": 8,
+  "discrepancies": 0,
+  "expected": {
+    "documents": 876,
+    "empty_columns": 58,
+    "memberships": 7074,
+    "frequencies": {
+      "Turnout": 131,
+      "Majority": 96,
+      "Swing": 45,
+      "\u2014": 23,
+      "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+      "23x15px Australia": 1,
+      "23x15px South Korea": 1,
+      "23x15px United States": 4
+    }
+  },
+  "paginated_frequencies": {
+    "Turnout": 131,
+    "Majority": 96,
+    "Swing": 45,
+    "\u2014": 23,
+    "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+    "23x15px Australia": 1,
+    "23x15px South Korea": 1,
+    "23x15px United States": 4
+  },
+  "paging_api_metrics": {
+    "query_cardinality": 0,
+    "postings_read": 0,
+    "candidate_count": 0,
+    "http_requests": 32,
+    "posting_requests": 30,
+    "posting_pages": 22,
+    "metadata_requests": 0,
+    "pit_requests": 2,
+    "retries": 0,
+    "retrieval_time_ms": 470.718200027477,
+    "counting_time_ms": 0,
+    "ranking_time_ms": 0,
+    "metadata_time_ms": 0,
+    "total_time_ms": 0,
+    "overhead_time_ms": 0
+  },
+  "raw_queries": "results\\benchmarks\\raw\\mentor-m3-sample-v1-queries.jsonl",
+  "raw_queries_sha256": "e145e5e6d9820f0dc91c459c0255a9b01962b8f372413d899b85a1032a543092",
+  "software": {
+    "python": "3.12.10",
+    "elasticsearch_client": "8.19.3",
+    "elasticsearch_server": "8.19.0"
+  },
+  "code_sha256": {
+    "m3": "dd851737ae877407b7b9ac4634085cd7ae9466aee57aa2c65e08e3c5afa237a8",
+    "m3_data": "7ad6dc5662bc0c635be8736e75ee989ecc75bb997ed2cb1c2f5c3d12ce60c659",
+    "search": "f380c688f7fbd4edff993904839c46c7af053be36a90bfab2c42f3955d014977",
+    "indexing": "d370109f9987df566b4299b097fd6444c26d758ad836ad89ffec30810b41d7bb",
+    "postings": "390dff2f190cd180cff875f903d69fb1ca9319606104ef0ed503dbbaafd8f41b",
+    "mergelist": "acac7b2da80997fc27f15278ec9e563f8785ec2baf46c587ea8adf29194f3251",
+    "brute_force": "7c6f5b9e8e78faee7d2b4ce4390ddca5d4ae0b8b13eeb712c622a5b089592872",
+    "preprocessing": "c2ad41461669898408ec7a669b9939b2535a0bb100fb00eb30e9e3f926438fc7"
+  },
+  "git_commit": "3099ce40bd4a6ebc9cfa76a94fb209aa0a7e13a7",
+  "working_tree_dirty": true,
+  "resources": {
+    "logical_cpus": 16,
+    "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+    "disk_free_bytes": 672016531456,
+    "total_physical_bytes": 16279846912,
+    "available_physical_bytes": 1777111040,
+    "process_peak_working_set_bytes": 101691392,
+    "process_working_set_bytes": 100786176
+  },
+  "limitations": [
+    "One correctness smoke run, not repeated M5 benchmarks.",
+    "http_requests counts explicit attempted API calls, including open/close PIT and metadata; transport retries disabled.",
+    "retrieval_time_ms includes posting API wall time and decoding; counting is timed per page; ranking and metadata disjoint.",
+    "overhead_time_ms = total minus retrieval/counting/ranking/metadata; includes normalization, PIT lifecycle, validation and output assembly.",
+    "PIT shard cursors strictly increase; one physical index ensures _id uniqueness without retaining whole posting lists."
+  ]
+}
