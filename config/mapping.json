@@ -26,7 +26,11 @@
         "doc_values": false
       },
       "values": {
-        "type": "keyword"
+        "type": "keyword",
+        "index": true,
+        "doc_values": false,
+        "norms": false,
+        "index_options": "docs"
       },
       "row_count": {
         "type": "long"

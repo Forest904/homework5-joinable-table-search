@@ -1,0 +1,64 @@
+{
+  "compatibility": {
+    "index": "mentor-m3-10k-v1",
+    "provenance": {
+      "scope": "10k",
+      "normalization": "trim-case-sensitive-v1",
+      "m2_manifest_sha256": "cef64b73a10ba598b12f52d3d97adbfef858e228613b9e68858693832a6362ef",
+      "columns_sha256": "45b074124c0c2e3513135a5b0ce7657b639a0a0d4dde0eee61df274f1c9c0b7e",
+      "corpus_sha256": "7cab75eee7a298e18fd9c64cd6f8f041d0f7969cd2f7e23d94890a9328433800",
+      "seed": 42,
+      "table_selection": "sha256(seed:table_id) ascending",
+      "table_count": 10000,
+      "selected_ids_sha256": "6766280e61d0b20e29d8ffbe295419875bf789a903c9e684ee4a9ee1752327df"
+    },
+    "mapping_sha256": "b2013ff638861d1bff73e6f3a5a89dbcd89ad0442fb36c0ce444f43151f86132",
+    "code_sha256": "d370109f9987df566b4299b097fd6444c26d758ad836ad89ffec30810b41d7bb",
+    "max_docs": 1000,
+    "max_bytes": 5242880,
+    "expected": {
+      "documents": 42704,
+      "empty_columns": 2166,
+      "memberships": 462984,
+      "frequencies": {
+        "Turnout": 6205,
+        "Majority": 4278,
+        "Swing": 1957,
+        "\u2014": 1200,
+        "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+        "Ursus arctos alascensis \u2013 Alaska brown bear": 1,
+        "Ursus arctos californicus \u2013 \u2020California grizzly (extinct)": 1,
+        "Ursus arctos dalli \u2013 Dall Island brown bear": 1
+      }
+    }
+  },
+  "created_at_utc": "2026-12-06T15:57:14.276181+00:00",
+  "elasticsearch": "8.19.0",
+  "index_uuid": "xtw1iW0kTWqFeLg65T2A_Q",
+  "actual": {
+    "documents": 42704,
+    "empty_columns": 0,
+    "ignored_fields": 0,
+    "frequencies": {
+      "Turnout": 6205,
+      "Majority": 4278,
+      "Swing": 1957,
+      "\u2014": 1200,
+      "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+      "Ursus arctos alascensis \u2013 Alaska brown bear": 1,
+      "Ursus arctos californicus \u2013 \u2020California grizzly (extinct)": 1,
+      "Ursus arctos dalli \u2013 Dall Island brown bear": 1
+    }
+  },
+  "totals": {
+    "bulk_calls": 43,
+    "retries": 0,
+    "documents_submitted": 42704
+  },
+  "elapsed_seconds": 93.41084779999801,
+  "unresolved_bulk_errors": 0,
+  "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "refresh_interval_restored": null,
+  "write_blocked": true,
+  "scope_note": "Single progressive correctness run; not an M5 benchmark"
+}

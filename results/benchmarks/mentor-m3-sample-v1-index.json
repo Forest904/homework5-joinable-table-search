@@ -1,0 +1,63 @@
+{
+  "compatibility": {
+    "index": "mentor-m3-sample-v1",
+    "provenance": {
+      "scope": "sample",
+      "normalization": "trim-case-sensitive-v1",
+      "m2_manifest_sha256": "cac3269f2662498aeadd1f85cff713fd75ef7fc80c13535234178339793b6bcd",
+      "columns_sha256": "7ae1d8bd09690af2dd8fa32458df1e0befd1f0376767f5379e90f57155d32843",
+      "corpus_sha256": "7bd0deb1ba536dc657741963fff4825f8be35b88d48f35200a2d5d37a681c8d7",
+      "seed": 42,
+      "table_selection": "all accepted",
+      "table_count": 200
+    },
+    "mapping_sha256": "b2013ff638861d1bff73e6f3a5a89dbcd89ad0442fb36c0ce444f43151f86132",
+    "code_sha256": "d370109f9987df566b4299b097fd6444c26d758ad836ad89ffec30810b41d7bb",
+    "max_docs": 1000,
+    "max_bytes": 5242880,
+    "expected": {
+      "documents": 876,
+      "empty_columns": 58,
+      "memberships": 7074,
+      "frequencies": {
+        "Turnout": 131,
+        "Majority": 96,
+        "Swing": 45,
+        "\u2014": 23,
+        "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+        "23x15px Australia": 1,
+        "23x15px South Korea": 1,
+        "23x15px United States": 4
+      }
+    }
+  },
+  "created_at_utc": "2026-12-06T15:44:37.379459+00:00",
+  "elasticsearch": "8.19.0",
+  "index_uuid": "-9iEyoNRRPiQENkGCIWA_w",
+  "actual": {
+    "documents": 876,
+    "empty_columns": 0,
+    "ignored_fields": 0,
+    "frequencies": {
+      "Turnout": 131,
+      "Majority": 96,
+      "Swing": 45,
+      "\u2014": 23,
+      "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0,
+      "23x15px Australia": 1,
+      "23x15px South Korea": 1,
+      "23x15px United States": 4
+    }
+  },
+  "totals": {
+    "bulk_calls": 1,
+    "retries": 0,
+    "documents_submitted": 876
+  },
+  "elapsed_seconds": 1.88198609999381,
+  "unresolved_bulk_errors": 0,
+  "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "refresh_interval_restored": null,
+  "write_blocked": true,
+  "scope_note": "Single progressive correctness run; not an M5 benchmark"
+}

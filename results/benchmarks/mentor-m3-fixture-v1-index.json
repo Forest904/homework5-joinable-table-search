@@ -1,0 +1,57 @@
+{
+  "compatibility": {
+    "index": "mentor-m3-fixture-v1",
+    "provenance": {
+      "scope": "fixture",
+      "fixture_sha256": "99042d3316badb5409ac667d396d29cb19c9b36e3b1bdf617a83dd2fb0d65549"
+    },
+    "mapping_sha256": "b2013ff638861d1bff73e6f3a5a89dbcd89ad0442fb36c0ce444f43151f86132",
+    "code_sha256": "d370109f9987df566b4299b097fd6444c26d758ad836ad89ffec30810b41d7bb",
+    "max_docs": 1000,
+    "max_bytes": 5242880,
+    "expected": {
+      "documents": 4,
+      "empty_columns": 1,
+      "memberships": 11,
+      "frequencies": {
+        "Roma": 3,
+        "Milano": 2,
+        "New York": 1,
+        "new york": 1,
+        "0": 1,
+        "null": 1,
+        "\u2014": 1,
+        "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0
+      }
+    }
+  },
+  "created_at_utc": "2026-12-06T15:44:04.855945+00:00",
+  "elasticsearch": "8.19.0",
+  "index_uuid": "Gs91VB--SfG7maZQ3q0Z-w",
+  "actual": {
+    "documents": 4,
+    "empty_columns": 0,
+    "ignored_fields": 0,
+    "frequencies": {
+      "Roma": 3,
+      "Milano": 2,
+      "New York": 1,
+      "new york": 1,
+      "0": 1,
+      "null": 1,
+      "\u2014": 1,
+      "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__": 0
+    }
+  },
+  "totals": {
+    "bulk_calls": 1,
+    "retries": 0,
+    "documents_submitted": 4
+  },
+  "elapsed_seconds": 0.2721168999996735,
+  "unresolved_bulk_errors": 0,
+  "error_log_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "refresh_interval_restored": null,
+  "write_blocked": true,
+  "scope_note": "Single progressive correctness run; not an M5 benchmark"
+}

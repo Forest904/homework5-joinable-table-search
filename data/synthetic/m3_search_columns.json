@@ -1,0 +1,7 @@
+[
+  {"column_id":"mentor:fixture-a:0","table_id":"fixture-a","column_index":0,"header":"City","source":"urn:synthetic:a","values":["Milano","Roma"],"distinct_count":2},
+  {"column_id":"mentor:fixture-b:0","table_id":"fixture-b","column_index":0,"header":"City","source":"urn:synthetic:b","values":["Roma","Torino"],"distinct_count":2},
+  {"column_id":"mentor:fixture-c:0","table_id":"fixture-c","column_index":0,"header":"Literal","source":"urn:synthetic:c","values":["0","New York","new york","null","—"],"distinct_count":5},
+  {"column_id":"mentor:fixture-d:0","table_id":"fixture-d","column_index":0,"header":null,"source":"urn:synthetic:d","values":[],"distinct_count":0},
+  {"column_id":"mentor:fixture-e:0","table_id":"fixture-e","column_index":0,"header":"City","source":"urn:synthetic:e","values":["Milano","Roma"],"distinct_count":2}
+]

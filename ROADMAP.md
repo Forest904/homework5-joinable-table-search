@@ -1,6 +1,6 @@
 # ROADMAP — Homework 5
 
-**Baseline:** 5 dicembre 2026 · **Consegna:** 13 dicembre 2026, ore 18:00.  
+**Baseline:** 5 dicembre 2026 · **Revisione M3:** 6 dicembre 2026 · **Consegna:** 13 dicembre 2026, ore 18:00.
 Le date intermedie sono proposte operative; le attività completate riportano evidenze nei file o conferme del gruppo registrate in `docs/decisions.md`. Riferimenti: `PRD.md` (requisiti), `AGENTS.md` (regole di sviluppo).
 
 ## Strategia
@@ -10,9 +10,9 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 | Milestone | Finestra proposta | Dipende da | Risultato verificabile |
 |---|---|---|---|
 | M0 — Bootstrap | 5 dic | — | Completata: primo commit su GitHub e ambiente verificato il 5 dicembre 2026 |
-| M1 — Dataset discovery | 5–6 dic | M0 | Schema reale e campione verificati |
-| M2 — Data processing e profiling | 6–7 dic | M1 | Parquet, statistiche e prime figure |
-| M3 — Motore di ricerca | 7–8 dic | M1, M2 per i dati reali | Indice e top-k end-to-end su fixture/campione |
+| M1 — Dataset discovery | 5–6 dic | M0 | Completata: scansione completa e campione revisionati il 5 dicembre 2026 |
+| M2 — Data processing e profiling | 6–7 dic | M1 | Completata: corpus completo, Parquet, statistiche e G01–G07 revisionati il 6 dicembre 2026 |
+| M3 — Motore di ricerca | 7–8 dic | M1, M2 per i dati reali | Completata il 6 dicembre: full riconciliato, 2.355.380 documenti e 8 confronti Brute Force senza discrepanze |
 | M4 — Validazione | 8–9 dic | M3 | Test sintetici e differenziali superati |
 | M5 — Esperimenti | 9–11 dic | M2, M4 | Risultati reali, grafici e interpretazione |
 | M6 — Demo e presentazione | 10–12 dic | M3, M5 per i risultati finali | Demo live e slide coerenti con le misure |
@@ -28,47 +28,83 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 
 **Completamento verificato (5 dicembre 2026):** primo commit pubblicato su GitHub. Python 3.12.10, `.venv`, dipendenze e GitHub CLI installati; `pip check` riuscito, 2/2 test di bootstrap e 2/2 test della suite superati; 119 versioni esatte salvate e riconciliate con l'ambiente in `requirements-lock.txt`. Compose validato e Elasticsearch 8.19.0 avviato: container `healthy`, cluster `green`, HTTP 200, heap effettivo 2 GB e collegamento dal client Python 8.19.3 verificato senza creare indici. Due container preesistenti arrestati temporaneamente con autorizzazione dell'utente, conservando container e volumi. Evidenze, risorse e limiti in `docs/environment.md`.
 
-**Exit gate soddisfatto:** primo commit disponibile su GitHub e ambiente di sviluppo funzionante, con versioni e verifiche documentate e test di bootstrap superati. M0 è completata; il prossimo lavoro sui dati è M1. Revisione dei documenti, convenzioni Git e assegnazione dei responsabili rientrano nella collaborazione continua.
+**Exit gate soddisfatto:** primo commit disponibile su GitHub e ambiente di sviluppo funzionante, con versioni e verifiche documentate e test di bootstrap superati. M0 è completata. Revisione dei documenti, convenzioni Git e assegnazione dei responsabili rientrano nella collaborazione continua.
 
 ## M1 — Dataset discovery (FR-01/02)
 
 - [x] Scaricare manualmente i dati Mentor e inserirli in `data/raw/`. (Confermato dal gruppo; presenza e dimensioni di `tables.json` e dei due file BiColumns verificate il 5 dicembre 2026 e registrate in `docs/dataset.md`.)
-- [ ] Completare la tracciabilità dell'acquisizione (data effettiva, URL specifici, eventuale estrazione), verificare integrità/formato e registrare SHA-256 se possibile.
-- [ ] Allineare `dataset.raw_path` in `config/settings.yaml` al file presente `data/raw/tables.json` (attualmente indica `data/raw/tables.jsonl`).
-- [ ] Ispezionare record reali piccoli e casi anomali nel notebook `01_dataset_exploration.ipynb`.
-- [ ] Verificare coordinate, dimensioni zero-based, header multipli, celle unite, celle mancanti, ID, testo e `keyColumn`.
-- [ ] Definire regole per nulli, coordinate duplicate, record invalidi e normalizzazione; documentare esempi in `docs/dataset.md`.
-- [ ] Produrre campione ripetibile e stime preliminari di numero di colonne, cardinalità, RAM e disco.
+- [x] Registrare la procedura di acquisizione nota: download il 4 dicembre 2026 di archivi `.tar.gz`, estrazione con WinRAR; conferma esplicita dell'utente. Nomi degli archivi, URL specifici e checksum del fornitore non comunicati, limite registrato in `docs/dataset.md`.
+- [x] Eseguire e revisionare la scansione completa per SHA-256, conteggio delle righe fisiche e campione distribuito sul file. Eseguita dall'utente, revisionata il 5 dicembre 2026: 550.271 righe fisiche, 15.278.412.180 byte, hash e manifest in `results/statistics/discovery-full.json`. Metadati, codice, campione, selezione deterministica e statistiche riconciliati senza ripetere la lettura completa.
+- [x] Allineare `dataset.raw_path` in `config/settings.yaml` al file presente `data/raw/tables.json`.
+- [x] Ispezionare record reali piccoli e casi anomali nel notebook `01_dataset_exploration.ipynb`. Eseguite le 8 celle di codice con `.venv` sul campione finale, inclusi outlier e confronto con il prefisso; copia con output reali locale, esclusa da Git.
+- [x] Verificare sul campione coordinate `row`/`column`, dimensioni zero-based, header multipli, celle mancanti, ID, testo e `keyColumn`. Nessuna espansione di celle unite dedotta per euristica; limite documentato.
+- [x] Definire regole per nulli, coordinate duplicate, record invalidi e normalizzazione; documentare esempi e schema previsto in `docs/dataset.md`. Fixture manuali in `data/synthetic/mentor_schema_cases.jsonl`; pipeline completa rinviata a M2.
+- [x] Produrre campione ripetibile e stime preliminari: 200 record estratti uniformemente dall'intero file, seed 42, 934 colonne (58 vuote). Aggregati DuckDB e proiezioni condizionate di cardinalità/payload/RAM in `results/statistics/discovery-full.json`; primo campione del prefisso conservato separatamente per confronto. Le proiezioni non sono misure globali né previsioni dello spazio dell'indice.
 
-**Exit gate:** schema e regole documentati a partire dai record effettivi; almeno una fixture realistica; nessuna assunzione sul dataset spacciata per osservazione.
+**Completamento verificato (5 dicembre 2026):** scansione dell'utente revisionata, discovery riutilizzabile, notebook e fixture presenti; 24 test mirati e 26 test della suite superati, 8 celle del notebook eseguite con `.venv`. Confermati `headersCleaned` opzionale (assente in 19 record) e un outlier che concentra 53 delle 58 colonne vuote; nessuna esclusione automatica. Evidenze e SHA-256 in `docs/dataset.md`. M1 completata; preprocessing completo e indicizzazione non sono stati eseguiti.
+
+**Exit gate soddisfatto:** schema e regole documentati a partire dai record effettivi, fixture sintetica con forma realistica e risultati attesi, manifest completo e nuovo campione revisionati. Le statistiche strutturali riguardano il campione: validazione JSON di tutte le righe, unicità globale degli ID e conteggi globali delle colonne rimangono in M2. URL specifici degli archivi e checksum esterni non disponibili sono un limite di tracciabilità documentato.
 
 ## M2 — Data processing e profiling (FR-01/02/03/07)
 
-- [ ] Implementare reader streaming, preprocessing e column extractor, con log dei record esclusi.
-- [ ] Scrivere Parquet a batch con schema esplicito e ID stabili.
-- [ ] Implementare generazione statistiche strutturali e aggregazioni DuckDB, anche per dati oltre RAM se necessario.
-- [ ] Produrre G01–G04 (righe, colonne, nulli, cardinalità); poi G06–G07 (posting list e valori frequenti). G05 e G08 se fattibili.
-- [ ] Salvare statistiche grezze/aggregate, figure SVG/PNG e manifest del run; separare dati reali e fixture.
-- [ ] Verificare conteggi e invarianti (distinti ≤ non nulli; colonne estratte, valide e indicizzabili riconciliate).
+- [x] Implementare reader streaming, preprocessing e column extractor, con log dei record esclusi. (`src/dataset_reader.py`, `src/preprocessing.py`, `src/column_extractor.py`; verifica del 6 dicembre 2026 su fixture e campione M1.)
+- [x] Scrivere Parquet a batch con schema esplicito e ID stabili. (`src/pipeline.py`; 934 colonne incluse 58 vuote, schema Arrow e round-trip verificati; duplicati globali messi in quarantena senza scegliere un primo record.)
+- [x] Implementare generazione statistiche strutturali e aggregazioni DuckDB, anche per dati oltre RAM se necessario. (`analysis/generate_statistics.py`; run completo riuscito con limite interno 512 MB e 2 thread; picco working set reale circa 915 MiB. Il limite DuckDB non limita la RSS totale.)
+- [x] Produrre G01–G04 (righe, colonne, nulli, cardinalità); poi G06–G07 (posting list e valori frequenti). G05 e G08 se fattibili. (G01–G07: 7 coppie SVG/PNG sia in `results/figures/m2/sample/` sia in `results/figures/m2/full/`; G08 opzionale rinviato. G06 completo deriva dalle frequenze esatte sui Parquet, senza indice Elasticsearch.)
+- [x] Salvare statistiche grezze/aggregate, figure SVG/PNG e manifest del run; separare dati reali e fixture. (Run completi `data/processed/m2/v1/full/` e `results/statistics/m2/full/`, riepilogo versionabile `results/statistics/m2-full.json`; artefatti del campione conservati separatamente.)
+- [x] Verificare conteggi e invarianti (distinti ≤ non nulli; colonne estratte, valide e indicizzabili riconciliate). (550.271 tabelle accettate, 2.469.387 ID colonna unici, 2.355.380 colonne non vuote, 25.174.440 appartenenze distinte, zero violazioni. Nessun indice creato: documenti Elasticsearch da riconciliare in M3.)
+- [x] Eseguire il preprocessing completo e revisionare validità di tutte le righe, unicità globale degli ID, esclusioni, risorse e distribuzioni globali. Eseguito personalmente dall'utente e revisionato il 6 dicembre 2026: SHA-256 del raw coincidente con M1, zero righe escluse e zero ID duplicati. Hash di codice, manifest, Parquet, aggregati e figure verificati; nessuna nuova elaborazione completa.
 
-**Exit gate:** pipeline verificata su campione; elaborazione corpus reale completata o limite di risorse misurato e dichiarato. Le figure hanno unità, N, provenienza e versione della normalizzazione.
+**Completamento verificato (6 dicembre 2026):** run dell'utente revisionato; 48 test complessivi nuovamente superati, nessuno saltato. Vocabolario globale: 9.357.185 valori; 114.007 colonne vuote (4,62%). Posting list massima: `Turnout`, 341.216 colonne; 78,99% dei valori in una sola colonna. Massimo valore normalizzato 12.705 byte, zero valori oltre 32.766 byte. Preprocessing circa 14,43 minuti e profiling/figure circa 84,71 minuti, picchi working set circa 1.252 e 915 MiB: misure di singolo run con I/O non controllato, non benchmark. Evidenze, outlier e conseguenze per M3 in `docs/processing.md`.
 
-## M3 — Search engine (FR-04/05/06)
+**Exit gate soddisfatto:** pipeline verificata su fixture/campione e corpus reale completo elaborato; Parquet, esclusioni, statistiche, risorse e G01–G07 revisionati con unità, N, provenienza e versione della normalizzazione. M2 completata. Indicizzazione, MergeList e confronto differenziale restano nelle milestone successive; G08 è opzionale.
 
-- [ ] Definire contratto `all_matching_columns(value)` indipendente dal backend.
-- [ ] Avviare Elasticsearch locale tramite Compose e creare mapping esplicito `keyword`.
-- [ ] Implementare indicizzazione bulk, verifica degli errori, recupero completo delle posting list logiche, paginazione coerente e conteggi.
-- [ ] Implementare MergeList in Python e Brute Force indipendente.
-- [ ] Definire output stabile: column_id, table_id, header, source, overlap e coverage; regole per k, pareggi ed esclusioni.
-- [ ] Eseguire prima su fixture, poi su campione reale; indicizzare il corpus completo se fattibile.
+## M3 — Search engine (FR-04/05/06/13)
 
-**Exit gate:** query end-to-end produce risultati verificabili, senza BM25 e senza perdita di match. Backend Elasticsearch e contratto delle posting list conformi al PRD; documentare ogni deviazione dal piano.
+Prerequisito: M2 eseguita sul full secondo `summary.json`/`aggregates.json` e G01–G07 del 6 dicembre. Verificare i manifest e lo stato M1/M2 nella repo corrente; non rigenerare il corpus. L'uso di Elasticsearch è confermato dal gruppo e richiesto dall'utente; non viene attribuita una risposta non documentata al docente.
+
+### M3.1 — Contratti e verifica dati
+
+- [x] Leggere schema e manifest dei Parquet M2; verificare corpus/normalizzazione e conteggi; mantenere `trim-case-sensitive-v1`.
+- [x] Esaminare casi anomali mirati (PRD §3.3 D) e documentare esempi, senza cambiare preprocessing o escludere nuovi valori.
+- [x] Definire `all_matching_columns(value)` iterabile con sessione/snapshot condiviso, ID stabile, regole di k/pareggi/esclusioni; mantenere Brute Force indipendente.
+
+**Esito M3.1 (6 dicembre 2026):** 8 test mirati superati; manifest, hash e schemi Arrow M2 verificati. Esempi reali e coordinate in `results/statistics/m3-contracts.json`; contratto backend e query in `src/search.py`, lettura immutabile e campioni deterministici in `src/m3_data.py`. Nessun artefatto M2 modificato.
+
+### M3.2 — Mapping e indicizzazione
+
+- [x] Verificare Docker/Elasticsearch e compatibilità mapping; configurare `values` keyword alleggerito, `_id = column_id`, 1 shard/0 repliche iniziali.
+- [x] Implementare lettura Parquet a batch, esclusione vuote, bulk con limiti documenti/byte, gestione errori e retry idempotenti, restore refresh e manifest.
+- [x] Usare indici isolati per fixture e campioni deterministici; caricare prima fixture, poi 10k e 100k tabelle in base alle risorse. Derivare attesi dal sottoinsieme. (Run personali dell'utente revisionati il 6 dicembre 2026: 42.704 documenti su 10k tabelle e 430.471 su 100k; conteggi e frequenze coincidenti con gli attesi dei rispettivi Parquet selezionati.)
+
+**M3.2 completata (6 dicembre 2026):** fixture → 10k → 100k eseguiti e revisionati su indici isolati; campione reale M1 conservato come smoke aggiuntivo. Nel 10k escluse 2.166 colonne vuote, nel 100k 14.871; zero campi ignorati, errori bulk irrisolti e retry. Refresh ripristinato e indici bloccati in scrittura. Manifest `results/benchmarks/mentor-m3-{10k,100k}-v1-index.json`; caricamenti osservati circa 93,41 e 152,57 secondi, senza interpretarli come benchmark controllati. Nessun artefatto M2 rigenerato o indice cancellato.
+
+### M3.3 — MergeList, baseline e telemetria
+
+- [x] Implementare ricerche esatte filter con PIT unico per query, `search_after`, `_shard_doc`, `_source: false`, recupero ID completo a pagine, gestione errori/chiusura PIT.
+- [x] Implementare MergeList con conteggio Python e heap top-k, recupero metadati soltanto per vincitori e output stabile (column_id, table_id, header, source, overlap, coverage).
+- [x] Implementare Brute Force indipendente sui Parquet M2; aggiungere test unitari e smoke test end-to-end con vere posting multipagina e confronto di ranking.
+- [x] Raccogliere telemetria con campi e definizioni PRD §3.3 F; salvare misure grezze e manifest, senza interpretarle come benchmark definitivi.
+
+**Esito M3.3 (6 dicembre 2026):** PIT unico, cursori completi solo ID, aggiornamento PIT ID, heap e metadati finali implementati; Brute Force con intersezioni indipendenti sui Parquet. 8 query smoke su fixture e 8 sul campione reale, zero discrepanze; pagine reali da 1/2 ID sulla fixture e da 17 sul campione. Frequenze e ID paginati riconciliati. Telemetria grezza conservata localmente in `results/benchmarks/raw/`, con manifest versionabili. Test finali complessivi: 77 superati, nessuno saltato, inclusa integrazione Elasticsearch esplicitamente abilitata.
+
+**Estensione verificata 10k/100k (6 dicembre 2026):** altre 8 query per scope, zero discrepanze; 32 query smoke complessive sui quattro scope eseguiti. Con pagine da 1.000 ID, `Turnout + Majority` legge 10.483 posting e produce 6.337 candidati nel 10k; 104.134 posting e 63.537 candidati nel 100k. Esclusioni, query rare multi-parola, assenti e vuote verificate. W(Q), richieste API e fasi temporali riconciliati nei log; nessun benchmark M5 anticipato.
+
+### M3.4 — Riconciliazione e passaggio a M4
+
+- [x] Prima del full, verificare spazio/RAM, risultati sui campioni e autorizzazione al run costoso; procedere se fattibile, senza sovrascrivere altri indici. (Dopo revisione 10k/100k, comando con `-AuthorizeCostly` eseguito personalmente dall'utente; snapshot e condizioni del run registrati nei manifest, senza sovrascrivere altri indici.)
+- [x] Per full: 2.355.380 documenti, zero vuote, zero errori irrisolti/valori ignorati; df esatte Turnout=341.216, Majority=233.152, Swing=111.242, —=60.516. Verificare anche valori rari/assenti e ID paginati; per campioni usare i rispettivi conteggi attesi. (Manifest full revisionati il 6 dicembre: attesi M2, conteggi Elasticsearch e frequenze paginated coincidenti; controllati anche tre valori multi-parola e un assente.)
+- [x] Documentare comandi, test realmente eseguiti, configurazione, tempi e scope; aggiornare README e `docs/decisions.md`.
+
+**M3.4 completata (6 dicembre 2026):** full personale dell'utente revisionato: 550.271 tabelle, 2.355.380 documenti, 114.007 colonne vuote escluse, 25.174.440 appartenenze. 2.356 bulk, zero retry/errori irrisolti/campi ignorati; caricamento e riconciliazione 407,32 s. Tutte le 8 query full coincidono con Brute Force: 40 confronti sui cinque scope, zero discrepanze. Hash M2/codice/log, W(Q), timer e contatori HTTP verificati; controlli live in sola lettura confermano UUID, blocco scrittura, refresh ripristinato, conteggi e frequenze. Cluster green, zero contesti di ricerca aperti al controllo. Rieseguiti 76 test offline superati, 1 integrazione deselezionata; il precedente run completo resta di 77 superati. Nessun nuovo caricamento o confronto Brute Force costoso ripetuto nella revisione. Evidenze: `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`.
+
+**Exit gate soddisfatto: M3 completata.** Motore e baseline funzionanti da fixture a full, overlap/ranking coincidenti negli smoke eseguiti, recupero multipagina e riconciliazione full verificati, nessuna perdita silenziosa rilevata nei controlli, telemetria disponibile. M4 mantiene la validazione sistematica; M5 i benchmark ripetuti e l'efficacia semantica. M4/M5/M6 non avviate: gli smoke non ne attestano i criteri di completamento.
 
 ## M4 — Correctness validation (FR-08)
 
 - [ ] Creare tabelle sintetiche e ground truth manuale, indipendente dall'implementazione.
 - [ ] Testare parsing, header/nulli, duplicati, valori esatti con spazi, pareggi, query vuota, k e auto-match.
-- [ ] Testare posting list multipagina e integrità del bulk indexing con un vero indice di test isolato.
+- [ ] Estendere gli smoke test M3: posting list oltre 10.000 hit, page size 1 e multipli esatti di pagina, PIT/errori parziali, integrità bulk, pareggi heap/sort, valori lunghi e riconciliazione con un vero indice di test isolato.
 - [ ] Confrontare MergeList e Brute Force su fixture, dataset casuali con seed e campione reale.
 - [ ] Registrare esito `pytest` e correzioni; non ignorare test falliti.
 
@@ -79,7 +115,7 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 - [ ] Completare `docs/experimental_protocol.md` prima di raccogliere le misure definitive.
 - [ ] Definire query, sottoinsiemi, seed, configurazione, ripetizioni, warm-up e cache.
 - [ ] Condurre valutazione semantica su query reali con regole di annotazione e giudizi conservati; separare correctness ed effectiveness.
-- [ ] Eseguire E01–E05, adattando le dimensioni alle risorse effettive senza nascondere eventuali timeout.
+- [ ] Eseguire E01–E05, adattando le dimensioni alle risorse effettive senza nascondere eventuali timeout. Usare la telemetria M3 e distinguere query rare (overhead richieste) e frequenti (volume posting); confrontare heap e sort se utile.
 - [ ] Produrre grafici latenza vs corpus, latenza vs cardinalità, latenza vs W(Q), confronto con Brute Force e tempi/spazio di indicizzazione.
 - [ ] Interpretare risultati, casi di fallimento, bias e limiti; confrontare normalizzazioni se resta tempo.
 
