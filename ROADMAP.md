@@ -13,8 +13,8 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 | M1 — Dataset discovery | 5–6 dic | M0 | Completata: scansione completa e campione revisionati il 5 dicembre 2026 |
 | M2 — Data processing e profiling | 6–7 dic | M1 | Completata: corpus completo, Parquet, statistiche e G01–G07 revisionati il 6 dicembre 2026 |
 | M3 — Motore di ricerca | 7–8 dic | M1, M2 per i dati reali | Completata il 6 dicembre: full riconciliato, 2.355.380 documenti e 8 confronti Brute Force senza discrepanze |
-| M4 — Validazione | 8–9 dic | M3 | Test sintetici e differenziali superati |
-| M5 — Esperimenti | 9–11 dic | M2, M4 | Risultati reali, grafici e interpretazione |
+| M4 — Validazione | 8–9 dic | M3 | Completata il 6 dicembre: 132 test superati, incluse 5 integrazioni; ground truth, differenziali e posting oltre 10k verificati |
+| M5 — Esperimenti | 9–11 dic | M2, M4 | Avviata il 7 dicembre: protocollo/strumenti verificati; preparazione e pilot a cura dell'utente, annotazioni e campagna ancora aperte |
 | M6 — Demo e presentazione | 10–12 dic | M3, M5 per i risultati finali | Demo live e slide coerenti con le misure |
 | M7 — Revisione | 12–13 dic | M5, M6 | Riproducibilità verificata e consegna |
 
@@ -102,34 +102,38 @@ Prerequisito: M2 eseguita sul full secondo `summary.json`/`aggregates.json` e G0
 
 ## M4 — Correctness validation (FR-08)
 
-- [ ] Creare tabelle sintetiche e ground truth manuale, indipendente dall'implementazione.
-- [ ] Testare parsing, header/nulli, duplicati, valori esatti con spazi, pareggi, query vuota, k e auto-match.
-- [ ] Estendere gli smoke test M3: posting list oltre 10.000 hit, page size 1 e multipli esatti di pagina, PIT/errori parziali, integrità bulk, pareggi heap/sort, valori lunghi e riconciliazione con un vero indice di test isolato.
-- [ ] Confrontare MergeList e Brute Force su fixture, dataset casuali con seed e campione reale.
-- [ ] Registrare esito `pytest` e correzioni; non ignorare test falliti.
+- [x] Creare tabelle sintetiche e ground truth manuale, indipendente dall'implementazione. (`data/synthetic/m4_ground_truth.json`: 6 colonne, di cui una vuota, e 11 query con risultati e lavoro attesi scritti a mano.)
+- [x] Testare parsing, header/nulli, duplicati, valori esatti con spazi, pareggi, query vuota, k e auto-match. (Fixture JSONL sintetica attraverso pipeline Parquet e ricerca; casi manuali a page size 1/2/7 e k non valido rifiutato prima di I/O.)
+- [x] Estendere gli smoke test M3: posting list oltre 10.000 hit, page size 1 e multipli esatti di pagina, PIT/errori parziali, integrità bulk, pareggi heap/sort, valori lunghi e riconciliazione con un vero indice di test isolato. (10.020 hit reali con pagine 1.002/10.000 e k=1; page size 1 su posting di 2 hit; snapshot stabile durante modifiche; termine UTF-8 da 32.766 byte recuperato integralmente, oltre soglia rifiutato offline; errori PIT/shard/bulk e restore refresh testati.)
+- [x] Confrontare MergeList e Brute Force su fixture, dataset casuali con seed e campione reale. (Seed 0/42/2026, 360 configurazioni query/k e altrettante permutazioni con duplicati query, 20 query seed 42 sulle 934 colonne M2 del campione M1; zero discrepanze. Nessuna scansione del corpus completo.)
+- [x] Registrare esito `pytest` e correzioni; non ignorare test falliti. (51 nuovi offline e 4 nuove integrazioni mirate superati; suite completa **132 superati, zero falliti/errori/saltati in 41,42 s**. Primo tentativo live: 1 fallimento/3 errori durante startup shard, conservato nel riepilogo; attesa esplicita `green` aggiunta alla fixture di test, senza indebolire asserzioni.)
 
-**Exit gate:** zero discrepanze nei test previsti; test unitari e di integrazione riproducibili. Se non eseguiti, dichiararlo senza segnare la milestone completata.
+**Exit gate soddisfatto: M4 completata (6 dicembre 2026).** Zero discrepanze nelle prove manuali/differenziali previste, recupero reale oltre 10.000 hit e snapshot coerente durante mutazione verificati; suite completa con integrazioni superata. Evidenze, comandi, matrice di copertura, tentativo iniziale fallito e limiti in `docs/validation.md` e `results/validation/m4-summary.json`. M2 e indici M3 preservati; codice applicativo e normalizzazione invariati. Nessun benchmark M5, demo, commit o push anticipato.
 
 ## M5 — Experimental evaluation (FR-09)
 
-- [ ] Completare `docs/experimental_protocol.md` prima di raccogliere le misure definitive.
-- [ ] Definire query, sottoinsiemi, seed, configurazione, ripetizioni, warm-up e cache.
-- [ ] Condurre valutazione semantica su query reali con regole di annotazione e giudizi conservati; separare correctness ed effectiveness.
-- [ ] Eseguire E01–E05, adattando le dimensioni alle risorse effettive senza nascondere eventuali timeout. Usare la telemetria M3 e distinguere query rare (overhead richieste) e frequenti (volume posting); confrontare heap e sort se utile.
+- [x] Completare `docs/experimental_protocol.md` prima di raccogliere le misure definitive. (Versione 1 del 7 dicembre: scelte utente 1A/2A/3A/4A/6A, 30 query × top-10, >=20 candidate dopo esclusione tabella, tre annotatori 134/133/133; 100 coppie doppie e spareggi aggiuntivi al terzo. Arricchimento rinviato a V2.)
+- [ ] Definire query, sottoinsiemi, seed, configurazione, ripetizioni, warm-up e cache. (30 query full congelate dopo screening di 180 sorgenti, 144 ammissibili; almeno 25 candidate effettive, una sorgente per tabella. Copie esatte 10k/100k e piano di 42 celle verificati. Budget definitivo ancora da approvare: proposta 1 warm-up + 5 ripetizioni, 252 ricerche ML e 54 BF; il pilot vuoto 10k va integrato con celle positive/frequenti prima di stimare il carico.)
+- [ ] Condurre valutazione semantica su query reali con regole di annotazione e giudizi conservati; separare correctness ed effectiveness. (Pacchetti CSV/HTML reali senza rank/score prodotti e verificati: 300 coppie, 200 singole/100 doppie, carichi 134/133/133; giudizi ancora vuoti. Importazione, spareggi al terzo e limiti Precision@10 pronti. Non distribuire agli annotatori i file coordinatore con ranking.)
+- [ ] Eseguire E01–E05, adattando le dimensioni alle risorse effettive senza nascondere eventuali timeout. (Inventario E01 in sola lettura: 17,67/160,54/826,06 MiB per 10k/100k/full, tempi storici M3 separati. Copie BF 44.870/445.342 colonne, hash/schema/conteggi verificati. Pilot Q28 sul 10k concluso: zero match per entrambi, ML 180,09 ms, BF con I/O 2.922,95 ms; un solo run senza warm-up, nessuno speedup generale dedotto. Campagna estesa non avviata.)
 - [ ] Produrre grafici latenza vs corpus, latenza vs cardinalità, latenza vs W(Q), confronto con Brute Force e tempi/spazio di indicizzazione.
 - [ ] Interpretare risultati, casi di fallimento, bias e limiti; confrontare normalizzazioni se resta tempo.
+
+**Preparazione e run utente revisionati (7 dicembre):** i test della preparazione restano 17 nuovi M5 e regressione offline **144 superati, 5 integrazioni deselezionate in 20,04 s**; nessun nuovo run di test dichiarato. L'utente ha eseguito lo script: verificati hash, assegnazioni, tutti i 300 overlap, ordinamento, esclusione delle tabelle sorgenti, copie BF e pilot. Le 30 ricerche full di selezione hanno totalizzato 61,57 s interni; non benchmark ripetuti o durata totale dello script. Non rilanciare la preparazione conclusa. Pacchetti e risultati in `docs/m5_results.md`, evidenza `results/benchmarks/m5/preparation-review-2026-12-07.json`. M5 rimane aperta per annotazioni e campagna estesa; nessuna Precision umana o figura finale ancora disponibile.
 
 **Exit gate:** ogni risultato presentato deriva da un run riproducibile, con metriche e obiettivo espliciti. Nessun grafico simulato spacciato per reale.
 
 ## M6 — Demo e slide (FR-10/11)
 
-- [ ] Realizzare Streamlit: input valori, k, risultati e overlap, sorgente Wikipedia e tempi misurati.
+- [x] Realizzare Streamlit: input valori, risultati e overlap, sorgente e tempi misurati. (App locale implementata il 7 dicembre secondo scelte A dell'utente: input manuale, full predefinito/scope avanzati, **tutti i risultati positivi**, pagine e dettagli progressivi, export CSV/JSON, fixture offline esplicita, localhost. Nessun selettore k nell'app: top-10 resta il contratto di valutazione M5. Documentazione in `docs/demo.md`; 168 test complessivi superati, incluse sei integrazioni, HTTP 200/health ok su 127.0.0.1:8501.)
 - [ ] Preparare 2–3 query reali significative, più una fixture per fallback chiaramente etichettato.
-- [ ] Se possibile aggiungere anteprima del join con valori originali e gestione duplicati.
+- [ ] Anteprima/esecuzione join e arricchimento: **rinviati a V2 per decisione dell'utente**, fuori dal completamento dell'app V1.
 - [ ] Preparare slide: problema, dataset, architettura, MergeList, correttezza, efficacia, efficienza, limiti, demo.
 - [ ] Provare esposizione di circa 20 minuti, inclusa demo se previsto dal gruppo; verificare tempi.
 
 **Exit gate:** demo eseguibile localmente e presentazione coerente con i risultati reali.
+
+**Stato parziale M6:** app di ricerca pronta, server locale avviato e verificato; guida `docs/demo.md`, configurazione `config/demo.yaml`, evidenza `results/validation/m6-summary.json`. M6 resta aperta per query reali dimostrative, slide e prova dell'esposizione. Annotazione M5 non integrata nell'app, come richiesto. M2/indici/pacchetti M5 conservati; nessun commit/push.
 
 ## M7 — Final review
 

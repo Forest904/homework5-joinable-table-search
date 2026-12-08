@@ -1,6 +1,12 @@
 # Architettura — baseline da validare
 Fonte dei requisiti: PRD.md. Utilizzo di Elasticsearch confermato dal gruppo il 5 dicembre 2026 (vedere `docs/decisions.md`).
 
+App M6 implementata: `demo/app.py` chiama `src/demo_search.py` e `src.mergelist.rank_all`. Top-k e ranking completo condividono il ciclo di conteggio esatto, senza algoritmo duplicato nella UI; Brute Force resta indipendente. Il PIT della ricerca viene chiuso prima della consultazione, poi ogni lettura differita verifica UUID/blocco scrittura dell'indice fisico immutabile. Il server ascolta solo 127.0.0.1. Dettagli, metriche separate e test in `docs/demo.md`; nessuna modifica ai dati o al mapping.
+
+Preparazione M5 (7 dicembre): `experiments/effectiveness.py` seleziona query e prepara/importa annotazioni senza cambiare il motore; `efficiency.py` prepara copie sperimentali esatte degli scope BF e orchestra le misure; `plot_m5.py` legge aggregati reali per SVG/PNG. Costi di preparazione, indicizzazione storica e ricerca rimangono separati. Protocollo in `docs/experimental_protocol.md`; run costosi e giudizi ancora attesi, nessun arricchimento V2 implementato.
+
+Aggiornamento M4 del 6 dicembre: validazione prevista completata con 132 test superati, incluse cinque integrazioni. Posting reali oltre 10k, snapshot stabile durante modifiche e confronti manuali/casuali/reali verificati senza cambiare architettura o codice applicativo. Matrice di copertura e limiti in [validation.md](validation.md); le descrizioni M3 sotto mantengono il contesto della progressione.
+
 ```mermaid
 flowchart TD
   A[Mentor JSONL] --> B[Python streaming e preprocessing]

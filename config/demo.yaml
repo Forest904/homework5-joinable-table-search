@@ -1,0 +1,12 @@
+# Local M6 search UI. Human annotation and join preview are outside this app.
+fixture: data/synthetic/m3_search_columns.json
+default_scope: full
+manifests:
+  full: results/benchmarks/mentor-m3-full-v1-index.json
+  100k: results/benchmarks/mentor-m3-100k-v1-index.json
+  10k: results/benchmarks/mentor-m3-10k-v1-index.json
+  sample: results/benchmarks/mentor-m3-sample-v1-index.json
+  fixture: results/benchmarks/mentor-m3-fixture-v1-index.json
+page_sizes: [25, 50, 100, 200]
+maximum_page_size: 200
+request_timeout_seconds: 30
