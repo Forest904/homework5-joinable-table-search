@@ -1,9 +1,9 @@
 # PRD — Homework 5: Joinable Table Search
 
-**Versione:** 0.4 · 7 dicembre 2026 (protocollo M5 e app M6 approvati; requisiti M1–M4 preservati)
-**Stato:** M0–M4 completate; protocollo M5 approvato, run e annotazioni attesi. Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).
+**Versione:** 0.5 · 8 dicembre 2026 (passaggio V1/V2 e ambiente di discussione; requisiti algoritmici preservati)
+**Stato:** M0–M4 completate; preparazione/pilot M5 revisionati, giudizi e campagna estesa attesi. App M6 implementata, materiali di presentazione aperti. M7 dedicata alla verifica e al passaggio documentato; ambiente browser ancora da attivare nell'account. Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).
 
-**Avanzamento verificato, 6 dicembre 2026:** M3 completata nelle quattro sottofasi, incluso full personale dell'utente. 2.355.380 documenti riconciliati con M2, zero errori bulk/campi ignorati, frequenze di controllo e ID paginati coincidenti; 8 query full senza discrepanze Brute Force (40 sui cinque scope). Evidenze in `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`. M4 successivamente completata: 132 test superati, incluse cinque integrazioni, ground truth manuale, differenziali con seed, 20 query sul campione reale e posting sintetiche oltre 10k; evidenze in `docs/validation.md` e `results/validation/m4-summary.json`. Nessuna modifica alla normalizzazione o ai Parquet M2. Questo aggiornamento registra gli esiti e non modifica i requisiti; M5 e M6 restano da avviare.
+**Avanzamento verificato, 6 dicembre 2026:** M3 completata nelle quattro sottofasi, incluso full personale dell'utente. 2.355.380 documenti riconciliati con M2, zero errori bulk/campi ignorati, frequenze di controllo e ID paginati coincidenti; 8 query full senza discrepanze Brute Force (40 sui cinque scope). Evidenze in `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`. M4 successivamente completata: 132 test superati, incluse cinque integrazioni, ground truth manuale, differenziali con seed, 20 query sul campione reale e posting sintetiche oltre 10k; evidenze in `docs/validation.md` e `results/validation/m4-summary.json`. Nessuna modifica alla normalizzazione o ai Parquet M2. I paragrafi successivi aggiornano M5/M6.
 **Consegna:** 13 dicembre 2026, ore 18:00.
 
 **App M6 approvata dall'utente:** input manuale un valore per riga, full predefinito, scope avanzati, tutti i risultati positivi consultabili a pagine, metadati/valori caricati progressivamente, fonti e metriche, esportazione completa CSV/JSON, fixture offline esplicita e accesso solo localhost. Il core top-k e la valutazione M5 a k=10 restano invariati; `rank_all` è un entrypoint aggiuntivo sul medesimo conteggio per la consultazione completa. Input manuale senza identità sorgente non comporta esclusioni automatiche. Selezione sorgente/integrazione query e annotazioni rinviate; join/arricchimento in V2. Stato/test in `docs/demo.md`.
@@ -13,6 +13,8 @@
 **Aggiornamento dopo il run, 7 dicembre:** preparazione/pilot eseguiti dall'utente e revisionati. Le 30 query hanno 25–353.715 candidate, tutte con dieci risultati; pacchetti 134/133/133 e copie BF disponibili. Pilot 10k con zero match per entrambi i metodi, quindi nessuna conclusione generale sui tempi. Giudizi e campagna estesa ancora attesi; stato ed evidenze in `docs/m5_results.md`. M5 resta aperta.
 
 ## 1. Contesto e obiettivo
+
+**Passaggio V1/V2 approvato l'8 dicembre:** sostituire la precedente M7 con verifica tecnica, documentazione e preparazione del contesto Codex nel browser. Il punto 8 prepara l'ambiente per discutere le caratteristiche V2; non autorizza implementazioni V2. Percorso, confini e inventario in `docs/HANDOFF.md`, `docs/codex_browser.md` e `docs/artifacts.md`; proposte in `docs/V2_BACKLOG.md`. Restano distinti gli obblighi di valutazione/presentazione/consegna ancora aperti. Nessun nuovo backend, dataset o algoritmo introdotto.
 
 Realizzare un sistema di Joinable Table Search che, ricevuta una colonna di query, individui le colonne di un corpus di tabelle con il maggiore numero di valori distinti in comune. Il sistema deve implementare esplicitamente MergeList, dimostrarne la correttezza e studiarne efficacia ed efficienza sul dataset Mentor Tables.
 

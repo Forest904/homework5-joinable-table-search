@@ -1,5 +1,7 @@
 # M3 — Ricerca esatta, indicizzazione progressiva e verifiche
 
+Nota di lettura dell'8 dicembre 2026: questo documento conserva lo stato storico M3/M4. M5 è successivamente arrivata alla preparazione/pilot revisionati e M6 all'app implementata; lo stato corrente e i limiti sono in `HANDOFF.md`. Non interpretare i riferimenti sotto a milestone non avviate come stato corrente.
+
 **Aggiornamento successivo M4 (6 dicembre 2026):** validazione sistematica prevista completata, 132 test superati incluse cinque integrazioni. Risultati, nuove query campionarie e casi limite in [validation.md](validation.md). I conteggi e le indicazioni di attività future sotto descrivono il momento della chiusura M3; i report originali rimangono immutati. M5/M6 non avviate.
 
 **Stato al 6 dicembre 2026: M3 completata nelle quattro sottofasi.** Run personali dell'utente 10k/100k/full revisionati, con riconciliazione finale di 2.355.380 documenti e 8 query full senza discrepanze rispetto a Brute Force (40 confronti sui cinque scope). Nessun corpus M2 rigenerato, nessuna normalizzazione cambiata, nessun filtro di frequenza aggiunto. M4–M6 non avviate.

@@ -1,4 +1,6 @@
 # Architettura — baseline da validare
+
+Stato corrente dell'8 dicembre 2026: motore validato in M3/M4, preparazione/pilot M5 revisionati e app M6 implementata. Le descrizioni temporali successive documentano le rispettive fasi storiche. Annotazioni e campagna estesa M5 rimangono aperte. Percorso aggiornato e ambiente di discussione V2 in `HANDOFF.md` e `codex_browser.md`.
 Fonte dei requisiti: PRD.md. Utilizzo di Elasticsearch confermato dal gruppo il 5 dicembre 2026 (vedere `docs/decisions.md`).
 
 App M6 implementata: `demo/app.py` chiama `src/demo_search.py` e `src.mergelist.rank_all`. Top-k e ranking completo condividono il ciclo di conteggio esatto, senza algoritmo duplicato nella UI; Brute Force resta indipendente. Il PIT della ricerca viene chiuso prima della consultazione, poi ogni lettura differita verifica UUID/blocco scrittura dell'indice fisico immutabile. Il server ascolta solo 127.0.0.1. Dettagli, metriche separate e test in `docs/demo.md`; nessuna modifica ai dati o al mapping.

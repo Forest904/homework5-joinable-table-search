@@ -1,5 +1,13 @@
 # Registro decisioni
 
+## 2026-12-08 — M7 e discussione V2 dal browser
+
+- **Fonte:** l'utente sostituisce la review finale M7 con verifica/documentazione per un nuovo LLM, e chiede che il punto 8 prepari l'ambiente per discutere la V2 direttamente con Codex nel browser.
+- **Decisione:** preparare contesto di passaggio, inventario Git/locale, backlog di alternative, prompt di sola discussione e installazione offline Python 3.12. Nessuna implementazione V2, nuovo servizio, modifica delle API, dei dati M2 o della normalizzazione. Gli obblighi di consegna restano nella roadmap; M5 e materiali M6 non vengono dichiarati conclusi.
+- **Alternative e motivazione:** trasferire corpus/indici o esporre Elasticsearch non serve alla discussione e richiederebbe una configurazione distinta. Si usano codice, documentazione, manifest e fixture già versionabili. Lock Windows conservato; `requirements-codex.txt` fissa le dipendenze dirette per la preparazione cloud, senza pretendere un lock Linux verificato.
+- **Evidenza:** clone separato della baseline `d8e5bce`, senza dati ignorati, 162 test offline superati e sei integrazioni deselezionate in 32,30 s, usando l'interprete Windows esistente. `pip check` e controllo sintattico Bash riusciti. Nessuna nuova installazione Linux o verifica live Elasticsearch. Riepilogo `results/validation/m7-summary.json`.
+- **Conseguenze:** `docs/codex_browser.md` documenta collegamento GitHub, scelta branch, preparazione e pubblicazione ambiente e prima chat, secondo la guida ufficiale consultata. Questa sessione non dispone di strumenti per configurare l'account Codex Cloud: attivazione, pubblicazione dei nuovi file e verifica remota restano aperte. Nessun commit/push eseguito. Le registrazioni datate sotto mantengono gli esiti e le autorizzazioni delle rispettive fasi storiche.
+
 | Data | Decisione | Stato / motivazione |
 |---|---|---|
 | 2026-12-05 | Python, Parquet, DuckDB, Pytest, Jupyter/Matplotlib, Streamlit, Docker Compose | Confermati dal gruppo |

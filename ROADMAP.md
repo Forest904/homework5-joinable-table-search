@@ -135,13 +135,29 @@ Prerequisito: M2 eseguita sul full secondo `summary.json`/`aggregates.json` e G0
 
 **Stato parziale M6:** app di ricerca pronta, server locale avviato e verificato; guida `docs/demo.md`, configurazione `config/demo.yaml`, evidenza `results/validation/m6-summary.json`. M6 resta aperta per query reali dimostrative, slide e prova dell'esposizione. Annotazione M5 non integrata nell'app, come richiesto. M2/indici/pacchetti M5 conservati; nessun commit/push.
 
-## M7 — Final review
+## M7 — Verifica V1 e preparazione della discussione V2
 
-- [ ] Eseguire da checkout pulito seguendo README, verificando dipendenze, fixture, test e demo.
-- [ ] Controllare PRD, fonti, figure, dati grezzi dei benchmark e decisioni del gruppo.
-- [ ] Confermare che i file voluminosi e i segreti non siano versionati.
-- [ ] Taggare il commit finale e preparare materiali per la consegna.
-- [ ] Inviare entro il 13 dicembre ore 18:00 tramite https://forms.office.com/e/EbqbR7dvK4, verificando cosa richiede il modulo.
+Revisione richiesta dall'utente l'8 dicembre: il punto 8 prepara il contesto e l'ambiente browser, senza implementare la V2. Non sostituisce la valutazione M5 o i materiali M6 ancora aperti.
+
+1. [x] Registrare baseline V1 e stato reale: branch `m1-dataset-discovery`, commit pubblicato `d8e5bce6985244af375916150060ec523954fc26`; limiti e attività aperte in `docs/HANDOFF.md`.
+2. [ ] Verificare avvio da checkout pulito. Test offline eseguiti nel clone separato con interprete Windows esistente; installazione nuova Linux ancora da verificare nel browser. Dettagli nel riepilogo M7.
+3. [x] Verificare flussi principali disponibili senza corpus: test UI AppTest, fixture, ricerca, dettagli, pagine ed export inclusi nella suite offline del clone. Le sei integrazioni Elasticsearch restano esiti M6 storici, non rieseguiti in M7.
+4. [x] Riconciliare stato corrente in README/PRD e aggiungere percorsi di lettura. Conservare manifest e registrazioni storiche; non dichiarare completate annotazioni o campagna estesa.
+5. [x] Documentare artefatti, provenienza e disponibilità Git/locale in `docs/artifacts.md`; dati raw/processati, `.env`, ambienti e log voluminosi esclusi dai file tracciati verificati.
+6. [x] Preparare `docs/HANDOFF.md`: funzionamento, contratti, file, limiti e regole per nuovi interventi.
+7. [x] Preparare `docs/V2_BACKLOG.md`: alternative, conseguenze e verifiche da concordare; nessuna proposta implementata.
+8. [ ] Attivare ambiente Codex browser. Script offline, dipendenze, guida account e prompt pronti in `scripts/setup_codex.sh`, `requirements-codex.txt`, `docs/codex_browser.md`, `docs/prompts/V2_DISCUSSION.md`. Restano push dei nuovi file, collegamento repository, installazione Linux, pubblicazione dell'ambiente e prima apertura nella nuova chat; non eseguibili tramite gli strumenti account disponibili in questa sessione.
+
+**Exit gate M7:** documentazione utilizzabile dal checkout pubblicato e ambiente browser effettivamente verificato. La preparazione locale non attesta l'attivazione nell'account.
+
+**Verifica locale dell'8 dicembre:** clone separato della baseline, senza dati ignorati; suite offline **162 superati, 6 integrazioni deselezionate, zero fallimenti in 32,30 s**. Riutilizzato l'interprete Windows 3.12.10 già installato: non è una nuova installazione né un test Linux. `pip check` riuscito; sintassi Bash dello script verificata con Git Bash, senza eseguirne l'installazione. Evidenza `results/validation/m7-summary.json`. Nessun dato rigenerato, servizio avviato o push eseguito.
+
+### Obblighi di consegna conservati
+
+- [ ] Completare valutazione M5 e materiali M6 oppure dichiarare esplicitamente le parti non completate.
+- [ ] Revisione finale PRD, fonti, figure, misure grezze e decisioni; verificare contenuto pubblicabile.
+- [ ] Taggare il commit finale e preparare materiali, solo su autorizzazione del gruppo.
+- [ ] Inviare entro il **13 dicembre 2026 ore 18:00** tramite https://forms.office.com/e/EbqbR7dvK4, verificando i requisiti del modulo.
 
 ## Collaborazione e gestione rischi
 
