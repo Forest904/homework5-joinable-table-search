@@ -1,4 +1,7 @@
 # Fixture sintetiche
+
+`v2_tables.jsonl` è la fixture V2.1: tre tabelle accettate e una con coordinate duplicate da escludere secondo V1. Copre celle disordinate, testo originale con spazi/newline, righe miste, header tardivi, testo assente/null/blank, colonna fisica completamente assente, contesto mancante, chiave euristica fuori intervallo e metadati/link duplicati. Gli attesi manuali sono in `tests/test_full_tables.py`; una fixture generata nel test copre 22 righe e 28.999 colonne senza densificare la griglia. Il riferimento M2 sintetico viene creato soltanto in cartelle temporanee/V2, senza rigenerare gli artefatti M2 reali. Comandi e limiti nella [guida Explorer](../../docs/guides/explorer.md).
+
 `mentor_schema_cases.jsonl` contiene quattro tabelle costruite manualmente dopo l'ispezione M1 delle coordinate reali `row`/`column`. Sono dati sintetici, non estratti del corpus.
 
 1. Due colonne con header non posizionali in `headersCleaned`, duplicati, valore multi-parola, `0`, `NA`, JSON null, campo testo assente, stringa vuota e coordinata mancante. Conteggi attesi: prima colonna 3 non nulli, 2 distinti, 1 nullo; seconda 1 non nullo, 1 distinto, 3 nulli; un header per colonna.

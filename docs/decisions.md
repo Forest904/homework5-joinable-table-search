@@ -1,5 +1,13 @@
 # Registro decisioni
 
+## 2026-12-08 — V2.1 avviata, implementazione e gate fixture
+
+- **Fonte e scope:** dopo V2.0 l'utente richiede di avviare la prima milestone, riepilogare il lavoro e fare push su `main`. Avviare quindi V2.1 e concludere il gate fixture previsto dal piano; pilot 10k e full mantengono le autorizzazioni separate, nessuna chiusura fittizia della milestone completa.
+- **Implementazione:** schema/proiezione/metriche in `src/full_table_schema.py`, builder/audit/CLI in `src/full_tables.py`, catalogo in `src/table_catalog.py`, configurazione V2 e `demo/explorer.py` separata. Nessuna nuova dipendenza o modifica al codice algoritmico, test, configurazione o demo V1.
+- **Integrità:** reader/validazione/normalizzazione V1 riusati; audit raw delle celle dopo rilettura e confronto di tutti i campi M2 con metriche indipendenti ricavate dal Parquet. Riferimento M2 sintetico preparabile solo esplicitamente in cartelle V2/temporanee; M2 reale e indici preservati. Artifact hash, locator, input modificati, metadata incompatibili, budget e output parziali bloccano la promozione.
+- **Scelte fisiche:** writer annidato con stima ricorsiva anche delle metriche trattenute nel batch; colonne fisiche complete ma nessuna matrice densa. Catalogo leggero con locator row group e controllo dell'immutabilità. Ricerca catalogo letterale case-insensitive, distinta da MergeList. Byte eseguiti usati per il riuso; disponibilità del blob Git e commit trattati come provenienza separata, per mantenere l'idempotenza quando gli stessi sorgenti vengono committati.
+- **Evidenze e limiti:** [guida/esiti](guides/explorer.md), [riepilogo sintetico](../results/validation/v2-1-fixture-summary.json). Build comprende due passate raw, audit autonomo una; contatori distinti nei report. Nuovi test manuali/differenziali e Streamlit AppTest offline, nessun benchmark o prova browser sul corpus. Campagne M5, join/ranking V2 e servizi non avviati. Pilot e full restano il prossimo gate da autorizzare.
+
 ## 2026-12-08 — Progettazione V2 approvata e riordino prima di V2.0
 
 - **Fonte:** richiesta del gruppo di integrare il pacchetto V2, seguita dalle scelte esplicite e dall'approvazione del piano di riordino, V2.0 e sola pianificazione V2.1. Le istruzioni nei file allegati non autorizzano azioni oltre la richiesta dell'utente.

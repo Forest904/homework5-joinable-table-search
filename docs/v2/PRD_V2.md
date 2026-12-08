@@ -3,7 +3,7 @@
 **Versione:** 2.0, 8 dicembre 2026 · **Stato:** specifica delle decisioni approvate; implementazione da avviare.
 **Consegna:** 13 dicembre 2026, ore 18:00. Repository: `lucese001/homework5-joinable-table-search`.
 
-**Integrazione V2.0:** [stato e baseline verificati](BASELINE_V1.md), [piano V2.1 approvato](PLAN_V2_1.md). Lo schema sotto è la proposta logica iniziale; il piano la precisa con tutte le colonne fisiche, metadati estesi tipizzati di tabella/cella e link `Rows`, provenienza degli offset, writer annidato e audit completo. Nessun `full_tables.parquet` è stato implementato o costruito. Le specifiche V1 sono conservate in `docs/v1/`; la loro baseline scientifica resta invariata.
+**Integrazione V2.0/V2.1:** [baseline verificata](BASELINE_V1.md), [piano V2.1 approvato](PLAN_V2_1.md), [implementazione e gate fixture](../guides/explorer.md). Lo schema sotto è la proposta logica iniziale; il piano la precisa con tutte le colonne fisiche, metadati estesi tipizzati di tabella/cella e link `Rows`, provenienza degli offset, writer annidato e audit completo. Builder, catalogo e anteprima sono ora verificati su dati sintetici; il `full_tables.parquet` del corpus reale non è stato costruito. Le specifiche V1 sono conservate in `docs/v1/`; la baseline scientifica resta invariata.
 
 ## 1. Obiettivi e confini
 

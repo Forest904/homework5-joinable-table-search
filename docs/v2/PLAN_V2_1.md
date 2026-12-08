@@ -1,6 +1,6 @@
 # V2.1 — Progetto della persistenza completa e del catalogo
 
-**8 dicembre 2026 · Piano approvato, implementazione non avviata.** Requisiti: [PRD V2 §2–3](PRD_V2.md); gate: [roadmap V2](ROADMAP_V2.md), D01/U01. Baseline e verifiche: [V2.0](BASELINE_V1.md). Questo documento prepara il prossimo incarico; non autorizza costruzione, pilot o full. Nessun comando V2.1 descritto sotto esiste ancora.
+**8 dicembre 2026 · Piano approvato; implementazione e gate fixture successivamente verificati.** Requisiti: [PRD V2 §2–3](PRD_V2.md); gate: [roadmap V2](ROADMAP_V2.md), D01/U01. Baseline: [V2.0](BASELINE_V1.md). La [guida V2.1](../guides/explorer.md) descrive i comandi ora implementati, lo scope sintetico verificato e le evidenze. Pilot 10k e full non sono autorizzati o eseguiti dalla sola presenza di questo piano. I contratti di progetto sotto rimangono il riferimento; `src/full_table_schema.py` contiene lo schema tipizzato condiviso da builder e catalogo.
 
 ## Artefatti e schema Arrow
 
@@ -63,7 +63,7 @@ Contratti obbligatori:
 
 ## Costruzione streaming, provenienza e riuso
 
-Moduli futuri: `src/full_tables.py` per schema, builder, validazione e CLI; `src/table_catalog.py` per catalogo e lookup. Configurazione in `config/v2.yaml`; nessuna nuova dipendenza. Non alterare gli entrypoint o il comportamento V1.
+Moduli implementati: `src/full_table_schema.py` per schema e proiezioni, `src/full_tables.py` per builder, validazione e CLI; `src/table_catalog.py` per catalogo e lookup. Configurazione in `config/v2.yaml`; nessuna nuova dipendenza. Entry point e comportamento V1 preservati.
 
 1. Verificare manifest e hash M2, schema, fingerprint raw e provenienza M1/M3. Il registro `tables.parquet` M2 determina identità e accettazione: includere una volta ogni ID accettato, senza riammettere record scartati o scegliere una copia di ID duplicati. Incompatibilità interrompono il run.
 2. **Sample:** riusare i 200 numeri di riga M1, recuperando gli offset dal `tables.parquet` full. Non applicare al raw gli offset del file campione. **10k:** riusare `select_table_ids`, SHA-256(`42:table_id`) crescente, e confrontare il digest della selezione M3 `6766280e61d0b20e29d8ffbe295419875bf789a903c9e684ee4a9ee1752327df`.
@@ -90,7 +90,7 @@ Il manifest registra versioni schema/ID/normalizzazione, scope e selezione, raw 
 
 I limiti non autorizzano esclusioni di tabelle. Se insufficienti, fermarsi e rivedere le risorse prima di promuovere il run. Non liberare memoria terminando applicazioni o modificando servizi automaticamente.
 
-CLI prevista (specifica, non comandi eseguibili oggi): `python -m src.full_tables {build,validate,inspect}` con `--config`, `--scope` esplicito e directory di output configurata. `build` e gli audit reali `validate` richiederanno `--authorize-costly`; `inspect` leggerà solo manifest/footer e rifiuterà ricostruzioni implicite. Fixture e test resteranno offline in directory temporanee. Il full richiederà inoltre un report pilot riconciliato riferito allo stesso schema/raw/M2 e una nuova autorizzazione umana: un flag non sostituisce il consenso.
+CLI implementata: `python -m src.full_tables {build,validate,inspect}` con `--config`, `--scope` esplicito e directory di output configurata. `build` e gli audit reali `validate` richiedono `--authorize-costly`; `inspect` legge solo manifest/footer e non ricostruisce. Fixture e test sono offline in directory V2/temporanee dedicate; il riferimento sintetico si prepara solo con il flag esplicito documentato nella guida. Il full richiede inoltre un report pilot riconciliato riferito allo stesso schema/codice/raw/M2 e una nuova autorizzazione umana: un flag non sostituisce il consenso.
 
 ## Catalogo e anteprima V2.1
 
@@ -103,11 +103,11 @@ Interfacce di `src/table_catalog.py`:
 
 Raggruppamento per `reference_context`; se assente usare source chiaramente etichettato oppure «Senza contesto». Non inventare titoli/categorie. Nessun uso del catalogo per scoring MergeList.
 
-La futura pagina separata `demo/explorer.py` offrirà ricerca catalogo, gruppi, selezione per ID e anteprima sparsa paginata per righe/colonne, nascondendo di default le colonne senza valori validi con opzione mostra. Testo escaped. Scelta dello scope esplicita, full non disponibile se manca l'artefatto compatibile; V1 resta in `demo/app.py`. Query grafica, ranking e join appartengono alle fasi successive. Lettura/decodifica e rendering avranno timer separati.
+La pagina separata `demo/explorer.py` offre ricerca catalogo, gruppi, selezione per ID e anteprima sparsa paginata per righe/colonne, nascondendo di default le colonne senza valori validi con opzione mostra. Testo escaped. Scelta dello scope esplicita, full non disponibile se manca l'artefatto compatibile; V1 resta in `demo/app.py`. Query grafica, ranking e join appartengono alle fasi successive. Lettura/decodifica e preparazione/invio del viewport hanno timer separati; il completamento browser non è misurato.
 
 ## Test e gate
 
-Nuovi test futuri in `tests/test_full_tables.py` e `tests/test_table_catalog.py`; attesi manuali separati dalla logica di estrazione, oltre al confronto con gli output M2 di fixture temporanee. Non modificare la ground truth V1.
+Nuovi test implementati in `tests/test_full_tables.py` e `tests/test_table_catalog.py`; attesi manuali separati dalla logica di estrazione, oltre al confronto con gli output M2 di fixture temporanee. Ground truth V1 non modificata.
 
 | Area | Accettazione |
 |---|---|

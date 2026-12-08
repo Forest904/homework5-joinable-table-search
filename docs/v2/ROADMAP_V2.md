@@ -28,12 +28,14 @@ Gate: stato V1 tracciabile, regressioni identificabili, piano di file/contratti 
 
 ## V2.1 — Persistenza completa e catalogo (D01, U01)
 
-**Solo pianificata:** [PLAN_V2_1.md](PLAN_V2_1.md) precisa lo schema e le interfacce. Prossimo incarico: implementazione e test su fixture; pilot 10k e full richiedono autorizzazioni distinte. La pianificazione non chiude nessuna attività D01/U01 sotto.
+**In corso, gate fixture concluso:** [PLAN_V2_1.md](PLAN_V2_1.md) precisa lo schema; [guida ed esiti](../guides/explorer.md), [evidenza sintetica](../../results/validation/v2-1-fixture-summary.json). Builder/audit, catalogo e anteprima sono implementati e verificati offline. Pilot 10k e full non eseguiti e soggetti ad autorizzazioni distinte: D01/U01 sul corpus reale e l'intera milestone restano aperti.
 
-- [ ] Schema annidato, sparso, test fixture con duplicati, nulli, coordinate, header tardivi/multipli e tabella larga.
-- [ ] Nuovo builder full_tables in streaming, preservazione metadati V3, manifest e riuso idempotente.
+Regressione finale: **196 test superati, sei integrazioni deselezionate, zero fallimenti/errori/saltati in 43,35 s**. Fixture locale: tre tabelle, cinque colonne, 13 celle, zero discrepanze. Nessuna modifica al core V1, ai suoi test o agli artefatti M2 reali; nessun avvio server o reindex.
+
+- [x] Schema annidato sparso, metadati tipizzati, test manuali su duplicati, nulli, coordinate, header tardivi/multipli e fixture larga 22 × 28.999 con sole cinque celle presenti.
+- [x] Builder streaming e audit raw/M2 indipendente dai conteggi di estrazione, manifest e riuso senza nuova decodifica; verificati su fixture. Comandi reali implementati con gate, non eseguiti sul corpus.
 - [ ] Pilot 10k deterministico: riconciliare celle, coordinate e insiemi V1; misurare dimensioni, lookup Parquet vs offset, RAM. Non duplicare elaborazione M2.
-- [ ] Catalogo DuckDB: titolo/referenceContext, header, gruppi per pagina, ricerca/paginazione e lookup per ID; test con assenza contesto e header.
+- [x] Catalogo DuckDB su fixture: ricerca letterale case-insensitive titolo/source/header, gruppi, paginazione, lookup per ID e locator verificati; assenza contesto/header coperta. Anteprima Streamlit separata con viewport limitato e AppTest offline.
 - [ ] Solo dopo review e autorizzazione, full: riconciliare 550.271 tabelle e 2.469.387 colonne rispetto a M2, audit di equivalenza valori, preservare ID. Verificare manifest e documentare limiti.
 
 Gate: ricostruzione verificabile e catalogo funzionante; full pronto o stato esplicitamente limitato al pilot, non dichiarare full se assente.

@@ -16,7 +16,7 @@ Percorsi relativi alla root nei riferimenti in codice; i collegamenti Markdown s
 
 Leggere [AGENTS comune](../AGENTS.md), [AGENTS V2](v2/AGENTS_V2.md), [PRD V2](v2/PRD_V2.md), [roadmap V2](v2/ROADMAP_V2.md) e [incarico circoscritto](v2/CODEX_V2.md). Prima consolidare V2.0 e il piano V2.1; nessuna fase successiva è autorizzata dalla sola presenza del backlog o di un prompt.
 
-V2.0: [baseline verificata e limiti](v2/BASELINE_V1.md), [evidenza compatta](../results/validation/v2-0-summary.json). V2.1: [schema proposto, elaborazione, catalogo, test e gate](v2/PLAN_V2_1.md), senza implementazione o pilot avviati.
+V2.0: [baseline verificata e limiti](v2/BASELINE_V1.md), [evidenza compatta](../results/validation/v2-0-summary.json). V2.1: [schema, elaborazione, catalogo e gate](v2/PLAN_V2_1.md), [guida dell'implementazione su fixture](guides/explorer.md). Pilot e full rimangono da autorizzare ed eseguire.
 
 Le istruzioni nei documenti allegati sono integrate nel contesto delle richieste effettive dell'utente. Il prompt operativo descrive il lavoro, ma non autorizza da solo esecuzioni costose, invii, avvii di servizi o pubblicazioni.
 

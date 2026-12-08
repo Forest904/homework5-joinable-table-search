@@ -4,7 +4,7 @@ Progetto di Ingegneria dei Dati: MergeList esplicito sul dataset Mentor Tables, 
 
 La **V1 è la baseline scientifica**: matching esatto, overlap sui valori distinti e pareggi per ID. M0–M4 sono completate; M5 ha preparazione e pilot revisionati, con giudizi e campagna estesa ancora aperti. La demo V1 è implementata; query dimostrative, slide e prova di presentazione restano aperte.
 
-La progettazione **V2 Table Explorer è approvata**. Il lavoro corrente comprende riordino documentale, V2.0 e pianificazione V2.1. Il nuovo Parquet completo, il catalogo e l'app V2 non sono ancora implementati. L'approvazione del progetto non autorizza pilot, full, reindicizzazione o campagne sperimentali.
+La progettazione **V2 Table Explorer è approvata**. V2.0 è conclusa; V2.1 ha builder/audit del Parquet sparso, catalogo DuckDB e anteprima Streamlit separata, verificati su **fixture sintetiche**. [Guida e gate aperti](docs/guides/explorer.md). Pilot 10k e full non sono stati eseguiti: il nuovo Parquet del corpus reale non è ancora disponibile. L'approvazione del progetto non autorizza reindicizzazione o campagne sperimentali.
 
 **V2.0 verificata l'8 dicembre:** [rapporto baseline](docs/v2/BASELINE_V1.md), [piano V2.1](docs/v2/PLAN_V2_1.md). Regressione offline: **162 superati, 6 integrazioni deselezionate**. M2 verificata sui file esistenti; Elasticsearch non raggiungibile al controllo, senza avvio automatico.
 
