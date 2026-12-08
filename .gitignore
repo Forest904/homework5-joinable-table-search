@@ -30,3 +30,6 @@ __pycache__/
 /docs/references/course/
 
 !/results/statistics/m3-contracts.json
+
+# Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
+/results/validation/*.xml

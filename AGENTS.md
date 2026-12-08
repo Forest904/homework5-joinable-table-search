@@ -69,6 +69,14 @@ Stato verificato il 6 dicembre 2026: M3 completata, incluso `mentor-m3-full-v1` 
 
 ## 5. Qualità del codice e collaborazione
 
+Aggiornamento M6 del 7 dicembre: app di ricerca locale implementata in `demo/app.py`, guida `docs/demo.md`. L'utente ha richiesto tutti i risultati positivi nell'app, mentre la valutazione M5 resta top-10. `rank_all` e `search` condividono il conteggio esatto; dettagli differiti solo su indici immutabili verificati. Non integrare automaticamente query/giudizi M5 o join V2. Server vincolato a localhost; nessun avvio Docker/reindicizzazione dall'app. M6 rimane aperta per query dimostrative, slide e prova; nessun push autorizzato in questo task.
+
+Aggiornamento dopo run M5 dell'utente, 7 dicembre: preparazione/pilot conclusi e revisionati in `docs/m5_results.md`, evidenza `results/benchmarks/m5/preparation-review-2026-12-07.json`. Non ripetere screening, selezione o copie BF già valide. 30 query, 300 coppie e pacchetti annotatori pronti; giudizi/campagna estesa ancora attesi. Il pilot 10k è un caso senza match, quindi non basta a stimare le ricerche positive/frequenti. Le indicazioni di preparazione futura sotto conservano il contesto iniziale; prevale questo aggiornamento per lo stato corrente.
+
+Stato M5 del 7 dicembre: protocollo approvato in `docs/experimental_protocol.md`, configurazione `config/m5.yaml`. L'utente eseguirà personalmente preparazione costosa e pilot con `analysis/run_m5_preparation.ps1`; l'agente non deve avviarli automaticamente. Campagna estesa subordinata a revisione del pilot e conferma separata. Preservare query/pacchetti/giudizi originali; nessun invio automatico agli annotatori, nessun giudizio umano inventato. Valutazione della compatibilità delle colonne, arricchimento rinviato a V2. M5 resta aperta finché mancano run, annotazioni/spareggi e risultati finali.
+
+Stato successivo M4, verificato il 6 dicembre 2026: validazione completata con 132 test superati, incluse cinque integrazioni, senza modifiche applicative o normalizzazione. Consultare `docs/validation.md` e `results/validation/m4-summary.json` prima di ripetere operazioni; questi esiti aggiornano lo stato storico M3 sopra. Le fixture live `mentor-m3-m4-*` sono sintetiche, separate dagli indici del corpus e conservate. M5/M6 rimangono da avviare su richiesta; M4 non ne dimostra efficacia o prestazioni.
+
 - Prima del task: leggere file interessati, verificare `git status`, individuare requisiti e dipendenze. Non sovrascrivere modifiche altrui.
 - Implementare soltanto la milestone o il task assegnato; evitare refactoring generici, architetture superflue e modifiche non correlate.
 - Funzioni piccole con responsabilità chiare, type hint per le interfacce, docstring per contratti e commenti che spieghino il perché. Usare nomi coerenti con il modello dati.

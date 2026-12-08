@@ -1,0 +1,24 @@
+{
+  "description": "Manual exact-overlap ground truth; synthetic columns, not Mentor observations.",
+  "columns": [
+    {"column_id":"mentor:m4-a:0","table_id":"m4-a","column_index":0,"header":"City","source":"urn:synthetic:m4-a","values":["Milano","New York","Roma"],"distinct_count":3},
+    {"column_id":"mentor:m4-a:1","table_id":"m4-a","column_index":1,"header":"Other city","source":"urn:synthetic:m4-a","values":["Roma"],"distinct_count":1},
+    {"column_id":"mentor:m4-b:0","table_id":"m4-b","column_index":0,"header":"City","source":"urn:synthetic:m4-b","values":["Milano","Roma","Torino"],"distinct_count":3},
+    {"column_id":"mentor:m4-c:0","table_id":"m4-c","column_index":0,"header":"Literal","source":"urn:synthetic:m4-c","values":["0","2026","NA","New York","null","—"],"distinct_count":6},
+    {"column_id":"mentor:m4-d:0","table_id":"m4-d","column_index":0,"header":"Empty","source":"urn:synthetic:m4-d","values":[],"distinct_count":0},
+    {"column_id":"mentor:m4-e:0","table_id":"m4-e","column_index":0,"header":null,"source":null,"values":["new york","roma"],"distinct_count":2}
+  ],
+  "cases": [
+    {"name":"ties_and_query_duplicates","query":[" Roma ","Milano","Roma",null,""],"k":10,"excluded_ids":[],"expected":[["mentor:m4-a:0",2,1.0],["mentor:m4-b:0",2,1.0],["mentor:m4-a:1",1,0.5]],"postings":5},
+    {"name":"source_column_only","query":["Roma","Milano"],"k":10,"excluded_ids":["mentor:m4-a:0"],"expected":[["mentor:m4-b:0",2,1.0],["mentor:m4-a:1",1,0.5]],"postings":5},
+    {"name":"whole_table_explicit","query":["Roma","Milano"],"k":10,"excluded_ids":["mentor:m4-a:0","mentor:m4-a:1"],"expected":[["mentor:m4-b:0",2,1.0]],"postings":5},
+    {"name":"tie_at_k_boundary","query":["Roma","Milano"],"k":1,"excluded_ids":[],"expected":[["mentor:m4-a:0",2,1.0]],"postings":5},
+    {"name":"exact_multiword","query":["New York"],"k":10,"excluded_ids":[],"expected":[["mentor:m4-a:0",1,1.0],["mentor:m4-c:0",1,1.0]],"postings":2},
+    {"name":"no_tokenization","query":["New","York"],"k":10,"excluded_ids":[],"expected":[],"postings":0},
+    {"name":"case_sensitive","query":["new york","roma"],"k":10,"excluded_ids":[],"expected":[["mentor:m4-e:0",2,1.0]],"postings":2},
+    {"name":"literal_null_zero_year_dash","query":["0","2026","NA","null","—"],"k":10,"excluded_ids":[],"expected":[["mentor:m4-c:0",5,1.0]],"postings":5},
+    {"name":"header_not_a_value","query":["City"],"k":5,"excluded_ids":[],"expected":[],"postings":0},
+    {"name":"empty","query":[null,"  "],"k":5,"excluded_ids":[],"expected":[],"postings":0},
+    {"name":"absent","query":["absent"],"k":5,"excluded_ids":[],"expected":[],"postings":0}
+  ]
+}

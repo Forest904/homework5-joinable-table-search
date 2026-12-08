@@ -6,4 +6,10 @@
 3. Header alla prima e alla terza riga: l'unico valore di ricerca è `New York`.
 4. Coordinate duplicate con valori in conflitto: diagnostica esplicita, senza scegliere arbitrariamente un valore.
 
-I risultati sono verificati in `tests/test_discovery.py`. Ground truth di MergeList, pareggi, query vuota e paginazione appartengono alle milestone successive.
+I risultati sono verificati in `tests/test_discovery.py`, `tests/test_pipeline.py` e, attraverso Parquet e ricerca, `tests/test_m4_correctness.py`.
+
+`m3_search_columns.json` contiene cinque colonne manuali per gli smoke M3: quattro non vuote, una vuota, 11 appartenenze valore-colonna. Non contiene osservazioni reali.
+
+`m4_ground_truth.json` separa sei colonne sintetiche da 11 query con risultati e numero di posting attesi scritti a mano. Copre pareggi al confine k, esclusione della sola colonna sorgente o esplicita dell'intera tabella, matching multi-parola esatto, maiuscole, letterali `0`/`2026`/`NA`/`null`/`—`, header escluso, query vuota e assente. I risultati attesi non vengono generati da MergeList o Brute Force.
+
+La fixture `m4_large_columns` in `tests/conftest.py` genera in modo deterministico 10.020 colonne sintetiche senza salvare un corpus voluminoso: tutte contengono `common`, le prime due anche `New York`, la prima un valore di 10.922 simboli euro (32.766 byte UTF-8). Le posting sono verificate sia offline sia su un nuovo indice Elasticsearch isolato. Dettagli e limiti in `docs/validation.md`.

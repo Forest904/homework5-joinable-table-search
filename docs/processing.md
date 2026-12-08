@@ -1,5 +1,7 @@
 # M2 — Pipeline, statistiche e run completo
 
+Aggiornamento successivo M4 (6 dicembre 2026): campione Parquet riutilizzato senza rigenerazione per 20 query differenziali reali; suite complessiva 132 test superati. Nessuna modifica a preprocessing o normalizzazione. Evidenze e limiti in [validation.md](validation.md); le verifiche di correttezza allora future sotto conservano il contesto del run M2.
+
 **Stato al 6 dicembre 2026: M2 completata.** L'utente ha eseguito il preprocessing e la profilazione del corpus completo; manifest, artefatti, aggregati e figure sono stati revisionati. Tutte le 550.271 tabelle sono accettate, senza ID duplicati o violazioni degli invarianti. La successiva M3 è ora completata: i medesimi Parquet, senza rigenerazione o cambi di normalizzazione, hanno prodotto 2.355.380 documenti Elasticsearch, riconciliati con le colonne non vuote M2. Le 114.007 vuote restano nei Parquet; frequenze e posting di controllo coincidono. Evidenze e limiti in [search.md](search.md).
 
 ## Riproduzione e riuso del run completo

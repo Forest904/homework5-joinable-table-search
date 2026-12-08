@@ -1,10 +1,16 @@
 # PRD — Homework 5: Joinable Table Search
 
-**Versione:** 0.2 · 6 dicembre 2026 (revisione M3 dopo M2)
-**Stato:** revisione progettuale M3 approvata; utilizzo di Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).
+**Versione:** 0.4 · 7 dicembre 2026 (protocollo M5 e app M6 approvati; requisiti M1–M4 preservati)
+**Stato:** M0–M4 completate; protocollo M5 approvato, run e annotazioni attesi. Elasticsearch confermato dal gruppo (decisione del 5 dicembre 2026).
 
-**Avanzamento verificato, 6 dicembre 2026:** M3 completata nelle quattro sottofasi, incluso full personale dell'utente. 2.355.380 documenti riconciliati con M2, zero errori bulk/campi ignorati, frequenze di controllo e ID paginati coincidenti; 8 query full senza discrepanze Brute Force (40 sui cinque scope). Evidenze in `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`. Nessuna modifica alla normalizzazione o ai Parquet M2. Questo aggiornamento registra gli esiti e non modifica i requisiti; M4 e M5 restano da eseguire.
+**Avanzamento verificato, 6 dicembre 2026:** M3 completata nelle quattro sottofasi, incluso full personale dell'utente. 2.355.380 documenti riconciliati con M2, zero errori bulk/campi ignorati, frequenze di controllo e ID paginati coincidenti; 8 query full senza discrepanze Brute Force (40 sui cinque scope). Evidenze in `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json` e `docs/search.md`. M4 successivamente completata: 132 test superati, incluse cinque integrazioni, ground truth manuale, differenziali con seed, 20 query sul campione reale e posting sintetiche oltre 10k; evidenze in `docs/validation.md` e `results/validation/m4-summary.json`. Nessuna modifica alla normalizzazione o ai Parquet M2. Questo aggiornamento registra gli esiti e non modifica i requisiti; M5 e M6 restano da avviare.
 **Consegna:** 13 dicembre 2026, ore 18:00.
+
+**App M6 approvata dall'utente:** input manuale un valore per riga, full predefinito, scope avanzati, tutti i risultati positivi consultabili a pagine, metadati/valori caricati progressivamente, fonti e metriche, esportazione completa CSV/JSON, fixture offline esplicita e accesso solo localhost. Il core top-k e la valutazione M5 a k=10 restano invariati; `rank_all` è un entrypoint aggiuntivo sul medesimo conteggio per la consultazione completa. Input manuale senza identità sorgente non comporta esclusioni automatiche. Selezione sorgente/integrazione query e annotazioni rinviate; join/arricchimento in V2. Stato/test in `docs/demo.md`.
+
+**M5 avviata il 7 dicembre:** approvati 30 query reali × top-10, almeno 20 candidate dopo esclusione dell'intera tabella sorgente, selezione deterministica diversificata e giudizi di compatibilità con classe non determinabile. Tre annotatori: 134/133/133 coppie, 100 su 300 doppie; spareggi al terzo con carico aggiuntivo. Preparazione/pilot saranno eseguiti personalmente dall'utente; campagna estesa e giudizi non ancora acquisiti. Protocollo e comandi in `docs/experimental_protocol.md`. Arricchimento effettivo rinviato a V2.
+
+**Aggiornamento dopo il run, 7 dicembre:** preparazione/pilot eseguiti dall'utente e revisionati. Le 30 query hanno 25–353.715 candidate, tutte con dieci risultati; pacchetti 134/133/133 e copie BF disponibili. Pilot 10k con zero match per entrambi i metodi, quindi nessuna conclusione generale sui tempi. Giudizi e campagna estesa ancora attesi; stato ed evidenze in `docs/m5_results.md`. M5 resta aperta.
 
 ## 1. Contesto e obiettivo
 
@@ -147,8 +153,8 @@ P0 = essenziale; P1 = estensione ad alto valore; P2 = opzionale.
 | FR-07 | P0 | Analisi dataset | Statistiche e grafici obbligatori della sezione 5, generati dai dati reali |
 | FR-08 | P0 | Validazione | Fixture costruite a mano e test differenziali; nessuna discrepanza nei test previsti |
 | FR-09 | P0 | Esperimenti | Valutazione di efficacia ed efficienza con protocollo, query e misure conservate |
-| FR-10 | P0 | Demo | Streamlit consente query, scelta k, risultati ordinati con ID, contesto e overlap |
-| FR-11 | P1 | Anteprima join | Mostrare righe e match dalle tabelle originali; distinguere overlap da cardinalità del join |
+| FR-10 | P0 | Demo | Streamlit locale consente valori manuali e tutti i match positivi ordinati, pagine, dettagli/fonti/metriche ed export; top-k rimane API del motore e top-10 della valutazione M5 |
+| FR-11 | P1, V2 | Anteprima join | Rinviata dall'utente: righe originali, match e duplicati del join non fanno parte dell'app V1 |
 | FR-13 | P0 | Telemetria M3 | Metriche per query e manifest riproducibili secondo §3.3 F |
 | FR-12 | P2 | BiColumns | Esplorare annotazioni semantiche come evidenza ausiliaria, non come ground truth certificata |
 
@@ -177,9 +183,11 @@ Costruire un corpus sintetico piccolo, leggibile e con ground truth calcolata a 
 
 ### 6.2 Efficacia
 
-Distinguere esattezza dell'overlap da utilità semantica. Selezionare query reali con contesto e cardinalità diverse, escludere l'auto-match e annotare i candidati con regole scritte (compatibilità delle entità/attributi, corrispondenza dei valori, possibilità di arricchimento). Proposta: 20 query e k=5 come punto di partenza, da adattare alle risorse; due annotatori su un sottoinsieme per verificare la coerenza.
+Disegno approvato il 7 dicembre 2026: **30 query reali e k=10**, una sorgente per tabella, ammissibili se esistono almeno **20 colonne candidate distinte con overlap positivo dopo esclusione di tutta la tabella sorgente**. Il vincolo non impone df>=20 a ciascun valore. Selezione deterministica diversificata nel pool M2 del campione M1 di 200 tabelle, destinazioni nell'indice full; seed, classi e limiti fissati in `docs/experimental_protocol.md` prima del run. Non filtrare valori o cambiare normalizzazione.
 
-Metriche: Precision@k semantica (rilevanti/k, anche se mancano risultati), coverage della query (overlap / cardinalità della query, se non vuota), NDCG@k solo con giudizi e insieme di riferimento esplicitati. Non dichiarare recall semantico globale senza ground truth esaustiva. Confrontare, se fattibile, baseline esatta e variante casefold con query e pool comuni. Annotare ambiguità e limiti del campionamento.
+Valutare compatibilità del significato di A e B e plausibilità del collegamento: `compatible`, `incompatible`, `undetermined`. Non richiedere uguaglianza completa degli insiemi. Possibilità concreta di arricchimento, scelta degli attributi, ricostruzione delle righe ed esecuzione del join sono rinviate a V2; non sono l'obiettivo di questa annotazione. Mostrare contesto e tutti i valori distinti, nascondere ranking/punteggi agli annotatori e non scambiare assenza di contesto per incompatibilità.
+
+Tre annotatori su 300 coppie: 200 singole e 100 doppie = **400 giudizi iniziali**, carichi utente 134, altri due 133 ciascuno. Nei disaccordi il terzo annotatore risolve con giudizio aggiuntivo, anche non determinabile. Conservare voti originali e accordo prima degli spareggi. Con C compatibili e U non determinabili per query, Precision@10 ha limite inferiore C/10 e superiore (C+U)/10; riportare medie macro, esiti per query e conteggi. Sono limiti per incertezza dei giudizi, non intervalli di confidenza. Coverage rimane overlap/cardinalità, separata dalla qualità semantica. Niente recall globale o NDCG senza ground truth/pool adeguati; nessuna variante casefold prevista nel run approvato.
 
 ### 6.3 Efficienza
 
@@ -211,7 +219,7 @@ Repository con README, PRD, ROADMAP, AGENTS, codice, configurazione, fixture e t
 
 Fuori scope per MVP: ricerca semantica con LLM/embedding, ProbeSet/JOSIE, cluster multinodo, interfaccia web complessa, integrazione sistematica di BiColumns. Nessun requisito di eseguire materialmente tutti i join.
 
-M1 ha documentato schema campionato, hash e regole conservative; M2 ha completato validazione e profiling del corpus reale con misure di risorse della pipeline in `docs/processing.md`. M3 ha verificato indicizzazione full, recupero coerente delle posting di controllo e correttezza differenziale negli smoke, con telemetria e risorse del processo Python in `docs/search.md`. Restano validazione sistematica M4, qualità semantica e benchmark ripetuti M5, misure dello spazio indice e del picco complessivo Elasticsearch/Docker; definire il campione annotato e completare il protocollo sperimentale. Gli smoke non sostituiscono queste verifiche.
+M1 ha documentato schema campionato, hash e regole conservative; M2 ha completato validazione e profiling del corpus reale con misure di risorse della pipeline in `docs/processing.md`. M3 ha verificato indicizzazione full, recupero coerente delle posting di controllo e correttezza differenziale negli smoke, con telemetria e risorse del processo Python in `docs/search.md`. M4 ha completato la validazione sistematica prevista, con prove manuali, differenziali e di integrazione descritte in `docs/validation.md`. Restano qualità semantica e benchmark ripetuti M5, misure dello spazio indice e del picco complessivo Elasticsearch/Docker; definire il campione annotato e completare il protocollo sperimentale. La correttezza nei casi testati non sostituisce queste verifiche.
 
 ## 10. Fonti di riferimento
 

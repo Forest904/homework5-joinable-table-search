@@ -2,9 +2,25 @@
 
 Progetto di gruppo per Ingegneria dei Dati. Implementazione esplicita di MergeList per trovare colonne con il massimo overlap di valori distinti nel dataset Mentor Tables. **Consegna: 13 dicembre 2026, ore 18:00.**
 
-**Stato: M0–M3 completate; full M3 revisionato il 6 dicembre 2026.** Tutte le 550.271 tabelle M2 sono state accettate: 2.469.387 colonne, di cui 2.355.380 non vuote, ora indicizzate in Elasticsearch. Parquet, aggregati e G01–G07 rimangono immutati. MergeList e Brute Force coincidono nelle 8 query full (40 confronti sui cinque scope); validazione sistematica, benchmark e demo restano nelle milestone successive. Evidenze in [docs/environment.md](docs/environment.md), [docs/dataset.md](docs/dataset.md), [docs/processing.md](docs/processing.md) e [docs/search.md](docs/search.md).
+**Stato: M0–M4 completate il 6 dicembre 2026; M5 in preparazione dal 7 dicembre.** Tutte le 550.271 tabelle M2 sono state accettate: 2.469.387 colonne, di cui 2.355.380 non vuote, ora indicizzate in Elasticsearch. Parquet, aggregati e G01–G07 rimangono immutati. M3 include 8 query full senza discrepanze con Brute Force (40 sui cinque scope). M4 aggiunge validazione sistematica con **132 test superati**, incluse cinque integrazioni, posting oltre 10k e 20 ulteriori query sul campione reale. Preparazione M5 revisionata; annotazioni e campagna estesa ancora attese; demo M6 non avviata. Evidenze in [docs/environment.md](docs/environment.md), [docs/dataset.md](docs/dataset.md), [docs/processing.md](docs/processing.md), [docs/search.md](docs/search.md) e [docs/validation.md](docs/validation.md).
 
 ## Documenti di riferimento
+
+**App di ricerca M6 disponibile:** aprire <http://127.0.0.1:8501> se il server è attivo. Per avviarla dalla root:
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run demo/app.py
+```
+
+Inserire un valore per riga e premere Cerca: tutti i risultati positivi sono consultabili a pagine, con valori condivisi/dettagli su richiesta ed export CSV/JSON. Full predefinito; fixture sintetica offline selezionabile esplicitamente. App locale senza plugin; istruzioni e limiti in [docs/demo.md](docs/demo.md). M5 continua a valutare solo top-10; annotazione e query preparate non sono ancora integrate nell'interfaccia. Slide e query dimostrative M6 restano da completare.
+
+**M5, run dell'utente revisionato il 7 dicembre:** preparazione conclusa, 30 query × top-10, tutte con almeno 25 candidate esterne alla tabella sorgente; pacchetti annotatori 134/133/133 disponibili in `results/benchmarks/raw/m5/v1/annotations/`. Aprire il proprio HTML e compilare una copia del CSV corrispondente; distribuire solo quei due file al relativo annotatore. Pilot e copie BF verificati, con limite del caso senza match nel 10k. Nessun giudizio umano o benchmark esteso ancora acquisito. Dettagli e posizioni dei file in [docs/m5_results.md](docs/m5_results.md). **Non rilanciare lo script sul run concluso.** Comando storico eseguito dall'utente:
+
+```powershell
+.\analysis\run_m5_preparation.ps1 -AuthorizeCostly
+```
+
+Lo script ha conservato M2 e gli indici esistenti, preparando pacchetti, copie esatte 10k/100k per BF e un pilot di una query sul 10k. Non ha avviato la campagna estesa. Regole, riservatezza del ranking, importazione giudizi e limiti in [docs/experimental_protocol.md](docs/experimental_protocol.md).
 
 - [PRD.md](PRD.md): requisiti, architettura, criteri di accettazione e grafici G01–G08.
 - [ROADMAP.md](ROADMAP.md): milestone e checklist.
@@ -43,7 +59,14 @@ Ambiente previsto per M0: **Windows 11 x64 e Python 3.12**, con `.venv` dedicato
 
 `requirements-lock.txt` contiene 119 versioni esatte, risolte e verificate su Windows 11 x64 con Python 3.12.10, incluse dipendenze specifiche di Windows. `requirements.txt` conserva i vincoli delle dipendenze dirette; su altre piattaforme usare questi vincoli in un ambiente separato e verificarne la risoluzione, senza considerare il lock Windows già validato altrove.
 
-La suite comprende 48 test M0–M2 e 29 test M3: **77 superati**, nessuno saltato nel run con integrazione Elasticsearch esplicitamente abilitata. La validazione sistematica M4 resta da eseguire. `-m "not integration"` seleziona i test offline; impostare `M3_INTEGRATION_URL` per eseguire il test reale isolato, altrimenti viene dichiarato saltato.
+La suite comprende 48 test M0–M2, 29 test M3 e 55 nuovi M4: **132 superati**, nessun fallimento, errore o test saltato nella verifica con integrazioni abilitate. `-m "not integration"` seleziona 127 offline e deseleziona cinque integrazioni. Per riprodurre la verifica completa, avviare Elasticsearch e attendere il recupero degli shard, poi:
+
+```powershell
+$env:M3_INTEGRATION_URL = 'http://localhost:9200'
+.\.venv\Scripts\python.exe -m pytest --tb=short --junitxml=results/validation/m4-pytest.xml
+```
+
+Senza variabile le integrazioni sono dichiarate saltate; il confronto reale richiede anche il campione Parquet M2 e l'indice M3 sample compatibili, mai rigenerati automaticamente. I test live creano nuovi piccoli indici sintetici isolati, conservati senza cancellazione automatica; non occorre ripeterli per consultare i risultati. Comandi, copertura, prima prova fallita durante startup e riepilogo verificabile in [docs/validation.md](docs/validation.md) e [m4-summary.json](results/validation/m4-summary.json).
 
 ## 3. Elasticsearch locale
 
