@@ -2,7 +2,9 @@
 
 Progetto di gruppo per Ingegneria dei Dati. Implementazione esplicita di MergeList per trovare colonne con il massimo overlap di valori distinti nel dataset Mentor Tables. **Consegna: 13 dicembre 2026, ore 18:00.**
 
-**Stato: M0–M4 completate il 6 dicembre 2026; M5 in preparazione dal 7 dicembre.** Tutte le 550.271 tabelle M2 sono state accettate: 2.469.387 colonne, di cui 2.355.380 non vuote, ora indicizzate in Elasticsearch. Parquet, aggregati e G01–G07 rimangono immutati. M3 include 8 query full senza discrepanze con Brute Force (40 sui cinque scope). M4 aggiunge validazione sistematica con **132 test superati**, incluse cinque integrazioni, posting oltre 10k e 20 ulteriori query sul campione reale. Preparazione M5 revisionata; annotazioni e campagna estesa ancora attese; demo M6 non avviata. Evidenze in [docs/environment.md](docs/environment.md), [docs/dataset.md](docs/dataset.md), [docs/processing.md](docs/processing.md), [docs/search.md](docs/search.md) e [docs/validation.md](docs/validation.md).
+**Stato aggiornato all'8 dicembre 2026:** M0–M4 complete; preparazione M5 revisionata, annotazioni e campagna estesa ancora attese. App M6 implementata: ultima suite locale 168 test superati, incluse sei integrazioni; slide e prova ancora aperte. Le 550.271 tabelle M2 hanno prodotto 2.469.387 colonne, di cui 2.355.380 non vuote indicizzate; dati e normalizzazione conservati. M7 prepara verifica e passaggio alla discussione V2 nel browser, senza implementare la V2 o dichiarare conclusa la valutazione scientifica.
+
+**Per una nuova chat Codex nel browser:** seguire [docs/codex_browser.md](docs/codex_browser.md), leggere [docs/HANDOFF.md](docs/HANDOFF.md) e usare il [prompt di discussione](docs/prompts/V2_DISCUSSION.md). Inventario in [docs/artifacts.md](docs/artifacts.md), opzioni aperte in [docs/V2_BACKLOG.md](docs/V2_BACKLOG.md). Sono disponibili fixture e test offline; corpus, indici e pacchetti annotatori restano sul PC. Pubblicazione dei nuovi file e attivazione dell'ambiente nell'account sono ancora necessarie.
 
 ## Documenti di riferimento
 

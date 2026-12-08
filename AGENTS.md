@@ -8,6 +8,8 @@ Prima di modificare il progetto leggere `PRD.md`, `ROADMAP.md`, questo file e, q
 
 L'utilizzo di Elasticsearch per la consegna è confermato dal gruppo il 5 dicembre 2026, come registrato in `docs/decisions.md`; non serve chiedere ulteriore conferma. Mantenere il recupero delle posting list separato dall'algoritmo Python per consentire un backend alternativo.
 
+Per il passaggio V1/V2 leggere anche `docs/HANDOFF.md`, `docs/artifacts.md`, `docs/V2_BACKLOG.md` e `docs/codex_browser.md`. Il backlog contiene proposte, non autorizzazioni. Se l'utente richiede solo una discussione, non implementare le proposte. Nel cloud non presumere accesso al corpus o ai servizi locali; usare le fixture per le verifiche offline e dichiarare gli artefatti mancanti. Non ricostruirli automaticamente.
+
 ## 2. Stack e struttura prevista
 
 Python; Elasticsearch via Docker Compose; Parquet; DuckDB; Pytest; Jupyter e Matplotlib; Streamlit. Non introdurre altri servizi o dipendenze sostanziali senza giustificazione e approvazione. Preferire codice semplice, leggibile e spiegabile dagli studenti.
