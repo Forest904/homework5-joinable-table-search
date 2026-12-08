@@ -20,7 +20,7 @@ Prima rendere verificabile una pipeline end-to-end piccola, poi estenderla al co
 
 ## M0 — Bootstrap
 
-- [x] Inserire `docs/v1/PRD.md`, `docs/v1/ROADMAP.md`, `AGENTS.md` nella root. (Presenza verificata il 5 dicembre 2026.)
+- [x] Inserire `PRD.md`, `ROADMAP.md`, `AGENTS.md` nella root. (Presenza verificata il 5 dicembre 2026; PRD/ROADMAP originali ora conservati in `docs/v1/`, con rimandi nella root.)
 - [x] Registrare l'utilizzabilità di Elasticsearch: confermata dal gruppo il 5 dicembre 2026, senza necessità di ulteriore conferma; decisione in `docs/decisions.md`.
 - [x] Creare struttura directory, README iniziale, `.gitignore`, `.env.example`, configurazione e dipendenze. (Bootstrap ZIP; verifiche statiche e due test di struttura superati.)
 - [x] Inizializzare il repository Git locale, creare il primo commit e pubblicarlo su GitHub; verificare che dataset raw, segreti e artefatti voluminosi siano esclusi. (Repository pubblico `lucese001/homework5-joinable-table-search`; primo commit `7ec1db4`, hash locale/remoto verificato il 5 dicembre 2026; 47 file inclusi dopo controllo delle esclusioni.)

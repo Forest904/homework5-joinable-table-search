@@ -1,5 +1,7 @@
 # Inventario per una nuova chat
 
+**Aggiornamento V2.0, 8 dicembre 2026:** documenti riorganizzati, [baseline effettiva](v2/BASELINE_V1.md) `b0b7efb` su `main`, [evidenza locale](../results/validation/v2-0-summary.json). Raw/Parquet M2 e pacchetti M5 presenti sul PC; hash/schema M2 verificati. Elasticsearch non raggiungibile: la presenza e compatibilità fisica dell'indice non sono riconfermate live. Il nuovo `full_tables.parquet` e il catalogo V2 sono soltanto [progettati](v2/PLAN_V2_1.md), senza artefatti generati. Le disponibilità Git/locali sotto e i report storici restano distinti dalle nuove verifiche.
+
 Inventario logico del 8 dicembre 2026: presenza nel repository e disponibilità locale sono cose diverse. Non calcolare nuovi hash del corpus per aprire la discussione; usare i manifest esistenti. I percorsi sotto sono relativi alla root.
 
 | Artefatto | In Git / browser dopo il push | Uso e fonte |

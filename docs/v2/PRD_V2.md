@@ -3,6 +3,8 @@
 **Versione:** 2.0, 8 dicembre 2026 · **Stato:** specifica delle decisioni approvate; implementazione da avviare.
 **Consegna:** 13 dicembre 2026, ore 18:00. Repository: `lucese001/homework5-joinable-table-search`.
 
+**Integrazione V2.0:** [stato e baseline verificati](BASELINE_V1.md), [piano V2.1 approvato](PLAN_V2_1.md). Lo schema sotto è la proposta logica iniziale; il piano la precisa con tutte le colonne fisiche, metadati estesi tipizzati di tabella/cella e link `Rows`, provenienza degli offset, writer annidato e audit completo. Nessun `full_tables.parquet` è stato implementato o costruito. Le specifiche V1 sono conservate in `docs/v1/`; la loro baseline scientifica resta invariata.
+
 ## 1. Obiettivi e confini
 
 Trasformare il motore V1 in un'applicazione web locale orientata alle tabelle: trovare una tabella Mentor, selezionare graficamente i dati di interesse, cercare altre tabelle collegabili, ispezionare i match e scegliere attributi da aggiungere. Migliorare il ranking tramite informatività e sperimentare il recupero più efficiente delle posting list. Completare la valutazione scientifica dopo avere una V2 funzionante; i test automatici accompagnano invece ogni fase.

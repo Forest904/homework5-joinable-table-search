@@ -1,7 +1,7 @@
 # ROADMAP V2 — dal motore di ricerca al Table Explorer
 
 8 dicembre 2026 · Consegna 13 dicembre 2026 ore 18:00.
-Requisiti: `docs/v2/PRD_V2.md`. Regole: `AGENTS.md` e `docs/v2/AGENTS_V2.md`. La roadmap V1 resta storica; M5 e presentazione non vanno marcate chiuse per il solo fatto che inizia la V2. Tutte le nuove attività sotto sono da eseguire. Le date sono una proposta di pianificazione, non una stima di durata garantita.
+Requisiti: `docs/v2/PRD_V2.md`. Regole: `AGENTS.md` e `docs/v2/AGENTS_V2.md`. La roadmap V1 resta storica; M5 e presentazione non vanno marcate chiuse per il solo fatto che inizia la V2. Le nuove attività restano da eseguire salvo i gate esplicitamente completati con evidenze. Le date sono una proposta di pianificazione, non una stima di durata garantita.
 
 | Fase | Finestra proposta | Dipendenza | Esito |
 |---|---|---|---|
@@ -16,15 +16,20 @@ Requisiti: `docs/v2/PRD_V2.md`. Regole: `AGENTS.md` e `docs/v2/AGENTS_V2.md`. La
 V2.1 e V2.2 possono sovrapporsi usando fixture con schema condiviso; V2.3 e V2.4 possono procedere in parallelo su moduli separati. Non rinviare la preparazione grafica delle slide: si possono predisporre struttura e figure M2 in parallelo, inserendo le misure finali soltanto dopo V2.5. Nessun benchmark esteso o raccolta nuovi giudizi prima della stabilizzazione del sistema.
 
 ## V2.0 — Baseline e documentazione
-- [ ] Verificare branch/HEAD, git status, file handoff, stato effettivo M5/M6 e artefatti locali. Registrare commit V1; lavorare su `main` secondo la scelta esplicita dell'utente, senza nuovo branch o tag.
-- [ ] Prima della milestone, riordinare e integrare i documenti in `docs/v1/`, `docs/v2/`, `docs/guides/`, `docs/archive/`, con indice e rimandi nella root; conservare contenuti unici e consolidare i duplicati. Integrare PRD_V2, ROADMAP_V2, AGENTS_V2 e richiamo in AGENTS; aggiornare README e docs/decisions.md, segnare backlog come superato per scelte approvate. Preservare documenti storici.
-- [ ] Verificare schema/manifest M2, indice fisico full, test offline di partenza; dichiarare se dati o servizio non accessibili. Nessuna nuova elaborazione full.
-- [ ] Presentare e documentare il piano V2.1 (schema, metadati estesi, streaming, riconciliazione, catalogo e budget); nessun builder/pilot/full in V2.0.
-- [ ] Creare due commit su `main` e pubblicarli con push ordinario autorizzato; verificare il commit remoto. Nessun force-push o tag.
+- [x] Verificare branch/HEAD, git status, file handoff, stato effettivo M5/M6 e artefatti locali. Baseline `b0b7efbd7a7e4529e517053c8084be00d6768045`, `main` locale/remoto coincidenti al controllo iniziale; nessun nuovo branch o tag.
+- [x] Prima della milestone, riordinare e integrare i documenti in `docs/v1/`, `docs/v2/`, `docs/guides/`, `docs/archive/`, con indice e rimandi nella root. Audit di preservazione sui 14 documenti spostati riuscito; backlog storico mappato alle scelte approvate, prompt superato consolidato. Primo commit `afed78abe26ccb79ea1ae555ba2558c1ab81f481`.
+- [x] Verificare schema/manifest/hash M2 e test offline; dichiarare il servizio non accessibile. M2 coerente, 162 test superati e sei integrazioni deselezionate; Elasticsearch localhost rifiuta la connessione, indice non riconfermato live. Nessuna nuova elaborazione full.
+- [x] Presentare e documentare il [piano V2.1](PLAN_V2_1.md): schema, metadati estesi, streaming, riconciliazione, catalogo, budget e test. Nessun builder/pilot/full implementato o avviato.
+- [x] Separare riordino/integrazione e rapporto/piano in due commit su `main`; registrare il push ordinario autorizzato come chiusura dell'incarico. Verifica HEAD/remoto a pubblicazione conclusa nel resoconto di consegna, senza force-push o tag.
 
 Gate: stato V1 tracciabile, regressioni identificabili, piano di file/contratti concordante con PRD.
 
+**V2.0 completata, 8 dicembre 2026:** [rapporto e limiti](BASELINE_V1.md), [evidenza compatta](../../results/validation/v2-0-summary.json). Differenze hash dei sorgenti M2 spiegate dai CRLF del checkout: blob Git LF coincidenti con gli hash storici. M5 e presentazione M6 restano aperte. La mancata verifica live ES è esplicita e dovrà essere risolta prima di usare l'indice, senza ricostruirlo. Nessuna fase successiva avviata.
+
 ## V2.1 — Persistenza completa e catalogo (D01, U01)
+
+**Solo pianificata:** [PLAN_V2_1.md](PLAN_V2_1.md) precisa lo schema e le interfacce. Prossimo incarico: implementazione e test su fixture; pilot 10k e full richiedono autorizzazioni distinte. La pianificazione non chiude nessuna attività D01/U01 sotto.
+
 - [ ] Schema annidato, sparso, test fixture con duplicati, nulli, coordinate, header tardivi/multipli e tabella larga.
 - [ ] Nuovo builder full_tables in streaming, preservazione metadati V3, manifest e riuso idempotente.
 - [ ] Pilot 10k deterministico: riconciliare celle, coordinate e insiemi V1; misurare dimensioni, lookup Parquet vs offset, RAM. Non duplicare elaborazione M2.

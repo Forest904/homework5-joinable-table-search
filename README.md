@@ -1,10 +1,12 @@
-# Homework 5 ? Joinable Table Search
+# Homework 5 — Joinable Table Search
 
 Progetto di Ingegneria dei Dati: MergeList esplicito sul dataset Mentor Tables, con Elasticsearch come backend Lucene. **Consegna: 13 dicembre 2026, ore 18:00.**
 
-La **V1 ? la baseline scientifica**: matching esatto, overlap sui valori distinti e pareggi per ID. M0?M4 sono completate; M5 ha preparazione e pilot revisionati, con giudizi e campagna estesa ancora aperti. La demo V1 ? implementata; query dimostrative, slide e prova di presentazione restano aperte.
+La **V1 è la baseline scientifica**: matching esatto, overlap sui valori distinti e pareggi per ID. M0–M4 sono completate; M5 ha preparazione e pilot revisionati, con giudizi e campagna estesa ancora aperti. La demo V1 è implementata; query dimostrative, slide e prova di presentazione restano aperte.
 
-La progettazione **V2 Table Explorer ? approvata**. Il lavoro corrente comprende riordino documentale, V2.0 e pianificazione V2.1. Il nuovo Parquet completo, il catalogo e l'app V2 non sono ancora implementati. L'approvazione del progetto non autorizza pilot, full, reindicizzazione o campagne sperimentali.
+La progettazione **V2 Table Explorer è approvata**. Il lavoro corrente comprende riordino documentale, V2.0 e pianificazione V2.1. Il nuovo Parquet completo, il catalogo e l'app V2 non sono ancora implementati. L'approvazione del progetto non autorizza pilot, full, reindicizzazione o campagne sperimentali.
+
+**V2.0 verificata l'8 dicembre:** [rapporto baseline](docs/v2/BASELINE_V1.md), [piano V2.1](docs/v2/PLAN_V2_1.md). Regressione offline: **162 superati, 6 integrazioni deselezionate**. M2 verificata sui file esistenti; Elasticsearch non raggiungibile al controllo, senza avvio automatico.
 
 ## Da dove iniziare
 
@@ -13,7 +15,7 @@ La progettazione **V2 Table Explorer ? approvata**. Il lavoro corrente comprende
 - [PRD V1](docs/v1/PRD.md) e [roadmap V1](docs/v1/ROADMAP.md): requisiti, avanzamento ed evidenze storiche.
 - [PRD V2](docs/v2/PRD_V2.md) e [roadmap V2](docs/v2/ROADMAP_V2.md): specifica approvata e gate delle nuove milestone.
 - [AGENTS.md](AGENTS.md) e [regole V2](docs/v2/AGENTS_V2.md): vincoli per gli agenti; [incarico V2](docs/v2/CODEX_V2.md).
-- [Artefatti](docs/artifacts.md) e [decisioni](docs/decisions.md): disponibilit? Git/locale e motivazioni delle scelte.
+- [Artefatti](docs/artifacts.md) e [decisioni](docs/decisions.md): disponibilità Git/locale e motivazioni delle scelte.
 
 ## Usare la demo V1
 
@@ -29,11 +31,11 @@ L'app non avvia Docker e non crea indici. Non confondere l'app V1 disponibile co
 
 ## Dati e risultati esistenti
 
-M2 ha accettato **550.271 tabelle**, producendo **2.469.387 colonne**, di cui **2.355.380 non vuote** indicizzate in M3. Raw, Parquet, indici, query e pacchetti M5 sono gi? presenti sul PC originario e non fanno parte di un clone Git. Non rigenerarli per consultare i risultati.
+M2 ha accettato **550.271 tabelle**, producendo **2.469.387 colonne**, di cui **2.355.380 non vuote** indicizzate in M3. Raw, Parquet, indici, query e pacchetti M5 sono già presenti sul PC originario e non fanno parte di un clone Git. Non rigenerarli per consultare i risultati.
 
 - [Dataset](docs/v1/dataset.md), [processing M2](docs/v1/processing.md), [ricerca M3](docs/v1/search.md) e [validazione M4](docs/v1/validation.md).
 - [Protocollo M5](docs/v1/experimental_protocol.md) e [risultati della preparazione](docs/v1/m5_results.md). I pacchetti si trovano in `results/benchmarks/raw/m5/v1/annotations/`: distribuire manualmente solo HTML e CSV del rispettivo annotatore. Non rilanciare la preparazione conclusa.
-- Figure M2 G01?G07 in `results/figures/m2/full/`; notebook in `analysis/` leggono artefatti esistenti. Copie con output reali, dataset, giudizi e file voluminosi restano fuori Git.
+- Figure M2 G01–G07 in `results/figures/m2/full/`; notebook in `analysis/` leggono artefatti esistenti. Copie con output reali, dataset, giudizi e file voluminosi restano fuori Git.
 
 ## Struttura e collaborazione
 
