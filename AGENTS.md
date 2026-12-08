@@ -1,14 +1,22 @@
 # AGENTS.md — Istruzioni per gli agenti AI
 
+## Aggiornamento V2 — 8 dicembre 2026
+
+Per i task V2 approvati leggere [PRD V2](docs/v2/PRD_V2.md), [roadmap V2](docs/v2/ROADMAP_V2.md) e [AGENTS V2](docs/v2/AGENTS_V2.md), insieme alle fonti V1 del modulo interessato. Le regole V2 prevalgono sulle sole decisioni di scope V1 espressamente aggiornate; invarianti, vincoli operativi e baseline scientifica restano validi. L'indice è in [docs/README.md](docs/README.md). Il backlog archiviato non autorizza implementazioni.
+
+**Incarico attuale approvato:** prima riordino e integrazione documentale, poi V2.0 e sola pianificazione V2.1. L'utente ha scelto di lavorare su `main` e autorizzato commit e push ordinari a conclusione della milestone; non richiedere nuovamente tale consenso per questo scope. Non creare branch o tag, non usare force-push. Pilot 10k, full, rigenerazione M2, reindicizzazione, benchmark estesi e fasi V2 successive restano esclusi. Le indicazioni storiche sotto su branch dedicati, discussione soltanto o push non autorizzato descrivono gli incarichi originari e non revocano questa richiesta.
+
+I documenti V1 sono in `docs/v1/`, le guide in `docs/guides/` e handoff/backlog storici in `docs/archive/`. `PRD.md` e `ROADMAP.md` nella root sono rimandi alle due versioni. Non eliminare evidenze scientifiche come ridondanze; consolidare soltanto informazioni duplicate o istruzioni superate, mantenendo provenienza e contenuti unici.
+
 ## 1. Missione e fonti di verità
 
 Questo repository contiene l'Homework 5 del corso di Ingegneria dei Dati: Joinable Table Search sul dataset Mentor Tables, con implementazione esplicita di MergeList, verifica di correttezza e valutazione sperimentale. Consegna: 13 dicembre 2026 ore 18:00.
 
-Prima di modificare il progetto leggere `PRD.md`, `ROADMAP.md`, questo file e, quando disponibili, `docs/architecture.md`, `docs/dataset.md`, `docs/experimental_protocol.md`, `docs/decisions.md`. Per file non ancora creati, usare i documenti esistenti e segnalare l'assenza. La consegna del docente prevale sulle proposte implementative. In caso di conflitto o requisito ambiguo, esplicitarlo e chiedere una decisione umana se cambia la semantica, il backend o i risultati scientifici.
+Prima di modificare il progetto leggere `docs/v1/PRD.md`, `docs/v1/ROADMAP.md`, questo file e, quando disponibili, `docs/v1/architecture.md`, `docs/v1/dataset.md`, `docs/v1/experimental_protocol.md`, `docs/decisions.md`. Per file non ancora creati, usare i documenti esistenti e segnalare l'assenza. La consegna del docente prevale sulle proposte implementative. In caso di conflitto o requisito ambiguo, esplicitarlo e chiedere una decisione umana se cambia la semantica, il backend o i risultati scientifici.
 
 L'utilizzo di Elasticsearch per la consegna è confermato dal gruppo il 5 dicembre 2026, come registrato in `docs/decisions.md`; non serve chiedere ulteriore conferma. Mantenere il recupero delle posting list separato dall'algoritmo Python per consentire un backend alternativo.
 
-Per il passaggio V1/V2 leggere anche `docs/HANDOFF.md`, `docs/artifacts.md`, `docs/V2_BACKLOG.md` e `docs/codex_browser.md`. Il backlog contiene proposte, non autorizzazioni. Se l'utente richiede solo una discussione, non implementare le proposte. Nel cloud non presumere accesso al corpus o ai servizi locali; usare le fixture per le verifiche offline e dichiarare gli artefatti mancanti. Non ricostruirli automaticamente.
+Per il passaggio V1/V2 leggere anche `docs/archive/HANDOFF.md`, `docs/artifacts.md`, `docs/archive/V2_BACKLOG.md` e `docs/guides/codex_browser.md`. Il backlog contiene proposte, non autorizzazioni. Se l'utente richiede solo una discussione, non implementare le proposte. Nel cloud non presumere accesso al corpus o ai servizi locali; usare le fixture per le verifiche offline e dichiarare gli artefatti mancanti. Non ricostruirli automaticamente.
 
 ## 2. Stack e struttura prevista
 
@@ -47,7 +55,7 @@ docs/                          # architettura, dataset, protocollo, decisioni
 
 ## 4. Regole per dati e performance
 
-La M2 completa ha verificato 550.271 tabelle, 2.469.387 colonne e 2.355.380 colonne non vuote; leggere manifest, schemi e risultati in `docs/processing.md` prima di M3. Non rigenerare gli artefatti M2. Non inventare nomi dei campi interni di `Coordinates`, dimensioni, distribuzioni, tempi o configurazioni. Ispezionare i file reali prima di implementare parsing definitivo.
+La M2 completa ha verificato 550.271 tabelle, 2.469.387 colonne e 2.355.380 colonne non vuote; leggere manifest, schemi e risultati in `docs/v1/processing.md` prima di M3. Non rigenerare gli artefatti M2. Non inventare nomi dei campi interni di `Coordinates`, dimensioni, distribuzioni, tempi o configurazioni. Ispezionare i file reali prima di implementare parsing definitivo.
 
 - Leggere JSONL una riga per volta; utilizzare batch per scrivere Parquet e indicizzare. Non caricare il corpus completo in una lista Python/Pandas.
 - Non modificare i file raw; registrare record malformati, celle mancanti, nulli e criteri di esclusione. Conservare le statistiche strutturali anche per colonne vuote/non indicizzate.
@@ -58,7 +66,7 @@ La M2 completa ha verificato 550.271 tabelle, 2.469.387 colonne e 2.355.380 colo
 
 ### 4.1 Regole operative M3 (revisione approvata 6 dicembre)
 
-Stato verificato il 6 dicembre 2026: M3 completata, incluso `mentor-m3-full-v1` con 2.355.380 documenti, zero errori irrisolti/campi ignorati e 8 query full senza discrepanze Brute Force. Leggere `docs/search.md` e i manifest `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json`; preservare gli indici compatibili e non ripetere il full per ricostruire risultati già disponibili. Le regole seguenti restano valide per eventuali nuove operazioni autorizzate. M4 mantiene la validazione sistematica, M5 i benchmark; non anticiparle senza richiesta.
+Stato verificato il 6 dicembre 2026: M3 completata, incluso `mentor-m3-full-v1` con 2.355.380 documenti, zero errori irrisolti/campi ignorati e 8 query full senza discrepanze Brute Force. Leggere `docs/v1/search.md` e i manifest `results/benchmarks/mentor-m3-full-v1-{index,smoke}.json`; preservare gli indici compatibili e non ripetere il full per ricostruire risultati già disponibili. Le regole seguenti restano valide per eventuali nuove operazioni autorizzate. M4 mantiene la validazione sistematica, M5 i benchmark; non anticiparle senza richiesta.
 
 - Consultare PRD §3.3 e ROADMAP M3 per criteri dettagliati. Preservare artefatti e codice M1/M2; verificare hash e schema reali, non imporre i path ipotizzati al bootstrap. Se i documenti locali sono più recenti, integrare senza sovrascrivere progressi.
 - Indicizzare solo colonne non vuote, ID stabili `_id = column_id`, mapping keyword alleggerito con `doc_values: false`, `norms: false`, `index_options: docs`. Nessun `ignore_above` che scarti valori reali. Validare byte UTF-8 e loggare errori; niente hashing non necessario. Tenere `_source` per metadati finali.
@@ -71,13 +79,13 @@ Stato verificato il 6 dicembre 2026: M3 completata, incluso `mentor-m3-full-v1` 
 
 ## 5. Qualità del codice e collaborazione
 
-Aggiornamento M6 del 7 dicembre: app di ricerca locale implementata in `demo/app.py`, guida `docs/demo.md`. L'utente ha richiesto tutti i risultati positivi nell'app, mentre la valutazione M5 resta top-10. `rank_all` e `search` condividono il conteggio esatto; dettagli differiti solo su indici immutabili verificati. Non integrare automaticamente query/giudizi M5 o join V2. Server vincolato a localhost; nessun avvio Docker/reindicizzazione dall'app. M6 rimane aperta per query dimostrative, slide e prova; nessun push autorizzato in questo task.
+Aggiornamento M6 del 7 dicembre: app di ricerca locale implementata in `demo/app.py`, guida `docs/guides/demo.md`. L'utente ha richiesto tutti i risultati positivi nell'app, mentre la valutazione M5 resta top-10. `rank_all` e `search` condividono il conteggio esatto; dettagli differiti solo su indici immutabili verificati. Non integrare automaticamente query/giudizi M5 o join V2. Server vincolato a localhost; nessun avvio Docker/reindicizzazione dall'app. M6 rimane aperta per query dimostrative, slide e prova; nessun push autorizzato in questo task.
 
-Aggiornamento dopo run M5 dell'utente, 7 dicembre: preparazione/pilot conclusi e revisionati in `docs/m5_results.md`, evidenza `results/benchmarks/m5/preparation-review-2026-12-07.json`. Non ripetere screening, selezione o copie BF già valide. 30 query, 300 coppie e pacchetti annotatori pronti; giudizi/campagna estesa ancora attesi. Il pilot 10k è un caso senza match, quindi non basta a stimare le ricerche positive/frequenti. Le indicazioni di preparazione futura sotto conservano il contesto iniziale; prevale questo aggiornamento per lo stato corrente.
+Aggiornamento dopo run M5 dell'utente, 7 dicembre: preparazione/pilot conclusi e revisionati in `docs/v1/m5_results.md`, evidenza `results/benchmarks/m5/preparation-review-2026-12-07.json`. Non ripetere screening, selezione o copie BF già valide. 30 query, 300 coppie e pacchetti annotatori pronti; giudizi/campagna estesa ancora attesi. Il pilot 10k è un caso senza match, quindi non basta a stimare le ricerche positive/frequenti. Le indicazioni di preparazione futura sotto conservano il contesto iniziale; prevale questo aggiornamento per lo stato corrente.
 
-Stato M5 del 7 dicembre: protocollo approvato in `docs/experimental_protocol.md`, configurazione `config/m5.yaml`. L'utente eseguirà personalmente preparazione costosa e pilot con `analysis/run_m5_preparation.ps1`; l'agente non deve avviarli automaticamente. Campagna estesa subordinata a revisione del pilot e conferma separata. Preservare query/pacchetti/giudizi originali; nessun invio automatico agli annotatori, nessun giudizio umano inventato. Valutazione della compatibilità delle colonne, arricchimento rinviato a V2. M5 resta aperta finché mancano run, annotazioni/spareggi e risultati finali.
+Stato M5 del 7 dicembre: protocollo approvato in `docs/v1/experimental_protocol.md`, configurazione `config/m5.yaml`. L'utente eseguirà personalmente preparazione costosa e pilot con `analysis/run_m5_preparation.ps1`; l'agente non deve avviarli automaticamente. Campagna estesa subordinata a revisione del pilot e conferma separata. Preservare query/pacchetti/giudizi originali; nessun invio automatico agli annotatori, nessun giudizio umano inventato. Valutazione della compatibilità delle colonne, arricchimento rinviato a V2. M5 resta aperta finché mancano run, annotazioni/spareggi e risultati finali.
 
-Stato successivo M4, verificato il 6 dicembre 2026: validazione completata con 132 test superati, incluse cinque integrazioni, senza modifiche applicative o normalizzazione. Consultare `docs/validation.md` e `results/validation/m4-summary.json` prima di ripetere operazioni; questi esiti aggiornano lo stato storico M3 sopra. Le fixture live `mentor-m3-m4-*` sono sintetiche, separate dagli indici del corpus e conservate. M5/M6 rimangono da avviare su richiesta; M4 non ne dimostra efficacia o prestazioni.
+Stato successivo M4, verificato il 6 dicembre 2026: validazione completata con 132 test superati, incluse cinque integrazioni, senza modifiche applicative o normalizzazione. Consultare `docs/v1/validation.md` e `results/validation/m4-summary.json` prima di ripetere operazioni; questi esiti aggiornano lo stato storico M3 sopra. Le fixture live `mentor-m3-m4-*` sono sintetiche, separate dagli indici del corpus e conservate. M5/M6 rimangono da avviare su richiesta; M4 non ne dimostra efficacia o prestazioni.
 
 - Prima del task: leggere file interessati, verificare `git status`, individuare requisiti e dipendenze. Non sovrascrivere modifiche altrui.
 - Implementare soltanto la milestone o il task assegnato; evitare refactoring generici, architetture superflue e modifiche non correlate.

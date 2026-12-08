@@ -22,7 +22,7 @@ Fonti API consultate: [paginazione Elasticsearch 8.19](https://www.elastic.co/gu
 
 Il contratto `all_matching_columns(value)` è un iteratore completo di ID. MergeList usa il corrispondente iteratore di pagine per misurare il conteggio a blocchi; non materializza l'intera posting list. Una sessione rappresenta un unico snapshot condiviso fra tutti i valori e i metadati finali. Cursori strettamente crescenti e singolo indice fisico garantiscono unicità documentale senza trattenere una seconda copia completa delle posting.
 
-Anomalie mirate e SHA delle sole righe lette sono in `results/statistics/m3-contracts.json` e `docs/dataset.md`. Gli esempi confermano i flag `isHeader=false` sui valori elettorali frequenti e sul simbolo `—`. Nessuna correzione lessicale o esclusione automatica introdotta.
+Anomalie mirate e SHA delle sole righe lette sono in `results/statistics/m3-contracts.json` e `docs/v1/dataset.md`. Gli esempi confermano i flag `isHeader=false` sui valori elettorali frequenti e sul simbolo `—`. Nessuna correzione lessicale o esclusione automatica introdotta.
 
 ## M3.2 — Mapping e bulk
 

@@ -2,7 +2,7 @@
 
 **Revisione del 7 dicembre 2026: preparazione riuscita.** Lo script è stato eseguito personalmente dall'utente. Disponibili 30 query full, 300 coppie reali, pacchetti annotatori, copie BF e un pilot 10k concluso. Non sono ancora disponibili giudizi umani, Precision@10 semantica o benchmark estesi. M5 resta aperta.
 
-Evidenza compatta: [preparation-review-2026-12-07.json](../results/benchmarks/m5/preparation-review-2026-12-07.json). Protocollo approvato: [experimental_protocol.md](experimental_protocol.md). I file originali del run sono conservati in `results/benchmarks/raw/m5/v1/`, esclusi da Git. Non rilanciare lo script per consultare i risultati.
+Evidenza compatta: [preparation-review-2026-12-07.json](../../results/benchmarks/m5/preparation-review-2026-12-07.json). Protocollo approvato: [experimental_protocol.md](experimental_protocol.md). I file originali del run sono conservati in `results/benchmarks/raw/m5/v1/`, esclusi da Git. Non rilanciare lo script per consultare i risultati.
 
 ## Dove trovare i pacchetti
 

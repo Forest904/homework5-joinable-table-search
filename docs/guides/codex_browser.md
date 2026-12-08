@@ -1,5 +1,7 @@
 # Codex nel browser — discussione V2
 
+**Percorso aggiornato dopo l'approvazione V2:** leggere l'[indice](../README.md), le [regole V2](../v2/AGENTS_V2.md) e l'[incarico corrente](../v2/CODEX_V2.md). Il prompt di sola discussione è stato consolidato e rimosso; handoff e backlog restano nell'archivio. Le sezioni sotto conservano la preparazione M7: le azioni dichiarate allora non eseguite non attestano lo stato dell'account oggi. Non sono state effettuate nuove verifiche cloud in V2.0. Per l'ambiente locale seguire [avvio rapido](quickstart.md); il devcontainer preesistente Python 3.11 non coincide con il workflow Python 3.12 verificato.
+
 ## Cosa viene preparato
 
 Il repository offre contesto, backlog, fixture, test offline e uno script Linux ripetibile. Non contiene il corpus, gli indici o i pacchetti locali M5. Non occorre un plugin Streamlit, una chiave OpenAI API o un Elasticsearch remoto per discutere la V2. Non viene distribuita l'app pubblicamente.
@@ -12,11 +14,11 @@ La [guida ufficiale agli ambienti Cloud](https://learn.chatgpt.com/docs/environm
 
 Passaggi specifici per questo progetto:
 
-1. Pubblicare prima i file M7 sul repository `lucese001/homework5-joinable-table-search`. Questa preparazione non esegue commit o push. Se la branch viene integrata in `main`, usare quella; altrimenti scegliere `m1-dataset-discovery`. Controllare che `docs/HANDOFF.md` esista nel checkout scelto.
+1. Pubblicare prima i file M7 sul repository `lucese001/homework5-joinable-table-search`. Questa preparazione non esegue commit o push. Se la branch viene integrata in `main`, usare quella; altrimenti scegliere `m1-dataset-discovery`. Controllare che `docs/archive/HANDOFF.md` esista nel checkout scelto.
 2. Nel tuo account autorizzare l'accesso GitHub al repository richiesto. Non inserire token nel prompt o nei file del progetto.
 3. Creare un ambiente chiamato, per esempio, `homework5-v2-discussion`. Chiedere di usare Python 3.12 e incollare la richiesta di preparazione sotto. L'installazione necessita dell'accesso ai pacchetti PyPI e agli host da cui vengono scaricati; non occorre aprire servizi del PC.
 4. Controllare il rapporto di installazione: versione Python, `pip check`, esito dei test offline. Se fallisce, conservare l'errore e correggere la configurazione; non dichiarare l'ambiente verificato. Non riutilizzare alla cieca `requirements-lock.txt`, che include pacchetti Windows.
-5. Pubblicare l'ambiente. Avviare una nuova conversazione nel suo contesto, verificare branch/commit e incollare `docs/prompts/V2_DISCUSSION.md`. La richiesta limita esplicitamente la conversazione alla discussione.
+5. Pubblicare l'ambiente. Avviare una nuova conversazione nel suo contesto, verificare branch/commit e incollare `docs/v2/CODEX_V2.md`. La richiesta limita esplicitamente la conversazione alla discussione.
 6. Dopo aggiornamenti al repository, verificare il commit realmente presente nella nuova attività: le conversazioni esistenti conservano il proprio stato. Ripubblicare se cambia la preparazione dell'ambiente. Non presumere che una chat già aperta acquisisca automaticamente nuovi file.
 
 Richiesta da fornire alla preparazione dell'ambiente:
@@ -47,7 +49,7 @@ git status --short
 .venv-codex/bin/python -m pytest -m 'not integration' --tb=short
 ```
 
-Le fixture e i test UI Streamlit AppTest funzionano senza corpus e server. I test di integrazione sono esclusi intenzionalmente: ciò non verifica Elasticsearch. Le istruzioni per la demo locale e per la suite completa sono in `docs/demo.md` e README. Il localhost della VM remota non è il localhost Windows dell'utente; non impostare URL del backend sperando di raggiungere automaticamente il PC. Un'eventuale preview web o distribuzione remota sarà un task distinto con configurazione e verifica proprie.
+Le fixture e i test UI Streamlit AppTest funzionano senza corpus e server. I test di integrazione sono esclusi intenzionalmente: ciò non verifica Elasticsearch. Le istruzioni per la demo locale e per la suite completa sono in `docs/guides/demo.md` e README. Il localhost della VM remota non è il localhost Windows dell'utente; non impostare URL del backend sperando di raggiungere automaticamente il PC. Un'eventuale preview web o distribuzione remota sarà un task distinto con configurazione e verifica proprie.
 
 Per un resoconto del funzionamento generale del lavoro remoto vedere anche la [guida ufficiale Codex Cloud](https://learn.chatgpt.com/docs/cloud). Le etichette dell'interfaccia dipendono dalle funzionalità disponibili nell'account; registrare eventuali differenze invece di supporre che l'attivazione sia riuscita.
 

@@ -11,8 +11,8 @@ Inventario logico del 8 dicembre 2026: presenza nel repository e disponibilità 
 | `results/validation/m4-summary.json`, `m6-summary.json` | Sì | Esiti storici, non nuova esecuzione cloud |
 | `results/benchmarks/m5/` | Sì | Inventario e revisione preparazione, non giudizi completi |
 | `data/raw/` | No, tranne guida | Originali immutabili, incluso `tables.json` da 15.278.412.180 byte |
-| `data/processed/m2/v1/full/` | No | Parquet/manifest M2: 550.271 tabelle, 2.469.387 colonne, 2.355.380 non vuote; dettagli/hash in `docs/processing.md` |
-| `results/benchmarks/raw/m5/v1/` | No | Query, coppie, pacchetti HTML/CSV, log, copie BF e pilot; percorsi esatti in `docs/m5_results.md` |
+| `data/processed/m2/v1/full/` | No | Parquet/manifest M2: 550.271 tabelle, 2.469.387 colonne, 2.355.380 non vuote; dettagli/hash in `docs/v1/processing.md` |
+| `results/benchmarks/raw/m5/v1/` | No | Query, coppie, pacchetti HTML/CSV, log, copie BF e pilot; percorsi esatti in `docs/v1/m5_results.md` |
 | Indici `mentor-m3-*-v1` | No | Nel volume Docker locale; full 2.355.380 documenti. UUID e blocchi di scrittura nei manifest/guida ricerca |
 | `.env`, `.venv`, volumi Docker, materiali locali del corso | No | Configurazione privata/ambiente e materiali non pubblicabili |
 

@@ -2,7 +2,7 @@
 
 **Completata il 6 dicembre 2026.** Suite finale: **132 test superati**, zero fallimenti, errori o test saltati, in 41,42 s nel riepilogo console. Sono inclusi 127 test offline e 5 integrazioni Elasticsearch (una M3 e quattro nuove M4). Nessuna modifica al codice applicativo, al mapping o alla normalizzazione: i controlli non hanno evidenziato difetti del motore nei casi verificati.
 
-Evidenza compatta versionabile: [m4-summary.json](../results/validation/m4-summary.json). Include versioni, commit base con working tree modificata, hash delle fixture e dei nuovi test, hash dei report JUnit locali, conteggi, indici isolati e controlli di conservazione M3. I report XML restano locali in `results/validation/`, ignorati da Git perché contengono percorsi, hostname e traceback.
+Evidenza compatta versionabile: [m4-summary.json](../../results/validation/m4-summary.json). Include versioni, commit base con working tree modificata, hash delle fixture e dei nuovi test, hash dei report JUnit locali, conteggi, indici isolati e controlli di conservazione M3. I report XML restano locali in `results/validation/`, ignorati da Git perché contengono percorsi, hostname e traceback.
 
 ## Contratto verificato
 

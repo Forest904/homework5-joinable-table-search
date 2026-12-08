@@ -1,6 +1,6 @@
 # Dataset — discovery M1
 
-Fonte dichiarata: [Mentor Datasets](https://gitlab.com/Rm3UofA/Mentor/Datasets), sezione Tables. Il README fornito descrive circa 550.000 tabelle Wikipedia in JSON Lines. La scansione locale M1 conta **550.271 righe fisiche**; M2 ha successivamente decodificato e accettato tutte le tabelle, confermando lo stesso SHA-256 e l'unicità degli ID. Run completo revisionato il **6 dicembre 2026**: **2.469.387 colonne**, **25.174.440 appartenenze valore-colonna distinte**, **9.357.185 valori normalizzati distinti**. Risultati globali e conclusioni in `docs/processing.md`; le sezioni di discovery qui sotto conservano le osservazioni campionarie M1.
+Fonte dichiarata: [Mentor Datasets](https://gitlab.com/Rm3UofA/Mentor/Datasets), sezione Tables. Il README fornito descrive circa 550.000 tabelle Wikipedia in JSON Lines. La scansione locale M1 conta **550.271 righe fisiche**; M2 ha successivamente decodificato e accettato tutte le tabelle, confermando lo stesso SHA-256 e l'unicità degli ID. Run completo revisionato il **6 dicembre 2026**: **2.469.387 colonne**, **25.174.440 appartenenze valore-colonna distinte**, **9.357.185 valori normalizzati distinti**. Risultati globali e conclusioni in `docs/v1/processing.md`; le sezioni di discovery qui sotto conservano le osservazioni campionarie M1.
 
 ## Acquisizione
 
@@ -31,7 +31,7 @@ Il manifest riporta circa **33,68 secondi** per lettura/hash/campionamento, con 
 
 La revisione ha verificato metadati del raw, hash del codice e del campione, SHA di ogni riga campionata, selezione deterministica delle 200 righe e uguaglianza completa fra diagnostici ricalcolati e JSON salvato. Il file completo non è stato riletto o ricalcolato dall'agente. L'hash globale proviene dalla scansione dell'utente; senza checksum esterno non prova integrità rispetto al fornitore.
 
-**Limite della sola discovery M1:** solo le 200 righe selezionate erano state decodificate; quel conteggio non certificava la validità JSON del corpus, verificata poi da M2. Frequenze, distribuzioni e anomalie sotto riportate restano riferite al campione e non vanno confuse con i risultati globali in `docs/processing.md`.
+**Limite della sola discovery M1:** solo le 200 righe selezionate erano state decodificate; quel conteggio non certificava la validità JSON del corpus, verificata poi da M2. Frequenze, distribuzioni e anomalie sotto riportate restano riferite al campione e non vanno confuse con i risultati globali in `docs/v1/processing.md`.
 
 ### Prefisso iniziale conservato come confronto
 
@@ -70,7 +70,7 @@ Esempi riproducibili nel campione locale: riga 26.951 senza header; riga 22.825 
 
 ## Contratto conservativo da applicare in M2
 
-La discovery diagnostica questo contratto su piccoli record. La pipeline M2 è implementata e il run completo è stato revisionato il 6 dicembre 2026. Comandi, schemi effettivi, misure globali e limiti in `docs/processing.md`.
+La discovery diagnostica questo contratto su piccoli record. La pipeline M2 è implementata e il run completo è stato revisionato il 6 dicembre 2026. Comandi, schemi effettivi, misure globali e limiti in `docs/v1/processing.md`.
 
 1. Identificare le posizioni con `Coordinates.row` e `.column`, mai con `headersCleaned` o con l'ordine della lista di celle. `maxDimensions` definisce l'estensione fisica della griglia.
 2. Separare ogni cella con `isHeader == true`, in qualunque riga/colonna. Non eliminare automaticamente l'intera prima riga o altre righe contenenti header. I testi di header rimangono metadati di presentazione.
@@ -87,7 +87,7 @@ Coordinate duplicate, JSON null, campo testo assente, colonna vuota e header rip
 
 Per colonna valida: `row_count` = numero di righe fisiche, `header_count` = celle header presenti, `non_null_count` = celle non header con stringa valida (inclusi duplicati), `null_count` = coordinate senza cella + testi mancanti/nulli/vuoti nelle celle non header. Vale `row_count = header_count + null_count + non_null_count`; `distinct_count <= non_null_count`. Celle header vuote appartengono solo alla categoria header in questa partizione.
 
-Schema Parquet implementato e verificato sul campione M2: `table_id`, `column_id`, `source` stringhe; `column_index`, `row_count`, `header_count`, `missing_cell_count`, `non_null_count`, `distinct_count`, `null_count` int64; `header` stringa nullable con le etichette delle celle header in ordine di riga per la visualizzazione; `values` lista di stringhe distinte; `is_key_column` booleano nullable. La presentazione dell'header non modifica i valori di ricerca. Categorie dettagliate dei mancanti restano disponibili nelle colonne e nei diagnostici. Versioni di contratto e normalizzazione nei manifest M2: `mentor-oid-column-v1` e `trim-case-sensitive-v1`. Schema completo e percorsi in `docs/processing.md`.
+Schema Parquet implementato e verificato sul campione M2: `table_id`, `column_id`, `source` stringhe; `column_index`, `row_count`, `header_count`, `missing_cell_count`, `non_null_count`, `distinct_count`, `null_count` int64; `header` stringa nullable con le etichette delle celle header in ordine di riga per la visualizzazione; `values` lista di stringhe distinte; `is_key_column` booleano nullable. La presentazione dell'header non modifica i valori di ricerca. Categorie dettagliate dei mancanti restano disponibili nelle colonne e nei diagnostici. Versioni di contratto e normalizzazione nei manifest M2: `mentor-oid-column-v1` e `trim-case-sensitive-v1`. Schema completo e percorsi in `docs/v1/processing.md`.
 
 ## Dimensioni e stime preliminari
 
