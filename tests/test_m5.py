@@ -3,20 +3,14 @@ from collections import Counter
 import csv
 import json
 from pathlib import Path
-from unittest.mock import Mock
 
-import pyarrow as pa
-import pyarrow.parquet as pq
 import pytest
-import yaml
 
 from experiments.effectiveness import (USERS, diverse_order, export_tasks, finalize,
-    make_assignments, precision_bounds, prepare, read_labels, reconcile_labels, source_pool)
+    make_assignments, precision_bounds, read_labels, reconcile_labels, source_pool)
 from experiments.efficiency import aggregate, build_plan
 from experiments.m5_common import save_json
-from src.search.mergelist import SearchResult
-from src.data.pipeline import sha256_file
-from src.search.contracts import Metrics, SearchHit
+from src.data.artifacts import sha256_file
 
 
 def test_assignments_exact_loads_and_third_party():
@@ -114,36 +108,39 @@ def write_labels(path, ids, value):
         writer.writerows((p, value(p), '') for p in ids)
 
 
-def test_full_annotation_workflow_without_live_service(tmp_path, monkeypatch):
-    config = yaml.safe_load(Path('config/m5.yaml').read_text())
-    rows = [{'column_id': f's:{i}', 'table_id': f't:{i}', 'header': '<script>bad</script>',
-             'source': None, 'values': ['common', str(i)], 'distinct_count': 2} for i in range(30)]
-    sample = tmp_path/'sample.parquet'
-    pq.write_table(pa.Table.from_pylist(rows), sample)
-    saved = tmp_path/'sample.json'
-    save_json(saved, {'compatibility': {'provenance': {'columns_sha256': sha256_file(sample)}}})
-    config.update(source_sample=str(sample), source_sample_manifest=str(saved))
-    monkeypatch.setattr('experiments.effectiveness.checked_index', lambda *a: {
-        'compatibility': {'index': 'fake'}, 'index_uuid': 'fake-uuid'})
-    monkeypatch.setattr('experiments.effectiveness.provenance', lambda *a: {'synthetic': True})
-    def fake_search(backend, values, k, excluded_ids):
-        assert excluded_ids == [f's:{values[1]}']  # Source table excluded, not value-based exclusion.
-        return SearchResult([SearchHit(f'd:{i}', f'dt:{i}', 'City', None, 1, 0.5) for i in range(10)],
-                            Metrics(candidate_count=20, postings_read=25))
-    monkeypatch.setattr('experiments.effectiveness.search', fake_search)
-    client = Mock()
-    client.count.return_value = {'count': 20}
-    def fake_mget(index, ids):
-        if ids[0].startswith('s:'):
-            return {'docs': [{'_id': oid, 'found': True, '_source': next(r for r in rows if r['column_id']==oid)} for oid in ids]}
-        return {'docs': [{'_id': f'd:{i}', 'found': True,
-            '_source': {'column_id': f'd:{i}', 'table_id': f'dt:{i}', 'header': 'City', 'source': None,
-                        'values': ['common']}} for i in range(10)]}
-    client.mget.side_effect = fake_mget
-    root = tmp_path/'package'
-    result = prepare(client, config, root, Path('config/m5.yaml'))
-    assert result['pairs'] == 300 and result['status'] == 'awaiting_human_annotations'
-    assert all(c.kwargs['query']['bool']['must_not'] for c in client.count.call_args_list)
+
+
+
+
+
+
+
+
+def test_plot_exports_from_measured_cells_only(tmp_path):
+    from experiments.plot_m5 import figures
+    raw = [trial(), trial(time=20)]
+    path = tmp_path/'aggregate.json'
+    save_json(path, {'cells': aggregate(raw), 'raw_sha256': 'synthetic-only'})
+    report = figures(path, tmp_path/'figures')
+    assert report['figures'] == ['E02_corpus']
+    assert (tmp_path/'figures/E02_corpus.svg').exists()
+    assert (tmp_path/'figures/E02_corpus.png').exists()
+
+
+def test_frozen_annotation_workflow_without_preparation_or_parquet(tmp_path):
+    root = tmp_path / 'package'
+    root.mkdir()
+    row = {'column_id': 'source', 'header': '<script>bad</script>', 'source': None, 'values': ['common']}
+    pairs = {f'P{i:03}': {'query_id': f'Q{i//10:02}', 'source': row,
+                          'candidate': {**row, 'column_id': f'destination-{i}'}} for i in range(300)}
+    assignments = make_assignments(list(pairs), 42)
+    save_json(root/'pairs.json', pairs)
+    save_json(root/'queries.json', [{'query_id': f'Q{i:02}'} for i in range(30)])
+    save_json(root/'assignments.json', assignments)
+    save_json(root/'manifest.json', {'files': {name: sha256_file(root/name)
+        for name in ('pairs.json', 'queries.json', 'assignments.json')}})
+    for user in USERS:
+        export_tasks(root, user, [p for p, us in assignments.items() if user in us], pairs)
     document = (root/'user.html').read_text(encoding='utf-8')
     assert '<script>' not in document and '&lt;script&gt;' in document
     assert 'overlap' not in document and 'rank' not in document
@@ -165,96 +162,4 @@ def test_full_annotation_workflow_without_live_service(tmp_path, monkeypatch):
     assert report['macro_precision_lower'] == pytest.approx(299/300)
     assert report['macro_precision_upper'] == 1
     with pytest.raises(FileExistsError):
-        prepare(client, config, root, Path('config/m5.yaml'))
-
-
-def test_scoped_bf_cache_copies_exact_values_including_empties(tmp_path, monkeypatch):
-    import hashlib
-    from experiments.efficiency import prepare_baselines
-    from src.data.pipeline import COLUMN_SCHEMA
-    import experiments.efficiency as module
-    full = tmp_path/'full'
-    full.mkdir()
-    rows = [{'column_id': f'c{i}', 'table_id': f't{i//2}', 'values': [' Roma ', str(i)] if i != 1 else [],
-             'distinct_count': 2 if i != 1 else 0} for i in range(6)]
-    pq.write_table(pa.Table.from_pylist(rows, schema=COLUMN_SCHEMA), full/'columns.parquet')
-    source_hash = sha256_file(full/'columns.parquet')
-    original_load = module.load_json
-    save_json(full/'manifest.json', {'artifact_sha256': {'columns.parquet': source_hash}})
-    selected = {'10k': {'t0'}, '100k': {'t0', 't2'}}
-    monkeypatch.setattr(module, 'select_table_ids', lambda p, n, seed: selected['10k' if n==10000 else '100k'])
-    def manifests(path):
-        if str(path).startswith('results/benchmarks/mentor-m3-'):
-            scope = '100k' if '100k' in str(path) else '10k'
-            ids = selected[scope]
-            return {'compatibility': {'provenance': {'selected_ids_sha256': hashlib.sha256('\n'.join(sorted(ids)).encode()).hexdigest()}},
-                    'actual': {'documents': sum(bool(r['values']) for r in rows if r['table_id'] in ids)}}
-        return original_load(path)
-    monkeypatch.setattr(module, 'load_json', manifests)
-    monkeypatch.setattr(module, 'provenance', lambda: {'synthetic': True})
-    result = prepare_baselines(tmp_path/'cache', ['10k', '100k'], full)
-    assert result['scope_totals']['10k'] == {'columns': 2, 'nonempty_columns': 1}
-    assert pq.read_table(tmp_path/'cache/100k.parquet').to_pylist() == [
-        r for r in pa.Table.from_pylist(rows, schema=COLUMN_SCHEMA).to_pylist() if r['table_id'] in selected['100k']]
-
-
-@pytest.mark.parametrize('fail', [False, True])
-def test_pilot_uses_scoped_bf_and_preserves_failed_trial(tmp_path, monkeypatch, memory_backend, fail):
-    import experiments.efficiency as module
-    from src.search.mergelist import search as actual_search
-    rows = [{'column_id': 'a', 'table_id': 't', 'values': ['x'], 'source': None, 'header': None}]
-    baseline = tmp_path/'cache'
-    baseline.mkdir()
-    save_json(baseline/'manifest.json', {'source_sha256': 'hash', 'files': {'10k': 'hash'},
-                                        'scope_totals': {'10k': {'nonempty_columns': 1}}})
-    monkeypatch.setattr(module, 'sha256_file', lambda p: 'hash')
-    monkeypatch.setattr(module, 'provenance', lambda: {'synthetic': True})
-    monkeypatch.setattr(module, 'checked_index', lambda *a: {'index_uuid': 'uuid', 'actual': {'documents': 1},
-        'compatibility': {'index': 'fake', 'provenance': {'columns_sha256': 'hash'}}})
-    paths_read = []
-    def columns(path):
-        paths_read.append(path)
-        return iter(rows)
-    monkeypatch.setattr(module, 'iter_columns', columns)
-    monkeypatch.setattr(module, 'ElasticBackend', lambda *a: memory_backend(rows))
-    def wrapped_search(*a, **kw):
-        if fail:
-            raise TimeoutError('synthetic timeout')
-        return actual_search(*a, **kw)
-    monkeypatch.setattr(module, 'search', wrapped_search)
-    plan = {'tasks': [{'task_id': 'T1', 'experiment': 'E02', 'scope': '10k', 'query_id': 'Q1',
-                      'values': ['x'], 'excluded_ids': [], 'k': 1, 'compare_bf': True}],
-            'seed': 42, 'cache': 'uncontrolled', 'bf_mode': 'stream'}
-    output = tmp_path/'pilot'
-    if fail:
-        with pytest.raises(RuntimeError, match='failed raw row'):
-            module.run(Mock(), plan, output, baseline, pilot=True)
-        assert not (output/'manifest.json').exists()
-    else:
-        assert module.run(Mock(), plan, output, baseline, pilot=True)['status'] == 'pilot_complete'
-        assert paths_read == [baseline/'10k.parquet']
-    record = json.loads((output/'measurements.jsonl').read_text())
-    assert record['status'] == ('error' if fail else 'ok')
-
-
-def test_cli_cost_gates_do_not_touch_inputs(tmp_path):
-    import subprocess
-    import sys
-    commands = [['experiments.effectiveness', 'prepare'],
-                ['experiments.efficiency', 'prepare-baselines', '--output', str(tmp_path/'no')],
-                ['experiments.efficiency', 'run', '--plan', 'absent', '--output', str(tmp_path/'no'), '--baselines', 'absent']]
-    for command in commands:
-        result = subprocess.run([sys.executable, '-m', *command], capture_output=True, text=True)
-        assert result.returncode == 2 and 'authorization' in result.stderr
-        assert not (tmp_path/'no').exists()
-
-
-def test_plot_exports_from_measured_cells_only(tmp_path):
-    from experiments.plot_m5 import figures
-    raw = [trial(), trial(time=20)]
-    path = tmp_path/'aggregate.json'
-    save_json(path, {'cells': aggregate(raw), 'raw_sha256': 'synthetic-only'})
-    report = figures(path, tmp_path/'figures')
-    assert report['figures'] == ['E02_corpus']
-    assert (tmp_path/'figures/E02_corpus.svg').exists()
-    assert (tmp_path/'figures/E02_corpus.png').exists()
+        finalize(root, answers, tmp_path/'final', review)

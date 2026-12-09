@@ -7,7 +7,6 @@ import pytest
 from src.search.brute_force import search as brute_force
 from src.index.m3_data import iter_columns
 from src.search.mergelist import search
-from src.data.pipeline import process_dataset
 
 
 @pytest.mark.parametrize('page_size', [1, 2, 7])
@@ -58,21 +57,6 @@ def test_large_posting_has_no_k_or_10k_truncation(m4_large_columns, memory_backe
     assert result.metrics.candidate_count == 10020
 
 
-def test_raw_fixture_to_parquet_to_search_manual_expectations(tmp_path, memory_backend):
-    # This processes only the tiny synthetic fixture, never the M2 corpus.
-    fixture = Path('data/synthetic/mentor_schema_cases.jsonl')
-    out = tmp_path / 'synthetic'
-    process_dataset(fixture, out, scope='synthetic-m4')
-    columns = list(iter_columns(out / 'columns.parquet'))
-    cases = [(['Alice Smith', '0'], [('mentor:000000000000000000000001:0', 2)]),
-             (['NA'], [('mentor:000000000000000000000001:1', 1)]),
-             (['-', 'null'], [('mentor:000000000000000000000002:0', 2)]),
-             (['New York'], [('mentor:000000000000000000000003:0', 1)]),
-             (['Z names', 'City', 'Repeated header', 'New', 'York'], [])]
-    for values, expected in cases:
-        result = search(memory_backend(columns, 1), values, 10)
-        assert [(h.column_id, h.overlap) for h in result.hits] == expected
-        assert result.hits == brute_force(columns, values, 10)
 
 
 @pytest.mark.parametrize('bad_k', [None, 0, -5, True, False, 2.0, '5'])

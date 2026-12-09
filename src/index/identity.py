@@ -4,7 +4,7 @@ from pathlib import Path
 
 from elasticsearch import Elasticsearch
 
-from src.data.pipeline import sha256_file
+from src.data.artifacts import sha256_file
 
 
 def client_for(url: str, timeout: float = 30) -> Elasticsearch:

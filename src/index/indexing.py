@@ -9,7 +9,7 @@ import time
 
 from elasticsearch import Elasticsearch
 
-from src.data.pipeline import sha256_file
+from src.data.artifacts import sha256_file
 
 META_FIELDS = ("column_id", "table_id", "column_index", "header", "source")
 DOC_FIELDS = META_FIELDS + ("values", "row_count", "non_null_count", "distinct_count", "null_count", "is_key_column")

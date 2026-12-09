@@ -36,7 +36,7 @@ def test_physical_immutable_identity_is_required():
     {'type': 'keyword', 'ignore_above': 256},
 ])
 def test_manifest_and_exact_keyword_contract(tmp_path, field):
-    from src.data.pipeline import sha256_file
+    from src.data.artifacts import sha256_file
     path = tmp_path / 'index.json'
     path.write_text(json.dumps({'index_uuid': 'u', 'compatibility': {
         'index': 'full', 'provenance': {'scope': 'full', 'normalization': 'trim-case-sensitive-v1'}}}))

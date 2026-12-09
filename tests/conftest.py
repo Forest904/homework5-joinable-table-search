@@ -77,3 +77,54 @@ def m4_large_columns():
                      'column_index': i, 'header': None, 'source': 'urn:synthetic:m4',
                      'values': values, 'distinct_count': len(values)})
     return rows
+
+
+@pytest.fixture
+def sparse_package(tmp_path):
+    """Write only retained V2 formats from three manual synthetic records.
+
+    This fixture is not a replacement corpus builder or an M2 audit. It keeps
+    UI/schema tests independent of retired tables/statistics/scope Parquets.
+    """
+    import pyarrow as pa
+    import pyarrow.parquet as pq
+    from src.data.dataset_reader import read_jsonl
+    from src.data.artifacts import sha256_file
+    from src.tables.full_table_schema import (FULL_TABLE_SCHEMA, CATALOG_SCHEMA,
+        project_table, catalog_row)
+    from src.tables.full_tables import VERSION, schema_fingerprint
+    source = Path(__file__).resolve().parents[1] / 'data/synthetic/v2_tables.jsonl'
+    tables, summaries, metrics = [], [], []
+    for line in read_jsonl(source):
+        if line.record['_id']['$oid'] == 'v2-invalid':
+            continue
+        try:
+            table, columns = project_table(line)
+        except ValueError:
+            # The fourth record intentionally contains duplicate coordinates.
+            assert len(tables) == 3
+            continue
+        summaries.append(catalog_row(table, columns, len(tables), 0))
+        tables.append(table)
+        metrics.extend(columns)
+    assert len(tables) == 3
+    output = tmp_path / 'out'
+    output.mkdir()
+    pq.write_table(pa.Table.from_pylist(tables, schema=FULL_TABLE_SCHEMA),
+                   output / 'full_tables.parquet', row_group_size=1)
+    pq.write_table(pa.Table.from_pylist(summaries, schema=CATALOG_SCHEMA),
+                   output / 'catalog.parquet', row_group_size=1)
+    totals = {'tables': 3, 'columns': len(metrics),
+              'nonempty_columns': sum(bool(c['values']) for c in metrics),
+              'memberships': sum(c['distinct_count'] for c in metrics),
+              'cells': sum(len(c['cells']) for t in tables for c in t['columns'])}
+    validation = {'status': 'ok', 'discrepancies': 0, 'scope_totals': totals,
+                  'note': 'Synthetic fixture only; no full corpus or M2 audit.'}
+    (output / 'validation.json').write_text(json.dumps(validation), encoding='utf-8')
+    manifest = {'version': VERSION, 'complete': True,
+        'compatibility': {'schema_sha256': schema_fingerprint(), 'scope': 'fixture'},
+        'validation': validation,
+        'artifact_sha256': {name: sha256_file(output / name) for name in (
+            'full_tables.parquet', 'catalog.parquet', 'validation.json')}}
+    (output / 'manifest.json').write_text(json.dumps(manifest), encoding='utf-8')
+    return output

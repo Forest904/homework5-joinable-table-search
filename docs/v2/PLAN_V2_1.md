@@ -1,5 +1,7 @@
 # V2.1 — Progetto della persistenza completa e del catalogo
 
+> Aggiornamento operativo: mantenuti solo columns/full_tables/catalog/values full. Intermedi e builder dipendenti da essi sono ritirati; le sezioni originali conservano la storia delle milestone. Seguire [STATE](STATE.md) e [avvio corrente](../guides/quickstart.md), non i vecchi comandi di costruzione.
+
 **8 dicembre 2026 · Piano approvato; implementazione e gate fixture successivamente verificati.** Requisiti: [PRD V2 §2–3](PRD_V2.md); gate: [roadmap V2](ROADMAP_V2.md), D01/U01. Baseline: [V2.0](BASELINE_V1.md). La [guida V2.1](../guides/explorer.md) descrive i comandi ora implementati, lo scope sintetico verificato e le evidenze. Il pilot 10k è stato successivamente autorizzato ed eseguito dall’utente: [rapporto](PILOT_V2_1.md). Il full è stato successivamente autorizzato ed eseguito: [rapporto](FULL_V2_1.md). I contratti di progetto sotto rimangono il riferimento; `src/tables/full_table_schema.py` contiene lo schema tipizzato condiviso da builder e catalogo.
 
 ## Artefatti e schema Arrow

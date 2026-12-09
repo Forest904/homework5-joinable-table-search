@@ -1,15 +1,16 @@
-# Dove sono i dati
+# Dati attuali
 
-**Per aprire la V2 trasferire tutto `processed/v2/v1/full/`: `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. I soli `columns.parquet` e `tables.parquet` M2 non bastano.** Per cercare candidati servono anche frequenze e indice full: [lista e avvio](../docs/guides/quickstart.md).
+**Un clone non comprende i payload.** Per trasferirli seguire [pacchetto e destinazioni](../docs/guides/share_data.md).
 
-| Cartella | Cosa contiene | Quando serve |
-|---|---|---|
-| `raw/` | JSON Mentor originali, immutabili | Provenienza e audit; l'app non li carica |
-| `processed/m2/v1/full/` | Colonne normalizzate e metadati V1 | Indicizzazione e riferimento scientifico |
-| `processed/v2/v1/full/` | Tabelle complete e catalogo Parquet | Visualizzazione nell'Explorer attuale |
-| `synthetic/` | Piccole fixture versionate | Test ripetibili senza corpus o Elasticsearch |
-| `processed/archive/` | Output di sviluppo superati, separati da quelli correnti | Solo ricostruzione storica, mai caricati dall'app |
+| File mantenuto | Ruolo |
+|---|---|
+| `processed/v2/v1/full/full_tables.parquet` | Celle, coordinate e metadati originali |
+| `processed/v2/v1/full/catalog.parquet` | Ricerca iniziale e locator delle tabelle |
+| `processed/m2/v1/full/columns.parquet` | Sorgente normalizzata dell'indice e riferimento scientifico |
+| `../results/statistics/m2/full/values.parquet` | Frequenze N/df per la ricerca attuale |
 
-I file grandi sono locali e non arrivano con `git clone`. **Non spostare o rigenerare gli artefatti per avviare l'app**: i manifest mantengono percorsi, hash e provenienza. La struttura dei dati rimane stabile; viene riordinato il codice che li usa.
+Conservare manifest, validation e summary associati. L'app richiede display/catalogo e, per i candidati, frequenze e indice Elasticsearch compatibile. Le colonne M2 non sono richieste nell'esecuzione UI.
 
-Le directory `sample`, `10k` e `fixture` sono scope di sviluppo. Non sono alternative automatiche al full. `v2/v1` indica la funzionalità V2 e la revisione del formato di persistenza, non due baseline diverse. Il vecchio `full-interrupted` citato nei report storici non è presente al controllo corrente. La fixture iniziale è archiviata sotto `processed/archive/v2-fixture-initial/`. Inventario e disponibilità: [artefatti](../docs/artifacts.md). Non cancellare sorgenti o baseline scientifica come semplice pulizia della repo.
+Il raw JSON resta immutabile in `raw/` e non viene letto dall'app. `synthetic/` contiene fixture versionate per test offline; i test scrivono soltanto gli output temporanei necessari. Gli altri Parquet e le copie persistenti sample/pilot/fixture sono stati ritirati su richiesta dell'utente. I metadati rimasti in quei percorsi sono storici, non pacchetti da usare.
+
+La sigla `v2/v1` indica V2 e revisione del formato, non un'altra app V1. Nessun rebuild, reindex o pulizia semantica dei valori è parte del setup.

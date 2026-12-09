@@ -17,6 +17,8 @@ Unico file dipendenze: `requirements.txt`, versioni esatte verificate su Windows
 
 ## 2. Trasferire gli artefatti esistenti
 
+Per il mittente e i destinatari: [creare e installare il pacchetto ZIP](share_data.md), con guida inclusa e percorsi già pronti. Lo snapshot Elasticsearch resta un trasferimento separato.
+
 **Git contiene il codice, non il dataset né l'indice.** Chiedere al gruppo una copia degli artefatti già prodotti e conservare questi percorsi relativi alla root:
 
 | Operazione | File necessari |
@@ -26,7 +28,7 @@ Unico file dipendenze: `requirements.txt`, versioni esatte verificate su Windows
 
 Il full Parquet delle celle occupa **740.751.135 byte** (circa 706 MiB); il catalogo **50.781.875 byte** (circa 48 MiB). Sono artefatti V2 distinti da M2. Copiare l'intero pacchetto validato, senza rinominare i file o mescolare run. [Evidenza full](../v2/FULL_V2_1.md).
 
-**`columns.parquet` e `tables.parquet` M2 da soli non bastano e non sono richiesti dall'app in esecuzione.** Servono a pipeline e verifiche scientifiche. Il raw JSON non serve a visualizzare le tabelle. Nessun download, builder, audit full o reindex è un passo di installazione.
+**`columns.parquet` è conservato come sorgente dell'indice e riferimento scientifico; non è letto dall'app in esecuzione e non sostituisce il full delle celle.** Il vecchio Parquet diagnostico delle tabelle è ritirato. Il raw JSON non serve a visualizzare le tabelle. Nessun download, builder, audit full o reindex è un passo di installazione.
 
 Se manca il full V2: fermarsi e procurarsi il pacchetto dal gruppo. Se manca l'indice: catalogo e visualizzazione rimangono utilizzabili, ricerca candidati indisponibile. Avviare un container vuoto non ripristina l'indice; richiedere un trasferimento/ripristino concordato, senza avviare automaticamente una nuova indicizzazione. Configurazioni in `config/v2.yaml` e `config/settings.yaml`; non aggirare verifiche UUID, provenienza e immutabilità.
 

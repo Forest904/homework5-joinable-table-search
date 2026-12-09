@@ -1,5 +1,7 @@
 # ROADMAP V2 — dal motore di ricerca al Table Explorer
 
+> Aggiornamento operativo: mantenuti solo columns/full_tables/catalog/values full. Intermedi e builder dipendenti da essi sono ritirati; le sezioni originali conservano la storia delle milestone. Seguire [STATE](STATE.md) e [avvio corrente](../guides/quickstart.md), non i vecchi comandi di costruzione.
+
 **Milestone in pausa su richiesta del 9 dicembre:** incarico corrente limitato a riordino della repository, presentazione dei grafici e guida per la riunione. Non avviare pilot prestazioni, pulizia dati o nuove fasi senza ripresa esplicita. [Guida per il gruppo](../TEAM_BRIEF.md).
 
 8 dicembre 2026 · Consegna 13 dicembre 2026 ore 18:00.

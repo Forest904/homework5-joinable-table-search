@@ -1,0 +1,179 @@
+{
+  "samples": [
+    {
+      "mode": "catalog",
+      "open_seconds": 6.630261499987682,
+      "queries": [
+        {
+          "query": "",
+          "seconds": 2.614642400003504,
+          "digest": "4c242c832be83e6d141ad1fc57bcaa8c006baed64e9f28c05617b6e7a26b6c55",
+          "total": 550271
+        },
+        {
+          "query": "Wikipedia",
+          "seconds": 2.0362086999812163,
+          "digest": "dbb5e59f1a48330a998739b01be052c559c07dd17cb4722b9d88119dd13d35ed",
+          "total": 35
+        },
+        {
+          "query": "zz_no_such_mentor_table_zz",
+          "seconds": 1.4377030000032391,
+          "digest": "fa5d829c1b325ae35f7df9dfd84d864843b66c2a8f121bed91b4e88b53ed6294",
+          "total": 0
+        }
+      ],
+      "first_page_ready_seconds": 9.244903899991186,
+      "lookup_seconds": 0.6314450000063516,
+      "lookup_id": "5a709011c868a712fd730917",
+      "lookup_digest": "de23877871b0d5832fcccafa6d477569e54fd397b9638fecd1611c6369f7b2d3",
+      "cache": {
+        "compacted": true,
+        "source_row_groups": 4476,
+        "bytes": 30422622,
+        "row_groups": 68,
+        "preparation_ms": 4463.288099999772
+      },
+      "resources": {
+        "logical_cpus": 16,
+        "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+        "disk_free_bytes": 662886154240,
+        "total_physical_bytes": 16279846912,
+        "available_physical_bytes": 1816080384,
+        "process_peak_working_set_bytes": 417722368,
+        "process_working_set_bytes": 361988096
+      }
+    },
+    {
+      "mode": "full",
+      "open_seconds": 9.557854699989548,
+      "queries": [
+        {
+          "query": "",
+          "seconds": 0.8684814999869559,
+          "digest": "4c242c832be83e6d141ad1fc57bcaa8c006baed64e9f28c05617b6e7a26b6c55",
+          "total": 550271
+        },
+        {
+          "query": "Wikipedia",
+          "seconds": 1.9071832000045106,
+          "digest": "dbb5e59f1a48330a998739b01be052c559c07dd17cb4722b9d88119dd13d35ed",
+          "total": 35
+        },
+        {
+          "query": "zz_no_such_mentor_table_zz",
+          "seconds": 1.6417766000085976,
+          "digest": "fa5d829c1b325ae35f7df9dfd84d864843b66c2a8f121bed91b4e88b53ed6294",
+          "total": 0
+        }
+      ],
+      "first_page_ready_seconds": 10.426336199976504,
+      "lookup_seconds": 0.40286059997742996,
+      "lookup_id": "5a709011c868a712fd730917",
+      "lookup_digest": "de23877871b0d5832fcccafa6d477569e54fd397b9638fecd1611c6369f7b2d3",
+      "cache": {
+        "bytes": 29100101
+      },
+      "resources": {
+        "logical_cpus": 16,
+        "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+        "disk_free_bytes": 662887702528,
+        "total_physical_bytes": 16279846912,
+        "available_physical_bytes": 1971740672,
+        "process_peak_working_set_bytes": 361988096,
+        "process_working_set_bytes": 361095168
+      }
+    },
+    {
+      "mode": "full",
+      "open_seconds": 9.310892600013176,
+      "queries": [
+        {
+          "query": "",
+          "seconds": 0.7823438000050373,
+          "digest": "4c242c832be83e6d141ad1fc57bcaa8c006baed64e9f28c05617b6e7a26b6c55",
+          "total": 550271
+        },
+        {
+          "query": "Wikipedia",
+          "seconds": 1.944190999987768,
+          "digest": "dbb5e59f1a48330a998739b01be052c559c07dd17cb4722b9d88119dd13d35ed",
+          "total": 35
+        },
+        {
+          "query": "zz_no_such_mentor_table_zz",
+          "seconds": 1.5506513000000268,
+          "digest": "fa5d829c1b325ae35f7df9dfd84d864843b66c2a8f121bed91b4e88b53ed6294",
+          "total": 0
+        }
+      ],
+      "first_page_ready_seconds": 10.093236400018213,
+      "lookup_seconds": 0.40290630000527017,
+      "lookup_id": "5a709011c868a712fd730917",
+      "lookup_digest": "de23877871b0d5832fcccafa6d477569e54fd397b9638fecd1611c6369f7b2d3",
+      "cache": {
+        "bytes": 29100101
+      },
+      "resources": {
+        "logical_cpus": 16,
+        "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+        "disk_free_bytes": 662652493824,
+        "total_physical_bytes": 16279846912,
+        "available_physical_bytes": 1994649600,
+        "process_peak_working_set_bytes": 345690112,
+        "process_working_set_bytes": 344801280
+      }
+    },
+    {
+      "mode": "catalog",
+      "open_seconds": 6.244880899990676,
+      "queries": [
+        {
+          "query": "",
+          "seconds": 1.5197019999905024,
+          "digest": "4c242c832be83e6d141ad1fc57bcaa8c006baed64e9f28c05617b6e7a26b6c55",
+          "total": 550271
+        },
+        {
+          "query": "Wikipedia",
+          "seconds": 1.691816899983678,
+          "digest": "dbb5e59f1a48330a998739b01be052c559c07dd17cb4722b9d88119dd13d35ed",
+          "total": 35
+        },
+        {
+          "query": "zz_no_such_mentor_table_zz",
+          "seconds": 1.5108132000023033,
+          "digest": "fa5d829c1b325ae35f7df9dfd84d864843b66c2a8f121bed91b4e88b53ed6294",
+          "total": 0
+        }
+      ],
+      "first_page_ready_seconds": 7.764582899981178,
+      "lookup_seconds": 0.41554380001616664,
+      "lookup_id": "5a709011c868a712fd730917",
+      "lookup_digest": "de23877871b0d5832fcccafa6d477569e54fd397b9638fecd1611c6369f7b2d3",
+      "cache": {
+        "compacted": true,
+        "source_row_groups": 4476,
+        "bytes": 30422622,
+        "row_groups": 68,
+        "preparation_ms": 4187.695500004338
+      },
+      "resources": {
+        "logical_cpus": 16,
+        "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+        "disk_free_bytes": 662651170816,
+        "total_physical_bytes": 16279846912,
+        "available_physical_bytes": 2013372416,
+        "process_peak_working_set_bytes": 425086976,
+        "process_working_set_bytes": 378695680
+      }
+    }
+  ],
+  "equivalent_measured_results": true,
+  "medians_first_page_seconds": {
+    "catalog": 8.504743399986182,
+    "full": 10.259786299997359
+  },
+  "limitations": "Two fresh processes per mode, ABBA order, OS cache uncontrolled. Server-side only; no browser timing. Full projection omits per-column distinct_count; startup is a lower bound for reconstructing the complete existing catalog contract.",
+  "decision": "Retain catalog.parquet, as confirmed by user; median first page +20.6% without it."
+}

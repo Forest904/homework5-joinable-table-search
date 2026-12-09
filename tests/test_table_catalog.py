@@ -5,19 +5,14 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.tables.full_tables import BuildOptions, build_tables
-from src.data.pipeline import process_dataset
 from src.tables.table_catalog import TableCatalog, preview_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
 
 @pytest.fixture
-def catalog(tmp_path):
-    source = ROOT / "data/synthetic/v2_tables.jsonl"
-    process_dataset(source, tmp_path / "m2", scope="synthetic")
-    build_tables(source, tmp_path / "m2", tmp_path / "out", options=BuildOptions(batch_size=1))
-    return TableCatalog(tmp_path / "out")
+def catalog(sparse_package):
+    return TableCatalog(sparse_package)
 
 
 def test_literal_case_insensitive_search_grouping_and_pagination(catalog):
@@ -71,9 +66,8 @@ def test_explorer_missing_full_is_visible_and_never_builds(monkeypatch, tmp_path
             data["output_root"] = str(tmp_path)
         return data
     monkeypatch.setattr("yaml.safe_load", isolated_config)
-    def forbidden(*args, **kwargs):
-        raise AssertionError("UI must not run a builder")
-    monkeypatch.setattr("src.tables.full_tables.build_tables", forbidden)
+    import src.tables.full_tables as reader
+    assert not hasattr(reader, 'build_tables')
     app = AppTest.from_file(ROOT / "demo/explorer.py").run()
     assert not app.exception
     assert all(widget.label != "Scope" for widget in app.selectbox)
@@ -113,7 +107,7 @@ def test_invalid_catalog_locator_is_rejected_even_with_new_digest(catalog):
     import json
     import pyarrow as pa
     import pyarrow.parquet as pq
-    from src.data.pipeline import sha256_file
+    from src.data.artifacts import sha256_file
     path = catalog.output / "catalog.parquet"
     table = pq.read_table(path)
     rows = table.to_pylist()
@@ -132,14 +126,13 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
     import yaml
     from src.query.engine import search
     from src.query.frequencies import Frequencies
-    from src.index.m3_data import iter_columns
+    from src.tables.full_table_schema import column_metrics
     from src.query.query_builder import QueryColumn
     original = yaml.safe_load
     def config(text):
         data = original(text)
         if isinstance(data, dict) and 'output_root' in data:
             data['output_root'] = str(catalog.output.parent)
-            data['search']['fixture_columns'] = str(catalog.output.parent / 'm2/columns.parquet')
         return data
     monkeypatch.setattr('yaml.safe_load', config)
     monkeypatch.setattr('src.tables.table_catalog.TableCatalog', lambda path: catalog)
@@ -148,7 +141,9 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
     calls = []
     def execute(*args, **kwargs):
         calls.append((args, kwargs))
-        rows = list(iter_columns(catalog.output.parent / 'm2/columns.parquet'))
+        rows = [column_metrics(table, column)
+                for table in (catalog.get_table(t) for t in ('v2-a', 'v2-b', 'v2-c'))
+                for column in table['columns']]
         queries = args[1]
         nonempty = [r for r in rows if r['values']]
         df = Frequencies(len(nonempty), {v: sum(v in r['values'] for r in nonempty) for q in queries for v in q.values})

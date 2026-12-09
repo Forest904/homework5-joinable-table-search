@@ -1,11 +1,12 @@
-# Risultati: cosa consultare
+# Risultati da consultare
 
-| Cartella | Significato |
+| Cartella | Ruolo |
 |---|---|
-| `figures/overview/` | Nuova galleria spiegata per la riunione, dagli aggregati M2 esistenti |
-| `figures/m2/` | Grafici scientifici originali sample/full, conservati |
-| `statistics/` | Aggregati e statistiche di dataset, locali se voluminosi |
-| `validation/` | Evidenze compatte di correttezza e verifiche concluse |
-| `benchmarks/` | Manifest degli indici e misure; `raw/` è locale e non versionato |
+| `figures/overview/` | Galleria finale **immutabile**, con spiegazioni e provenienza |
+| `statistics/` | Aggregati JSON storici; mantenuto il solo Parquet full delle frequenze |
+| `validation/` | Riepiloghi di correttezza, diagnosi e inventario della pulizia autorizzata |
+| `benchmarks/` | Manifest degli indici e misure; `raw/` resta locale e non versionato |
 
-[Apri la galleria](figures/overview/index.html). Gli aggregati descrivono il dataset; le misure di latenza descrivono specifiche prove e condizioni. Un grafico di frequenze non dimostra efficacia semantica o tempi di ricerca.
+[Apri la galleria](figures/overview/index.html). I vecchi PNG/SVG full/sample sono ritirati. La galleria overview e i suoi manifest non si rigenerano o modificano. I riferimenti a output rimossi nei report storici descrivono le condizioni dei run originali, non un nuovo obbligo di generazione.
+
+Query, pacchetti annotatori e giudizi M5 restano conservati; sono rimosse soltanto le copie Parquet delle baseline 10k/100k, non i dati di annotazione.

@@ -1,0 +1,375 @@
+{
+  "task": "authorized_cleanup_unused_parquets",
+  "kept": [
+    {
+      "path": "data/processed/m2/v1/full/columns.parquet",
+      "bytes": 308107298,
+      "modified_ticks": 639321517422478615
+    },
+    {
+      "path": "data/processed/v2/v1/full/full_tables.parquet",
+      "bytes": 740751135,
+      "modified_ticks": 639323515857535164
+    },
+    {
+      "path": "data/processed/v2/v1/full/catalog.parquet",
+      "bytes": 50781875,
+      "modified_ticks": 639323515859639292
+    },
+    {
+      "path": "results/statistics/m2/full/values.parquet",
+      "bytes": 167294195,
+      "modified_ticks": 639321567859587659
+    }
+  ],
+  "removed": [
+    {
+      "path": "data/processed/archive/v2-fixture-initial/catalog.parquet",
+      "bytes": 4540
+    },
+    {
+      "path": "data/processed/archive/v2-fixture-initial/full_tables.parquet",
+      "bytes": 10749
+    },
+    {
+      "path": "data/processed/m2/sample/columns.parquet",
+      "bytes": 106268
+    },
+    {
+      "path": "data/processed/m2/sample/tables.parquet",
+      "bytes": 21869
+    },
+    {
+      "path": "data/processed/m2/v1/full/tables.parquet",
+      "bytes": 34855384
+    },
+    {
+      "path": "data/processed/m2/v1/sample/columns.parquet",
+      "bytes": 106268
+    },
+    {
+      "path": "data/processed/m2/v1/sample/tables.parquet",
+      "bytes": 21869
+    },
+    {
+      "path": "data/processed/v2/fixture-reference/columns.parquet",
+      "bytes": 6892
+    },
+    {
+      "path": "data/processed/v2/fixture-reference/tables.parquet",
+      "bytes": 6026
+    },
+    {
+      "path": "data/processed/v2/v1/10k/catalog.parquet",
+      "bytes": 1230098
+    },
+    {
+      "path": "data/processed/v2/v1/10k/full_tables.parquet",
+      "bytes": 15594887
+    },
+    {
+      "path": "data/processed/v2/v1/fixture/catalog.parquet",
+      "bytes": 4540
+    },
+    {
+      "path": "data/processed/v2/v1/fixture/full_tables.parquet",
+      "bytes": 10749
+    },
+    {
+      "path": "results/benchmarks/raw/m5/v1/baselines/100k.parquet",
+      "bytes": 109264430
+    },
+    {
+      "path": "results/benchmarks/raw/m5/v1/baselines/10k.parquet",
+      "bytes": 37741157
+    },
+    {
+      "path": "results/statistics/m2/full/column_count_distribution.parquet",
+      "bytes": 801
+    },
+    {
+      "path": "results/statistics/m2/full/issues.parquet",
+      "bytes": 510
+    },
+    {
+      "path": "results/statistics/m2/full/table_metrics.parquet",
+      "bytes": 4680463
+    },
+    {
+      "path": "results/statistics/m2/sample/column_count_distribution.parquet",
+      "bytes": 449
+    },
+    {
+      "path": "results/statistics/m2/sample/issues.parquet",
+      "bytes": 506
+    },
+    {
+      "path": "results/statistics/m2/sample/table_metrics.parquet",
+      "bytes": 5372
+    },
+    {
+      "path": "results/statistics/m2/sample/values.parquet",
+      "bytes": 63764
+    },
+    {
+      "path": "results/figures/m2/full/G01_rows.png",
+      "bytes": 89035
+    },
+    {
+      "path": "results/figures/m2/full/G01_rows.svg",
+      "bytes": 84071
+    },
+    {
+      "path": "results/figures/m2/full/G02_columns.png",
+      "bytes": 63749
+    },
+    {
+      "path": "results/figures/m2/full/G02_columns.svg",
+      "bytes": 65046
+    },
+    {
+      "path": "results/figures/m2/full/G03_nulls.png",
+      "bytes": 100204
+    },
+    {
+      "path": "results/figures/m2/full/G03_nulls.svg",
+      "bytes": 102332
+    },
+    {
+      "path": "results/figures/m2/full/G04_cardinality.png",
+      "bytes": 62828
+    },
+    {
+      "path": "results/figures/m2/full/G04_cardinality.svg",
+      "bytes": 67117
+    },
+    {
+      "path": "results/figures/m2/full/G05_uniqueness.png",
+      "bytes": 54346
+    },
+    {
+      "path": "results/figures/m2/full/G05_uniqueness.svg",
+      "bytes": 62604
+    },
+    {
+      "path": "results/figures/m2/full/G06_postings.png",
+      "bytes": 79812
+    },
+    {
+      "path": "results/figures/m2/full/G06_postings.svg",
+      "bytes": 91157
+    },
+    {
+      "path": "results/figures/m2/full/G07_frequent_values.png",
+      "bytes": 58510
+    },
+    {
+      "path": "results/figures/m2/full/G07_frequent_values.svg",
+      "bytes": 68724
+    },
+    {
+      "path": "results/figures/m2/sample/G01_rows.png",
+      "bytes": 80929
+    },
+    {
+      "path": "results/figures/m2/sample/G01_rows.svg",
+      "bytes": 73308
+    },
+    {
+      "path": "results/figures/m2/sample/G02_columns.png",
+      "bytes": 44528
+    },
+    {
+      "path": "results/figures/m2/sample/G02_columns.svg",
+      "bytes": 51808
+    },
+    {
+      "path": "results/figures/m2/sample/G03_nulls.png",
+      "bytes": 81485
+    },
+    {
+      "path": "results/figures/m2/sample/G03_nulls.svg",
+      "bytes": 86004
+    },
+    {
+      "path": "results/figures/m2/sample/G04_cardinality.png",
+      "bytes": 50217
+    },
+    {
+      "path": "results/figures/m2/sample/G04_cardinality.svg",
+      "bytes": 55412
+    },
+    {
+      "path": "results/figures/m2/sample/G05_uniqueness.png",
+      "bytes": 53748
+    },
+    {
+      "path": "results/figures/m2/sample/G05_uniqueness.svg",
+      "bytes": 61644
+    },
+    {
+      "path": "results/figures/m2/sample/G06_postings.png",
+      "bytes": 54163
+    },
+    {
+      "path": "results/figures/m2/sample/G06_postings.svg",
+      "bytes": 64923
+    },
+    {
+      "path": "results/figures/m2/sample/G07_frequent_values.png",
+      "bytes": 60263
+    },
+    {
+      "path": "results/figures/m2/sample/G07_frequent_values.svg",
+      "bytes": 67913
+    }
+  ],
+  "removed_parquets": 22,
+  "removed_legacy_figures": 28,
+  "overview_sha256": [
+    {
+      "name": "G01_rows.png",
+      "sha256": "8683872DCFAC31208EA1A45B5D0A7594AC13053BB729566E01D19F42F5D137FF"
+    },
+    {
+      "name": "G01_rows.svg",
+      "sha256": "8625F67B5F74ECD779E150F731C2F21C2AD882E0D4969ABD6C5A4F911C7F5D59"
+    },
+    {
+      "name": "G02_columns.png",
+      "sha256": "457E6357C41BC697FBCFB7771A81D6DDAB62CC9BC4593DC5FEA3E3F199B03483"
+    },
+    {
+      "name": "G02_columns.svg",
+      "sha256": "265C3621A4BBE051CACEE96CEF1C913B83983A161731C8FE956954DFFE7D8790"
+    },
+    {
+      "name": "G03_nulls.png",
+      "sha256": "B82992BF65E9AEBD29E17E47E9B1D4AF090850C0CC8947F1B6143035D853D026"
+    },
+    {
+      "name": "G03_nulls.svg",
+      "sha256": "BBDF9B4E1BE396E427932ECB64B75F1B70B19EC593AFA156DB95BC033186D23E"
+    },
+    {
+      "name": "G04_cardinality.png",
+      "sha256": "4BEB179115806F0E1A639BDC4892C44C9180EB4A5071E3AE68903914B03C3C19"
+    },
+    {
+      "name": "G04_cardinality.svg",
+      "sha256": "E4A807ED7AF0A29F8F55BF9ABDC213935A46D459A6C22DAC822955D9B94E3FBC"
+    },
+    {
+      "name": "G05_uniqueness.png",
+      "sha256": "22B7B2BD520949CA113ADB69D08765F45BA04A4D9CD6A17BD55296FBF4248F5A"
+    },
+    {
+      "name": "G05_uniqueness.svg",
+      "sha256": "58F78F0CDB7182769D39938498878428369D25E77C3C28B06005475B6CC07A4E"
+    },
+    {
+      "name": "G06_postings.png",
+      "sha256": "3BA307E41001EF2E4FFFAE2E24991730F04343714314682660C7703048F2E19A"
+    },
+    {
+      "name": "G06_postings.svg",
+      "sha256": "BD1B54579FB28AE6BDB820AB3A432336A36F1AE10532E0ECB2A748DCFDAABE8F"
+    },
+    {
+      "name": "G07_frequent_values.png",
+      "sha256": "52166C215BA0092A3E619441945D79EF514BE590FD552234B1BCA26EFD7E917D"
+    },
+    {
+      "name": "G07_frequent_values.svg",
+      "sha256": "C7F56ED6FB2DA67820C81A581BCCBC57B6ED972F595F34CB3811B1197F745242"
+    },
+    {
+      "name": "index.html",
+      "sha256": "387FFE28963285A3F6F3DFF0CE0BC830C603F3B0D0C9E378C8C5604CF2790003"
+    },
+    {
+      "name": "manifest.json",
+      "sha256": "35E8A10B740A5BA1637BBA21422C95F0C0A0C8806F2C5CB483A2EFFEB9EF542B"
+    }
+  ],
+  "overview_unchanged": true,
+  "raw_and_elasticsearch_untouched": true,
+  "baseline_commit": "b6d4f5ae8f9d71b8813e4d8a8c986bd33445fe2a",
+  "removed_tracked_files": [
+    "analysis/diagnostics/v2_lookup_pilot.py",
+    "analysis/notebooks/02_dataset_statistics.ipynb",
+    "analysis/notebooks/03_index_statistics.ipynb",
+    "analysis/statistics/__init__.py",
+    "analysis/statistics/generate_statistics.py",
+    "analysis/statistics/render_overview.py",
+    "config/m5.yaml",
+    "experiments/correctness.py",
+    "results/figures/m2/full/G01_rows.png",
+    "results/figures/m2/full/G01_rows.svg",
+    "results/figures/m2/full/G02_columns.png",
+    "results/figures/m2/full/G02_columns.svg",
+    "results/figures/m2/full/G03_nulls.png",
+    "results/figures/m2/full/G03_nulls.svg",
+    "results/figures/m2/full/G04_cardinality.png",
+    "results/figures/m2/full/G04_cardinality.svg",
+    "results/figures/m2/full/G05_uniqueness.png",
+    "results/figures/m2/full/G05_uniqueness.svg",
+    "results/figures/m2/full/G06_postings.png",
+    "results/figures/m2/full/G06_postings.svg",
+    "results/figures/m2/full/G07_frequent_values.png",
+    "results/figures/m2/full/G07_frequent_values.svg",
+    "results/figures/m2/sample/G01_rows.png",
+    "results/figures/m2/sample/G01_rows.svg",
+    "results/figures/m2/sample/G02_columns.png",
+    "results/figures/m2/sample/G02_columns.svg",
+    "results/figures/m2/sample/G03_nulls.png",
+    "results/figures/m2/sample/G03_nulls.svg",
+    "results/figures/m2/sample/G04_cardinality.png",
+    "results/figures/m2/sample/G04_cardinality.svg",
+    "results/figures/m2/sample/G05_uniqueness.png",
+    "results/figures/m2/sample/G05_uniqueness.svg",
+    "results/figures/m2/sample/G06_postings.png",
+    "results/figures/m2/sample/G06_postings.svg",
+    "results/figures/m2/sample/G07_frequent_values.png",
+    "results/figures/m2/sample/G07_frequent_values.svg",
+    "scripts/data/run_m2_full.ps1",
+    "scripts/evaluation/run_m5_preparation.ps1",
+    "src/data/pipeline.py",
+    "tests/test_overview.py",
+    "tests/test_pipeline.py",
+    "tests/test_statistics.py"
+  ],
+  "removed_payload_bytes": 205673471,
+  "extra_removed_local_files": [
+    "data/processed/m2/v1/full/02_dataset_statistics.executed.ipynb"
+  ],
+  "offline_tests": {
+    "passed": 227,
+    "integration_deselected": 4,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "seconds": 29.45
+  },
+  "pip_check": "ok",
+  "full_explorer": {
+    "initial_results": 10,
+    "exceptions": 0,
+    "errors": 0
+  },
+  "m3_10k_selection_sha256": "6766280e61d0b20e29d8ffbe295419875bf789a903c9e684ee4a9ee1752327df",
+  "m3_selection_matches_historical_manifest": true,
+  "transfer_archive_created": false,
+  "transfer_package_files": 9,
+  "deprecated_builders_retired": true,
+  "historical_manifests_rewritten": false,
+  "query_annotation_packages_untouched": true,
+  "artifact_helpers_ast_unchanged": true,
+  "documentation_links": "ok",
+  "remaining_notebook_syntax": "ok",
+  "retired_runner_rejected": "ok",
+  "final_targeted_tests": {
+    "passed": 26,
+    "seconds": 4.72
+  }
+}

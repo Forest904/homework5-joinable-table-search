@@ -2,10 +2,10 @@
 
 | Package | Contenuto |
 |---|---|
-| `data` | Reader JSONL, normalizzazione, estrazione colonne e pipeline M2 |
+| `data` | Reader JSONL, normalizzazione, estrazione, hash e risorse; builder M2 ritirato |
 | `index` | Caricamento Elasticsearch, scope, posting paginate e verifica identità dell'indice |
 | `search` | Contratti, MergeList e Brute Force V1 |
-| `tables` | Schema, builder/audit delle tabelle complete e catalogo |
+| `tables` | Schema/proiezione, verifica read-only del full e catalogo; vecchio builder ritirato |
 | `query` | Selezioni grafiche, frequenze, motore V2 e servizio applicativo |
 | `join` | Left join, anteprima ed export |
 

@@ -12,7 +12,7 @@ La preparazione dei dati è già stata eseguita: **550.271 tabelle, 2.469.387 co
 
 - **Elasticsearch:** per ogni valore recupera gli ID delle colonne che lo contengono. Matching esatto; niente ricerca per parole o BM25.
 - **MergeList in Python:** legge tutti gli ID, conta le intersezioni e ordina i risultati. La V1 è il riferimento scientifico; la V2 raggruppa per tabella e aggiunge un ranking che pesa di più i valori rari.
-- **Due Parquet con scopi diversi:** M2 conserva insiemi normalizzati per cercare; V2 conserva celle, duplicati e coordinate per visualizzare e fare join.
+- **Quattro Parquet:** columns conserva la sorgente normalizzata dell'indice; full_tables conserva celle e coordinate; catalog permette la navigazione leggera; values conserva le frequenze del ranking. Gli altri intermedi sono ritirati.
 - **DuckDB:** cerca titolo e intestazioni nel catalogo; non sostituisce MergeList. **Streamlit:** interfaccia locale, senza infrastruttura web aggiuntiva.
 - **Brute Force indipendente:** serve a controllare che score e ranking siano corretti.
 

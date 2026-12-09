@@ -13,7 +13,7 @@ from src.search.brute_force import search as brute_force
 from src.index.indexing import build_index, reconcile_index
 from src.index.m3_data import iter_columns
 from src.search.mergelist import search
-from src.data.pipeline import sha256_file
+from src.data.artifacts import sha256_file
 from src.index.postings import ElasticBackend
 from src.search.contracts import Metrics
 
@@ -104,31 +104,3 @@ def test_real_pit_keeps_ids_and_metadata_across_mutation(live_client, m4_manual,
         assert session.metadata([original['column_id']])[original['column_id']]['header'] == 'changed'
     live_client.indices.put_settings(index=index, settings={'index.blocks.write': True})
     # Preserve this deliberately mutated isolated index; never touch M3 indexes.
-
-
-def test_real_m1_sample_seeded_differential(live_client, record_testsuite_property):
-    path = Path('data/processed/m2/v1/sample/columns.parquet')
-    if not path.exists():
-        pytest.skip('Local immutable M2 sample Parquet required; do not regenerate it')
-    manifest = json.loads(Path('results/benchmarks/mentor-m3-sample-v1-index.json').read_text())
-    index = manifest['compatibility']['index']
-    assert sha256_file(path) == manifest['compatibility']['provenance']['columns_sha256']
-    settings = live_client.indices.get_settings(index=index)[index]['settings']['index']
-    assert settings['uuid'] == manifest['index_uuid']
-    assert settings['blocks']['write'] == 'true'
-    reconcile_index(live_client, index, manifest['compatibility']['expected'])
-    columns = list(iter_columns(path))  # Only 934 sample columns, not full corpus.
-    nonempty = [row for row in columns if row['values']]
-    rng = random.Random(42)
-    record_testsuite_property('m4_real_sample_uuid', settings['uuid'])
-    record_testsuite_property('m4_real_sample_columns_sha256', sha256_file(path))
-    for number in range(20):
-        source = rng.choice(nonempty)
-        values = rng.sample(source['values'], min(len(source['values']), 4))
-        if number % 5 == 0:
-            values.append('__m4_absent_control__')
-        excluded = [source['column_id']] if number % 2 else []
-        k = (1, 5, 25)[number % 3]
-        result = search(ElasticBackend(live_client, index, page_size=17), values, k, excluded_ids=excluded)
-        assert result.hits == brute_force(columns, values, k, excluded_ids=excluded)
-        assert result.metrics.postings_read == sum(len(set(values).intersection(r['values'])) for r in columns)

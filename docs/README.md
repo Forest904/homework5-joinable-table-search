@@ -22,6 +22,7 @@ Per iniziare un task leggere soltanto [AGENTS](../AGENTS.md) e [STATE V2](v2/STA
 ## Guide operative
 
 - [Avvio locale](guides/quickstart.md): ambiente e servizio Elasticsearch.
+- [Passare i dati ai compagni](guides/share_data.md): ZIP privato, percorsi di estrazione, checksum e limite Elasticsearch.
 - [Catalogo e persistenza](guides/explorer.md): schema operativo e comandi di costruzione/audit, da non rilanciare per consultare i risultati.
 - [Query e controllo live](guides/query_builder.md): ranking e smoke full in sola lettura.
 - [Risultati e join](guides/results_join.md): navigazione, CSV e regressione corrente.

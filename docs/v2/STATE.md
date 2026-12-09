@@ -2,22 +2,21 @@
 
 ## Incarico corrente
 
-**Milestone in pausa su richiesta dell'utente.** Completata la semplificazione del setup dopo che un nuovo clone era stato avviato erroneamente con la UI V1. Non riprendere automaticamente prestazioni C, pulizia dati, valutazione o nuove fasi.
+**Milestone in pausa.** Pulizia autorizzata conclusa: mantenuti soltanto i quattro Parquet canonici (columns full, full_tables full, catalog full, values full). Catalogo confermato dall'utente; `results/figures/overview/` immutabile. [Avvio V2](../guides/quickstart.md), [inventario](../artifacts.md), [struttura corrente](../guides/repository_layout.md).
 
-**Avvio canonico: [Table Explorer V2](../guides/quickstart.md).** Unica app `demo/explorer.py`, porta 8502, full. Per visualizzare occorre l'intero pacchetto `data/processed/v2/v1/full/{full_tables.parquet,catalog.parquet,manifest.json,validation.json}`; i soli Parquet M2 non bastano. Per candidati servono anche frequenze full e indice Elasticsearch esistente compatibile. Mancanze: ottenere gli artefatti dal gruppo, senza rebuild, reindex o fallback a fixture/V1.
-
-Baseline precedente: `725feff`. L'utente ha autorizzato commit e push su `main` di requirements unificati e setup esclusivamente V2; le milestone restano in pausa. Per il gruppo: [guida breve](../TEAM_BRIEF.md), [HTML](../TEAM_BRIEF.html) e [grafici spiegati](../../results/figures/overview/index.html).
+Baseline precedente: `b6d4f5a`. Commit e push su `main` di pulizia, confronto catalogo e pacchetto di trasferimento autorizzati esplicitamente dall'utente; le milestone restano in pausa.
 
 ## Stato verificato
 
-- UI V1, configurazione, servizio dedicato e test UI/export ritirati. Controlli indice condivisi estratti invariati in `src/index/identity.py`, usati dalla V2 e verificati da test. Conservati test di ranking completo/Brute Force, normalizzazione, posting e validazione scientifica.
-- README, AGENTS, inventario e avvio rapido indicano esplicitamente V2 e pacchetti da trasferire. Devcontainer aggiornato a Python 3.12, Explorer/8502 e requirements unico; nessuna installazione Linux eseguita o dichiarata verificata.
-- Guide operative ridotte; vecchia guida demo sostituita da rimando e bootstrap Windows spostato nella documentazione storica V1. Documenti V1 marcati come consultazione storica; comandi ed evidenze passati non sono istruzioni di setup.
-- **248 test offline superati, 5 integrazioni deselezionate, zero fallimenti/errori/saltati, 60,28 s; pip check riuscito.** La suite precedente aveva 255 offline/6 integrazioni: ritirati 13 casi offline e un'integrazione dedicati alla vecchia UI, conservati 5 casi scientifici e aggiunti 6 controlli dell'indice usati dalla V2. [Evidenza](../../results/validation/v2-only-summary.json).
-- Un solo `requirements.txt`: tutte le 119 versioni esatte del lock originale, con marker Windows per `pywinpty`. Guide e setup aggiornati; compatibilità Linux da verificare.
-- Raw, M2, Parquet V2, indici, query, giudizi e risultati originali preservati; nessun avvio servizi, build full o reindex in questo task. Le fixture temporanee dei test restano sintetiche.
-- V1: M0–M4 concluse; giudizi/campagna M5 e presentazione aperti. V2.1 ha pilot/full riconciliati; V2.2/V2.3 implementate, con prove manuali del workflow ancora aperte. Diagnosi B precedente nel [rapporto](PERFORMANCE_REPORT.md); ottimizzazioni ulteriori non avviate.
+- Eliminati 22 Parquet obsoleti (diagnostica tabelle, aggregati ausiliari, copie sample/pilot/fixture e baseline M5 10k/100k) e 28 figure full/sample. Rimossi circa 205,67 MB di questi payload. I 16 file overview sono byte-identici agli hash iniziali; quattro Parquet canonici invariati. [Audit](../../results/validation/parquet-cleanup.json).
+- Ritirati builder M2 e V2 dipendenti dagli intermedi rimossi, generatori statistici e renderer overview, runner di preparazione/copie M5, vecchio lookup su pilot, notebook statistico e notebook indice vuoto/TODO. Gli step e i contratti V1, manifest e risultati storici restano conservati; il codice ritirato si recupera in Git.
+- `src/data/artifacts.py` conserva hash/telemetria. `src/tables/full_tables.py` è read-only; non ha più CLI build/audit. L'indicizzazione autorizzata usa solo columns conservato: selezione seed 42 derivata dagli ID distinti, hash 10k identico al manifest M3 originale. Nessuna indicizzazione eseguita.
+- Test UI e schema scrivono soltanto fixture temporanee full/catalogo. Test algoritmici indipendenti e finalizzazione dei giudizi M5 conservati; ritirati test dei builder, copie e sample eliminati. **227 offline superati, 4 integrazioni deselezionate, zero errori/fallimenti/saltati, 29,45 s; pip check riuscito.**
+- Explorer reale full verificato in un processo nuovo: 10 risultati iniziali, zero errori. Nessun servizio riavviato, ricerca candidati live, raw scan, modifica dell'indice o pulizia semantica dei dati.
+- Il confronto già concluso misura prima pagina lato server: mediana 8,50 s con catalogo, 10,26 s proiettando il full (+20,6%). Due processi per modalità, cache OS non controllata; il prototipo non ricostruisce distinct_count globale. [Evidenza](../../results/validation/catalog-source-comparison.json). Non ripeterlo automaticamente.
+- [Guida trasferimento](../guides/share_data.md) e `scripts/package_app_data.py` aggiornati: ZIP dei quattro Parquet e provenienza (9 file, circa 1,27 GB), guida e checksum inclusi. Archivio reale non creato: comando lungo affidato all'utente. Snapshot Elasticsearch separato ancora da predisporre; indice misurato 866.183.791 byte, non dimensione di uno snapshot esportato.
+- Unico `requirements.txt`, Python 3.12; installazione Linux non verificata. V1 M5 e presentazione restano aperte; i runner legacy sono ritirati, quindi una nuova campagna richiederà comandi ripianificati. Giudizi, query e pacchetti originali restano conservati. Workflow V2.2/V2.3 ancora con prove manuali aperte.
 
 ## Prossima azione
 
-Dopo aver aggiornato il checkout da `main`, far seguire ai colleghi esclusivamente la guida di avvio V2. Ottenere dal gruppo i pacchetti mancanti sul loro PC. Attendere richiesta esplicita per riprendere le milestone; non rigenerare artefatti per adattare i fingerprint ai nuovi percorsi.
+Aggiornare i checkout dei colleghi da `main` e seguire la guida di trasferimento. Per condividere i dati, l'utente esegue il comando ZIP nella guida e ne comunica dimensione/hash; predisporre poi snapshot/restore separatamente. Non ricreare Parquet o figure ritirati per soddisfare riferimenti nei manifest storici. Attendere richiesta esplicita per riprendere le milestone.
