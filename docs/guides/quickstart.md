@@ -1,6 +1,6 @@
 # Avvio rapido locale
 
-Eseguire i comandi dalla root. La V1 funziona con Python 3.12; il lock verificato è Windows/Python 3.12.10. La V2 non ha ancora un'app o una pipeline implementata.
+Eseguire i comandi dalla root. La V1 funziona con Python 3.12; il lock verificato è Windows/Python 3.12.10. L’Explorer V2 è implementato: [uso e verifiche correnti](results_join.md). Lo [stato operativo](../v2/STATE.md) riporta i gate ancora aperti.
 
 ## Checkout e Python
 
@@ -24,7 +24,7 @@ Il lock contiene 119 versioni Windows; `requirements.txt` contiene i vincoli dir
 .\.venv\Scripts\python.exe -m pytest -m "not integration" --tb=short
 ```
 
-La suite corrente raccoglie 168 casi: 162 offline e sei integrazioni. I risultati storici delle singole milestone restano nelle guide e nei riepiloghi originali; questo comando non avvia servizi, scarica il corpus o ricrea gli indici.
+Ultima regressione V2.3 revisionata: 240 casi offline superati; le integrazioni sono escluse dal comando. I risultati storici delle singole milestone restano nelle guide e nei riepiloghi originali; questo comando non avvia servizi, scarica il corpus o ricrea gli indici.
 
 ## App senza Elasticsearch
 

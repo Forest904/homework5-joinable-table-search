@@ -1,6 +1,6 @@
 # V2.1 — Progetto della persistenza completa e del catalogo
 
-**8 dicembre 2026 · Piano approvato; implementazione e gate fixture successivamente verificati.** Requisiti: [PRD V2 §2–3](PRD_V2.md); gate: [roadmap V2](ROADMAP_V2.md), D01/U01. Baseline: [V2.0](BASELINE_V1.md). La [guida V2.1](../guides/explorer.md) descrive i comandi ora implementati, lo scope sintetico verificato e le evidenze. Pilot 10k e full non sono autorizzati o eseguiti dalla sola presenza di questo piano. I contratti di progetto sotto rimangono il riferimento; `src/full_table_schema.py` contiene lo schema tipizzato condiviso da builder e catalogo.
+**8 dicembre 2026 · Piano approvato; implementazione e gate fixture successivamente verificati.** Requisiti: [PRD V2 §2–3](PRD_V2.md); gate: [roadmap V2](ROADMAP_V2.md), D01/U01. Baseline: [V2.0](BASELINE_V1.md). La [guida V2.1](../guides/explorer.md) descrive i comandi ora implementati, lo scope sintetico verificato e le evidenze. Il pilot 10k è stato successivamente autorizzato ed eseguito dall’utente: [rapporto](PILOT_V2_1.md). Il full è stato successivamente autorizzato ed eseguito: [rapporto](FULL_V2_1.md). I contratti di progetto sotto rimangono il riferimento; `src/full_table_schema.py` contiene lo schema tipizzato condiviso da builder e catalogo.
 
 ## Artefatti e schema Arrow
 

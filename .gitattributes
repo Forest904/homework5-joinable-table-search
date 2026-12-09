@@ -1,0 +1,4 @@
+# Preserve exact archived snapshots and their recorded SHA-256 across checkouts.
+docs/archive/AGENTS_BEFORE_CONTEXT_REDUCTION.md -text
+docs/archive/AGENTS_V2.md -text
+docs/archive/CODEX_V2.md -text

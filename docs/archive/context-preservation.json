@@ -1,0 +1,24 @@
+{
+  "date": "2026-12-09",
+  "note": "Exact working-tree snapshots before context reduction; historical relative links retain their original base.",
+  "documents": [
+    {
+      "original": "AGENTS.md",
+      "archived": "docs/archive/AGENTS_BEFORE_CONTEXT_REDUCTION.md",
+      "sha256": "d5b9829ee6863148a70934b8c602c9a9cf2d05097c7722ece260a2dcac16e440",
+      "bytes": 17345
+    },
+    {
+      "original": "docs/v2/AGENTS_V2.md",
+      "archived": "docs/archive/AGENTS_V2.md",
+      "sha256": "14eac318578bfee5d87f104a98612cc8aedce0f75c925e67daea217e80fe7fb9",
+      "bytes": 7705
+    },
+    {
+      "original": "docs/v2/CODEX_V2.md",
+      "archived": "docs/archive/CODEX_V2.md",
+      "sha256": "7514d001b3b03b4ad919abb070b745750f8c1ee846f60a69fcb0e268ea0a2eed",
+      "bytes": 4535
+    }
+  ]
+}

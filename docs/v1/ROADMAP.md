@@ -146,7 +146,7 @@ Revisione richiesta dall'utente l'8 dicembre: il punto 8 prepara il contesto e l
 5. [x] Documentare artefatti, provenienza e disponibilità Git/locale in `docs/artifacts.md`; dati raw/processati, `.env`, ambienti e log voluminosi esclusi dai file tracciati verificati.
 6. [x] Preparare `docs/archive/HANDOFF.md`: funzionamento, contratti, file, limiti e regole per nuovi interventi.
 7. [x] Preparare `docs/archive/V2_BACKLOG.md`: alternative, conseguenze e verifiche da concordare; nessuna proposta implementata.
-8. [ ] Attivare ambiente Codex browser. Script offline, dipendenze, guida account e prompt pronti in `scripts/setup_codex.sh`, `requirements-codex.txt`, `docs/guides/codex_browser.md`, `docs/v2/CODEX_V2.md`. Restano push dei nuovi file, collegamento repository, installazione Linux, pubblicazione dell'ambiente e prima apertura nella nuova chat; non eseguibili tramite gli strumenti account disponibili in questa sessione.
+8. [ ] Attivare ambiente Codex browser. Script offline, dipendenze, guida account e prompt pronti in `scripts/setup_codex.sh`, `requirements-codex.txt`, `docs/guides/codex_browser.md`, `docs/archive/CODEX_V2.md` (ora archiviato). Restano push dei nuovi file, collegamento repository, installazione Linux, pubblicazione dell'ambiente e prima apertura nella nuova chat; non eseguibili tramite gli strumenti account disponibili in questa sessione.
 
 **Exit gate M7:** documentazione utilizzabile dal checkout pubblicato e ambiente browser effettivamente verificato. La preparazione locale non attesta l'attivazione nell'account.
 

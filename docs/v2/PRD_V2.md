@@ -3,7 +3,7 @@
 **Versione:** 2.0, 8 dicembre 2026 · **Stato:** specifica delle decisioni approvate; implementazione da avviare.
 **Consegna:** 13 dicembre 2026, ore 18:00. Repository: `lucese001/homework5-joinable-table-search`.
 
-**Integrazione V2.0/V2.1:** [baseline verificata](BASELINE_V1.md), [piano V2.1 approvato](PLAN_V2_1.md), [implementazione e gate fixture](../guides/explorer.md). Lo schema sotto è la proposta logica iniziale; il piano la precisa con tutte le colonne fisiche, metadati estesi tipizzati di tabella/cella e link `Rows`, provenienza degli offset, writer annidato e audit completo. Builder, catalogo e anteprima sono ora verificati su dati sintetici; il `full_tables.parquet` del corpus reale non è stato costruito. Le specifiche V1 sono conservate in `docs/v1/`; la baseline scientifica resta invariata.
+**Integrazione V2.0/V2.1:** [baseline verificata](BASELINE_V1.md), [piano V2.1 approvato](PLAN_V2_1.md), [implementazione e gate fixture](../guides/explorer.md). Lo schema sotto è la proposta logica iniziale; il piano la precisa con tutte le colonne fisiche, metadati estesi tipizzati di tabella/cella e link `Rows`, provenienza degli offset, writer annidato e audit completo. Builder e audit full sono stati eseguiti dall’utente e riconciliati senza discrepanze; [rapporto](FULL_V2_1.md). La query grafica e il motore V2.2 sono ora implementati, con gate di verifica ancora aperti: [guida](../guides/query_builder.md). Le specifiche V1 sono conservate in `docs/v1/`; la baseline scientifica resta invariata.
 
 ## 1. Obiettivi e confini
 
@@ -106,7 +106,7 @@ Selezione di una colonna intera, sottoinsieme di celle di una colonna, più colo
 
 ### 3.3 Risultati
 
-Top 10 **tabelle distinte** predefinito; top 5, top 20, custom intero positivo e modalità esplicita tutti i risultati (paginati; nessun limite occulto). Il k scientifico V1 resta numero di colonne. Escludere l'intera tabella sorgente prima dell'aggregazione/ranking (in Python dopo le posting per mantenere confrontabilità); query manuale senza identità non ha esclusione dedotta.
+Top 10 **tabelle distinte** predefinito; top 20, custom intero positivo e modalità esplicita tutti i risultati (paginati; nessun limite occulto). Il k scientifico V1 resta numero di colonne. Escludere l'intera tabella sorgente prima dell'aggregazione/ranking (in Python dopo le posting per mantenere confrontabilità); query manuale senza identità non ha esclusione dedotta.
 
 Ogni risultato: titolo/pagina, tabella con colonne candidate e celle condivise evidenziate, overlap/coverage essenziali, tempo di ricerca visibile. Colore con legenda e distinguibile anche senza colore. Mostrare tutte le colonne positive della tabella risultante, con corrispondenze per colonna query; non solo quelle che determinano lo score. Caricare contenuti delle sole tabelle visualizzate, paginati; mantenere i dettagli tecnici e gli export del ranking in pannello avanzato. Permettere di usare una colonna della candidata come nuova query. Misurare separatamente latenza del motore (retrieval, df, conteggio, aggregazione, ranking) e caricamento/render dei dettagli; non dichiarare il timer del motore come tempo completo UI.
 
@@ -174,3 +174,8 @@ Non caricare tutto il corpus in RAM; risorse configurabili, letture limitate e c
 ## 9. Fuori scope V2
 
 V3: ranking con header/metadati, embedding/LLM, categorizzazione tematica, ranking di novità automatica, join composto, eventuale backend Lucene diretto o posting materializzate. Conservare i metadati necessari ora senza implementare la ricerca semantica. Upload CSV esterni e hosting pubblico sono estensioni non approvate per la V2 corrente. Non sostituire la V1 o cambiare i requisiti della consegna. Per scadenza, se risorse insufficienti il gruppo decide riduzione esplicita di scope, mai completamento fittizio.
+
+
+### Aggiornamento UI approvato il 9 dicembre 2026
+
+Il catalogo e i candidati offrono Top 10/20/custom/tutti con paginazione. La tabella si apre con un clic; selezione manuale di colonne/celle o pulsante tutta tabella, poi **Avvia ricerca**. Candidato aperto in confronto affiancato con colonne sorgenti evidenziate. Eliminare il testo introduttivo e le diagnostiche sempre visibili; mantenere tempo di ricerca, titolo, righe/colonne e voce **id**, che rivela e copia l'identificativo al clic. Dettagli tecnici e corrispondenze rimangono espandibili. Non cambia la semantica dei dati, del ranking o del join.

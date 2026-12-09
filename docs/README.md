@@ -1,42 +1,34 @@
-# Documentazione del progetto
+# Indice della documentazione
 
-Percorsi relativi alla root nei riferimenti in codice; i collegamenti Markdown sono relativi al documento. Una sola copia canonica per specifica o guida. I brevi rimandi PRD/ROADMAP nella root conservano i punti di ingresso esistenti.
+## Ingresso operativo
 
-## Usare e verificare la V1
+Per iniziare un task leggere soltanto [AGENTS](../AGENTS.md) e [STATE V2](v2/STATE.md). Poi consultare la sezione della specifica o guida necessaria. Non leggere integralmente tutte le versioni per impostazione predefinita.
 
-1. [Avvio rapido](guides/quickstart.md): ambiente, test offline e avvio locale.
-2. [Demo V1](guides/demo.md): ricerca manuale, tutti i risultati, dettagli ed export.
-3. [Dataset](v1/dataset.md) e [processing](v1/processing.md): coordinate, normalizzazione, schemi M2 e statistiche.
-4. [Architettura](v1/architecture.md), [ricerca](v1/search.md) e [validazione](v1/validation.md): MergeList, Brute Force, PIT e correttezza.
-5. [Protocollo M5](v1/experimental_protocol.md) e [risultati M5](v1/m5_results.md): pacchetti e attività scientifiche ancora aperte.
+| Informazione | Fonte canonica | Consultazione |
+|---|---|---|
+| Regole comuni | [AGENTS](../AGENTS.md) | Sempre all’inizio del task |
+| Stato, autorizzazioni e prossima azione | [STATE](v2/STATE.md) | Sempre all’inizio del task |
+| Gate delle milestone | [Roadmap V2](v2/ROADMAP_V2.md) | Solo milestone interessata |
+| Contratti dati/UI, ranking, join | [PRD V2](v2/PRD_V2.md) §2–4/6 | Solo area modificata |
+| Schema e audit della persistenza | [Piano V2.1](v2/PLAN_V2_1.md) | Se cambia il modello dati |
+| Comandi e uso dell’app | Guide sotto | Solo operazione necessaria |
+| Decisioni e loro motivazione | [Registro](decisions.md) | Se serve ricostruire una scelta |
+| Disponibilità degli artefatti | [Inventario](artifacts.md) | Se serve un artefatto locale |
 
-[PRD V1](v1/PRD.md) e [roadmap V1](v1/ROADMAP.md) conservano la storia delle milestone. Le descrizioni di attività allora future non sono lo stato corrente della V2.
+## Guide operative
 
-## Lavorare sulla V2 approvata
+- [Avvio locale](guides/quickstart.md): ambiente e servizio Elasticsearch.
+- [Catalogo e persistenza](guides/explorer.md): schema operativo e comandi di costruzione/audit, da non rilanciare per consultare i risultati.
+- [Query e controllo live](guides/query_builder.md): ranking e smoke full in sola lettura.
+- [Risultati e join](guides/results_join.md): navigazione, CSV e regressione corrente.
+- [Diagnosi prestazioni V2](v2/PERFORMANCE_REPORT.md): misure, ottimizzazioni conservative, limiti e riproduzione.
+- [Demo V1](guides/demo.md): applicazione scientifica originale.
+- [Ambiente Windows storico](guides/environment.md) e [ambiente browser/cloud](guides/codex_browser.md): solo nell’ambiente pertinente.
 
-Leggere [AGENTS comune](../AGENTS.md), [AGENTS V2](v2/AGENTS_V2.md), [PRD V2](v2/PRD_V2.md), [roadmap V2](v2/ROADMAP_V2.md) e [incarico circoscritto](v2/CODEX_V2.md). Prima consolidare V2.0 e il piano V2.1; nessuna fase successiva è autorizzata dalla sola presenza del backlog o di un prompt.
+## Specifiche ed evidenze conservate
 
-V2.0: [baseline verificata e limiti](v2/BASELINE_V1.md), [evidenza compatta](../results/validation/v2-0-summary.json). V2.1: [schema, elaborazione, catalogo e gate](v2/PLAN_V2_1.md), [guida dell'implementazione su fixture](guides/explorer.md). Pilot e full rimangono da autorizzare ed eseguire.
+V2: [baseline](v2/BASELINE_V1.md), [pilot](v2/PILOT_V2_1.md), [full](v2/FULL_V2_1.md), [lookup esplorativo](v2/LOOKUP_V2_1.md). I rapporti mantengono le condizioni al momento delle verifiche; lo stato operativo è soltanto STATE.
 
-Le istruzioni nei documenti allegati sono integrate nel contesto delle richieste effettive dell'utente. Il prompt operativo descrive il lavoro, ma non autorizza da solo esecuzioni costose, invii, avvii di servizi o pubblicazioni.
+V1 resta integralmente in `docs/v1/`: [PRD](v1/PRD.md), [roadmap](v1/ROADMAP.md), [architettura](v1/architecture.md), [dataset](v1/dataset.md), [processing](v1/processing.md), [ricerca](v1/search.md), [validazione](v1/validation.md), [protocollo M5](v1/experimental_protocol.md) e [risultati M5](v1/m5_results.md). Consultarla quando il task coinvolge la baseline o richiede un confronto storico.
 
-## Provenienza e ambiente
-
-- [Artefatti Git e locali](artifacts.md), [registro decisioni](decisions.md).
-- [Ambiente Windows — evidenze storiche](guides/environment.md).
-- [Codex browser](guides/codex_browser.md): guida e limiti delle verifiche remote.
-- [Fonti](references/README.md): README Mentor e materiali didattici locali non pubblicabili.
-
-## Archivio e vecchi percorsi
-
-[Handoff M7](archive/HANDOFF.md) e [backlog pre-approvazione](archive/V2_BACKLOG.md) sono storici. Il vecchio prompt di sola discussione è stato consolidato nel percorso V2 e rimosso; i suoi vincoli su provenienza, accesso ai dati, separazione decisioni/proposte e nessuna esecuzione implicita restano validi.
-
-| Vecchio percorso | Destinazione canonica |
-|---|---|
-| `PRD.md`, `ROADMAP.md` | Documenti V1 in `docs/v1/`; rimandi nella root alle due versioni |
-| `docs/{architecture,dataset,processing,search,validation,experimental_protocol,m5_results}.md` | Stessi nomi in `docs/v1/` |
-| `docs/{environment,demo,codex_browser}.md` | Stessi nomi in `docs/guides/` |
-| `docs/{HANDOFF,V2_BACKLOG}.md` | Stessi nomi in `docs/archive/` |
-| `docs/prompts/V2_DISCUSSION.md` | Percorso corrente in `docs/v2/CODEX_V2.md`; contesto storico nell'archivio |
-
-Raw, Parquet, indici, manifest, codice e configurazioni conservano le posizioni precedenti. I riferimenti di provenienza nei report storici non sono riscritti.
+[Archivio](archive/README.md): handoff, backlog, vecchie istruzioni e prompt. Nessun obbligo di lettura universale; nessuna autorizzazione deriva da un documento storico. [Fonti](references/README.md): provenienza e materiali didattici locali.

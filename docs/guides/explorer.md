@@ -1,6 +1,6 @@
 # V2.1 — Persistenza sparsa e Table Explorer su fixture
 
-8 dicembre 2026. **Gate fixture implementato e verificato; milestone V2.1 ancora aperta per pilot 10k e full.** Contratto: [PLAN_V2_1](../v2/PLAN_V2_1.md). Evidenza: [v2-1-fixture-summary.json](../../results/validation/v2-1-fixture-summary.json). Nessun cambiamento a normalizzazione, MergeList, test V1, indici o Parquet M2 reali.
+8 dicembre 2026. **Fixture, pilot 10k e full costruiti e riconciliati; prova visuale confermata dall’utente il 9 dicembre dopo la correzione della ricerca catalogo vuota. La misura numerica del rendering browser resta aperta. Per selezione grafica e ranking vedere la [guida V2.2](query_builder.md).** Contratto: [PLAN_V2_1](../v2/PLAN_V2_1.md). Evidenza: [v2-1-fixture-summary.json](../../results/validation/v2-1-fixture-summary.json). Nessun cambiamento a normalizzazione, MergeList, test V1, indici o Parquet M2 reali.
 
 ## Cosa è disponibile
 
@@ -34,7 +34,7 @@ Un build riuscito legge il raw due volte (costruzione e audit). `validate` esegu
 .\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
 ```
 
-Aprire <http://127.0.0.1:8502> e scegliere **fixture**. L'ascolto localhost e la configurazione Streamlit del progetto restano invariati. Il full è inizialmente selezionato: se manca il suo manifest compare un avviso, senza caricare la fixture automaticamente. La porta 8502 permette di mantenere distinta la demo V1 su 8501; nessun server è stato avviato in questo incarico.
+Aprire <http://127.0.0.1:8502>: l’interfaccia usa lo scope **full**. Le fixture restano disponibili per i test offline. L'ascolto localhost e la configurazione Streamlit del progetto restano invariati. Il full è inizialmente selezionato: se manca il suo manifest compare un avviso, senza caricare la fixture automaticamente. La porta 8502 permette di mantenere distinta la demo V1 su 8501; nessun server è stato avviato in questo incarico.
 
 Ricercare titolo, source o header; `%` e `_` sono caratteri letterali. Le tabelle vengono raggruppate per pagina e selezionate tramite ID. L'anteprima distingue header, cella assente, campo testo mancante e JSON null. Spazi e newline originali rimangono nei dati. I tempi di lettura dettagli sono distinti dalla preparazione/invio del viewport; non misurano il completamento del rendering browser.
 
@@ -51,13 +51,13 @@ Nuovi test: 34 casi raccolti nei due moduli; attesi manuali, confronto con rifer
 
 Ultima regressione dopo le modifiche finali: **196 superati, 6 integrazioni deselezionate, zero fallimenti/errori/saltati, 43,35 s**. `pip check` riuscito. Eseguiti anche build/validate/inspect/riuso della fixture locale e AppTest sull'artefatto locale reale, con tre tabelle mostrate. Il JUnit rimane locale e ignorato da Git; hash e provenienza sono nel riepilogo. La prima fixture prodotta durante lo sviluppo è conservata separatamente come `fixture-initial`, senza sovrascriverla; il run finale è in `fixture`.
 
-**Prossimo gate, non eseguito:** pilot su 10.000 tabelle reali selezionate come M3, autorizzazione separata e almeno 4 GiB di RAM libera. Il comando predisposto è:
+**Pilot eseguito dall’utente:** 10.000 tabelle reali selezionate come M3; zero discrepanze. [Risultati e limiti](../v2/PILOT_V2_1.md). Il comando utilizzato è:
 
 ```powershell
-# Eseguire soltanto dopo autorizzazione separata e controllo delle risorse.
+# Per una nuova esecuzione serve autorizzazione e una directory di output nuova.
 .\.venv\Scripts\python.exe -m src.full_tables build --scope 10k --authorize-costly
 ```
 
-Il comando verifica manifest/hash/schema M2, provenienza e hash della selezione M3. Usa gli offset full per estrarre un unico JSONL temporaneo; il reader V1 riporta poi gli offset originali. Batch 128/8 MiB stimati, limite riga 64 MiB, 100.000 colonne massime, DuckDB 512 MB/due thread, obiettivo RSS 2 GiB verificato ai checkpoint e budget disco iniziale 8 GiB. Sono parametri, non limiti RSS assoluti o prestazioni verificate. Percorsi e budget sono in `config/v2.yaml`.
+Il comando verifica manifest/hash/schema M2, provenienza e hash della selezione M3. Usa gli offset full per estrarre un unico JSONL temporaneo; il reader V1 riporta poi gli offset originali. Batch 128/8 MiB stimati, limite riga 64 MiB, 100.000 colonne massime, DuckDB 512 MB/due thread, obiettivo RSS 2 GiB verificato ai checkpoint e budget disco iniziale 8 GiB. Sono parametri, non limiti RSS assoluti; le misure del singolo pilot sono nel rapporto. Percorsi e budget sono in `config/v2.yaml`.
 
-Prima del full servono review del pilot, misure lookup/render/risorse previste dal piano e consenso esplicito distinto. Il full richiede `--pilot` verso un run 10k riconciliato con schema, codice, M2 e raw compatibili; il disco viene stimato dal picco campionato pilot con margine doppio e 10 GiB di riserva. Il flag tecnico non sostituisce il consenso umano. Nessun comando sample/10k/full è stato eseguito in questo incarico; nessun risultato di queste modalità è attestato dai test sintetici.
+Il full è stato eseguito dall’utente dopo autorizzazione e riconciliato con zero discrepanze: [rapporto](../v2/FULL_V2_1.md). Lo scope sample non è stato eseguito. Il confronto esplorativo di lookup è documentato [qui](../v2/LOOKUP_V2_1.md); la prova visuale è stata confermata dall’utente, mentre la misura del rendering browser resta aperta. Il full valido è ora in `data/processed/v2/v1/full/`, percorso predefinito dell’Explorer; il tentativo interrotto è conservato in `full-interrupted/`.

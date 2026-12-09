@@ -1,5 +1,45 @@
 # Registro decisioni
 
+## 9 dicembre 2026 — Prestazioni prima della pulizia; opzione B conclusa
+
+L'utente conferma apertura candidate funzionante e rinvia l'analisi di pulizia dopo V2.4. Sceglie diagnosi completa e interventi conservativi B, esecuzione autonoma anche di comandi lunghi entro 60 minuti di misure. Attuati: cache temporanea dei soli metadati con schema/righe invariati, singola scansione del filtro, riuso footer, provider/frequenze limitati e invalidati su identità, URL IPv4 configurabile, streaming delle posting condivise verso più contatori senza cache posting. Manteniamo il costo iniziale della cache e il maggiore picco RAM, esplicitamente misurati, a fronte di catalogo e interazioni successivi più rapidi. Alternativa page size/concorrenza C non scelta e non eseguita; nessuna semantica modificata. [Misure, test e limiti](v2/PERFORMANCE_REPORT.md).
+
+## 9 dicembre 2026 — Riduzione del contesto obbligatorio approvata
+
+- **Richiesta e approvazione:** l’utente approva AGENTS breve, unico STATE corrente e letture tecniche per area. Nessuna lettura integrale obbligatoria di V1, roadmap, PRD, registro o archivio per ogni task.
+- **Responsabilità:** AGENTS contiene regole permanenti; STATE riassume incarico, autorizzazioni e prossima azione; roadmap conserva gate; guide mantengono i comandi canonici; registro e rapporti conservano motivazioni ed evidenze storiche.
+- **Preservazione:** vecchio AGENTS, AGENTS_V2 e CODEX_V2 archiviati come snapshot esatti con hash in `docs/archive/context-preservation.json`. Dettagli tecnici restano nel PRD e nei documenti V1/V2 pertinenti. La documentazione scientifica V1 è conservata; soltanto il rimando al prompt spostato viene aggiornato.
+- **Conseguenze:** nessuna modifica a codice, dati, risultati o autorizzazioni applicative. La V2.3 non viene dichiarata chiusa da questo riordino. Nessun comando di elaborazione o controllo live viene lanciato.
+
+
+## 9 dicembre 2026 — V2.3 richiesta
+
+- L’utente avvia V2.3 e autorizza il push ordinario su main alla conclusione. La pulizia dati resta nella fase successiva V2.3.1.
+- Risultati paginati e tabella selezionabile, celle condivise marcate anche senza colore; nuova query dalla tabella candidata. Left join esplicito, duplicati e nulli conservati, limiti di anteprima/export dichiarati e nessun troncamento silenzioso.
+- Verifiche mirate e limiti di esecuzione nella [guida](guides/results_join.md). Il push attende regressione e controllo dei gate effettivi.
+
+
+## 9 dicembre 2026 — Ricerca V2 soltanto sul full
+
+- **Decisione esplicita:** dopo la proposta di full/10k/fixture e il problema di provenienza sample, l’utente sceglie «ricerca solo su full».
+- **Conseguenze:** soltanto full è configurato per la ricerca UI/API. L’interfaccia mostra esclusivamente il full, come richiesto successivamente dall’utente; le fixture restano impiegate nei test offline del motore e della UI. Nessuna verifica di equivalenza sample o ricerca live 10k da eseguire.
+- **Verifiche:** il servizio rifiuta scope diversi da full prima di connettersi. Il comando live predisposto ora riguarda due ricerche full e controlli limitati alle celle delle candidate; non è un confronto BF globale e non è stato eseguito.
+
+## 9 dicembre 2026 — V2.2 e formula di ranking confermata
+
+- **Autorizzazione:** l’utente richiede V2.2; V2.3–V2.6 restano fuori dall’incarico corrente.
+- **Formula:** l’utente conferma esplicitamente `ln(N/max(1,df))` anche per termini assenti nel denominatore informativo. Nessuna rimozione dei valori assenti dalla query.
+- **Implementazione:** moduli V2 separati per selezioni, frequenze, conteggio/aggregazione, BF e servizio. Uno snapshot per tutte le colonne query, df dello scope originale, esclusione sorgente dopo lettura, heap soltanto dopo aggregazione completa.
+- **Integrità:** UI su Parquet, senza fallback raw/fixture; compatibilità manifest M2/V2/indice, UUID e write block verificati. N/df full da valori Parquet già esistenti; la scelta successiva dell’utente limita la ricerca al full.
+- **UI:** selezioni cumulative per coordinate originali e colonne intere oltre il viewport; ricerca solo su azione esplicita; risultati precedenti segnalati come non attuali quando cambiano query o parametri.
+- **Verifiche:** test mirati riusciti, [guida e limiti](guides/query_builder.md). Regressione completa predisposta per esecuzione dell’utente. Elasticsearch localhost non risponde al controllo iniziale; nessun avvio servizio o reindex. La prova visuale V2.1 è confermata dall’utente; il timer browser non è misurato.
+
+## 9 dicembre 2026 — Parquet per la visualizzazione V2
+
+- **Decisione:** il gruppo mantiene `full_tables.parquet` e catalogo per la visualizzazione delle tabelle.
+- **Motivazione:** il confronto esplorativo su tre tabelle mostra tempi diversi, ma i percorsi non svolgono lo stesso lavoro e non giustifica un cambio di architettura. Il JSON resta la sorgente originale per provenienza e audit.
+- **Conseguenze:** nessuna sostituzione del backend di visualizzazione; confronto completo JSON/Parquet per una possibile V3 resta una valutazione futura. Evidenza: [lookup V2.1](v2/LOOKUP_V2_1.md).
+
 ## 2026-12-08 — V2.1 avviata, implementazione e gate fixture
 
 - **Fonte e scope:** dopo V2.0 l'utente richiede di avviare la prima milestone, riepilogare il lavoro e fare push su `main`. Avviare quindi V2.1 e concludere il gate fixture previsto dal piano; pilot 10k e full mantengono le autorizzazioni separate, nessuna chiusura fittizia della milestone completa.
@@ -158,3 +198,8 @@ Aggiungere nuove decisioni con motivazione, alternative, conseguenze e riferimen
 - **Motivazione e alternative:** mostrare tutti i risultati con l'API top-k attuale avrebbe richiesto metadati in massa e oggetti completi per tutte le candidate. Aggiunto `rank_all` su stesso conteggio estratto da `search`; heapq seleziona tutte le coppie ID/overlap in ordine deterministico, metadati/valori caricati a pagine e su richiesta. Nessuna duplicazione del conteggio nella UI o modifica della semantica top-k. Le letture successive sono ammesse solo su indice fisico immutabile con UUID/write block verificati, e i relativi costi rimangono separati dal tempo di ricerca.
 - **Evidenze:** 19 nuovi test M6, di cui 18 offline e una integrazione read-only su fixture esistente. AppTest verifica form, dettagli, filtri, sessanta risultati su tre pagine e assenza di ricerche implicite; confronti full ranking/top-k/BF anche oltre 10k; export, limiti input, versione indice e metadati incompleti. Prime prove del test UI corrette per path assoluto e simulazione del submit senza indebolire gli attesi. Suite finale **168 superati, zero fallimenti/errori/saltati, in 57,81 s**, incluse sei integrazioni. `pip check` riuscito. Server avviato con finestra nascosta, HTTP 200 e health ok, socket in ascolto soltanto su 127.0.0.1:8501.
 - **Conseguenze e limiti:** nessun preprocessing, reindicizzazione full o campagna M5 eseguiti. Dati/normalizzazione/mapping e pacchetti M5 conservati. L'hash del modulo MergeList cambia per l'estrazione del ciclo condiviso e il nuovo entrypoint: manifest storici restano immutati, le nuove misure dovranno registrare il codice corrente. Consultazione completa richiede memoria O(C) e ordinamento di tutte le candidate, senza promettere i costi della top-10. Server locale pronto, app M6 completata; milestone ancora aperta per query dimostrative, slide/prova e futura integrazione. Dettagli in `docs/guides/demo.md`, configurazione `config/demo.yaml`, evidenza `results/validation/m6-summary.json`. Nessun commit/push.
+
+
+## 9 dicembre 2026 ? Interfaccia essenziale e confronto affiancato
+
+Su richiesta dell'utente: apertura diretta delle tabelle, selezione grafica di colonne/celle o tutta tabella, ricerca esplicita, candidati cliccabili e confronto sorgente/candidata affiancato. Le colonne sorgenti sono evidenziate; testo tecnico e corrispondenze complete sono espandibili. Entrambe le ricerche offrono 10/20/custom/tutti paginato. La voce id rivela e tenta la copia solo al clic, con dati escapati e fallback clipboard. Preferita questa navigazione al selettore di ID e alla vista sequenziale precedente; nessun cambiamento a normalizzazione, dati, ranking o backend. Copia e rendering richiedono ancora prova browser reale.

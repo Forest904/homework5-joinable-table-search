@@ -1,6 +1,6 @@
 # Codex nel browser — discussione V2
 
-**Percorso aggiornato dopo l'approvazione V2:** leggere l'[indice](../README.md), le [regole V2](../v2/AGENTS_V2.md) e l'[incarico corrente](../v2/CODEX_V2.md). Il prompt di sola discussione è stato consolidato e rimosso; handoff e backlog restano nell'archivio. Le sezioni sotto conservano la preparazione M7: le azioni dichiarate allora non eseguite non attestano lo stato dell'account oggi. Non sono state effettuate nuove verifiche cloud in V2.0. Per l'ambiente locale seguire [avvio rapido](quickstart.md); il devcontainer preesistente Python 3.11 non coincide con il workflow Python 3.12 verificato.
+**Ingresso corrente:** leggere soltanto [AGENTS](../../AGENTS.md) e [STATE](../v2/STATE.md), poi i riferimenti pertinenti nell’[indice](../README.md). Non incollare il vecchio prompt di avvio V2 come incarico attuale. Le sezioni sotto conservano la preparazione M7, non una verifica corrente dell’account cloud. Per l’ambiente locale seguire [avvio rapido](quickstart.md).
 
 ## Cosa viene preparato
 
@@ -18,7 +18,7 @@ Passaggi specifici per questo progetto:
 2. Nel tuo account autorizzare l'accesso GitHub al repository richiesto. Non inserire token nel prompt o nei file del progetto.
 3. Creare un ambiente chiamato, per esempio, `homework5-v2-discussion`. Chiedere di usare Python 3.12 e incollare la richiesta di preparazione sotto. L'installazione necessita dell'accesso ai pacchetti PyPI e agli host da cui vengono scaricati; non occorre aprire servizi del PC.
 4. Controllare il rapporto di installazione: versione Python, `pip check`, esito dei test offline. Se fallisce, conservare l'errore e correggere la configurazione; non dichiarare l'ambiente verificato. Non riutilizzare alla cieca `requirements-lock.txt`, che include pacchetti Windows.
-5. Pubblicare l'ambiente. Avviare una nuova conversazione nel suo contesto, verificare branch/commit e incollare `docs/v2/CODEX_V2.md`. La richiesta limita esplicitamente la conversazione alla discussione.
+5. Pubblicare l’ambiente. Avviare una nuova conversazione nel suo contesto e verificare branch/commit. Per il task attuale usare AGENTS e STATE; il prompt di sola discussione allora previsto è conservato in `docs/archive/CODEX_V2.md` e non va incollato come incarico corrente.
 6. Dopo aggiornamenti al repository, verificare il commit realmente presente nella nuova attività: le conversazioni esistenti conservano il proprio stato. Ripubblicare se cambia la preparazione dell'ambiente. Non presumere che una chat già aperta acquisisca automaticamente nuovi file.
 
 Richiesta da fornire alla preparazione dell'ambiente:
