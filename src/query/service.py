@@ -6,7 +6,7 @@ from pathlib import Path
 import time
 from functools import lru_cache
 
-from src.ui.demo_search import assert_identity, client_for, live_identity
+from src.index.identity import assert_identity, client_for, live_identity
 from src.index.postings import ElasticBackend, require_complete
 from src.query.frequencies import ParquetFrequencies
 from src.query.engine import V2Metrics, prepare_columns, search

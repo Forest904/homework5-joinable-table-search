@@ -1,23 +1,22 @@
-# Inventario per una nuova chat
+# Artefatti per usare la V2
 
-**Aggiornamento V2.1, pilot 10k e full:** nuovi moduli/configurazione/fixture/test versionati; output sintetici sotto `data/processed/v2/` ignorati da Git. La [guida Explorer](guides/explorer.md) distingue il riferimento M2 sintetico dagli artefatti M2 reali e documenta builder, audit, catalogo e anteprima. Evidenza in [v2-1-fixture-summary.json](../results/validation/v2-1-fixture-summary.json). Pilot 10k reale disponibile localmente e riconciliato senza discrepanze: [rapporto](v2/PILOT_V2_1.md). Full riconciliato in `data/processed/v2/v1/full/`: [rapporto](v2/FULL_V2_1.md). Il run interrotto è conservato in `full-interrupted/`; rendering browser e milestone restano aperti. Lo stato V2.0 sotto conserva la verifica precedente.
+**Fonte operativa: [avvio V2](guides/quickstart.md).** Un clone contiene codice, configurazioni, fixture, aggregati e report; non contiene corpus, Parquet voluminosi o indici. Ottenere dal gruppo i pacchetti esistenti compatibili, senza ricostruirli automaticamente.
 
-**Aggiornamento V2.0, 8 dicembre 2026:** documenti riorganizzati, [baseline effettiva](v2/BASELINE_V1.md) `b0b7efb` su `main`, [evidenza locale](../results/validation/v2-0-summary.json). Raw/Parquet M2 e pacchetti M5 presenti sul PC; hash/schema M2 verificati. Elasticsearch non raggiungibile: la presenza e compatibilità fisica dell'indice non sono riconfermate live. Il nuovo `full_tables.parquet` e il catalogo V2 sono soltanto [progettati](v2/PLAN_V2_1.md), senza artefatti generati. Le disponibilità Git/locali sotto e i report storici restano distinti dalle nuove verifiche.
-
-Inventario logico del 8 dicembre 2026: presenza nel repository e disponibilità locale sono cose diverse. Non calcolare nuovi hash del corpus per aprire la discussione; usare i manifest esistenti. I percorsi sotto sono relativi alla root.
-
-| Artefatto | In Git / browser dopo il push | Uso e fonte |
+| Artefatto | In Git | Ruolo attuale |
 |---|---|---|
-| `src/`, `demo/`, `experiments/`, `analysis/`, `tests/`, `config/` | Sì | Implementazioni, comandi e test; nessuna esecuzione full automatica |
-| `data/synthetic/` | Sì | Fixture piccole e ground truth; sufficienti ai test offline |
-| `results/statistics/m2-full.json`, figure versionate | Sì | Aggregati e grafici M2, non corpus |
-| `results/benchmarks/mentor-m3-*-v1-{index,smoke}.json` | Sì | Provenienza, riconciliazione e misure storiche M3 |
-| `results/validation/m4-summary.json`, `m6-summary.json` | Sì | Esiti storici, non nuova esecuzione cloud |
-| `results/benchmarks/m5/` | Sì | Inventario e revisione preparazione, non giudizi completi |
-| `data/raw/` | No, tranne guida | Originali immutabili, incluso `tables.json` da 15.278.412.180 byte |
-| `data/processed/m2/v1/full/` | No | Parquet/manifest M2: 550.271 tabelle, 2.469.387 colonne, 2.355.380 non vuote; dettagli/hash in `docs/v1/processing.md` |
-| `results/benchmarks/raw/m5/v1/` | No | Query, coppie, pacchetti HTML/CSV, log, copie BF e pilot; percorsi esatti in `docs/v1/m5_results.md` |
-| Indici `mentor-m3-*-v1` | No | Nel volume Docker locale; full 2.355.380 documenti. UUID e blocchi di scrittura nei manifest/guida ricerca |
-| `.env`, `.venv`, volumi Docker, materiali locali del corso | No | Configurazione privata/ambiente e materiali non pubblicabili |
+| `data/processed/v2/v1/full/{full_tables.parquet,catalog.parquet,manifest.json,validation.json}` | No | **Pacchetto obbligatorio per catalogo e visualizzazione V2**; 550.271 tabelle e 43.452.478 celle; [audit full](v2/FULL_V2_1.md) |
+| `results/statistics/m2/full/{values.parquet,summary.json}` | No | Frequenze globali N/df richieste dalla ricerca candidati V2 |
+| `results/benchmarks/mentor-m3-full-v1-index.json` | Sì | Provenienza, UUID e conteggi dell'indice full esistente |
+| Indice Elasticsearch `mentor-m3-full-v1` | No | Posting esatte per la ricerca; 2.355.380 documenti. Un container vuoto non lo sostituisce |
+| `data/processed/m2/v1/full/` | No | Baseline scientifica: colonne normalizzate, tabelle, manifest e rejections. **Non sostituisce il pacchetto V2 e non serve all'avvio dell'app** |
+| `data/raw/tables.json` | No | Originale immutabile, 15.278.412.180 byte; non letto dall'app V2 |
+| `data/synthetic/` | Sì | Fixture per test offline, mai fallback nell'app full |
+| `results/statistics/`, figure e riepiloghi di validazione versionati | In parte | Evidenze scientifiche già prodotte, non dataset utilizzabile dalla UI |
+| `results/benchmarks/raw/m5/v1/` | No | Query, coppie, pacchetti annotatori, giudizi e run originali privati; [stato M5](v1/m5_results.md) |
+| `.env`, ambienti Python e volumi Docker | No | Configurazione privata e servizi locali; non trasferire credenziali |
 
-Un clone non deve ricostruire gli artefatti mancanti automaticamente. Per analisi che li richiedono, la nuova chat deve dichiarare il limite e proporre un comando locale autorizzabile. Non caricare i CSV del coordinatore agli annotatori: contengono ranking; distribuire solo i rispettivi pacchetti ciechi. Non inventare giudizi se i file locali non sono accessibili.
+Copiare pacchetti interi conservando percorsi e manifest. Catalogo e celle devono provenire dallo stesso run; indice, frequenze e display devono avere provenienza compatibile. L'app rifiuta discrepanze: non modificarne i manifest per aggirarle.
+
+Il full V2 valido è nel percorso `full/`; i nomi `full-retry` e `full-interrupted` nei rapporti sono storici. `full-interrupted` risultava già assente all'ultimo riordino. La fixture di sviluppo iniziale è stata archiviata in `data/processed/archive/v2-fixture-initial/`.
+
+M2 conta 550.271 tabelle e 2.469.387 colonne, di cui 2.355.380 non vuote. Per schema e hash storici consultare [processing V1](v1/processing.md); non ripetere preprocessing, indicizzazione o hash del corpus per aprire un clone. Query e giudizi M5 restano privati: nessun invio o giudizio automatico.

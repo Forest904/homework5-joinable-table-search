@@ -1,5 +1,7 @@
 # V2.2 — Query grafica e ranking per tabella
 
+**Avvio corrente: [guida unica V2](quickstart.md). Uso corrente: [risultati e join](results_join.md).** Le sezioni seguenti documentano contratti e verifiche della fase V2.2; le descrizioni delle funzionalità allora future e i percorsi dei tentativi interrotti sono storici. Non costruire artefatti per aprire un clone e non rilanciare controlli live già conclusi per il solo setup.
+
 9 dicembre 2026. Implementazione e test mirati offline disponibili; regressione completa e prova Elasticsearch reale ancora da eseguire. La V1 conserva codice, ordinamento overlap/ID e risultati originali. La prova visuale V2.1 è stata confermata dall’utente dopo la correzione della query catalogo vuota; il rendering browser non ha ancora una misura numerica.
 
 ## Uso dell’Explorer

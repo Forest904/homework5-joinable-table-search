@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # M4 — Validazione di correttezza
 
 **Completata il 6 dicembre 2026.** Suite finale: **132 test superati**, zero fallimenti, errori o test saltati, in 41,42 s nel riepilogo console. Sono inclusi 127 test offline e 5 integrazioni Elasticsearch (una M3 e quattro nuove M4). Nessuna modifica al codice applicativo, al mapping o alla normalizzazione: i controlli non hanno evidenziato difetti del motore nei casi verificati.

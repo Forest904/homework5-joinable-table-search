@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # M5 — Risultati della preparazione e del pilot
 
 **Revisione del 7 dicembre 2026: preparazione riuscita.** Lo script è stato eseguito personalmente dall'utente. Disponibili 30 query full, 300 coppie reali, pacchetti annotatori, copie BF e un pilot 10k concluso. Non sono ancora disponibili giudizi umani, Precision@10 semantica o benchmark estesi. M5 resta aperta.

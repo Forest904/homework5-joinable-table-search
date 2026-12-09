@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # Architettura — baseline da validare
 
 Stato corrente dell'8 dicembre 2026: motore validato in M3/M4, preparazione/pilot M5 revisionati e app M6 implementata. Le descrizioni temporali successive documentano le rispettive fasi storiche. Annotazioni e campagna estesa M5 rimangono aperte. Percorso di passaggio e ambiente di discussione V2 in `docs/archive/HANDOFF.md` e `docs/guides/codex_browser.md`; stato V2 successivo in `docs/v2/BASELINE_V1.md`.

@@ -1,5 +1,7 @@
 # Dove sono i dati
 
+**Per aprire la V2 trasferire tutto `processed/v2/v1/full/`: `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. I soli `columns.parquet` e `tables.parquet` M2 non bastano.** Per cercare candidati servono anche frequenze e indice full: [lista e avvio](../docs/guides/quickstart.md).
+
 | Cartella | Cosa contiene | Quando serve |
 |---|---|---|
 | `raw/` | JSON Mentor originali, immutabili | Provenienza e audit; l'app non li carica |

@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # PRD — Homework 5: Joinable Table Search
 
 **Versione:** 0.5 · 8 dicembre 2026 (passaggio V1/V2 e ambiente di discussione; requisiti algoritmici preservati)

@@ -78,6 +78,11 @@ def test_explorer_missing_full_is_visible_and_never_builds(monkeypatch, tmp_path
     assert not app.exception
     assert all(widget.label != "Scope" for widget in app.selectbox)
     assert any("assente" in w.value for w in app.warning)
+    assert not app.error and not app.dataframe and not app.radio
+    message = app.warning[0].value
+    for name in ('full_tables.parquet', 'catalog.parquet', 'manifest.json', 'validation.json'):
+        assert name in message
+    assert 'M2 non bastano' in message
 
 
 def test_explorer_fixture_catalog_and_preview(monkeypatch, catalog):
@@ -123,10 +128,9 @@ def test_invalid_catalog_locator_is_rejected_even_with_new_digest(catalog):
         fresh.get_table("v2-a")
 
 
-def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_click(monkeypatch, catalog):
+def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_click(monkeypatch, catalog, memory_backend):
     import yaml
     from src.query.engine import search
-    from src.ui.demo_search import SyntheticBackend
     from src.query.frequencies import Frequencies
     from src.index.m3_data import iter_columns
     from src.query.query_builder import QueryColumn
@@ -148,7 +152,7 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
         queries = args[1]
         nonempty = [r for r in rows if r['values']]
         df = Frequencies(len(nonempty), {v: sum(v in r['values'] for r in nonempty) for q in queries for v in q.values})
-        return search(SyntheticBackend(rows), queries, df, mode=kwargs['mode'], k=kwargs['k'], source_table_id=kwargs['source_table_id'])
+        return search(memory_backend(rows), queries, df, mode=kwargs['mode'], k=kwargs['k'], source_table_id=kwargs['source_table_id'])
     monkeypatch.setattr('src.query.service.execute', execute)
     app = AppTest.from_file(ROOT / 'demo/explorer.py').run()
     next(b for b in app.button if b.key == 'open_catalog:v2-a').click().run()

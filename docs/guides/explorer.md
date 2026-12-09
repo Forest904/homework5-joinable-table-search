@@ -1,5 +1,7 @@
 # V2.1 — Persistenza sparsa e Table Explorer su fixture
 
+**Per avviare un clone usare [Avvio V2](quickstart.md), non i builder di questa pagina.** Questo documento conserva implementazione e verifiche V2.1. I comandi di costruzione/audit sotto sono riproduzioni storiche e richiedono un incarico esplicito; non sono prerequisiti per visualizzare il pacchetto full già prodotto. Il workflow attuale è in [Risultati e join](results_join.md).
+
 8 dicembre 2026. **Fixture, pilot 10k e full costruiti e riconciliati; prova visuale confermata dall’utente il 9 dicembre dopo la correzione della ricerca catalogo vuota. La misura numerica del rendering browser resta aperta. Per selezione grafica e ranking vedere la [guida V2.2](query_builder.md).** Contratto: [PLAN_V2_1](../v2/PLAN_V2_1.md). Evidenza: [v2-1-fixture-summary.json](../../results/validation/v2-1-fixture-summary.json). Nessun cambiamento a normalizzazione, MergeList, test V1, indici o Parquet M2 reali.
 
 ## Cosa è disponibile
@@ -34,7 +36,7 @@ Un build riuscito legge il raw due volte (costruzione e audit). `validate` esegu
 .\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
 ```
 
-Aprire <http://127.0.0.1:8502>: l’interfaccia usa lo scope **full**. Le fixture restano disponibili per i test offline. L'ascolto localhost e la configurazione Streamlit del progetto restano invariati. Il full è inizialmente selezionato: se manca il suo manifest compare un avviso, senza caricare la fixture automaticamente. La porta 8502 permette di mantenere distinta la demo V1 su 8501; nessun server è stato avviato in questo incarico.
+Aprire <http://127.0.0.1:8502>: l’interfaccia usa lo scope **full**. Le fixture restano disponibili per i test offline. L'ascolto localhost e la configurazione Streamlit del progetto restano invariati. Se manca il manifest full compare un avviso, senza caricare fixture automaticamente. La porta 8502 identifica l'unica app attuale; la demo V1 è ritirata.
 
 Ricercare titolo, source o header; `%` e `_` sono caratteri letterali. Le tabelle vengono raggruppate per pagina e selezionate tramite ID. L'anteprima distingue header, cella assente, campo testo mancante e JSON null. Spazi e newline originali rimangono nei dati. I tempi di lettura dettagli sono distinti dalla preparazione/invio del viewport; non misurano il completamento del rendering browser.
 

@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # Protocollo sperimentale M5 — versione 1, 7 dicembre 2026
 
 **Stato aggiornato dopo il run dell'utente, 7 dicembre:** preparazione e pilot conclusi e revisionati; 30 query full, 300 coppie, pacchetti 134/133/133 e copie BF disponibili. Pilot 10k riuscito su una query senza match: non rappresenta il costo di ricerche positive/frequenti. Giudizi umani e campagna estesa ancora attesi; M5 resta aperta. Risultati e istruzioni in [m5_results.md](m5_results.md). Prerequisito M4: 132 test superati il 6 dicembre, incluse cinque integrazioni; dettagli in `docs/v1/validation.md`.

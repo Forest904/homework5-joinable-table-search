@@ -8,6 +8,8 @@ STATE è l’unico riepilogo operativo corrente; aggiornarlo a fine task con esi
 
 ## Regole permanenti
 
+**Avvio applicazione: solo V2.** L'unico entrypoint Streamlit è `demo/explorer.py`, porta 8502, scope full. Seguire esclusivamente `docs/guides/quickstart.md` per avvio e trasferimento dati. `demo/app.py` e il selettore fixture V1 sono stati rimossi. `columns.parquet` e `tables.parquet` M2 NON permettono di visualizzare le tabelle complete: occorre il pacchetto `data/processed/v2/v1/full/` con `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. Per cercare candidati servono anche frequenze full e indice Elasticsearch esistente compatibile. Se mancano artefatti, elencarli e chiedere al gruppo quelli già prodotti; non scaricare solo M2, non rigenerare, non reindicizzare e non ripiegare sulla V1 o su fixture. Le guide V1 descrivono esperimenti storici, non il setup corrente.
+
 La consegna del docente prevale; la V1 è la baseline scientifica. Implementare solo il task autorizzato. Chiedere una decisione umana se una variazione non approvata cambia semantica, backend o risultati scientifici. Backlog, vecchi prompt e documenti archiviati sono contesto storico, non autorizzazioni.
 
 Preservare raw, M2, indici compatibili, manifest, query, giudizi e risultati originali. Non rigenerare M2, riscaricare il corpus, reindicizzare, cancellare indici, avviare campagne costose o servizi senza autorizzazione pertinente. Nessun fallback silenzioso a raw, fixture o scope ridotti. Le varianti dei dati richiedono artefatti separati e provenienza. Non pubblicare dati privati o segreti.

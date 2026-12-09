@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # ROADMAP — Homework 5
 
 **Baseline:** 5 dicembre 2026 · **Revisione M3:** 6 dicembre 2026 · **Consegna:** 13 dicembre 2026, ore 18:00.

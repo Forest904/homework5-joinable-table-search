@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # M2 — Pipeline, statistiche e run completo
 
 Aggiornamento successivo M4 (6 dicembre 2026): campione Parquet riutilizzato senza rigenerazione per 20 query differenziali reali; suite complessiva 132 test superati. Nessuna modifica a preprocessing o normalizzazione. Evidenze e limiti in [validation.md](validation.md); le verifiche di correttezza allora future sotto conservano il contesto del run M2.

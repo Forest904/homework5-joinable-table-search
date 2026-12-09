@@ -103,7 +103,7 @@ Interfacce di `src/tables/table_catalog.py`:
 
 Raggruppamento per `reference_context`; se assente usare source chiaramente etichettato oppure «Senza contesto». Non inventare titoli/categorie. Nessun uso del catalogo per scoring MergeList.
 
-La pagina separata `demo/explorer.py` offre ricerca catalogo, gruppi, selezione per ID e anteprima sparsa paginata per righe/colonne, nascondendo di default le colonne senza valori validi con opzione mostra. Testo escaped. Scelta dello scope esplicita, full non disponibile se manca l'artefatto compatibile; V1 resta in `demo/app.py`. Query grafica, ranking e join appartengono alle fasi successive. Lettura/decodifica e preparazione/invio del viewport hanno timer separati; il completamento browser non è misurato.
+Alla fase V2.1 la pagina `demo/explorer.py` offriva catalogo e anteprima sparsa; query grafica, ranking e join erano previsti nelle fasi successive e sono ora implementati. L'app corrente usa solo full e la UI V1 è ritirata. Per comportamento e avvio effettivi seguire [avvio V2](../guides/quickstart.md) e [risultati/join](../guides/results_join.md). Testo escaped; lettura e preparazione viewport hanno timer separati, il completamento browser non è misurato.
 
 ## Test e gate
 

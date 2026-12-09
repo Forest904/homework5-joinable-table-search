@@ -2,6 +2,8 @@
 
 ## Ingresso operativo
 
+**Per installare o aprire il progetto: [Avvio V2](guides/quickstart.md).** Unica app `demo/explorer.py`, full, porta 8502. Il pacchetto V2 completo è obbligatorio per visualizzare tabelle; i soli Parquet M2 non bastano. La UI V1 è rimossa, le sue guide sono storiche.
+
 **Per i colleghi:** [il progetto in tre minuti](TEAM_BRIEF.md), [versione apribile nel browser](TEAM_BRIEF.html), [grafici spiegati](../results/figures/overview/index.html).
 
 Per iniziare un task leggere soltanto [AGENTS](../AGENTS.md) e [STATE V2](v2/STATE.md). Poi consultare la sezione della specifica o guida necessaria. Non leggere integralmente tutte le versioni per impostazione predefinita.
@@ -24,7 +26,6 @@ Per iniziare un task leggere soltanto [AGENTS](../AGENTS.md) e [STATE V2](v2/STA
 - [Query e controllo live](guides/query_builder.md): ranking e smoke full in sola lettura.
 - [Risultati e join](guides/results_join.md): navigazione, CSV e regressione corrente.
 - [Diagnosi prestazioni V2](v2/PERFORMANCE_REPORT.md): misure, ottimizzazioni conservative, limiti e riproduzione.
-- [Demo V1](guides/demo.md): applicazione scientifica originale.
 - [Ambiente Windows storico](guides/environment.md) e [ambiente browser/cloud](guides/codex_browser.md): solo nell’ambiente pertinente.
 
 ## Specifiche ed evidenze conservate

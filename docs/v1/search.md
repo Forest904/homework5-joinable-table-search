@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # M3 — Ricerca esatta, indicizzazione progressiva e verifiche
 
 Nota di lettura dell'8 dicembre 2026: questo documento conserva lo stato storico M3/M4. M5 è successivamente arrivata alla preparazione/pilot revisionati e M6 all'app implementata; lo stato di passaggio e i limiti sono in `docs/archive/HANDOFF.md`, ora storico; per lo stato V2 vedere `docs/v2/BASELINE_V1.md`. Non interpretare i riferimenti sotto a milestone non avviate come stato corrente.

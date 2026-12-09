@@ -4,6 +4,10 @@ MergeList esplicito sul dataset Mentor Tables, con Elasticsearch come backend Lu
 
 La V1 resta la baseline scientifica: matching esatto su distinti normalizzati e ranking overlap/ID. La V2 aggiunge catalogo Parquet, selezione grafica, ranking per tabella e anteprima left join. Raw, M2, indici e risultati V1 sono conservati.
 
+**L'unica interfaccia attuale è il Table Explorer V2:** `demo/explorer.py`, porta **8502**, scope **full**. Seguire [Avvio V2](docs/guides/quickstart.md), anche quando il setup è affidato a un agente AI. La vecchia UI V1 è stata eliminata.
+
+**Il clone Git non basta per visualizzare il dataset.** Occorre trasferire dal gruppo l'intero pacchetto `data/processed/v2/v1/full/`: `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. Scaricare solo `columns.parquet` e `tables.parquet` M2 non abilita la V2. Per i candidati occorrono inoltre frequenze full e indice Elasticsearch esistente compatibile; dettagli nella guida. Non rigenerare dati o indici come passo di setup.
+
 ## Da dove iniziare
 
 - **Per i colleghi:** [il progetto in tre minuti](docs/TEAM_BRIEF.md) e [grafici spiegati](results/figures/overview/index.html).
@@ -12,7 +16,6 @@ La V1 resta la baseline scientifica: matching esatto su distinti normalizzati e 
 - [Indice](docs/README.md): specifiche, evidenze e documentazione V1 completa.
 - [Avvio locale](docs/guides/quickstart.md): ambiente e servizio Elasticsearch.
 - [Query e ricerca](docs/guides/query_builder.md), [risultati e join](docs/guides/results_join.md): uso dell’app V2 e comandi di verifica.
-- [Demo V1](docs/guides/demo.md): applicazione originale su porta 8501.
 
 L’Explorer è in `demo/explorer.py`, su porta 8502; usa direttamente il full. I comandi sono mantenuti nelle guide, senza copie operative in questo indice. L’app non avvia Docker o costruzioni automaticamente. Per risultati scientifici e limiti consultare i rapporti pertinenti, senza confondere correttezza, efficacia semantica e prestazioni.
 

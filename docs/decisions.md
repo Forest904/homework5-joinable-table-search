@@ -207,3 +207,17 @@ Aggiungere nuove decisioni con motivazione, alternative, conseguenze e riferimen
 ## 9 dicembre 2026 ? Interfaccia essenziale e confronto affiancato
 
 Su richiesta dell'utente: apertura diretta delle tabelle, selezione grafica di colonne/celle o tutta tabella, ricerca esplicita, candidati cliccabili e confronto sorgente/candidata affiancato. Le colonne sorgenti sono evidenziate; testo tecnico e corrispondenze complete sono espandibili. Entrambe le ricerche offrono 10/20/custom/tutti paginato. La voce id rivela e tenta la copia solo al clic, con dati escapati e fallback clipboard. Preferita questa navigazione al selettore di ID e alla vista sequenziale precedente; nessun cambiamento a normalizzazione, dati, ranking o backend. Copia e rendering richiedono ancora prova browser reale.
+
+
+## 2026-12-09 - File unico delle dipendenze
+
+Su richiesta dell'utente, consolidati vincoli diretti, lock Windows e profilo Codex in `requirements.txt`. Conservate tutte le versioni esatte del lock, senza aggiornamenti; il precedente profilo minimo Codex viene sostituito dall'ambiente completo, notebook inclusi. `pywinpty` ha il marker Windows. Script e guide attive usano il file unico; riferimenti storici restano come provenienza e i file originali sono recuperabili da Git. La compatibilita Linux resta da verificare.
+
+
+## 2026-12-09 — Un solo percorso di avvio: V2
+
+- **Problema verificato:** un clone è stato avviato da un agente come demo V1; quickstart e devcontainer indicavano ancora `demo/app.py`. L'inventario alternava stati V2.0/V2.1 e non chiariva abbastanza che M2 non basta per visualizzare.
+- **Scelta autorizzata dall'utente:** ritirare `demo/app.py`, `config/demo.yaml`, `src/ui` e i relativi test UI/export. Nessun wrapper V1: l'unica interfaccia è `demo/explorer.py`, full, 8502. Il commit `725feff` conserva la vecchia UI completa.
+- **Conservazione scientifica:** MergeList, Brute Force, dati, manifest e risultati restano invariati. Cinque casi di confronto del ranking completo restano in `tests/test_full_ranking.py`; tredici casi offline e un'integrazione della sola UI ritirata sono rimossi. I tre controlli indice condivisi sono estratti senza modifiche logiche in `src/index/identity.py`, con sei nuovi casi di test. Non si modificano ground truth o contratti algoritmici.
+- **Conseguenze:** README/AGENTS e quickstart esplicitano pacchetto full V2 di quattro file, frequenze full e indice compatibile per i candidati. Nessun rebuild/reindex/download implicito. Devcontainer punta a Python 3.12/Explorer/8502; configurazione verificata staticamente, installazione Linux non eseguita. Guide lunghe di setup storico ridotte a rimandi, evidenze Windows conservate sotto `docs/v1/`, documenti V1 marcati storici.
+- **Verifica finale:** 248 offline superati, 5 integrazioni escluse, zero fallimenti/errori/saltati, 60,28 s; pip check riuscito. Primo run mirato: un'asserzione sul testo «assente» non passava dopo la nuova spiegazione; ripristinata la parola nella UI e mantenuta l'asserzione, poi regressione completa riuscita. Nessun servizio o elaborazione reale avviato, milestone ancora in pausa.

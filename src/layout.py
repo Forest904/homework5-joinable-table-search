@@ -24,8 +24,7 @@ SOURCE_PATHS = {'dataset_reader': 'src/data/dataset_reader.py',
  'v2_search': 'src/query/engine.py',
  'v2_brute_force': 'src/query/reference.py',
  'v2_service': 'src/query/service.py',
- 'v2_join': 'src/join/left_join.py',
- 'demo_search': 'src/ui/demo_search.py'}
+ 'v2_join': 'src/join/left_join.py'}
 
 def source_path(name: str) -> Path:
     """Resolve a historical logical module name without changing manifest keys."""

@@ -1,61 +1,51 @@
-# Avvio rapido locale
+# Avviare il Table Explorer V2
 
-Eseguire i comandi dalla root. La V1 funziona con Python 3.12; il lock verificato è Windows/Python 3.12.10. L’Explorer V2 è implementato: [uso e verifiche correnti](results_join.md). Lo [stato operativo](../v2/STATE.md) riporta i gate ancora aperti.
+**Questa è la guida canonica per un nuovo clone, anche per gli agenti AI.**
+Unica app: `demo/explorer.py`, porta **8502**, dataset **full**. La vecchia UI V1 è stata rimossa; la baseline scientifica resta nel codice di ricerca, nei test e nei risultati.
 
-## Checkout e Python
+## 1. Ambiente
 
-```bash
-git clone https://github.com/lucese001/homework5-joinable-table-search.git
-cd homework5-joinable-table-search
-```
-
-Se `.venv` esiste, riusarlo. Solo per una nuova installazione Windows:
+Usare `main` aggiornato e Python **3.12**. Dalla root, su Windows, creare `.venv` solo se assente:
 
 ```powershell
-& "$env:LOCALAPPDATA\Programs\Python\Python312\python.exe" -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
-.\.venv\Scripts\python.exe -m pip install -r requirements-lock.txt
-```
-
-Il lock contiene 119 versioni Windows; `requirements.txt` contiene i vincoli diretti. Per il workflow Linux offline vedere [Codex browser](codex_browser.md) e `requirements-codex.txt`, senza assumere già verificata una nuova installazione.
-
-```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
 .\.venv\Scripts\python.exe -m pip check
+```
+
+Unico file dipendenze: `requirements.txt`, versioni esatte verificate su Windows. Su Linux usare un ambiente Python 3.12 e gli stessi requirements; l'installazione Linux non è stata verificata. Non reinstallare un ambiente già compatibile. [Test offline nel cloud](codex_browser.md).
+
+## 2. Trasferire gli artefatti esistenti
+
+**Git contiene il codice, non il dataset né l'indice.** Chiedere al gruppo una copia degli artefatti già prodotti e conservare questi percorsi relativi alla root:
+
+| Operazione | File necessari |
+|---|---|
+| Cercare nel catalogo, aprire tabelle, selezionare celle | Tutti e quattro i file di `data/processed/v2/v1/full/`: **`full_tables.parquet`**, **`catalog.parquet`**, **`manifest.json`**, **`validation.json`** |
+| Cercare candidati tramite le colonne selezionate | Quanto sopra, più `results/statistics/m2/full/values.parquet`, `results/statistics/m2/full/summary.json`, il manifest versionato `results/benchmarks/mentor-m3-full-v1-index.json` e l'indice Elasticsearch full già costruito e compatibile |
+
+Il full Parquet delle celle occupa **740.751.135 byte** (circa 706 MiB); il catalogo **50.781.875 byte** (circa 48 MiB). Sono artefatti V2 distinti da M2. Copiare l'intero pacchetto validato, senza rinominare i file o mescolare run. [Evidenza full](../v2/FULL_V2_1.md).
+
+**`columns.parquet` e `tables.parquet` M2 da soli non bastano e non sono richiesti dall'app in esecuzione.** Servono a pipeline e verifiche scientifiche. Il raw JSON non serve a visualizzare le tabelle. Nessun download, builder, audit full o reindex è un passo di installazione.
+
+Se manca il full V2: fermarsi e procurarsi il pacchetto dal gruppo. Se manca l'indice: catalogo e visualizzazione rimangono utilizzabili, ricerca candidati indisponibile. Avviare un container vuoto non ripristina l'indice; richiedere un trasferimento/ripristino concordato, senza avviare automaticamente una nuova indicizzazione. Configurazioni in `config/v2.yaml` e `config/settings.yaml`; non aggirare verifiche UUID, provenienza e immutabilità.
+
+## 3. Avviare l'unica interfaccia
+
+```powershell
+.\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
+```
+
+Aprire <http://127.0.0.1:8502>. Compare **Table Explorer**, con **Cerca tabelle**. Aprire una tabella, selezionare colonne/celle o **Seleziona tutta la tabella**, poi **Avvia ricerca**. [Uso, candidati e join](results_join.md).
+
+Se compare una schermata con input manuale dei valori o scelta «Fixture sintetica», è una vecchia copia/processo V1: verificare commit e comando, arrestare quel processo e avviare l'Explorer. Nessun ripiego automatico su fixture quando mancano dati reali.
+
+Codespaces/devcontainer usa Python 3.12 e avvia lo stesso Explorer sulla porta 8502. Il corpus e il servizio del PC non diventano disponibili nel cloud: occorre trasferirli/configurarli separatamente; senza artefatti compare un avviso. La configurazione non attesta un'installazione Linux riuscita.
+
+## 4. Verifiche offline
+
+```powershell
 .\.venv\Scripts\python.exe -m pytest -m "not integration" --tb=short
 ```
 
-Per la regressione corrente usare `scripts/check.ps1`; esiti e limiti sono in [STATE](../v2/STATE.md). Nessun server, corpus rebuild o reindex viene avviato dai test offline.
-
-## App senza Elasticsearch
-
-```powershell
-.\.venv\Scripts\python.exe -m streamlit run demo/app.py
-```
-
-Aprire <http://127.0.0.1:8501> e selezionare **Fixture sintetica (offline)**. Provare `Roma` e `Milano` come due righe. È una fixture dichiarata, non un risultato reale del corpus. La ricerca parte solo premendo Cerca. [Guida demo](demo.md).
-
-## Ricerca sul corpus locale esistente
-
-Un clone non include raw, Parquet o volume Elasticsearch: verificare prima l'[inventario](../artifacts.md), senza ricostruire gli artefatti mancanti. Se il servizio è fermo, il suo avvio è un'azione esplicita dell'utente, non parte dei test offline o dell'app.
-
-Per un avvio locale intenzionale: configurazione privata da `.env.example` se necessaria, almeno 4 GiB liberi sull'host e al motore Docker; non avviare altri container o modificare automaticamente l'heap di 2 GB.
-
-```powershell
-# Solo se .env non esiste: Copy-Item .env.example .env
-docker compose config --quiet
-docker compose up -d --wait --wait-timeout 180 elasticsearch
-docker compose ps
-```
-
-La porta Elasticsearch è vincolata al loopback. Non usare reset del volume o reindicizzazione per avviare la demo. Per verifiche e contratti vedere [ricerca M3](../v1/search.md); le istruzioni di run storico in quella guida non sono comandi di avvio rapido.
-
-Le integrazioni Pytest sono una verifica distinta: richiedono servizio e artefatti compatibili e alcune creano indici sintetici isolati, conservati. Eseguirle solo nel relativo incarico:
-
-```powershell
-$env:M3_INTEGRATION_URL = 'http://localhost:9200'
-.\.venv\Scripts\python.exe -m pytest --tb=short
-```
-
-La suite offline non dimostra lo stato live dell'indice o le prestazioni sul full. Le copie eseguite dei notebook e i report grezzi restano locali. JupyterLab si avvia con `.\.venv\Scripts\jupyter.exe lab`; i notebook devono leggere artefatti già prodotti.
-
-La configurazione `.devcontainer/devcontainer.json` preesistente usa Python 3.11 e un avvio automatico Streamlit con opzioni diverse da questa guida: non è l'ambiente Python 3.12 verificato. Non è stata modificata o eseguita nel riordino V2.0.
+Le fixture servono ai test, non sono il dataset dell'app. Questi test non avviano servizi e non attestano disponibilità dell'indice o prestazioni del full. Per ripetere una verifica locale completa usare `scripts/check.ps1`; per elaborazioni lunghe concordare prima il comando.

@@ -1,3 +1,5 @@
+> Documento storico V1: non usare per installare o avviare il progetto. Guida corrente: [Table Explorer V2](../guides/quickstart.md). La UI V1 e i suoi test dedicati sono ritirati; le evidenze scientifiche restano conservate.
+
 # Dataset — discovery M1
 
 Fonte dichiarata: [Mentor Datasets](https://gitlab.com/Rm3UofA/Mentor/Datasets), sezione Tables. Il README fornito descrive circa 550.000 tabelle Wikipedia in JSON Lines. La scansione locale M1 conta **550.271 righe fisiche**; M2 ha successivamente decodificato e accettato tutte le tabelle, confermando lo stesso SHA-256 e l'unicità degli ID. Run completo revisionato il **6 dicembre 2026**: **2.469.387 colonne**, **25.174.440 appartenenze valore-colonna distinte**, **9.357.185 valori normalizzati distinti**. Risultati globali e conclusioni in `docs/v1/processing.md`; le sezioni di discovery qui sotto conservano le osservazioni campionarie M1.

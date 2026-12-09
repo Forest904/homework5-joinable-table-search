@@ -1,5 +1,7 @@
 # Riordino per la riunione — 9 dicembre 2026
 
+Aggiornamento: la successiva semplificazione ha ritirato la UI V1 e il package `src/ui`; i controlli condivisi sono ora in `src/index/identity.py`. Per avvio e dati usare esclusivamente [Avvio V2](quickstart.md). Il resto della pagina documenta il precedente riordino.
+
 Milestone in pausa; questo intervento riguarda leggibilità, navigazione e presentazione, non nuove funzioni di ricerca.
 
 ## Cosa cambia
