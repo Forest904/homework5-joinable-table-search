@@ -1,35 +1,25 @@
-# Regole operative del repository
+# Guida alla repository · Source Discovery
 
-## Contesto minimo
+## Dove iniziare
 
-All’inizio di un task leggere soltanto questo file e [STATE](docs/v2/STATE.md). Verificare `git status` e i file che si intendono modificare; preservare il lavoro locale. Proseguendo lo stesso task, rileggere i documenti solo se cambiano o manca una decisione necessaria. Non leggere integralmente V1, PRD, roadmap, decisioni o archivio per impostazione predefinita.
+- [Avvio e stato](docs/README.md): ambiente Python 3.12, artefatti, Explorer e verifica offline.
+- [PRD](docs/PRD.md) e [architettura](docs/ARCHITECTURE.md): requisiti, contratti e confine tra il codice disponibile e il sistema obiettivo.
+- [Validazione](docs/VALIDATION.md) e [analisi del corpus](docs/DATA_ANALYSIS.md): fixture, campioni con seed, metriche ed evidenze.
+- [Fonti didattiche](docs/SOURCE_DISCOVERY.md): collegamento fra funzionalità e consegna accademica.
 
-STATE è l’unico riepilogo operativo corrente; aggiornarlo a fine task con esiti verificati, blocchi e prossima azione. Non accumularvi cronologie o comandi. Roadmap conserva i criteri di accettazione; le guide contengono i comandi canonici; i rapporti conservano le evidenze. Registrare decisioni significative nel registro, senza duplicarle negli altri punti di ingresso.
+## Dove fare le modifiche
 
-## Regole permanenti
+Controlla `git status` prima di intervenire e preserva il lavoro locale. Tieni la presentazione in `demo/`, la logica riutilizzabile in `src/`, i comandi operativi in `scripts/`, le analisi in `analysis/` e le prove in `tests/` o `experiments/`. La UI chiama i casi d'uso attraverso interfacce esplicite. Tieni l'accesso a Parquet, Elasticsearch e modelli negli adattatori che implementano quei contratti.
 
-**Avvio applicazione: solo V2.** L'unico entrypoint Streamlit è `demo/explorer.py`, porta 8502, scope full. Seguire esclusivamente `docs/guides/quickstart.md` per avvio e trasferimento dati. `demo/app.py` e il selettore fixture V1 sono stati rimossi. `columns.parquet` e `tables.parquet` M2 NON permettono di visualizzare le tabelle complete: occorre il pacchetto `data/processed/v2/v1/full/` con `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. Per cercare candidati servono anche frequenze full e indice Elasticsearch esistente compatibile. Se mancano artefatti, elencarli e chiedere al gruppo quelli già prodotti; non scaricare solo M2, non rigenerare, non reindicizzare e non ripiegare sulla V1 o su fixture. Le guide V1 descrivono esperimenti storici, non il setup corrente.
+## Contratti da preservare
 
-La consegna del docente prevale; la V1 è la baseline scientifica. Implementare solo il task autorizzato. Chiedere una decisione umana se una variazione non approvata cambia semantica, backend o risultati scientifici. Backlog, vecchi prompt e documenti archiviati sono contesto storico, non autorizzazioni.
+- **Dati.** Elabora il raw in streaming e scrivi in batch con schemi espliciti. Conserva testo, coordinate, flag header e provenienza. Registra gli scarti con un motivo verificabile.
+- **Ricerca esatta.** MergeList conta le appartenenze dei distinti normalizzati su posting complete. `k` limita il risultato, non le letture. Mantieni l'ordinamento deterministico e usa Brute Force come oracolo indipendente. Punteggi semantici e grafo appartengono ai flussi di scoperta.
+- **Anteprima.** Usa le chiavi confermate e lo stesso snapshot della selezione. Distingui conteggi completi, stime e osservazioni sul campione. Una chiave composta abbina tutte le componenti sulla stessa coppia di righe.
+- **Artefatti.** Mantieni separati fixture, campioni e full. Verifica manifest e identità dell'indice prima di combinare dati. Per una rigenerazione concorda scope e risorse, produci una generazione separata e validala prima di attivarla. Conserva raw, manifest, giudizi e risultati originali. Tieni segreti e dati privati fuori da Git.
 
-Preservare raw, M2, indici compatibili, manifest, query, giudizi e risultati originali. Non rigenerare M2, riscaricare il corpus, reindicizzare, cancellare indici, avviare campagne costose o servizi senza autorizzazione pertinente. Nessun fallback silenzioso a raw, fixture o scope ridotti. Le varianti dei dati richiedono artefatti separati e provenienza. Non pubblicare dati privati o segreti.
+## Come verificare
 
-Matching esatto su distinti normalizzati V1, testo `cleanedText`, coordinate originali e flag header per cella. Nessuna tokenizzazione, BM25, embedding, inferenza di chiavi o pulizia semantica automatica. MergeList legge posting complete e coerenti, conta in Python e applica il ranking deterministico; k non limita le posting. PIT/cursori, errori e retry devono impedire duplicati e risultati parziali. Brute Force resta indipendente. DuckDB serve a catalogo, frequenze e analisi; non sostituisce il conteggio MergeList. Consultare i contratti pertinenti prima di modificarli.
+Parti da fixture con attesi indipendenti. Passa al campione riproducibile e poi al full quando le verifiche precedenti sono concluse. Per modifiche alla ricerca confronta i risultati ordinati con Brute Force. Esegui separatamente prove offline, integrazioni Elasticsearch e valutazioni umane. Usa la [guida operativa](docs/README.md#4-verifiche-offline) per il comando corrente.
 
-Elaborare in streaming e batch, con schemi espliciti e risorse configurabili; non caricare il corpus intero in RAM. UI sparsa e testo escapato; servizi soltanto localhost. Logica riutilizzabile in `src/`, UI in `demo/`, nessuna nuova dipendenza sostanziale senza motivazione e approvazione.
-
-Verificare modifiche funzionali con Pytest e fixture attese; usare confronti differenziali quando cambia la ricerca. Separare integrazioni live e test offline; nessuna modifica della ground truth per far passare i test. Dichiarare esecuzioni, fallimenti, esclusioni e limiti reali; nessun risultato o giudizio umano inventato. L’utente esegue personalmente i comandi lunghi: prepararli nella guida pertinente, consegnarli e revisionarne poi gli esiti. Non ripeterli automaticamente.
-
-Lavorare su `main` secondo l’incarico corrente. Commit/push richiedono autorizzazione già presente nella sessione o in STATE; non richiederla di nuovo. Nessun force-push, reset distruttivo, merge o tag implicito.
-
-## Consultazione mirata
-
-| Task | Leggere soltanto le parti pertinenti |
-|---|---|
-| Milestone corrente | Sezione corrispondente della [roadmap V2](docs/v2/ROADMAP_V2.md) e guida indicata in STATE |
-| Dati / catalogo / UI | [PRD V2](docs/v2/PRD_V2.md) §2–3; [schema](docs/v2/PLAN_V2_1.md) se cambia la persistenza |
-| Ranking / posting | PRD V2 §4; [contratti V1](docs/v1/search.md) se toccati snapshot, backend o baseline |
-| Join | PRD V2 §6 e guida risultati/join |
-| Performance / valutazione | PRD V2 §5/7; [protocollo M5](docs/v1/experimental_protocol.md) solo se coinvolto |
-
-L’[indice](docs/README.md) offre gli altri riferimenti su richiesta. Archivio e V1 conservano le informazioni complete e non aggiungono obblighi di lettura universali.
+Aggiorna il documento pertinente quando cambiano requisiti, contratti o procedure. Riporta cosa è stato verificato, con quali dati e con quali limiti. Concorda le modifiche al metodo prima di confrontare nuovi risultati con la baseline.

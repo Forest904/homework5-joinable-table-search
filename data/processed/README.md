@@ -1,6 +1,6 @@
 # Artefatti elaborati
 
-**Pacchetto dell'app: `v2/v1/full/{full_tables.parquet,catalog.parquet,manifest.json,validation.json}`.** Un clone non lo include: ottenerlo dal gruppo, senza ricostruire o sostituirlo con M2. [Avvio V2](../../docs/guides/quickstart.md).
+**Pacchetto dell'app: `v2/v1/full/{full_tables.parquet,catalog.parquet,manifest.json,validation.json}`.** Un clone non lo include: ottenerlo dal gruppo, senza ricostruire o sostituirlo con M2. [Avvio Explorer](../../docs/README.md).
 
 - `discovery/`: campioni/profili iniziali M1.
 - `m2/v1/`: baseline delle colonne, con scope sample/full. Usata dalla ricerca scientifica.

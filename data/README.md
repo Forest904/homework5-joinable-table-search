@@ -1,6 +1,6 @@
 # Dove sono i dati
 
-**Per aprire la V2 trasferire tutto `processed/v2/v1/full/`: `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. I soli `columns.parquet` e `tables.parquet` M2 non bastano.** Per cercare candidati servono anche frequenze e indice full: [lista e avvio](../docs/guides/quickstart.md).
+**Per aprire l'Explorer trasferire tutto `processed/v2/v1/full/`: `full_tables.parquet`, `catalog.parquet`, `manifest.json`, `validation.json`. I soli `columns.parquet` e `tables.parquet` M2 non bastano.** Per cercare candidati servono anche frequenze e indice full: [lista e avvio](../docs/README.md).
 
 | Cartella | Cosa contiene | Quando serve |
 |---|---|---|
@@ -12,4 +12,4 @@
 
 I file grandi sono locali e non arrivano con `git clone`. **Non spostare o rigenerare gli artefatti per avviare l'app**: i manifest mantengono percorsi, hash e provenienza. La struttura dei dati rimane stabile; viene riordinato il codice che li usa.
 
-Le directory `sample`, `10k` e `fixture` sono scope di sviluppo. Non sono alternative automatiche al full. `v2/v1` indica la funzionalità V2 e la revisione del formato di persistenza, non due baseline diverse. Il vecchio `full-interrupted` citato nei report storici non è presente al controllo corrente. La fixture iniziale è archiviata sotto `processed/archive/v2-fixture-initial/`. Inventario e disponibilità: [artefatti](../docs/artifacts.md). Non cancellare sorgenti o baseline scientifica come semplice pulizia della repo.
+Le directory `sample`, `10k` e `fixture` sono scope di sviluppo. Non sono alternative automatiche al full. Il vecchio `full-interrupted` citato nei report storici non è presente al controllo corrente. La fixture iniziale è archiviata sotto `processed/archive/v2-fixture-initial/`. Inventario e disponibilità: [artefatti](../docs/ARCHITECTURE.md). Non cancellare sorgenti o baseline scientifica come semplice pulizia della repo.
