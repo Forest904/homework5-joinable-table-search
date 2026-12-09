@@ -6,7 +6,7 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from src.indexing import bulk_chunks, index_document, send_bulk, reconcile_index
+from src.index.indexing import bulk_chunks, index_document, send_bulk, reconcile_index
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/m3_search_columns.json"
 
@@ -42,7 +42,7 @@ def test_partial_bulk_retries_only_failed_ids():
     client.bulk.side_effect=[{'items':[{'index':{'_id':'a','status':201}}, {'index':{'_id':'b','status':429,'error':'busy'}}]},
                             {'items':[{'index':{'_id':'b','status':201}}]}]
     log=StringIO()
-    with patch('src.indexing.time.sleep'):
+    with patch('src.index.indexing.time.sleep'):
         totals=send_bulk(client,'mentor-m3-test',[('a',b'a\n'),('b',b'b\n')],log)
     assert totals == {'bulk_calls':2,'retries':1}
     assert client.bulk.call_args_list[1].kwargs['operations']==b'b\n'

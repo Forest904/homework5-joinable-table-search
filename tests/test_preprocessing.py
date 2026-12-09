@@ -1,7 +1,7 @@
 """Manual expectations for the shared, conservative search normalization."""
 import pytest
 
-from src.preprocessing import normalize_value, normalize_values
+from src.data.preprocessing import normalize_value, normalize_values
 
 
 def test_whole_values_case_and_literals_are_preserved():

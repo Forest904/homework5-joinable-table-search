@@ -1,1 +1,1 @@
-"""Joinable Table Search — initial package."""
+"""Joinable Table Search: functional packages for data, index, search and UI."""

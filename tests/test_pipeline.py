@@ -8,9 +8,9 @@ from unittest.mock import patch
 import pyarrow.parquet as pq
 import pytest
 
-from src.column_extractor import extract_table
-from src.dataset_reader import JsonLine, read_jsonl
-from src.pipeline import COLUMN_SCHEMA, TABLE_SCHEMA, process_dataset
+from src.data.column_extractor import extract_table
+from src.data.dataset_reader import JsonLine, read_jsonl
+from src.data.pipeline import COLUMN_SCHEMA, TABLE_SCHEMA, process_dataset
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/mentor_schema_cases.jsonl"
 
@@ -106,7 +106,7 @@ def test_ids_and_values_ignore_cell_list_order():
 def test_compatible_output_reused_without_reading_source(tmp_path):
     out = tmp_path / "out"
     expected = process_dataset(FIXTURE, out, scope="synthetic")
-    with patch("src.pipeline.read_jsonl", side_effect=AssertionError("Unexpected reprocessing")):
+    with patch("src.data.pipeline.read_jsonl", side_effect=AssertionError("Unexpected reprocessing")):
         assert process_dataset(FIXTURE, out, scope="synthetic") == expected
     (out / "rejections.jsonl").write_text("tampered")
     with pytest.raises(FileExistsError):

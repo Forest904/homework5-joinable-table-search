@@ -6,8 +6,8 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from src.m3_data import select_table_ids, scope_expectations
-from src.search import prepare_query
+from src.index.m3_data import select_table_ids, scope_expectations
+from src.search.contracts import prepare_query
 
 
 def test_query_contract_preserves_m2_normalization():

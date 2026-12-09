@@ -9,10 +9,10 @@ from unittest.mock import patch
 import pyarrow.parquet as pq
 import pytest
 
-from src.dataset_reader import read_jsonl
-from src.full_table_schema import FULL_TABLE_SCHEMA, audit_raw, project_table
-from src.full_tables import BuildOptions, build_tables, load_manifest, main
-from src.pipeline import process_dataset, sha256_file
+from src.data.dataset_reader import read_jsonl
+from src.tables.full_table_schema import FULL_TABLE_SCHEMA, audit_raw, project_table
+from src.tables.full_tables import BuildOptions, build_tables, load_manifest, main
+from src.data.pipeline import process_dataset, sha256_file
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/v2_tables.jsonl"
 
@@ -79,7 +79,7 @@ def test_subset_uses_original_offsets_and_exact_raw_byte_hashes(tmp_path, refere
 def test_reuse_never_redecodes_raw_and_tampering_is_not_overwritten(tmp_path, reference):
     out = tmp_path / "v2"
     first = build_tables(FIXTURE, reference, out)
-    with patch("src.full_tables.read_jsonl", side_effect=AssertionError("Unexpected raw decoding")):
+    with patch("src.tables.full_tables.read_jsonl", side_effect=AssertionError("Unexpected raw decoding")):
         assert build_tables(FIXTURE, reference, out) == first
     (out / "validation.json").write_text("{}", encoding="utf-8")
     with pytest.raises(FileExistsError, match="not overwritten"):
@@ -202,7 +202,7 @@ def test_inspect_is_read_only(built, capsys):
 
 def test_source_changed_during_build_does_not_promote(tmp_path):
     import os
-    from src.full_tables import project_table as original
+    from src.tables.full_tables import project_table as original
     source = tmp_path / "source.jsonl"
     source.write_bytes(FIXTURE.read_bytes())
     process_dataset(source, tmp_path / "m2", scope="synthetic")
@@ -211,7 +211,7 @@ def test_source_changed_during_build_does_not_promote(tmp_path):
         stamp = source.stat()
         os.utime(source, ns=(stamp.st_atime_ns, stamp.st_mtime_ns + 1000000000))
         return value
-    with patch("src.full_tables.project_table", changed), pytest.raises(RuntimeError, match="Source changed"):
+    with patch("src.tables.full_tables.project_table", changed), pytest.raises(RuntimeError, match="Source changed"):
         build_tables(source, tmp_path / "m2", tmp_path / "out")
     assert not (tmp_path / "out/manifest.json").exists()
 
@@ -233,11 +233,11 @@ def test_cli_build_validate_and_inspect_explicit_fixture(tmp_path, capsys):
 
 
 def test_git_blob_availability_is_provenance_not_reuse_identity(tmp_path, reference):
-    from src.full_tables import code_fingerprints
+    from src.tables.full_tables import code_fingerprints
     out = tmp_path / "out"
     first = build_tables(FIXTURE, reference, out)
     fingerprints = code_fingerprints()
     for value in fingerprints.values():
         value["git_blob"] = "newly-committed-but-identical-runtime-bytes"
-    with patch("src.full_tables.code_fingerprints", return_value=fingerprints):
+    with patch("src.tables.full_tables.code_fingerprints", return_value=fingerprints):
         assert build_tables(FIXTURE, reference, out) == first

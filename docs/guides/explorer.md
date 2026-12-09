@@ -10,16 +10,16 @@
 - Catalogo DuckDB con filtro letterale case-insensitive, gruppi per contesto/source, paginazione e lookup per ID. Hash verificati all'apertura; identità dei file controllata prima/dopo le letture. Un locator invalido o un file cambiato dà errore, senza fallback.
 - Anteprima locale separata `demo/explorer.py`, con pagine di righe/colonne e coordinate originali. Densificazione limitata al viewport; colonne prive di valori validi nascoste per default e riattivabili. Query grafica, ranking e join non sono ancora disponibili.
 
-Moduli: `src/full_table_schema.py` (schema/proiezione/metriche), `src/full_tables.py` (writer, orchestrazione e audit), `src/table_catalog.py` (lettura). Nessuna nuova dipendenza.
+Moduli: `src/tables/full_table_schema.py` (schema/proiezione/metriche), `src/tables/full_tables.py` (writer, orchestrazione e audit), `src/tables/table_catalog.py` (lettura). Nessuna nuova dipendenza.
 
 ## Preparare la sola fixture sintetica
 
 Dalla root, con `.venv` esistente:
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.full_tables build --scope fixture --prepare-fixture-reference
-.\.venv\Scripts\python.exe -m src.full_tables inspect --scope fixture
-.\.venv\Scripts\python.exe -m src.full_tables validate --scope fixture
+.\.venv\Scripts\python.exe -m src.tables.full_tables build --scope fixture --prepare-fixture-reference
+.\.venv\Scripts\python.exe -m src.tables.full_tables inspect --scope fixture
+.\.venv\Scripts\python.exe -m src.tables.full_tables validate --scope fixture
 ```
 
 Il primo comando prepara **esplicitamente** un riferimento M2 della sola piccola fixture versionata, sotto `data/processed/v2/fixture-reference/`; non tocca `data/processed/m2/`. Senza il flag, un riferimento mancante è un errore. Il nuovo output è `data/processed/v2/v1/fixture/`, ignorato da Git. Nessun input fixture può puntare al raw/M2 reale o superare 8 MiB.
@@ -55,7 +55,7 @@ Ultima regressione dopo le modifiche finali: **196 superati, 6 integrazioni dese
 
 ```powershell
 # Per una nuova esecuzione serve autorizzazione e una directory di output nuova.
-.\.venv\Scripts\python.exe -m src.full_tables build --scope 10k --authorize-costly
+.\.venv\Scripts\python.exe -m src.tables.full_tables build --scope 10k --authorize-costly
 ```
 
 Il comando verifica manifest/hash/schema M2, provenienza e hash della selezione M3. Usa gli offset full per estrarre un unico JSONL temporaneo; il reader V1 riporta poi gli offset originali. Batch 128/8 MiB stimati, limite riga 64 MiB, 100.000 colonne massime, DuckDB 512 MB/due thread, obiettivo RSS 2 GiB verificato ai checkpoint e budget disco iniziale 8 GiB. Sono parametri, non limiti RSS assoluti; le misure del singolo pilot sono nel rapporto. Percorsi e budget sono in `config/v2.yaml`.

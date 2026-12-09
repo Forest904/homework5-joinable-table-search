@@ -18,6 +18,7 @@ __pycache__/
 !/data/raw/README.md
 /data/processed/*
 !/data/processed/.gitkeep
+!/data/processed/README.md
 /results/statistics/*
 !/results/statistics/.gitkeep
 !/results/statistics/discovery-prefix.json
@@ -34,3 +35,4 @@ __pycache__/
 
 # Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
 /results/validation/*.xml
+/results/validation/local/

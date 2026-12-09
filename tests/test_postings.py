@@ -3,8 +3,8 @@ from unittest.mock import Mock
 
 import pytest
 
-from src.postings import ElasticBackend
-from src.search import Metrics
+from src.index.postings import ElasticBackend
+from src.search.contracts import Metrics
 
 
 def test_one_snapshot_rotates_ids_and_paginates_to_empty():

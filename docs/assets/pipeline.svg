@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1100" height="340" viewBox="0 0 1100 340" role="img" aria-labelledby="title desc">
+<title id="title">Pipeline del progetto</title><desc id="desc">Il JSON originale produce le colonne M2 per Elasticsearch e le tabelle complete Parquet per la visualizzazione. MergeList calcola i candidati; DuckDB cerca nel catalogo. Streamlit presenta entrambi.</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="8" refX="9" refY="4" orient="auto"><path d="M0 0L10 4L0 8" fill="#56738b"/></marker></defs>
+<rect width="1100" height="340" rx="16" fill="#f2f6fa"/>
+<g fill="none" stroke="#56738b" stroke-width="2" marker-end="url(#arrow)">
+<path d="M175 163L220 76"/><path d="M175 177L220 256"/>
+<path d="M400 76H440"/><path d="M610 76H650"/><path d="M830 76L900 155"/>
+<path d="M400 256H440"/><path d="M610 256L900 185"/>
+<path d="M400 280H835L900 205"/>
+</g>
+<g font-family="system-ui,sans-serif" text-anchor="middle" fill="#17354a">
+<rect x="20" y="130" width="155" height="80" rx="10" fill="#fff" stroke="#9db2c5"/><text x="97" y="160" font-size="18" font-weight="bold">JSONL originale</text><text x="97" y="185" font-size="14">immutabile</text>
+<rect x="220" y="35" width="180" height="80" rx="10" fill="#e2eef7"/><text x="310" y="65" font-size="18" font-weight="bold">Colonne M2</text><text x="310" y="90" font-size="14">insiemi normalizzati</text>
+<rect x="440" y="35" width="170" height="80" rx="10" fill="#e2eef7"/><text x="525" y="65" font-size="18" font-weight="bold">Elasticsearch</text><text x="525" y="90" font-size="14">valore → ID colonne</text>
+<rect x="650" y="35" width="180" height="80" rx="10" fill="#e2eef7"/><text x="740" y="65" font-size="18" font-weight="bold">MergeList</text><text x="740" y="90" font-size="14">conteggio e ranking</text>
+<rect x="220" y="215" width="180" height="80" rx="10" fill="#dff1ed"/><text x="310" y="245" font-size="18" font-weight="bold">Parquet V2</text><text x="310" y="270" font-size="14">celle e catalogo</text>
+<rect x="440" y="215" width="170" height="65" rx="10" fill="#dff1ed"/><text x="525" y="241" font-size="18" font-weight="bold">DuckDB</text><text x="525" y="264" font-size="14">titolo e intestazioni</text>
+<rect x="900" y="130" width="180" height="95" rx="10" fill="#173f59"/><text x="990" y="161" fill="white" font-size="18" font-weight="bold">Streamlit</text><text x="990" y="185" fill="white" font-size="14">seleziona · confronta</text><text x="990" y="207" fill="white" font-size="14">anteprima join</text>
+<text x="718" y="306" font-size="13">celle originali per visualizzazione e join</text>
+<text x="550" y="326" font-size="13">Preparazione già eseguita · Durante l'uso l'app legge gli artefatti, non il JSONL</text>
+</g></svg>

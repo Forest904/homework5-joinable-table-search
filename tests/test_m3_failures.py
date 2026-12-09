@@ -3,9 +3,9 @@ from unittest.mock import Mock
 
 import pytest
 
-from src.postings import ElasticBackend
-from src.search import Metrics
-from src.mergelist import search
+from src.index.postings import ElasticBackend
+from src.search.contracts import Metrics
+from src.search.mergelist import search
 
 
 def client_stub():

@@ -6,8 +6,8 @@ from pathlib import Path
 import duckdb
 import pytest
 
-from analysis.generate_statistics import generate_statistics
-from src.pipeline import process_dataset
+from analysis.statistics.generate_statistics import generate_statistics
+from src.data.pipeline import process_dataset
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/mentor_schema_cases.jsonl"
 

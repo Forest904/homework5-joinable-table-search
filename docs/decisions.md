@@ -1,5 +1,9 @@
 # Registro decisioni
 
+## 9 dicembre 2026 — Riordino per il gruppo; milestone in pausa
+
+Su richiesta dell'utente, preparazione della riunione al posto dell'avanzamento delle milestone. Codice in package funzionali, comandi correnti consolidati, dati descritti da mappe mantenendo i percorsi validati; sola fixture iniziale archiviata. I sorgenti precedenti sono recuperabili nel commit `7f9e230`; niente wrapper che mantengano il disordine dei moduli piatti. Le chiavi dei fingerprint restano stabili tramite un registro dei nuovi percorsi, senza riscrivere manifest o fingere equivalenza dei byte. Figure divulgative nuove dagli stessi aggregati verificati, originali scientifici conservati. [Riordino, migrazione e verifiche](guides/repository_layout.md); [guida per i colleghi](TEAM_BRIEF.md).
+
 ## 9 dicembre 2026 — Prestazioni prima della pulizia; opzione B conclusa
 
 L'utente conferma apertura candidate funzionante e rinvia l'analisi di pulizia dopo V2.4. Sceglie diagnosi completa e interventi conservativi B, esecuzione autonoma anche di comandi lunghi entro 60 minuti di misure. Attuati: cache temporanea dei soli metadati con schema/righe invariati, singola scansione del filtro, riuso footer, provider/frequenze limitati e invalidati su identità, URL IPv4 configurabile, streaming delle posting condivise verso più contatori senza cache posting. Manteniamo il costo iniziale della cache e il maggiore picco RAM, esplicitamente misurati, a fronte di catalogo e interazioni successivi più rapidi. Alternativa page size/concorrenza C non scelta e non eseguita; nessuna semantica modificata. [Misure, test e limiti](v2/PERFORMANCE_REPORT.md).

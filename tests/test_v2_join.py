@@ -1,7 +1,7 @@
 ﻿import csv
 import io
 import pytest
-from src.v2_join import plan_join, preview, export_csv
+from src.join.left_join import plan_join, preview, export_csv
 
 
 def cell(row, text, header=False, status='present'):

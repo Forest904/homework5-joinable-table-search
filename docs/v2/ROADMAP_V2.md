@@ -1,5 +1,7 @@
 # ROADMAP V2 — dal motore di ricerca al Table Explorer
 
+**Milestone in pausa su richiesta del 9 dicembre:** incarico corrente limitato a riordino della repository, presentazione dei grafici e guida per la riunione. Non avviare pilot prestazioni, pulizia dati o nuove fasi senza ripresa esplicita. [Guida per il gruppo](../TEAM_BRIEF.md).
+
 8 dicembre 2026 · Consegna 13 dicembre 2026 ore 18:00.
 Requisiti: `docs/v2/PRD_V2.md`. Regole: `AGENTS.md`. Stato operativo corrente: [STATE](STATE.md); consultare solo la milestone interessata. La roadmap V1 resta storica; M5 e presentazione non vanno marcate chiuse per il solo fatto che inizia la V2. Le nuove attività restano da eseguire salvo i gate esplicitamente completati con evidenze. Le date sono una proposta di pianificazione, non una stima di durata garantita.
 

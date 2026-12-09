@@ -5,9 +5,9 @@ from pathlib import Path
 import pytest
 from streamlit.testing.v1 import AppTest
 
-from src.full_tables import BuildOptions, build_tables
-from src.pipeline import process_dataset
-from src.table_catalog import TableCatalog, preview_rows
+from src.tables.full_tables import BuildOptions, build_tables
+from src.data.pipeline import process_dataset
+from src.tables.table_catalog import TableCatalog, preview_rows
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -73,7 +73,7 @@ def test_explorer_missing_full_is_visible_and_never_builds(monkeypatch, tmp_path
     monkeypatch.setattr("yaml.safe_load", isolated_config)
     def forbidden(*args, **kwargs):
         raise AssertionError("UI must not run a builder")
-    monkeypatch.setattr("src.full_tables.build_tables", forbidden)
+    monkeypatch.setattr("src.tables.full_tables.build_tables", forbidden)
     app = AppTest.from_file(ROOT / "demo/explorer.py").run()
     assert not app.exception
     assert all(widget.label != "Scope" for widget in app.selectbox)
@@ -81,7 +81,7 @@ def test_explorer_missing_full_is_visible_and_never_builds(monkeypatch, tmp_path
 
 
 def test_explorer_fixture_catalog_and_preview(monkeypatch, catalog):
-    monkeypatch.setattr("src.table_catalog.TableCatalog", lambda path: catalog)
+    monkeypatch.setattr("src.tables.table_catalog.TableCatalog", lambda path: catalog)
     app = AppTest.from_file(ROOT / "demo/explorer.py").run()
     # Supply a tiny config directory via the explicit fixture scope; no raw or services.
     import yaml
@@ -108,7 +108,7 @@ def test_invalid_catalog_locator_is_rejected_even_with_new_digest(catalog):
     import json
     import pyarrow as pa
     import pyarrow.parquet as pq
-    from src.pipeline import sha256_file
+    from src.data.pipeline import sha256_file
     path = catalog.output / "catalog.parquet"
     table = pq.read_table(path)
     rows = table.to_pylist()
@@ -125,11 +125,11 @@ def test_invalid_catalog_locator_is_rejected_even_with_new_digest(catalog):
 
 def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_click(monkeypatch, catalog):
     import yaml
-    from src.v2_search import search
-    from src.demo_search import SyntheticBackend
-    from src.v2_frequencies import Frequencies
-    from src.m3_data import iter_columns
-    from src.query_builder import QueryColumn
+    from src.query.engine import search
+    from src.ui.demo_search import SyntheticBackend
+    from src.query.frequencies import Frequencies
+    from src.index.m3_data import iter_columns
+    from src.query.query_builder import QueryColumn
     original = yaml.safe_load
     def config(text):
         data = original(text)
@@ -138,7 +138,7 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
             data['search']['fixture_columns'] = str(catalog.output.parent / 'm2/columns.parquet')
         return data
     monkeypatch.setattr('yaml.safe_load', config)
-    monkeypatch.setattr('src.table_catalog.TableCatalog', lambda path: catalog)
+    monkeypatch.setattr('src.tables.table_catalog.TableCatalog', lambda path: catalog)
     (catalog.output.parent / 'full').mkdir()
     (catalog.output.parent / 'full/manifest.json').write_text('{}', encoding='utf-8')
     calls = []
@@ -149,7 +149,7 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
         nonempty = [r for r in rows if r['values']]
         df = Frequencies(len(nonempty), {v: sum(v in r['values'] for r in nonempty) for q in queries for v in q.values})
         return search(SyntheticBackend(rows), queries, df, mode=kwargs['mode'], k=kwargs['k'], source_table_id=kwargs['source_table_id'])
-    monkeypatch.setattr('src.v2_service.execute', execute)
+    monkeypatch.setattr('src.query.service.execute', execute)
     app = AppTest.from_file(ROOT / 'demo/explorer.py').run()
     next(b for b in app.button if b.key == 'open_catalog:v2-a').click().run()
     next(b for b in app.button if b.label == 'Seleziona tutta la tabella').click().run()
@@ -181,7 +181,7 @@ def test_query_editor_selects_all_rows_preserves_newline_and_searches_only_on_cl
 
 def test_result_details_and_join_ui(monkeypatch, catalog):
     import yaml
-    from src.v2_search import ColumnMatch, TableMatch, V2Metrics, V2Result
+    from src.query.engine import ColumnMatch, TableMatch, V2Metrics, V2Result
     original = yaml.safe_load
     def config(text):
         data = original(text)
@@ -189,14 +189,14 @@ def test_result_details_and_join_ui(monkeypatch, catalog):
             data['output_root'] = str(catalog.output.parent)
         return data
     monkeypatch.setattr('yaml.safe_load', config)
-    monkeypatch.setattr('src.table_catalog.TableCatalog', lambda path: catalog)
+    monkeypatch.setattr('src.tables.table_catalog.TableCatalog', lambda path: catalog)
     (catalog.output.parent / 'full').mkdir()
     (catalog.output.parent / 'full/manifest.json').write_text('{}', encoding='utf-8')
     def fake_execute(catalog, queries, scope, config, settings, **kwargs):
         match = ColumnMatch(0, 'mentor:v2-b:0', 'v2-b', 1, 0.0, 0.5, 0.5)
         table = TableMatch('v2-b', 0.5, 0.5, (match,), (match,))
         return V2Result(queries, kwargs['mode'], [table], [match], V2Metrics(table_candidates=1))
-    monkeypatch.setattr('src.v2_service.execute', fake_execute)
+    monkeypatch.setattr('src.query.service.execute', fake_execute)
     app = AppTest.from_file(ROOT / 'demo/explorer.py', default_timeout=10).run()
     next(b for b in app.button if b.key == 'open_catalog:v2-a').click().run()
     next(b for b in app.button if b.label == 'Seleziona tutta la tabella').click().run()
@@ -224,7 +224,7 @@ def test_every_catalog_entry_opens_and_native_column_selection_enables_search(mo
             data['output_root'] = str(catalog.output.parent)
         return data
     monkeypatch.setattr('yaml.safe_load', config)
-    monkeypatch.setattr('src.table_catalog.TableCatalog', lambda path: catalog)
+    monkeypatch.setattr('src.tables.table_catalog.TableCatalog', lambda path: catalog)
     (catalog.output.parent / 'full').mkdir()
     (catalog.output.parent / 'full/manifest.json').write_text('{}', encoding='utf-8')
     original_frame = st.dataframe
@@ -265,7 +265,7 @@ def test_candidate_metadata_is_scalar_and_bounded(catalog):
 
 def test_compact_metadata_cache_is_lossless_and_detects_changes(monkeypatch, catalog):
     import pyarrow.parquet as pq
-    import src.table_catalog as module
+    import src.tables.table_catalog as module
     monkeypatch.setattr(module, 'COMPACT_GROUP_THRESHOLD', 0)
     original = pq.read_table(catalog.output / 'catalog.parquet')
     compact = module.TableCatalog(catalog.output)
@@ -295,7 +295,7 @@ def test_catalog_limits_and_copy_control(monkeypatch, catalog):
             data['output_root'] = str(catalog.output.parent)
         return data
     monkeypatch.setattr('yaml.safe_load', config)
-    monkeypatch.setattr('src.table_catalog.TableCatalog', lambda path: catalog)
+    monkeypatch.setattr('src.tables.table_catalog.TableCatalog', lambda path: catalog)
     (catalog.output.parent / 'full').mkdir()
     (catalog.output.parent / 'full/manifest.json').write_text('{}', encoding='utf-8')
     calls = []
@@ -332,7 +332,7 @@ def test_catalog_cache_rejects_legacy_resources_and_tracks_reader_revision(monke
     def factory(path):
         calls.append(path)
         return SimpleNamespace() if len(calls) == 1 else catalog
-    monkeypatch.setattr('src.table_catalog.TableCatalog', factory)
+    monkeypatch.setattr('src.tables.table_catalog.TableCatalog', factory)
     open_catalog.clear()
     try:
         legacy = open_catalog(str(catalog.output), 1, b'reader-v1')
@@ -349,7 +349,7 @@ def test_catalog_cache_rejects_legacy_resources_and_tracks_reader_revision(monke
 
 def test_catalog_opener_reloads_legacy_import(monkeypatch, catalog):
     from demo.explorer import open_catalog
-    import src.table_catalog as reader
+    import src.tables.table_catalog as reader
     import importlib
     class LegacyCatalog:
         pass

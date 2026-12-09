@@ -5,10 +5,10 @@ import random
 
 import pytest
 
-from src.query_builder import QueryColumn, apply_selection, build_query, selected_viewport_cells
-from src.v2_frequencies import Frequencies
-from src.v2_search import search
-from src.v2_brute_force import search as brute_force
+from src.query.query_builder import QueryColumn, apply_selection, build_query, selected_viewport_cells
+from src.query.frequencies import Frequencies
+from src.query.engine import search
+from src.query.reference import search as brute_force
 
 
 def column(table, index, values):
@@ -171,7 +171,7 @@ def test_modes_really_differ(memory_backend):
 
 
 def test_preview_hides_only_header_rows_and_maps_mixed_row_selection():
-    from src.table_catalog import preview_rows, preview_row_indices
+    from src.tables.table_catalog import preview_rows, preview_row_indices
     table = {'table_id': 't', 'row_count': 4, 'columns': [
         {'column_id': 'mentor:t:0', 'column_index': 0, 'header': 'Title',
          'cells': [cell(0, 'Title', True), cell(1, 'Later', True), cell(2, 'Value')]},

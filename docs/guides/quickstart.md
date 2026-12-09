@@ -24,7 +24,7 @@ Il lock contiene 119 versioni Windows; `requirements.txt` contiene i vincoli dir
 .\.venv\Scripts\python.exe -m pytest -m "not integration" --tb=short
 ```
 
-Ultima regressione V2.3 revisionata: 240 casi offline superati; le integrazioni sono escluse dal comando. I risultati storici delle singole milestone restano nelle guide e nei riepiloghi originali; questo comando non avvia servizi, scarica il corpus o ricrea gli indici.
+Per la regressione corrente usare `scripts/check.ps1`; esiti e limiti sono in [STATE](../v2/STATE.md). Nessun server, corpus rebuild o reindex viene avviato dai test offline.
 
 ## App senza Elasticsearch
 

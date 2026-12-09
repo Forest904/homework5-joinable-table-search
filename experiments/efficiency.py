@@ -16,12 +16,12 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 
 from experiments.m5_common import checked_index, load_json, provenance, save_json
-from src.brute_force import search as brute_force
-from src.m3_data import iter_columns, select_table_ids
-from src.mergelist import search
-from src.pipeline import COLUMN_SCHEMA, sha256_file
-from src.postings import ElasticBackend
-from src.search import Metrics
+from src.search.brute_force import search as brute_force
+from src.index.m3_data import iter_columns, select_table_ids
+from src.search.mergelist import search
+from src.data.pipeline import COLUMN_SCHEMA, sha256_file
+from src.index.postings import ElasticBackend
+from src.search.contracts import Metrics
 
 
 def build_plan(queries: list[dict], repetitions: int = 5, warmups: int = 1, seed: int = 42) -> dict:

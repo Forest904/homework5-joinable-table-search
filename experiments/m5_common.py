@@ -8,7 +8,7 @@ from pathlib import Path
 import platform
 import subprocess
 
-from src.pipeline import resource_snapshot, sha256_file
+from src.data.pipeline import resource_snapshot, sha256_file
 
 
 def load_json(path: Path | str):

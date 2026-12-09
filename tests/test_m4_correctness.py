@@ -4,10 +4,10 @@ import random
 
 import pytest
 
-from src.brute_force import search as brute_force
-from src.m3_data import iter_columns
-from src.mergelist import search
-from src.pipeline import process_dataset
+from src.search.brute_force import search as brute_force
+from src.index.m3_data import iter_columns
+from src.search.mergelist import search
+from src.data.pipeline import process_dataset
 
 
 @pytest.mark.parametrize('page_size', [1, 2, 7])

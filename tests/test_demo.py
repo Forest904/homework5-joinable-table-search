@@ -10,10 +10,10 @@ import pytest
 import yaml
 from streamlit.testing.v1 import AppTest
 
-from src.brute_force import search as brute_force
-from src.demo_search import (assert_identity, client_for, execute, export_csv, export_json,
+from src.search.brute_force import search as brute_force
+from src.ui.demo_search import (assert_identity, client_for, execute, export_csv, export_json,
                             fetch_documents, page_rows, parse_values, safe_url)
-from src.mergelist import rank_all, search
+from src.search.mergelist import rank_all, search
 
 APP = Path(__file__).resolve().parents[1]/'demo/app.py'
 
@@ -87,7 +87,7 @@ def test_metadata_is_lazy_bounded_and_version_guarded(monkeypatch):
     client.mget.side_effect = [
         {'docs': [{'_id': 'a', 'found': True, '_source': {'column_id': 'a', 'table_id': 't'}}]},
         {'docs': [{'_id': 'a', 'found': True, '_source': {'column_id': 'a', 'table_id': 't', 'values': ['Roma']}}]}]
-    monkeypatch.setattr('src.demo_search.client_for', lambda *a: client)
+    monkeypatch.setattr('src.ui.demo_search.client_for', lambda *a: client)
     assert 'values' not in fetch_documents(state, ['a'], settings, demo)['a']
     assert 'values' not in client.mget.call_args.kwargs['source_includes']
     fetch_documents(state, ['a'], settings, demo)
@@ -103,12 +103,12 @@ def test_metadata_is_lazy_bounded_and_version_guarded(monkeypatch):
 
 
 def test_app_search_details_and_reruns_do_not_restart_search(monkeypatch):
-    from src.demo_search import execute as original
+    from src.ui.demo_search import execute as original
     calls = []
     def wrapped(*args, **kwargs):
         calls.append(True)
         return original(*args, **kwargs)
-    monkeypatch.setattr('src.demo_search.execute', wrapped)
+    monkeypatch.setattr('src.ui.demo_search.execute', wrapped)
     app = AppTest.from_file(APP, default_timeout=10).run()
     assert not app.exception and not calls
     app.radio[0].set_value('Fixture sintetica (offline)').run()
@@ -133,7 +133,7 @@ def test_app_search_details_and_reruns_do_not_restart_search(monkeypatch):
 def test_app_connection_error_is_visible_no_silent_fallback(monkeypatch):
     def fail(*a, **kw):
         raise ConnectionError('Elasticsearch offline')
-    monkeypatch.setattr('src.demo_search.execute', fail)
+    monkeypatch.setattr('src.ui.demo_search.execute', fail)
     app = AppTest.from_file(APP).run()
     app.text_area[0].set_value('Roma')
     next(b for b in app.button if b.label == 'Cerca').click().run()
@@ -142,7 +142,7 @@ def test_app_connection_error_is_visible_no_silent_fallback(monkeypatch):
 
 
 def test_app_pages_all_sixty_results_without_rerunning_search(monkeypatch):
-    from src.demo_search import execute as original, SyntheticBackend
+    from src.ui.demo_search import execute as original, SyntheticBackend
     columns = [{'column_id': f'mentor:demo:{i:03}', 'table_id': 'demo', 'header': f'City {i}',
                 'source': None, 'values': ['Roma'], 'distinct_count': 1} for i in range(60)]
     calls = []
@@ -152,7 +152,7 @@ def test_app_pages_all_sixty_results_without_rerunning_search(monkeypatch):
         state['ranking'] = rank_all(SyntheticBackend(columns), values)
         state['fixture_rows'] = columns
         return state
-    monkeypatch.setattr('src.demo_search.execute', wrapped)
+    monkeypatch.setattr('src.ui.demo_search.execute', wrapped)
     app = AppTest.from_file(APP).run()
     app.radio[0].set_value('Fixture sintetica (offline)').run()
     app.text_area[0].set_value('Roma')
@@ -178,7 +178,7 @@ def test_missing_or_changed_metadata_never_fills_cache(monkeypatch, docs):
     client.__exit__ = Mock(return_value=False)
     client.indices.get_settings.return_value = {'i': {'settings': {'index': {'uuid': 'u', 'blocks': {'write': 'true'}}}}}
     client.mget.return_value = {'docs': docs}
-    monkeypatch.setattr('src.demo_search.client_for', lambda *a: client)
+    monkeypatch.setattr('src.ui.demo_search.client_for', lambda *a: client)
     with pytest.raises(ValueError, match='Metadati mancanti'):
         fetch_documents(state, ['a'], settings, demo)
     assert state['metadata_cache'] == {}

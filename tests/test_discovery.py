@@ -8,7 +8,7 @@ from pathlib import Path
 import pytest
 import yaml
 
-from src.discovery import inspect_table, run_discovery, sample_jsonl, summarize
+from src.data.discovery import inspect_table, run_discovery, sample_jsonl, summarize
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -179,7 +179,7 @@ def test_compatible_artifacts_are_reused_without_rescanning(tmp_path, monkeypatc
     first = run_discovery(config_path)
     def reject_scan(*args, **kwargs):
         raise AssertionError("Compatible artifacts should be reused")
-    monkeypatch.setattr("src.discovery.sample_jsonl", reject_scan)
+    monkeypatch.setattr("src.data.discovery.sample_jsonl", reject_scan)
     assert run_discovery(config_path) == first
 
 

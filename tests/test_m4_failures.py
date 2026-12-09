@@ -6,10 +6,10 @@ from unittest.mock import Mock, patch
 
 import pytest
 
-from src.indexing import build_index, bulk_chunks, index_document, reconcile_index, send_bulk
-from src.mergelist import search
-from src.postings import ElasticBackend
-from src.search import Metrics
+from src.index.indexing import build_index, bulk_chunks, index_document, reconcile_index, send_bulk
+from src.search.mergelist import search
+from src.index.postings import ElasticBackend
+from src.search.contracts import Metrics
 
 
 def client_stub():
@@ -142,13 +142,13 @@ def test_transient_bulk_exhaustion_and_transport_retry_are_bounded():
     client = Mock()
     client.bulk.return_value = {'items': [{'index': {'_id': 'a', 'status': 429}}]}
     log = StringIO()
-    with patch('src.indexing.time.sleep'), pytest.raises(RuntimeError, match='Unresolved'):
+    with patch('src.index.indexing.time.sleep'), pytest.raises(RuntimeError, match='Unresolved'):
         send_bulk(client, 'mentor-m3-m4-test', [('a', b'a\n')], log, retries=2)
     assert client.bulk.call_count == len(log.getvalue().splitlines()) == 3
     client = Mock()
     client.bulk.side_effect = [ConnectionError('lost acknowledgement'),
                                {'items': [{'index': {'_id': 'a', 'status': 200}}]}]
-    with patch('src.indexing.time.sleep'):
+    with patch('src.index.indexing.time.sleep'):
         assert send_bulk(client, 'mentor-m3-m4-test', [('a', b'a\n')], StringIO()) == {
             'bulk_calls': 2, 'retries': 1}
     assert client.bulk.call_args_list[0] == client.bulk.call_args_list[1]

@@ -13,7 +13,7 @@ Il pannello join richiede esplicitamente una colonna sorgente, una candidata e a
 Test mirati eseguiti: `python -m pytest tests/test_v2_join.py tests/test_table_catalog.py::test_result_details_and_join_ui -q --tb=short`, 4 superati. Test su fixture, non prova del rendering o delle prestazioni reali. Regressione offline eseguita dall’utente: **240 test superati, zero fallimenti/errori/saltati, 273,04 s**; le integrazioni sono escluse dal comando. Report JUnit locale `results/validation/v2-3-offline.xml`. Comando usato:
 
 ```powershell
-.\analysis\check_v2_3.ps1
+.\scripts\check.ps1
 ```
 
 Il controllo live full è documentato nella [guida query](query_builder.md); la prova visuale V2.3 resta da eseguire; Il successivo smoke full dell’utente è riuscito: entrambe le modalità, zero discrepanze; [review](../../results/validation/v2-2-live-summary.json). Nessuna rigenerazione M2, reindicizzazione o pulizia dei dati. La successiva milestone V2.3.1 riguarda la proposta di pulizia, dopo navigazione dei risultati.

@@ -9,13 +9,13 @@ import uuid
 from elasticsearch import Elasticsearch
 import pytest
 
-from src.brute_force import search as brute_force
-from src.indexing import build_index, reconcile_index
-from src.m3_data import iter_columns
-from src.mergelist import search
-from src.pipeline import sha256_file
-from src.postings import ElasticBackend
-from src.search import Metrics
+from src.search.brute_force import search as brute_force
+from src.index.indexing import build_index, reconcile_index
+from src.index.m3_data import iter_columns
+from src.search.mergelist import search
+from src.data.pipeline import sha256_file
+from src.index.postings import ElasticBackend
+from src.search.contracts import Metrics
 
 pytestmark = pytest.mark.integration
 

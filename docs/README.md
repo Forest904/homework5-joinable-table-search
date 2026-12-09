@@ -2,6 +2,8 @@
 
 ## Ingresso operativo
 
+**Per i colleghi:** [il progetto in tre minuti](TEAM_BRIEF.md), [versione apribile nel browser](TEAM_BRIEF.html), [grafici spiegati](../results/figures/overview/index.html).
+
 Per iniziare un task leggere soltanto [AGENTS](../AGENTS.md) e [STATE V2](v2/STATE.md). Poi consultare la sezione della specifica o guida necessaria. Non leggere integralmente tutte le versioni per impostazione predefinita.
 
 | Informazione | Fonte canonica | Consultazione |

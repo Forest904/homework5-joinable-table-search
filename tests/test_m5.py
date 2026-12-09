@@ -14,9 +14,9 @@ from experiments.effectiveness import (USERS, diverse_order, export_tasks, final
     make_assignments, precision_bounds, prepare, read_labels, reconcile_labels, source_pool)
 from experiments.efficiency import aggregate, build_plan
 from experiments.m5_common import save_json
-from src.mergelist import SearchResult
-from src.pipeline import sha256_file
-from src.search import Metrics, SearchHit
+from src.search.mergelist import SearchResult
+from src.data.pipeline import sha256_file
+from src.search.contracts import Metrics, SearchHit
 
 
 def test_assignments_exact_loads_and_third_party():
@@ -171,7 +171,7 @@ def test_full_annotation_workflow_without_live_service(tmp_path, monkeypatch):
 def test_scoped_bf_cache_copies_exact_values_including_empties(tmp_path, monkeypatch):
     import hashlib
     from experiments.efficiency import prepare_baselines
-    from src.pipeline import COLUMN_SCHEMA
+    from src.data.pipeline import COLUMN_SCHEMA
     import experiments.efficiency as module
     full = tmp_path/'full'
     full.mkdir()
@@ -201,7 +201,7 @@ def test_scoped_bf_cache_copies_exact_values_including_empties(tmp_path, monkeyp
 @pytest.mark.parametrize('fail', [False, True])
 def test_pilot_uses_scoped_bf_and_preserves_failed_trial(tmp_path, monkeypatch, memory_backend, fail):
     import experiments.efficiency as module
-    from src.mergelist import search as actual_search
+    from src.search.mergelist import search as actual_search
     rows = [{'column_id': 'a', 'table_id': 't', 'values': ['x'], 'source': None, 'header': None}]
     baseline = tmp_path/'cache'
     baseline.mkdir()

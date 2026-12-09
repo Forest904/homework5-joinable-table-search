@@ -13,7 +13,7 @@ if str(ROOT) not in sys.path:
 import streamlit as st
 import yaml
 
-from src.demo_search import execute, export_csv, export_json, fetch_documents, page_rows, parse_values, safe_url
+from src.ui.demo_search import execute, export_csv, export_json, fetch_documents, page_rows, parse_values, safe_url
 
 
 def load_config() -> tuple[dict, dict]:

@@ -3,7 +3,7 @@ import hashlib
 
 import pytest
 
-from src.dataset_reader import ReadState, read_jsonl
+from src.data.dataset_reader import ReadState, read_jsonl
 
 
 def test_physical_lines_offsets_hash_and_invalid_lines(tmp_path):

@@ -15,10 +15,10 @@ from elasticsearch import Elasticsearch
 import yaml
 
 from experiments.m5_common import checked_index, load_json, provenance, save_json
-from src.m3_data import iter_columns
-from src.mergelist import search
-from src.pipeline import sha256_file
-from src.postings import ElasticBackend, require_complete
+from src.index.m3_data import iter_columns
+from src.search.mergelist import search
+from src.data.pipeline import sha256_file
+from src.index.postings import ElasticBackend, require_complete
 
 USERS = ['user', 'annotator_2', 'annotator_3']
 LABELS = {'compatible', 'incompatible', 'undetermined'}

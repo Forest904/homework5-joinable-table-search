@@ -10,7 +10,7 @@ matplotlib.use('Agg')
 import matplotlib.pyplot as plt
 
 from experiments.m5_common import load_json, save_json
-from src.pipeline import sha256_file
+from src.data.pipeline import sha256_file
 
 
 def figures(aggregate_path: Path, output: Path, inventory: Path | None = None,

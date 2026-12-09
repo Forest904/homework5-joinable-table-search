@@ -7,10 +7,10 @@ import uuid
 from elasticsearch import Elasticsearch
 import pytest
 
-from src.indexing import build_index
-from src.brute_force import search as brute_force
-from src.mergelist import search
-from src.postings import ElasticBackend
+from src.index.indexing import build_index
+from src.search.brute_force import search as brute_force
+from src.search.mergelist import search
+from src.index.postings import ElasticBackend
 
 pytestmark=pytest.mark.integration
 

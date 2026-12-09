@@ -6,8 +6,8 @@ import random
 
 import pytest
 
-from src.brute_force import search as brute_force
-from src.mergelist import search
+from src.search.brute_force import search as brute_force
+from src.search.mergelist import search
 
 FIXTURE = Path(__file__).resolve().parents[1] / "data/synthetic/m3_search_columns.json"
 

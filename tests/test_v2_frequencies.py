@@ -7,9 +7,9 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from src.pipeline import sha256_file
-from src.v2_frequencies import Frequencies, ParquetFrequencies, index_frequencies
-from src.v2_service import verify_provenance
+from src.data.pipeline import sha256_file
+from src.query.frequencies import Frequencies, ParquetFrequencies, index_frequencies
+from src.query.service import verify_provenance
 
 
 def reference(tmp_path, rows=None):
@@ -45,7 +45,7 @@ def test_frequency_fingerprint_and_m2_must_match(tmp_path):
 
 
 def test_frequency_cache_is_bounded_and_guards_cached_reads(tmp_path, monkeypatch):
-    import src.v2_frequencies as module
+    import src.query.frequencies as module
     path, summary = reference(tmp_path)
     provider = ParquetFrequencies(path, summary, 'm2')
     original_connect = module.duckdb.connect
@@ -67,7 +67,7 @@ def test_frequency_cache_is_bounded_and_guards_cached_reads(tmp_path, monkeypatc
 
 
 def test_verified_provider_reuses_only_unchanged_artifacts(tmp_path):
-    from src.v2_service import _frequency_provider, _verified_provider
+    from src.query.service import _frequency_provider, _verified_provider
     path, summary = reference(tmp_path)
     _verified_provider.cache_clear()
     try:
@@ -125,8 +125,8 @@ def test_mixed_index_catalog_provenance_rejected(field, value):
 
 def test_service_binds_full_and_checks_identity_after_search(tmp_path, monkeypatch, memory_backend):
     from types import SimpleNamespace
-    from src.query_builder import QueryColumn
-    from src.v2_service import execute
+    from src.query.query_builder import QueryColumn
+    from src.query.service import execute
     display, index = manifests()
     display['compatibility']['scope'] = 'full'
     index['compatibility']['provenance']['scope'] = 'full'
@@ -138,17 +138,17 @@ def test_service_binds_full_and_checks_identity_after_search(tmp_path, monkeypat
     client.__exit__ = Mock(return_value=False)
     client.count.side_effect = [{'count': 1}, {'count': 1}]
     identity = {'index': 'physical-full', 'uuid': 'uuid'}
-    monkeypatch.setattr('src.v2_service.client_for', lambda *args: client)
-    monkeypatch.setattr('src.v2_service.live_identity', lambda *args: identity)
+    monkeypatch.setattr('src.query.service.client_for', lambda *args: client)
+    monkeypatch.setattr('src.query.service.live_identity', lambda *args: identity)
     checks = Mock()
-    monkeypatch.setattr('src.v2_service.assert_identity', checks)
+    monkeypatch.setattr('src.query.service.assert_identity', checks)
     backend = memory_backend([{'table_id': 'a', 'column_id': 'mentor:a:0', 'values': ['x']}])
-    monkeypatch.setattr('src.v2_service.ElasticBackend', lambda *args, **kwargs: backend)
+    monkeypatch.setattr('src.query.service.ElasticBackend', lambda *args, **kwargs: backend)
     config = {'search': {'request_timeout_seconds': 30, 'index_manifests': {'full': 'index.json'}, 'full_values': 'values.parquet', 'full_statistics': 'summary.json'}}
     settings = {'elasticsearch': {'url': 'http://localhost:9200', 'page_size': 1}}
     provider = Mock()
     provider.lookup.return_value = Frequencies(1, {'x': 1})
-    monkeypatch.setattr('src.v2_service._frequency_provider', lambda *args: provider)
+    monkeypatch.setattr('src.query.service._frequency_provider', lambda *args: provider)
     result = execute(SimpleNamespace(manifest=display), (QueryColumn('q', ('x',)),),
                      'full', config, settings, root=tmp_path)
     assert result.tables[0].table_id == 'a' and result.metrics.df_requests == 0
@@ -162,10 +162,10 @@ def test_service_binds_full_and_checks_identity_after_search(tmp_path, monkeypat
 
 @pytest.mark.parametrize('scope', ['sample', '10k', 'fixture'])
 def test_unverified_scope_never_opens_service(tmp_path, monkeypatch, scope):
-    from src.query_builder import QueryColumn
-    from src.v2_service import execute
+    from src.query.query_builder import QueryColumn
+    from src.query.service import execute
     client = Mock(side_effect=AssertionError('No connection for unverified scope'))
-    monkeypatch.setattr('src.v2_service.client_for', client)
+    monkeypatch.setattr('src.query.service.client_for', client)
     with pytest.raises(ValueError, match='soltanto sul full'):
         execute(None, (QueryColumn('q', ('x',)),), scope,
                 {'search': {'index_manifests': {}}}, {}, root=tmp_path)

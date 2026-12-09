@@ -18,12 +18,12 @@ import duckdb
 from elasticsearch import ApiError
 from elastic_transport import TransportError
 
-from src.table_catalog import TableCatalog, group_label, preview_rows
-from src.query_builder import apply_selection, build_query, selected_viewport_cells, viewport_columns
-from src.v2_service import execute
-from src.v2_join import plan_join, preview as join_preview, export_csv
-from src.preprocessing import normalize_values
-from src.table_catalog import preview_row_indices
+from src.tables.table_catalog import TableCatalog, group_label, preview_rows
+from src.query.query_builder import apply_selection, build_query, selected_viewport_cells, viewport_columns
+from src.query.service import execute
+from src.join.left_join import plan_join, preview as join_preview, export_csv
+from src.data.preprocessing import normalize_values
+from src.tables.table_catalog import preview_row_indices
 
 
 @st.cache_resource(max_entries=4,
@@ -31,7 +31,7 @@ from src.table_catalog import preview_row_indices
                    validate=lambda catalog: callable(getattr(catalog, 'describe_tables', None)))
 def open_catalog(path: str, manifest_mtime: int, reader_revision: bytes) -> TableCatalog:
     """Invalidate resources when reader code changes, including during hot reload."""
-    import src.table_catalog as reader
+    import src.tables.table_catalog as reader
     # Streamlit reruns the entrypoint but may retain imported modules as well as
     # resources. Reload a legacy class before constructing the replacement.
     if isinstance(reader.TableCatalog, type) and (
@@ -182,7 +182,7 @@ def query_editor(table: dict, summary: dict, scope: str, config: dict, catalog,
                         for row_index, physical in enumerate(row_ids):
                             cell = cells_by_row.get(physical)
                             if cell and not cell['is_header'] and cell['text_status'] in {'present', 'blank'}:
-                                from src.preprocessing import normalize_value
+                                from src.data.preprocessing import normalize_value
                                 if normalize_value(cell['text']) in terms.get(col['column_id'], set()):
                                     display_rows[row_index][f"column_{col['column_index']}"] = '✓ ' + (cell['text'] or '')
                     st.dataframe(display_rows, hide_index=True,
@@ -233,7 +233,7 @@ def main() -> None:
         return
     try:
         catalog = open_catalog(str(path), manifest.stat().st_mtime_ns,
-                               (ROOT / 'src/table_catalog.py').read_bytes())
+                               (ROOT / 'src/tables/table_catalog.py').read_bytes())
         with st.form('catalog_search'):
             text = st.text_input('Cerca tabelle', placeholder='Titolo, source o header')
             submitted = st.form_submit_button('Cerca nel catalogo')
