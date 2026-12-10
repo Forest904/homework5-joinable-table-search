@@ -51,6 +51,19 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Contributo della semantica e del grafo
 
+### Pilot Ollama e budget
+
+1. Sul PC locale, eseguire una fixture e poi lo stesso campione deterministico di 2.000 tabelle per `qwen2.5:1.5b-instruct-q4_K_M` e `qwen3:4b-instruct-2507-q4_K_M`, in directory di output distinte. Registrare token, throughput effettivo, numero di richieste per tabella e picco RAM/VRAM durante la prova. Revisionare 200 tabelle, incluse tabelle larghe e con metadati scarsi. Usare come soglie iniziali il 95% di profili fedeli e il 99% di risultati validi al primo tentativo. Confrontare entrambi i modelli con il riferimento di soli metadati sulle stesse query annotate. Fissare il digest del modello più veloce che supera la verifica.
+2. Sul server, confrontare 1, 2, 4 e 8 richieste concorrenti sullo stesso modello GPU. Se la stima GPU resta sopra il budget, provare anche una seconda istanza CPU, con quattro richieste aggiuntive e un limite di 24 CPU logiche. Usare il throughput aggregato di profili validi salvati, comprensivo di scansione Parquet e scritture. Le misure sul PC servono a stimare la durata e a verificare la qualità. La scelta dello scope si basa sulla prova sul server.
+3. Per 550.271 tabelle servono 12,74 tabelle/s nell'intera finestra di 12 ore. Con 30 minuti di calibrazione e il 20% di margine servono circa 16,80 tabelle/s se la calibrazione non produce profili riutilizzabili. Il launcher usa il tempo effettivo residuo dopo le verifiche di input, il caricamento del modello e la calibrazione. Un campione usa la stessa selezione al riavvio. I profili già validi si riusano nella stessa generazione.
+4. Verificare che disconnessione SSH, riavvio e risposta non valida lascino una run recuperabile. Confrontare gli ID selezionati con gli ID salvati nel Parquet prima di usare la generazione. Riportare separatamente il costo di embedding e indicizzazione. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama)
+
+La prova locale su una fixture di due tabelle ha prodotto due descrizioni valide con Qwen2.5 su Docker in WSL 2, usando la CPU. Il test con un endpoint Ollama simulato verifica che il retry recuperi la sola tabella mancante e conservi selezione e profili validi.
+
+La prova precedente con Qwen3 4B ha verificato il download da Ollama e il percorso di avvio da `Avvia.cmd` via SSH verso il WSL locale su una fixture multilingue.
+
+Per il formato `mentor-ollama-profile-v2`, una nuova fixture di cinque tabelle è stata eseguita sul PC su Docker in WSL 2 con CPU e una richiesta concorrente. **Qwen2.5 1.5B ha impiegato 7,1 s e Qwen3 4B 21,1 s**, misurati dal worker con immagini e pesi già disponibili. Entrambi hanno prodotto tre descrizioni, saltato due tabelle e concluso senza pendenti. Sono stati verificati il passaggio al 50%, la chiave dichiarata, i tipi ambigui e l'intervallo in una colonna oltre il primo blocco con estremi fuori dal campione. Il secondo avvio ha riusato i risultati. Il test con endpoint simulato ha verificato che le tabelle saltate non generino richieste e che la ripresa elabori solo quelle pendenti. Questi tempi riguardano la fixture locale. Il pilot sul corpus e la calibrazione sulla RTX 5000 Ada sono previsti dopo la produzione degli artefatti finali.
+
 | Obiettivo | Confronto ed evidenza |
 |---|---|
 | Fedeltà dei profili | Sugli stessi input confrontare i checkpoint Qwen generativi e i profili da metadati. Verificare che descrizioni e riferimenti siano sostenuti dall'input. Registrare token, throughput, memoria, spazio, copertura, quota di profili validi e fallback. |
