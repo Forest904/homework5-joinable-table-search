@@ -12,7 +12,9 @@ param(
     [int]$ApiPort = 8511,
     [int]$ExplorerPort = 8503,
     [switch]$UseRunningElastic,
-    [switch]$Audit
+    [switch]$Audit,
+    [switch]$BuildOnly,
+    [switch]$OpenBrowser
 )
 $ErrorActionPreference = 'Stop'
 Set-Location -LiteralPath (Split-Path (Split-Path $PSScriptRoot -Parent) -Parent)
@@ -41,30 +43,42 @@ function Wait-Endpoint {
 }
 
 try {
+    if ($BuildOnly -and -not $Generation) { throw 'Con -BuildOnly indicare -Generation.' }
+    if ($Generation -and $Scope -eq 'full') {
+        if ($RawSha256.Trim() -notmatch '^[0-9a-f]{64}$' -or $ReserveBytes -le 0) {
+            throw 'Per il full indicare uno SHA-256 di 64 cifre esadecimali e lo spazio su disco concordato.'
+        }
+        $RawSha256 = $RawSha256.Trim().ToLowerInvariant()
+        if (-not $Source) { $Source = 'data/raw/tables.json' }
+        if (-not $Archive -and -not (Test-Path -LiteralPath $Source -PathType Leaf)) {
+            throw "File raw non trovato: $Source"
+        }
+    }
     if (-not (Test-Path -LiteralPath $python)) {
-        Invoke-Checked py @('-3.12', '-m', 'venv', '.venv')
-        Invoke-Checked $python @('-m', 'pip', 'install', '-r', 'requirements.txt')
+        & (Join-Path (Split-Path $PSScriptRoot -Parent) 'Setup-Repo.ps1')
     }
     Invoke-Checked $python @('-c', "import sys, duckdb, pyarrow, elasticsearch, starlette, uvicorn, streamlit; assert sys.version_info[:2] == (3, 12)")
     $phase = 'avvio Elasticsearch'
     try {
+        Write-Host "Elasticsearch: $env:MENTOR_ELASTIC_URL"
         if (-not $UseRunningElastic) { Invoke-Checked docker @('compose', 'up', '-d', 'elasticsearch') }
-        if ($Generation) { $null = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/_cluster/health" }
+        if ($Generation) {
+            $elastic = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/"
+            if ($elastic.version.number -notlike '8.19.*') { throw 'Serve Elasticsearch 8.19.x.' }
+            $null = Wait-Endpoint "$env:MENTOR_ELASTIC_URL/_cluster/health"
+        }
     }
     catch {
         if ($Generation) { throw }
         Write-Warning 'Elasticsearch indisponibile. Explorer puo aprire il catalogo attivo.'
     }
-    $base = @('-m', 'src.lexical', '--root', $root, '--url', $env:MENTOR_ELASTIC_URL)
+    $base = @('-m', 'src.lexical', '--root', $root, '--url', $env:MENTOR_ELASTIC_URL, '--progress')
 
     if ($Generation) {
         if (-not $Source) {
             if ($Scope -eq 'fixture') { $Source = 'data/synthetic/v2_tables.jsonl' }
             elseif ($Scope -eq 'full') { $Source = 'data/raw/tables.json' }
             else { throw 'Per il campione indicare -Source e -Selection.' }
-        }
-        if ($Scope -eq 'full' -and (-not $RawSha256 -or $ReserveBytes -le 0)) {
-            throw 'Per il full indicare SHA-256 e spazio su disco concordato.'
         }
         if ($Archive -and -not (Test-Path -LiteralPath (Join-Path $root "$Generation/manifest.json"))) {
             if (-not $ArchiveSha256 -or -not $RawSha256) { throw 'Indicare entrambi gli SHA-256.' }
@@ -80,6 +94,10 @@ try {
         Invoke-Checked $python $arguments
         $phase = 'Indicizzazione e verifica Elasticsearch'
         Invoke-Checked $python ($base + @('index', $Generation))
+        if ($BuildOnly) {
+            Write-Host "Generazione verificata e pronta per l'attivazione: $root/$Generation"
+            return
+        }
         $phase = 'Attivazione generazione'
         Invoke-Checked $python ($base + @('activate', $Generation))
     }
@@ -103,7 +121,10 @@ try {
     Write-Host "Explorer http://127.0.0.1:$ExplorerPort"
     Write-Host "API $env:MENTOR_EXPLORER_API/status"
     $state | ConvertTo-Json -Depth 5
+    if ($OpenBrowser) {
+        Start-Process "http://127.0.0.1:$ExplorerPort"
+    }
 }
 catch {
-    throw "Fase $phase. $($_.Exception.Message) Controllare i prerequisiti e i log in $root/logs."
+    throw "Fase $phase. $($_.Exception.Message)"
 }

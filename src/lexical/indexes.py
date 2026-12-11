@@ -145,11 +145,14 @@ def probe_postings(client, identity, path, page_size):
     return result
 
 
-def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, page_size=1000):
+def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, page_size=1000,
+                  progress=None):
     if min(max_docs, max_bytes) < 1:
         raise ValueError("Bulk limits must be positive")
     if not 1 <= page_size <= 10000:
         raise ValueError("Posting probe page size must be 1..10000")
+    if progress:
+        progress("3/3 Elasticsearch", 0, None, "Verifica degli hash Parquet")
     manifest = read_manifest(path, hashes=True)
     name = manifest["generation"]
     saved_path = path / INDEX_FILE
@@ -157,6 +160,8 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
         identities = load_indexes(path, manifest)
         for role, identity in identities.items():
             verify_role(client, manifest, role, identity)
+        if progress:
+            progress("3/3 Elasticsearch", 1, 1, "Indici esistenti verificati")
         return identities
     if not client.info()["version"]["number"].startswith("8.19."):
         raise ValueError("Lexical indexes require Elasticsearch 8.19")
@@ -169,6 +174,10 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
     for role, (documents, expected) in roles.items():
         started = time.perf_counter()
         index = names[role]
+        upload = f"3/3 Elasticsearch {role} - caricamento documenti"
+        verify = f"3/3 Elasticsearch {role} - verifica documenti"
+        if progress:
+            progress(upload, 0, expected)
         client.indices.create(index=index, mappings=mapping(role, name, manifest["raw_sha256"]), settings={
             "number_of_shards": 1, "number_of_replicas": 0, "refresh_interval": "-1",
         })
@@ -179,6 +188,8 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
                 for key, amount in stats.items():
                     counters[key] += amount
                 counters["documents"] += len(batch)
+                if progress:
+                    progress(upload, counters["documents"], expected)
         client.indices.put_settings(index=index, settings={"refresh_interval": None})
         require_complete(client.indices.refresh(index=index))
         client.indices.add_block(index=index, block="write")
@@ -189,6 +200,9 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
                 or checked_count(client, index, {"exists": {"field": "_ignored"}})):
             raise ValueError(f"{role} index document count or ignored fields do not reconcile")
         # Compare every persisted document to the deterministic Parquet projection.
+        verified = 0
+        if progress:
+            progress(verify, verified, expected)
         for batch in chunks(documents(path), min(256, max_docs), max_bytes):
             response = client.mget(index=index, ids=[oid for oid, _, _ in batch])
             actual = response.get("docs", [])
@@ -197,6 +211,11 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
                 for hit, (oid, row, _) in zip(actual, batch, strict=True)
             ):
                 raise ValueError(f"{role} index payload reconciliation failed")
+            verified += len(batch)
+            if progress:
+                progress(verify, verified, expected)
+        if progress:
+            progress("3/3 Elasticsearch", 0, None, f"Controlli finali: {role}")
         if role == "exact":
             identity["posting_probes"] = probe_postings(client, identity, path, page_size)
         stats = client.indices.stats(index=index, metric="store")
@@ -208,6 +227,8 @@ def build_indexes(client, path: Path, *, max_docs=1000, max_bytes=5 * 1024**2, p
     write_json(saved_path, {"generation": name, "manifest_sha256": manifest_hash(path), "indexes": identities,
                            "build_options": {"max_docs": max_docs, "max_bytes": max_bytes,
                                              "probe_page_size": page_size}})
+    if progress:
+        progress("3/3 Elasticsearch", 1, 1, "Indici verificati")
     return identities
 
 

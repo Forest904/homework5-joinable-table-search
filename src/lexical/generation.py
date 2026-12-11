@@ -73,8 +73,11 @@ def generation_path(root: Path, name: str) -> Path:
     return root / name
 
 
-def project_raw(source, staging, options, selection, audit):
+def project_raw(source, staging, options, selection, audit, progress=None):
     state = ReadState()
+    size = source.stat().st_size
+    if progress:
+        progress("1/3 Elaborazione raw (byte)", 0, size)
     specs = {"registry": TABLE_SCHEMA, "catalog": CATALOG, "columns": COLUMN_SCHEMA, "cells": CELLS}
     with ExitStack() as stack:
         writers = {}
@@ -109,6 +112,8 @@ def project_raw(source, staging, options, selection, audit):
                                 "column_block": index // COLUMN_BLOCK, "row_block": cell["row_index"] // ROW_BLOCK,
                             })
             writers["registry"].append(diagnostic)
+            if progress:
+                progress("1/3 Elaborazione raw (byte)", state.bytes_read, size)
     return state
 
 
@@ -142,7 +147,8 @@ def create_lookup(db):
     """)
 
 
-def compact(staging, output, options, audit):
+def compact(staging, output, options, audit, report_step):
+    report_step("registro e scarti")
     with (connect_analytics(staging / "spill", options.memory_limit, options.threads) as db,
           closing(sqlite3.connect(output / "lookup.sqlite")) as lookup, lookup):
         create_lookup(lookup)
@@ -187,8 +193,10 @@ def compact(staging, output, options, audit):
             ("columns", "table_id, column_index", COLUMN_SCHEMA, column_group),
             ("cells", "table_id, column_block, row_block, row_index, column_index", CELLS, cell_group),
         ):
+            report_step(name)
             export_parquet(db, f"SELECT * FROM raw_{name} ANTI JOIN duplicates USING(table_id) ORDER BY {order}",
                            output / f"{name}.parquet", schema, options, register)
+        report_step("riconciliazione e header")
         totals = reconcile(db, output / "columns.parquet", output / "registry.parquet")
         db.read_parquet(str(output / "catalog.parquet")).create_view("catalog")
         db.read_parquet(str(output / "cells.parquet")).create_view("cells")
@@ -203,6 +211,7 @@ def compact(staging, output, options, audit):
             for block in header_rows:
                 lookup.executemany("INSERT INTO header_rows VALUES (?, ?)",
                                    zip(*(column.to_pylist() for column in block), strict=True))
+        report_step("frequenze")
         db.execute("""CREATE TEMP TABLE frequencies AS
                       SELECT value, count(*) AS df FROM (SELECT unnest(values) AS value FROM checked_columns)
                       GROUP BY value""")
@@ -219,6 +228,7 @@ def compact(staging, output, options, audit):
             raise ValueError("Frequency sum differs from distinct column memberships")
         totals.update(cells=cells, vocabulary=vocab)
         if audit:
+            report_step("audit delle celle")
             db.create_function("normalize_cell", normalize_value, ["VARCHAR"], "VARCHAR", null_handling="special")
             failure = db.execute("""
                 WITH observed AS (
@@ -248,7 +258,7 @@ def read_manifest(path: Path, *, hashes=False) -> dict:
 
 
 def build(source: Path, root: Path, name: str, *, scope="fixture", expected_sha256=None,
-          selection=None, options=Options(), audit=False, reserve_bytes=0):
+          selection=None, options=Options(), audit=False, reserve_bytes=0, progress=None):
     if scope not in {"fixture", "sample", "full"}:
         raise ValueError("Unknown corpus scope")
     if scope != "fixture" and not expected_sha256:
@@ -281,18 +291,30 @@ def build(source: Path, root: Path, name: str, *, scope="fixture", expected_sha2
         saved = read_manifest(output)
         if saved["input"] != identity or saved["raw_sha256"] != (expected_sha256 or sha256_file(source)):
             raise FileExistsError("Generation differs from requested input; choose a fresh name")
+        if progress:
+            progress("1-2/3 Raw e Parquet", 1, 1, "Generazione Parquet esistente")
         return saved
     output.mkdir()
     staging = output / "_staging"
     staging.mkdir()
     start = time.perf_counter()
     before = resource_snapshot()
-    projected = project_raw(source, staging, options, selection, audit)
+    projected = project_raw(source, staging, options, selection, audit, progress)
     digest = projected.digest.hexdigest()
     if not projected.complete or (expected_sha256 and digest != expected_sha256):
         raise ValueError("Raw input is incomplete or does not match the expected hash")
     ingestion = time.perf_counter() - start
-    totals = compact(staging, output, options, audit)
+    steps = 8 if audit else 7
+    completed = 0
+
+    def report_step(detail):
+        nonlocal completed
+        if progress:
+            progress("2/3 Generazione Parquet (passaggi)", completed, steps, detail)
+        completed += 1
+
+    totals = compact(staging, output, options, audit, report_step)
+    report_step("manifest e hash degli artefatti")
     if totals["input_lines"] != projected.lines:
         raise ValueError("Raw lines and persisted registry differ")
     for temporary in staging.glob("*.parquet"):
@@ -312,4 +334,6 @@ def build(source: Path, root: Path, name: str, *, scope="fixture", expected_sha2
                       for file in FILES},
     }
     write_json(output / "manifest.json", manifest)
+    if progress:
+        progress("2/3 Generazione Parquet (passaggi)", steps, steps, "Completata")
     return manifest

@@ -16,6 +16,24 @@ L'ultima verifica registrata ha superato 248 test offline con 5 integrazioni des
 
 ## 1. Ambiente
 
+### Task VS Code su Windows
+
+Aprire la root in VS Code e scegliere **Terminale → Esegui attività** (`Tasks: Run Task`).
+
+| Task | Cosa fa |
+|---|---|
+| **Mentor · Setup repository** | Crea o riusa `.venv` con Python 3.12, installa le dipendenze da `requirements.txt` ed esegue `pip check`. Richiede Python 3.12 con il launcher Windows `py` per creare l'ambiente. |
+| **Mentor · Avvia progetto e apri Explorer** | Avvia Elasticsearch con Docker Compose, avvia o riusa API ed Explorer e apre `http://127.0.0.1:8503` quando risponde. |
+| **Mentor · Genera artefatti full** | Chiede nome, SHA-256 del raw e spazio concordato in byte. Costruisce e verifica la generazione con le barre di avanzamento. |
+| **Mentor · Attiva generazione verificata** | Chiede il nome e verifica Parquet e indici prima di cambiare la generazione attiva. |
+| **Mentor · Ferma container Elasticsearch** | Ferma il servizio Compose di questa repository e conserva il volume degli indici. |
+
+Su un clone nuovo partire dal setup. Per avviare Elasticsearch occorre Docker
+con Compose in esecuzione. Le task usano Elasticsearch sulla porta `9220` e
+l'API sulla `8511`. Per usare la ricerca in Explorer serve una generazione
+lessicale attiva. La sezione [pipeline lessicale](#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+descrive come prepararla anche da una fixture.
+
 Usare `main` aggiornato e Python **3.12**. Dalla root, su Windows, creare `.venv` solo se assente:
 
 ```powershell
@@ -128,6 +146,31 @@ criteri di qualità e prestazioni sul campione e concordare lo spazio disponibil
 specificare `-Scope full`, hash, nome di una generazione nuova e `-ReserveBytes` per
 lo spazio di build concordato. Una build o un indice interrotto rimangono isolati.
 Ripartire con un nuovo nome e conservare i log diagnostici.
+
+### Generare gli artefatti lessicali full
+
+Da PowerShell, nella root, inserire alle richieste del terminale lo SHA-256 del
+raw verificato nell'inventario e lo spazio di build concordato espresso in byte.
+Usare un nome nuovo per ogni tentativo full. Il raw predefinito è
+`data/raw/tables.json`. Il launcher avvia Elasticsearch con Docker Compose
+sulla porta indicata. Con `-UseRunningElastic` riusa un servizio locale 8.19.x
+già accessibile su quella porta.
+
+```powershell
+.\scripts\data\Start-LexicalExplorer.ps1 -BuildOnly -Scope full -Generation mentor-full-01 -ElasticPort 9220 -RawSha256 (Read-Host 'SHA-256 raw') -ReserveBytes ([long](Read-Host 'Spazio build in byte'))
+```
+
+Il terminale mostra le barre per lettura raw in byte, generazione Parquet per
+passaggi completati, caricamento e verifica dei documenti per entrambi gli
+indici (`exact` e `catalog`). I passaggi Parquet possono avere durate diverse.
+`-Audit` aggiunge il confronto completo tra celle persistite e valori normalizzati.
+La build pubblica i manifest e gli artefatti in
+`data/processed/lexical/mentor-full-01/`. L'attivazione si esegue separatamente,
+dopo aver controllato l'esito e i manifest.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate mentor-full-01
+```
 
 Per ripristinare una generazione validata usare il comando seguente. Il backend rileva
 il cambio e l’Explorer richiede di riconfermare le selezioni.

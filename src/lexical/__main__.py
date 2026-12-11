@@ -7,6 +7,7 @@ from src.index.identity import client_for
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, generation_path, Options, read_manifest, write_json
 from src.lexical.indexes import build_indexes, load_indexes, verify_role
+from src.lexical.progress import TerminalProgress
 from src.lexical.sampling import sample
 
 
@@ -23,6 +24,7 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--root", type=Path, default=Path("data/processed/lexical"))
     parser.add_argument("--url", default="http://127.0.0.1:9200")
+    parser.add_argument("--progress", action="store_true", help="show build and index progress on stderr")
     actions = parser.add_subparsers(dest="action", required=True)
     builder = actions.add_parser("build")
     builder.add_argument("generation")
@@ -58,13 +60,23 @@ def main():
     for action in ("activate", "rollback"):
         actions.add_parser(action).add_argument("generation")
     args = parser.parse_args()
+    progress = TerminalProgress() if args.progress else None
+    try:
+        result = run(args, progress)
+    finally:
+        if progress:
+            progress.close()
+    print(json.dumps(result, ensure_ascii=True, indent=2))
+
+
+def run(args, progress):
     if args.action == "build":
         selection = json.loads(args.selection.read_text(encoding="utf-8-sig")) if args.selection else None
         options = Options(batch_rows=args.batch_rows, batch_bytes=args.batch_bytes,
                           memory_limit=args.memory_limit, threads=args.threads)
         result = build(args.source, args.root, args.generation, scope=args.scope,
                        expected_sha256=args.sha256, selection=selection, audit=args.audit,
-                       options=options, reserve_bytes=args.reserve_bytes)
+                       options=options, reserve_bytes=args.reserve_bytes, progress=progress)
     elif args.action == "extract":
         raw = extract_archive(args.archive, args.source, args.archive_sha256, args.sha256, args.reserve_bytes)
         result = {"source": str(raw)}
@@ -76,10 +88,11 @@ def main():
         with client_for(args.url) as client:
             if args.action == "index":
                 result = build_indexes(client, generation_path(args.root, args.generation),
-                                       max_docs=args.max_docs, max_bytes=args.max_bytes, page_size=args.page_size)
+                                       max_docs=args.max_docs, max_bytes=args.max_bytes,
+                                       page_size=args.page_size, progress=progress)
             else:
                 result = activate(args.root, args.generation, client)
-    print(json.dumps(result, ensure_ascii=True, indent=2))
+    return result
 
 
 if __name__ == "__main__":

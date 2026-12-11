@@ -6,7 +6,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
-.vscode/
+/.vscode/*
+!/.vscode/tasks.json
 .idea/
 .DS_Store
 # Local configuration and secrets
