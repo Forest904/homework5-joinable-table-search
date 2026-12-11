@@ -8,7 +8,7 @@ param(
 
 $ErrorActionPreference = 'Stop'
 if (-not $AuthorizeCostly) {
-    throw 'Explicit authorization required: review docs/v1/search.md, then use -AuthorizeCostly for the selected scope only.'
+    throw 'Explicit authorization required: review docs/ARCHITECTURE.md, then use -AuthorizeCostly for the selected scope only.'
 }
 $projectRoot = [System.IO.Path]::GetFullPath((Join-Path $PSScriptRoot '..\..'))
 $pythonPath = Join-Path $projectRoot '.venv\Scripts\python.exe'

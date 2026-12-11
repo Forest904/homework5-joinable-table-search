@@ -7,7 +7,7 @@ import pyarrow as pa
 import pyarrow.parquet as pq
 import pytest
 
-from src.data.artifacts import sha256_file
+from src.data.pipeline import sha256_file
 from src.query.frequencies import Frequencies, ParquetFrequencies, index_frequencies
 from src.query.service import verify_provenance
 

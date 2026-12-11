@@ -130,6 +130,11 @@ def project_table(line: JsonLine, *, max_columns: int = 100000) -> tuple[dict, l
     diagnostic, columns = extract_table(line, max_columns=max_columns)
     if not diagnostic["accepted"]:
         raise ValueError(f"Invalid V1 table at line {line.line_number}: {diagnostic['issues']}")
+    return project_accepted(line, diagnostic, columns), columns
+
+
+def project_accepted(line: JsonLine, diagnostic: dict, columns: list[dict]) -> dict:
+    """Reuse the validated extraction when building both views in one pass."""
     raw = line.record
     key = raw.get("keyColumn")
     if key is not None and type(key) is not int:
@@ -153,7 +158,7 @@ def project_table(line: JsonLine, *, max_columns: int = 100000) -> tuple[dict, l
         })
     for column in result["columns"]:
         column["cells"].sort(key=lambda c: c["row_index"])
-    return result, columns
+    return result
 
 
 def column_metrics(table: dict, column: dict) -> dict:

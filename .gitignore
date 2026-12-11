@@ -6,7 +6,8 @@ __pycache__/
 *.py[cod]
 .pytest_cache/
 .ipynb_checkpoints/
-.vscode/
+/.vscode/*
+!/.vscode/tasks.json
 .idea/
 .DS_Store
 # Local configuration and secrets
@@ -36,6 +37,3 @@ __pycache__/
 # Raw Pytest reports include local paths/tracebacks; keep compact validation manifests.
 /results/validation/*.xml
 /results/validation/local/
-
-# Private transfer archives and extracted inventories.
-/transfers/

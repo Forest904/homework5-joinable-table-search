@@ -11,9 +11,14 @@ import json
 from pathlib import Path
 import random
 
+from elasticsearch import Elasticsearch
+import yaml
 
-from experiments.m5_common import load_json, save_json
-from src.data.artifacts import sha256_file
+from experiments.m5_common import checked_index, load_json, provenance, save_json
+from src.index.m3_data import iter_columns
+from src.search.mergelist import search
+from src.data.pipeline import sha256_file
+from src.index.postings import ElasticBackend, require_complete
 
 USERS = ['user', 'annotator_2', 'annotator_3']
 LABELS = {'compatible', 'incompatible', 'undetermined'}
@@ -97,6 +102,98 @@ def export_tasks(root: Path, user: str, ids: list[str], pairs: dict) -> None:
         stream.write(document)
 
 
+def prepare(client, config: dict, output: Path, config_path: Path) -> dict:
+    """Costly full-index reads; CLI must require explicit authorization."""
+    if output.exists():
+        raise FileExistsError('Use a new output directory; preserve previous packages')
+    if (config['query_count'], config['k'], config['double_annotated_pairs']) != (30, 10, 100):
+        raise ValueError('Expected approved 30 x 10 design')
+    if config['minimum_candidates'] < 20 or not config['exclude_source_table']:
+        raise ValueError('Approved eligibility/exclusion contract changed')
+    if (config['annotators'] != USERS or config['assignment_loads'] != [134, 133, 133] or
+            set(config['labels']) != LABELS):
+        raise ValueError('Approved annotation scheme changed')
+    sample = Path(config['source_sample'])
+    saved = load_json(config['source_sample_manifest'])
+    if sha256_file(sample) != saved['compatibility']['provenance']['columns_sha256']:
+        raise ValueError('M2 source sample changed')
+    full = checked_index(client, config['full_index_manifest'])
+    index = full['compatibility']['index']
+    rows = list(iter_columns(sample))  # Only 934 sample rows, never full corpus.
+    by_table = defaultdict(list)
+    for row in rows:
+        by_table[row['table_id']].append(row['column_id'])
+    output.mkdir(parents=True)
+    save_json(output/'started.json', provenance([config_path, sample, config['full_index_manifest']]))
+    eligible = []
+    with (output/'screening.jsonl').open('x', encoding='utf-8') as log:
+        for source in source_pool(rows, config['screening_limit'], config['seed']):
+            response = client.count(index=index, query={'bool': {
+                'filter': [{'terms': {'values': source['values']}}],
+                'must_not': [{'term': {'table_id': source['table_id']}}]}})
+            require_complete(response)
+            n = response['count']
+            log.write(json.dumps({'column_id': source['column_id'], 'candidate_count': n,
+                                  'query_cardinality': len(source['values'])})+'\n')
+            log.flush()
+            print(json.dumps({'screened_column': source['column_id'], 'candidates': n}), flush=True)
+            if n >= config['minimum_candidates']:
+                eligible.append({**source, 'eligible_candidates': n})
+    selected = diverse_order(eligible, config['seed'], lambda r: (
+        cardinality_band(len(r['values'])), candidate_band(r['eligible_candidates'])))[:30]
+    if len(selected) != 30:
+        raise ValueError(f'Only {len(selected)} eligible sources; do not silently relax criteria')
+    source_docs = client.mget(index=index, ids=[r['column_id'] for r in selected])['docs']
+    actual_sources = {d['_id']: d.get('_source') for d in source_docs if d.get('found')}
+    for source in selected:
+        actual = actual_sources.get(source['column_id'])
+        if actual is None or actual['table_id'] != source['table_id'] or actual['values'] != source['values']:
+            raise ValueError('Selected source differs between M2 sample and full index')
+    pairs, queries = {}, []
+    backend = ElasticBackend(client, index, page_size=config['page_size'])
+    with (output/'searches.jsonl').open('x', encoding='utf-8') as log:
+        for i, source in enumerate(selected, 1):
+            result = search(backend, source['values'], 10, excluded_ids=by_table[source['table_id']])
+            if result.metrics.candidate_count != source['eligible_candidates'] or len(result.hits) != 10:
+                raise ValueError('Eligibility and complete MergeList candidate count disagree')
+            qid = f'Q{i:02}'
+            query = {'query_id': qid, 'source_column_id': source['column_id'],
+                     'source_table_id': source['table_id'], 'values': source['values'],
+                     'excluded_ids': by_table[source['table_id']], 'k': 10,
+                     'candidate_count': result.metrics.candidate_count,
+                     'cardinality_band': cardinality_band(len(source['values'])),
+                     'candidate_band': candidate_band(result.metrics.candidate_count),
+                     'W_full': result.metrics.postings_read}
+            log.write(json.dumps({'query': query, 'hits': [asdict(h) for h in result.hits],
+                                  'metrics': result.metrics.to_dict()}, ensure_ascii=True)+'\n')
+            log.flush()
+            docs = client.mget(index=index, ids=[h.column_id for h in result.hits])['docs']
+            if len(docs) != 10 or any(not d.get('found') or d.get('error') for d in docs):
+                raise ValueError('Incomplete candidate contexts')
+            documents = {d['_id']: d['_source'] for d in docs}
+            for rank, hit in enumerate(result.hits, 1):
+                pid = hashlib.sha256(f'{config["seed"]}:{qid}:{hit.column_id}'.encode()).hexdigest()[:20]
+                pairs[pid] = {'query_id': qid, 'rank': rank, 'overlap': hit.overlap, 'coverage': hit.coverage,
+                              'source': source, 'candidate': documents[hit.column_id]}
+            queries.append(query)
+            print(json.dumps({'query_completed': qid, 'postings_read': result.metrics.postings_read,
+                              'candidates': result.metrics.candidate_count}), flush=True)
+    assignments = make_assignments(list(pairs), config['seed'])
+    for name, value in [('queries', queries), ('pairs', pairs), ('assignments', assignments)]:
+        save_json(output/f'{name}.json', value)
+    for user in USERS:
+        ids = sorted(pid for pid, users in assignments.items() if user in users)
+        random.Random(f'{config["seed"]}:{user}').shuffle(ids)
+        export_tasks(output, user, ids, pairs)
+    manifest = {'status': 'awaiting_human_annotations', 'query_count': 30, 'pairs': 300,
+                'initial_judgments': 400, 'double_annotated': 100, 'index_uuid': full['index_uuid'],
+                'protocol_sha256': sha256_file(config_path), 'exclusion': 'entire source table',
+                'minimum_candidates': config['minimum_candidates'],
+                'source_pool': 'M1 uniform 200-table sample; one source column per table',
+                'strata': 'cardinality 1-5/6-20/21+ x candidates 20-99/100-999/1000+',
+                'files': {p.name: sha256_file(p) for p in output.iterdir() if p.is_file()}}
+    save_json(output/'manifest.json', manifest)
+    return manifest
 
 
 def read_labels(path: Path, expected: set[str]) -> dict[str, str]:
@@ -183,19 +280,29 @@ def finalize(root: Path, responses: Path, output: Path, adjudication_dir: Path |
     return report
 
 
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__)
+    sub = parser.add_subparsers(dest='action', required=True)
+    prep = sub.add_parser('prepare')
+    prep.add_argument('--config', type=Path, default=Path('config/m5.yaml'))
+    prep.add_argument('--output', type=Path)
+    prep.add_argument('--url', default='http://localhost:9200')
+    prep.add_argument('--authorize-costly', action='store_true')
+    finish = sub.add_parser('finalize')
+    for name in ('root', 'responses', 'output'):
+        finish.add_argument('--'+name, type=Path, required=True)
+    finish.add_argument('--adjudications', type=Path)
+    args = parser.parse_args()
+    if args.action == 'prepare':
+        if not args.authorize_costly:
+            parser.error('Full-index screening and 30 complete searches require explicit authorization')
+        config = yaml.safe_load(args.config.read_text(encoding='utf-8'))
+        with Elasticsearch(args.url, max_retries=0, retry_on_timeout=False, request_timeout=60) as client:
+            report = prepare(client, config, args.output or Path(config['output']), args.config)
+    else:
+        report = finalize(args.root, args.responses, args.output, args.adjudications)
+    print(json.dumps({k: v for k, v in report.items() if k not in ('files', 'final_labels', 'per_query')}, indent=2))
 
 
-
-def main():
-    parser = argparse.ArgumentParser(description="Finalize existing frozen annotations; no screening or preparation.")
-    parser.add_argument("action", choices=["finalize"])
-    for name in ("root", "responses", "output"):
-        parser.add_argument("--"+name, type=Path, required=True)
-    parser.add_argument("--adjudications", type=Path)
-    args=parser.parse_args()
-    report=finalize(args.root,args.responses,args.output,args.adjudications)
-    print(json.dumps({k:v for k,v in report.items() if k not in ("files","final_labels","per_query")},indent=2))
-
-
-if __name__ == "__main__":
+if __name__ == '__main__':
     main()

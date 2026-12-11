@@ -9,7 +9,7 @@ import duckdb
 import pyarrow as pa
 import pyarrow.parquet as pq
 
-from src.data.artifacts import sha256_file
+from src.data.pipeline import sha256_file
 from src.index.postings import require_complete
 
 
