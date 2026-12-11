@@ -1,17 +1,22 @@
-# Runtime, discovery and retained-column indexing; no M2 builder.
+# Real Mentor coordinates and bounded M2 processing; run commands from the root.
 dataset:
   source_url: https://gitlab.com/Rm3UofA/Mentor/Datasets
   raw_path: data/raw/tables.json
-  processed_path: data/processed/m2/v1/full/columns.parquet
+  processed_path: data/processed/columns.parquet
   seed: 42
 discovery:
-  output_root: data/processed/discovery
   scan_lines: 1000
   sample_size: 200
   max_line_bytes: 67108864
   max_sample_bytes: 134217728
 processing:
   output_root: data/processed/m2/v1
+  batch_size: 1000
+  batch_bytes: 8388608
+  max_columns: 100000
+  duckdb_memory_limit: 512MB
+  duckdb_threads: 2
+  normalization: trim_case_sensitive
 elasticsearch:
   url: http://localhost:9200
   bulk_size: 1000

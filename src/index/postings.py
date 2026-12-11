@@ -21,6 +21,7 @@ class ElasticSession:
         self.client, self.pit, self.metrics = client, pit, metrics
         self.page_size, self.keep_alive = page_size, keep_alive
         self.physical_index = None
+        self.deadline = None
 
     def _search(self, *, posting: bool, **kwargs):
         self.metrics.http_requests += 1
@@ -30,7 +31,14 @@ class ElasticSession:
             self.metrics.metadata_requests += 1
         started = time.perf_counter()
         try:
-            response = self.client.search(pit={"id":self.pit,"keep_alive":self.keep_alive},
+            client = self.client
+            if self.deadline is not None:
+                remaining = self.deadline - time.monotonic()
+                if remaining <= 0:
+                    raise TimeoutError("Exact search deadline exceeded")
+                client = client.options(request_timeout=remaining)
+                kwargs["timeout"] = f"{max(1, int(remaining * 1000))}ms"
+            response = client.search(pit={"id":self.pit,"keep_alive":self.keep_alive},
                 allow_partial_search_results=False, track_total_hits=False, **kwargs)
             self.pit = response.get("pit_id", self.pit)
             require_complete(response)
@@ -46,10 +54,23 @@ class ElasticSession:
                 self.metrics.retrieval_time_ms += (time.perf_counter()-started)*1000
 
     def posting_pages(self, value: str):
+        query = {"bool": {"filter": [{"term": {"values": value}}]}}
+        for hits in self._posting_hits(query):
+            yield [hit["_id"] for hit in hits]
+
+    def named_posting_pages(self, terms: list[str]):
+        """Page the union once and identify the contributing exact terms per hit."""
+        filters = [{"term": {"values": {"value": value, "_name": str(index)}}}
+                   for index, value in enumerate(terms)]
+        query = {"bool": {"filter": [{"bool": {"should": filters, "minimum_should_match": 1}}]}}
+        for hits in self._posting_hits(query):
+            yield [(hit["_id"], tuple(int(name) for name in hit.get("matched_queries", ()))) for hit in hits]
+
+    def _posting_hits(self, query):
         cursor = None
         while True:
             arguments = {} if cursor is None else {"search_after":cursor}
-            response = self._search(posting=True, query={"bool":{"filter":[{"term":{"values":value}}]}},
+            response = self._search(posting=True, query=query,
                 source=False, stored_fields=[], sort=["_shard_doc"], size=self.page_size, **arguments)
             hits = response["hits"]["hits"]
             if not hits:
@@ -67,7 +88,7 @@ class ElasticSession:
                 raise RuntimeError("Duplicate IDs in one posting page")
             cursor = hits[-1]["sort"]
             self.metrics.posting_pages += 1
-            yield ids
+            yield hits
             # Always request the next page, including exact multiples, until EOF.
 
     def all_matching_columns(self, value: str):

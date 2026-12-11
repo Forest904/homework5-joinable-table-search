@@ -27,14 +27,16 @@ class SearchRanking:
 def _count_matches(session: PostingSession, query: Query, metrics: Metrics) -> dict[str, int]:
     """Shared complete-posting counter for top-k and the full UI ranking."""
     counts = defaultdict(int)
-    for value in query.values:
-        for page in session.posting_pages(value):
-            phase = time.perf_counter()
-            metrics.postings_read += len(page)
-            for column_id in page:
-                if column_id not in query.excluded_ids:
-                    counts[column_id] += 1
-            metrics.counting_time_ms += (time.perf_counter()-phase)*1000
+    batch = getattr(session, "matching_pages", None)
+    pages = (batch(query.values) if batch is not None else
+             (page for value in query.values for page in session.posting_pages(value)))
+    for page in pages:
+        phase = time.perf_counter()
+        metrics.postings_read += len(page)
+        for column_id in page:
+            if column_id not in query.excluded_ids:
+                counts[column_id] += 1
+        metrics.counting_time_ms += (time.perf_counter()-phase)*1000
     metrics.candidate_count = len(counts)
     return counts
 

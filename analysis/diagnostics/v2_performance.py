@@ -15,7 +15,7 @@ import time
 IMPORT_START = time.perf_counter()
 import duckdb
 import yaml
-from src.data.artifacts import resource_snapshot, sha256_file
+from src.data.pipeline import resource_snapshot, sha256_file
 from src.query.query_builder import QueryColumn
 from src.tables.table_catalog import TableCatalog, preview_rows
 from src.query.frequencies import ParquetFrequencies

@@ -20,13 +20,13 @@ import yaml
 
 from src.search.brute_force import search as brute_force
 from src.index.indexing import build_index
-from src.index.m3_data import iter_columns, select_table_ids, scope_expectations, verify_columns
+from src.index.m3_data import iter_columns, select_table_ids, scope_expectations, verify_m2
 from src.search.mergelist import search
-from src.data.artifacts import resource_snapshot, sha256_file
+from src.data.pipeline import resource_snapshot, sha256_file
 from src.index.postings import ElasticBackend
 from src.search.contracts import Metrics
 
-SCOPES = ("fixture", "10k", "100k", "full")
+SCOPES = ("fixture", "sample", "10k", "100k", "full")
 PROBES = ["Turnout", "Majority", "Swing", "\u2014", "__m3_absent_7cab75eee7a298e18fd9c64cd6f8f041d__"]
 
 
@@ -42,12 +42,12 @@ def prepare_scope(config: dict, scope: str):
                     "memberships":sum(len(row["values"]) for row in rows),
                     "frequencies":{value:frequencies[value] for value in probes}}
         return lambda:iter(rows), expected, {"scope":scope, "fixture_sha256":sha256_file(path)}, ["Roma","Milano"]
-    mode = "full"
+    mode = "sample" if scope == "sample" else "full"
     run = Path(config["processing"]["output_root"]) / mode
     summary = Path(config["results"]["statistics"]) / "m2" / mode / "summary.json"
-    manifest = verify_columns(run, summary)
+    manifest = verify_m2(run, summary)
     limit = {"10k":10000, "100k":100000}.get(scope)
-    selected = select_table_ids(run / "columns.parquet", limit, config["dataset"]["seed"])
+    selected = select_table_ids(run / "tables.parquet", limit, config["dataset"]["seed"])
     factory = lambda:iter_columns(run / "columns.parquet", selected)
     probes = list(PROBES)
     # A few actual column values add positive and multi-word probes. They are

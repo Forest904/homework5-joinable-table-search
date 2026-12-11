@@ -356,7 +356,7 @@ def run_discovery(config_path: Path, *, full_scan: bool = False) -> dict[str, An
     options = config["discovery"]
     mode = "full" if full_scan else "prefix"
     destination = Path(config["results"]["statistics"]) / f"discovery-{mode}.json"
-    sample_path = Path(config["discovery"].get("output_root", Path(config["dataset"]["processed_path"]).parent / "discovery")) / f"{mode}-sample.jsonl"
+    sample_path = Path(config["dataset"]["processed_path"]).parent / "discovery" / f"{mode}-sample.jsonl"
     source_stat = source.stat()
     parameters = {"sample_size": options["sample_size"], "seed": config["dataset"]["seed"],
                   "max_lines": None if full_scan else options["scan_lines"],
