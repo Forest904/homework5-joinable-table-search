@@ -50,13 +50,7 @@
         "-Scope",
         "full",
         "-ElasticPort",
-        "9220",
-        "-Generation",
-        "${input:fullGeneration}",
-        "-RawSha256",
-        "${input:rawSha256}",
-        "-ReserveBytes",
-        "${input:reserveBytes}"
+        "9220"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -99,22 +93,6 @@
     }
   ],
   "inputs": [
-    {
-      "id": "fullGeneration",
-      "type": "promptString",
-      "description": "Nome nuovo della generazione full",
-      "default": "mentor-full-01"
-    },
-    {
-      "id": "rawSha256",
-      "type": "promptString",
-      "description": "SHA-256 verificato di data/raw/tables.json"
-    },
-    {
-      "id": "reserveBytes",
-      "type": "promptString",
-      "description": "Spazio di build concordato in byte"
-    },
     {
       "id": "activationGeneration",
       "type": "promptString",

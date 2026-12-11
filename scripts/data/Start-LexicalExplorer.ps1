@@ -42,12 +42,55 @@ function Wait-Endpoint {
     throw "Nessuna risposta da $Uri"
 }
 
+$fullLock = $null
 try {
+    if ($Scope -eq 'full' -and ($BuildOnly -or $Generation)) {
+        if (-not $PSBoundParameters.ContainsKey('ReserveBytes')) {
+            $config = Get-Content -LiteralPath 'config/lexical-full.json' -Raw | ConvertFrom-Json
+            $ReserveBytes = [long]$config.reserve_bytes
+        }
+        if ($ReserveBytes -le 0) {
+            throw 'Impostare reserve_bytes in config/lexical-full.json o passare -ReserveBytes con un valore positivo.'
+        }
+    }
+    if ($BuildOnly -and $Scope -eq 'full' -and -not $Generation) {
+        if ($Source -or $Archive -or $RawSha256) {
+            throw 'Per un input personalizzato indicare anche -Generation.'
+        }
+        $inventory = Get-Content -LiteralPath 'results/statistics/discovery-full.json' -Raw | ConvertFrom-Json
+        $Source = 'data/raw/tables.json'
+        if (-not (Test-Path -LiteralPath $Source -PathType Leaf)) {
+            throw "File raw mancante: collocare tables.json in $Source nella repository."
+        }
+        if (-not $inventory.scan.complete_scan -or
+            (Get-Item -LiteralPath $Source).Length -ne $inventory.scan.scanned_bytes) {
+            throw "Dimensione di $Source diversa da quella del corpus full nell'inventario."
+        }
+        $RawSha256 = $inventory.scan.source_sha256
+
+        $directory = New-Item -ItemType Directory -Force -Path $root
+        $lockPath = Join-Path $directory.FullName '.full-build.lock'
+        try {
+            $fullLock = [System.IO.File]::Open($lockPath, 'OpenOrCreate', 'ReadWrite', 'None')
+        }
+        catch [System.IO.IOException] {
+            throw "Impossibile acquisire il lock full ($lockPath). Verificare se una build automatica e gia in corso."
+        }
+        $number = 0L
+        foreach ($entry in Get-ChildItem -LiteralPath $root -Force) {
+            if ($entry.Name -match '^mentor-full-(\d+)$') {
+                $number = [Math]::Max($number, [long]$Matches[1])
+            }
+        }
+        $Generation = 'mentor-full-{0:D2}' -f ($number + 1)
+        Write-Host "Generazione selezionata: $Generation"
+    }
     if ($BuildOnly -and -not $Generation) { throw 'Con -BuildOnly indicare -Generation.' }
     if ($Generation -and $Scope -eq 'full') {
-        if ($RawSha256.Trim() -notmatch '^[0-9a-f]{64}$' -or $ReserveBytes -le 0) {
-            throw 'Per il full indicare uno SHA-256 di 64 cifre esadecimali e lo spazio su disco concordato.'
+        if ($RawSha256.Trim() -notmatch '^[0-9a-f]{64}$') {
+            throw 'Per il full indicare uno SHA-256 di 64 cifre esadecimali.'
         }
+        Write-Host "Soglia di spazio libero per la build: $ReserveBytes byte"
         $RawSha256 = $RawSha256.Trim().ToLowerInvariant()
         if (-not $Source) { $Source = 'data/raw/tables.json' }
         if (-not $Archive -and -not (Test-Path -LiteralPath $Source -PathType Leaf)) {
@@ -127,4 +170,7 @@ try {
 }
 catch {
     throw "Fase $phase. $($_.Exception.Message)"
+}
+finally {
+    if ($null -ne $fullLock) { $fullLock.Dispose() }
 }

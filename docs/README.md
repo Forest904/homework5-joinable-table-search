@@ -24,7 +24,7 @@ Aprire la root in VS Code e scegliere **Terminale → Esegui attività** (`Tasks
 |---|---|
 | **Mentor · Setup repository** | Crea o riusa `.venv` con Python 3.12, installa le dipendenze da `requirements.txt` ed esegue `pip check`. Richiede Python 3.12 con il launcher Windows `py` per creare l'ambiente. |
 | **Mentor · Avvia progetto e apri Explorer** | Avvia Elasticsearch con Docker Compose, avvia o riusa API ed Explorer e apre `http://127.0.0.1:8503` quando risponde. |
-| **Mentor · Genera artefatti full** | Chiede nome, SHA-256 del raw e spazio concordato in byte. Costruisce e verifica la generazione con le barre di avanzamento. |
+| **Mentor · Genera artefatti full** | Usa la soglia configurata, assegna il prossimo nome progressivo e legge lo SHA-256 dall'inventario. Costruisce e verifica la generazione con le barre di avanzamento. |
 | **Mentor · Attiva generazione verificata** | Chiede il nome e verifica Parquet e indici prima di cambiare la generazione attiva. |
 | **Mentor · Ferma container Elasticsearch** | Ferma il servizio Compose di questa repository e conserva il volume degli indici. |
 
@@ -143,30 +143,37 @@ La selezione produce `selection.json` con hash, righe e offset nel raw originale
 un archivio locale indicare `-Archive`, `-ArchiveSha256` e `-RawSha256`. L’hash
 dell’archivio deve provenire dalla distribuzione concordata. Per il full, fissare prima
 criteri di qualità e prestazioni sul campione e concordare lo spazio disponibile. Poi
-specificare `-Scope full`, hash, nome di una generazione nuova e `-ReserveBytes` per
-lo spazio di build concordato. Una build o un indice interrotto rimangono isolati.
-Ripartire con un nuovo nome e conservare i log diagnostici.
+usare la modalità full descritta qui sotto e verificare la soglia configurata.
+Una build o un indice interrotto rimangono isolati.
 
 ### Generare gli artefatti lessicali full
 
-Da PowerShell, nella root, inserire alle richieste del terminale lo SHA-256 del
-raw verificato nell'inventario e lo spazio di build concordato espresso in byte.
-Usare un nome nuovo per ogni tentativo full. Il raw predefinito è
-`data/raw/tables.json`. Il launcher avvia Elasticsearch con Docker Compose
+Da PowerShell, nella root, eseguire il comando qui sotto.
+Il launcher assegna il prossimo nome disponibile nella sequenza `mentor-full-01`,
+`mentor-full-02` e successive, tenendo conto anche delle directory di build interrotte.
+Prima di avviare Elasticsearch controlla posizione e dimensione di `data/raw/tables.json`.
+Durante la lettura verifica lo SHA-256 contro `results/statistics/discovery-full.json`.
+Il launcher avvia Elasticsearch con Docker Compose
 sulla porta indicata. Con `-UseRunningElastic` riusa un servizio locale 8.19.x
 già accessibile su quella porta.
 
 ```powershell
-.\scripts\data\Start-LexicalExplorer.ps1 -BuildOnly -Scope full -Generation mentor-full-01 -ElasticPort 9220 -RawSha256 (Read-Host 'SHA-256 raw') -ReserveBytes ([long](Read-Host 'Spazio build in byte'))
+.\scripts\data\Start-LexicalExplorer.ps1 -BuildOnly -Scope full -ElasticPort 9220
 ```
+
+La soglia iniziale di spazio libero è **8 GiB**. Per cambiarla in modo persistente,
+modificare `reserve_bytes` in [config/lexical-full.json](../config/lexical-full.json).
+Per una singola esecuzione aggiungere, per esempio, `-ReserveBytes 12884901888`
+(12 GiB). La soglia è un controllo preliminare sul disco dei Parquet. Il fabbisogno
+effettivo del full resta da misurare e va considerato anche lo spazio del volume Docker.
 
 Il terminale mostra le barre per lettura raw in byte, generazione Parquet per
 passaggi completati, caricamento e verifica dei documenti per entrambi gli
 indici (`exact` e `catalog`). I passaggi Parquet possono avere durate diverse.
 `-Audit` aggiunge il confronto completo tra celle persistite e valori normalizzati.
-La build pubblica i manifest e gli artefatti in
-`data/processed/lexical/mentor-full-01/`. L'attivazione si esegue separatamente,
-dopo aver controllato l'esito e i manifest.
+La build pubblica i manifest e gli artefatti in `data/processed/lexical/` sotto il nome
+indicato nel terminale. Per attivarla dopo aver controllato l'esito e i manifest,
+sostituire `mentor-full-01` con il nome effettivo.
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate mentor-full-01
