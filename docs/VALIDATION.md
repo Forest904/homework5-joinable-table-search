@@ -86,3 +86,47 @@ Per la pipeline semantica riportare p50 e p95 per encoding, lookup lessicale e v
 ## Evidenze per presentazione e demo
 
 Per ogni affermazione riportare domanda, corpus, configurazione, metrica e percorso dell'evidenza. Nella demo mostrare in sequenza una ricerca esatta controllabile contro l'oracolo, una scoperta semantica con overlap basso e un'anteprima composta che elimina un falso abbinamento. Collegare i casi alle misure sul full e alle curve di scala. Indicare esplicitamente quali casi sono fixture e quali provengono dal corpus reale.
+
+## Verificare la pipeline lessicale
+
+Eseguire i test offline con il comando ordinario. Per la prova su Elasticsearch,
+predisporre un’istanza 8.19 isolata e indicarne l’URL. Il test crea indici con
+nomi di generazione univoci e prova indicizzazione, parità con Brute Force,
+paginazione, raggruppamento dei termini, stato dello snapshot e rollback.
+
+```powershell
+$env:MENTOR_LEXICAL_TEST_URL = 'http://127.0.0.1:19283'
+.\.venv\Scripts\python.exe -m pytest tests/test_lexical_pipeline.py -m integration
+```
+
+Per confrontare pagine da 1.000 e 4.000 e gruppi di 1 e 4 termini, usare lo
+stesso snapshot e le stesse colonne. Il report include parità obbligatoria
+con Brute Force, volume di posting, richieste, p50 e p95. Le misure del comando
+sono seriali, a cache non azzerata, e riguardano il motore esatto. Per qualificare
+un rilascio, aggiungere tempi API e browser per home, apertura, viewport e
+anteprima, prove a freddo e concorrenti, misure disco e memoria e giudizi
+sulla pertinenza. Fissare budget e soglie sul campione prima del full.
+
+```powershell
+.\.venv\Scripts\python.exe -m scripts.index.benchmark_lexical data/processed/lexical/<GENERAZIONE> <ID_COLONNA> --repeats 20 --output <REPORT_JSON>
+```
+
+I default di servizio sono 1.000 risultati per pagina e un termine per richiesta.
+Le variabili `MENTOR_POSTING_PAGE_SIZE` e `MENTOR_POSTING_BATCH_SIZE` permettono
+di provare la configurazione del pilot senza ricostruire gli indici.
+
+### Confronto accoppiato del derivato per Ollama
+
+Su uno stesso insieme congelato di ID Mentor, usare tre directory di output
+nuove. La modalità `legacy` legge il pacchetto V2 dello stesso corpus e selezione.
+Le modalità `equivalent` e `curated` leggono il derivato dello snapshot lessicale
+corrispondente. Usare lo stesso digest del modello, un solo livello di concorrenza
+e lo stesso `fixed-ids.json`. Verificare che gli output confrontati includano gli
+stessi ID e riportare separatamente tabelle saltate o pendenti.
+
+Misurare le tre varianti su fedeltà della descrizione, utilità delle etichette,
+affermazioni senza evidenza, token e descrizioni valide al secondo. Il manifest
+del derivato registra spazio e tempo di preparazione. Includere tabelle larghe,
+intestazioni generiche, valori ripetuti e colonne temporali. L’adozione del
+derivato come default richiede un miglioramento di almeno uno dei due output,
+assenza di aumento degli errori fattuali e rispetto del budget concordato.

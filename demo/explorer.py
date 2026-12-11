@@ -290,4 +290,10 @@ def main() -> None:
 
 
 if __name__ == '__main__':
-    main()
+    import os
+
+    if os.environ.get("MENTOR_EXPLORER_API"):
+        from demo.lexical_explorer import main as lexical_main
+        lexical_main()
+    else:
+        main()

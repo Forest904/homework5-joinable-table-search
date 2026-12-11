@@ -145,15 +145,56 @@ La richiesta contiene un piano tipizzato con snapshot, ID delle due tabelle, cop
 
 La risposta contiene schema ordinato, righe esemplificative e diagnostica riferite al piano richiesto. Cercare esempi senza match, con match singolo e multiplo entro limiti di scansione, righe e celle restituite. Dichiarare ogni misura come completa, stimata, relativa al campione o indeterminata. Modificare le coppie o gli attributi invalida l'anteprima. Un nuovo snapshot richiede di ricaricare e riconfermare il piano.
 
-## Riscontro nel codice e nelle prove
+## Baseline V1 e V2 nelle prove storiche
 
 | Area | Base esistente |
 |---|---|
-| Interfaccia e catalogo | [Explorer](../demo/explorer.py) e [lettore Parquet del catalogo](../src/tables/table_catalog.py). Oggi Streamlit usa direttamente i moduli Python. Backend HTTP, checklist e ricerca ibrida fanno parte del sistema obiettivo. |
-| Build | [Builder Parquet](../src/tables/full_tables.py) e [indicizzazione](../src/index/m3.py) hanno ingressi separati. Bootstrap unico e attivazione delle generazioni fanno parte del sistema obiettivo. |
+| Interfaccia e catalogo | L’[Explorer V2](../demo/explorer.py) usa direttamente il [lettore Parquet](../src/tables/table_catalog.py). |
+| Build | Il [builder Parquet V2](../src/tables/full_tables.py) e l’[indicizzazione M3](../src/index/m3.py) hanno ingressi separati. |
 | Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). I profili semantici e il grafo appartengono al sistema obiettivo. |
 | Integrazione | [Piano left join](../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
 
 Verificare offline con una fixture dichiarata: avvio da checkout pulito, riuso, archivio assente o corrotto, spazio insufficiente, indicizzazione interrotta e ripristino. Provare una ricerca seguita da un cambio di snapshot prima dell'anteprima. Verificare anche la navigazione con indice indisponibile e i casi di anteprima definiti nel PRD. Separare la prova sul full con servizi reali e misurare tempi, risorse e copertura. Conservare generazioni e configurazioni di riferimento per confrontare qualità, copertura e prestazioni delle rigenerazioni.
 
 Verificare il ranking esatto con attesi manuali, pari merito e posting multipagina, confrontando le liste ordinate con l'oracolo. Eseguire i controlli live separatamente su un indice esplicitamente autorizzato. Nei confronti di efficienza usare le stesse query, corpus, k e ranking, dichiarare warm-up, ripetizioni, cache e ambiente e registrare latenza, volumi letti, memoria ed errori. Per l'efficacia fissare il protocollo prima della campagna e documentare giudizi mancanti e copertura delle annotazioni. [Verifica MergeList](../results/validation/m4-summary.json) · [Preparazione campagna](../results/validation/m5-preparation-summary.json)
+
+## Implementazione della pipeline lessicale
+
+La [build lessicale](../src/lexical/generation.py) usa una lettura del JSONL per
+produrre registro, catalogo, celle e distinti. La compattazione in DuckDB esclude
+gli ID duplicati e calcola le frequenze nello stesso scope. Il registro conserva
+linea, offset, digest e cause di scarto. Le celle sono ordinate per tabella
+e blocchi di colonne e righe. SQLite contiene metadati scalari, locator dei
+row group e frequenze. Parquet conserva la rappresentazione autorevole e il testo
+integrale. L’audit opzionale confronta le celle persistite con i distinti derivati.
+L’archivio, quando usato, richiede l’hash atteso esplicito.
+
+La stessa generazione alimenta due [indici fisici](../src/lexical/indexes.py).
+L’indice esatto codifica i termini e usa il digest per quelli sovralimite, con
+verifica di appartenenza sui distinti integrali. Durante la build si riconciliano
+tutti i documenti caricati, il mapping e probe di posting per fasce di frequenza.
+A runtime ogni posting richiesta si riconcilia con la frequenza della generazione.
+L’indice della home usa BM25 sui campi testuali con indizi per campo. Mentor
+fornisce contesto e fonte come descrittori quando manca un titolo esplicito.
+L’indice lessicale copre il ramo testuale del recupero ibrido previsto dal PRD.
+
+Il [backend](../src/lexical/api.py) legge il riferimento atomico alla generazione
+attiva. Espone `GET /status`, `/home`, `/table` e `/viewport` e
+`POST /exact` e `/preview`. Le richieste successive alla home portano
+lo snapshot. Una selezione superata restituisce HTTP 409. JOIN-1 parte da una
+colonna fisica e restituisce colonne ordinate per overlap con esempi verificati.
+L’anteprima riceve ID delle tabelle, coppie di indici fisici di colonna e attributi,
+conta tuple complete sulle righe e dichiara i limiti di scansione. Nella pagina
+lessicale Streamlit chiama queste API. Il flusso V2 sopra descritto resta accessibile
+per confronti e dimostrazioni. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+
+### Derivato per le descrizioni Ollama
+
+`description_inputs.parquet` è il sesto Parquet disponibile per uno snapshot
+lessicale. Si genera su richiesta da catalogo, colonne e celle, in una directory
+con manifest proprio. Ogni tabella ha un esito di copertura, un profilo tipizzato
+per colonna e, quando idonea, esempi selezionati per blocco. Gli esempi conservano
+la coordinata originale. Il riepilogo delle intestazioni copre l’intero schema.
+Il worker serializza il prompt dal derivato e verifica snapshot e hash prima
+dell’inferenza. I checkpoint sono legati al derivato e alla modalità di input.
+La build lessicale ordinaria e il worker V2 restano utilizzabili indipendentemente.

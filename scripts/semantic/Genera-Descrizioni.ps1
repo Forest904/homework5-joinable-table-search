@@ -44,6 +44,8 @@ if ($settings.modelDigest) {
 }
 $backend = if ($settings.gpu) { 'gpu' } else { 'cpu' }
 $mode = if ($Pilot) { 'pilot' } else { 'run' }
+$inputMode = if ($settings.inputMode) { $settings.inputMode } else { 'legacy' }
+if ($inputMode -notin @('legacy', 'equivalent', 'curated')) { throw 'Modalita input sconosciuta.' }
 $files = @('compose.yml', 'gpu.yml', 'Dockerfile', 'run.sh') | ForEach-Object { Join-Path $PSScriptRoot $_ }
 $worker = Join-Path $PSScriptRoot 'descriptions.py'
 if (-not (Test-Path -LiteralPath $worker -PathType Leaf)) {
@@ -61,7 +63,7 @@ $remote = "$($settings.remotePackage)/$version"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
 & scp @connection -P $port @files "$($settings.ssh):$remote/"
 if ($LASTEXITCODE) { exit $LASTEXITCODE }
-$arguments = "'$($settings.input)' '$($settings.output)' '$($settings.ollamaImage)' '$($settings.model)' '$digest' '$backend' '$mode'"
+$arguments = "'$($settings.input)' '$($settings.output)' '$($settings.ollamaImage)' '$($settings.model)' '$digest' '$backend' '$mode' '$inputMode'"
 $remoteCommand = "cd '$remote' && tr -d '\r' < run.sh | bash -s -- $arguments"
 & ssh @connection -p $port $settings.ssh $remoteCommand
 exit $LASTEXITCODE

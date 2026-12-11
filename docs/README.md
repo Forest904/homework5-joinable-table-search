@@ -95,3 +95,77 @@ Ripetere con `qwen3:4b-instruct-2507-q4_K_M` e un altro output. Per riprodurre l
 Il comando di prova lavora soltanto sulla fixture se `mentor_input` punta a quella cartella. Per i futuri artefatti finali, avviare dal proprio PC con le credenziali SSH immesse dal collega e attendere che il worker abbia iniziato a scrivere il log prima di disconnettersi. Il giorno dopo si può rilanciare lo stesso comando per leggere lo stato o riprendere la run.
 
 A fine lavoro, `selection.json` elenca le candidate, `profiles.parquet` contiene le descrizioni validate e `report.json` distingue descritte, saltate per copertura e pendenti. Le pendenti producono un codice di uscita diverso da zero. Usare un output nuovo per il formato `mentor-ollama-profile-v2`. [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
+
+## 7. Avviare la pipeline lessicale e l’Explorer via HTTP
+
+Da PowerShell, una fixture locale prepara i Parquet, costruisce e verifica entrambi gli indici,
+attiva la generazione e avvia API ed Explorer. Il launcher usa Elasticsearch 8.19 del Compose,
+l’API sulla porta 8511 e l’Explorer sulla 8503.
+
+```powershell
+.\scripts\data\Start-LexicalExplorer.ps1 -Generation lessicale-fixture -Audit
+.\scripts\data\Start-LexicalExplorer.ps1
+```
+
+Il secondo comando parte dalla generazione attiva. Per selezionare un diverso server locale
+già in esecuzione specificare `-UseRunningElastic -ElasticPort <porta>`. I log di avvio sono
+in `data/processed/lexical/logs/`. L’avvio storico sulla porta 8502 continua a servire
+la baseline V2. La porta 8503 usa esclusivamente l’API.
+
+Per produrre un campione uniforme riproducibile, usare il comando seguente passandogli l’hash
+raw verificato nell’inventario. Sono previsti anche casi mirati tramite `--targets`, un JSON con
+`line_number`, `reason` e, quando noto, `table_id` per ogni caso.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical sample data/raw/tables.json data/processed/lexical-sample --sha256 <RAW_SHA256>
+.\scripts\data\Start-LexicalExplorer.ps1 -Generation lessicale-campione -Scope sample -Source data/processed/lexical-sample/sample.jsonl -Selection data/processed/lexical-sample/selection.json -RawSha256 <SAMPLE_SHA256> -Audit
+```
+
+La selezione produce `selection.json` con hash, righe e offset nel raw originale. Per
+un archivio locale indicare `-Archive`, `-ArchiveSha256` e `-RawSha256`. L’hash
+dell’archivio deve provenire dalla distribuzione concordata. Per il full, fissare prima
+criteri di qualità e prestazioni sul campione e concordare lo spazio disponibile. Poi
+specificare `-Scope full`, hash, nome di una generazione nuova e `-ReserveBytes` per
+lo spazio di build concordato. Una build o un indice interrotto rimangono isolati.
+Ripartire con un nuovo nome e conservare i log diagnostici.
+
+Per ripristinare una generazione validata usare il comando seguente. Il backend rileva
+il cambio e l’Explorer richiede di riconfermare le selezioni.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical rollback <GENERAZIONE>
+```
+
+In caso di Elasticsearch indisponibile, è possibile avviare API ed Explorer sui Parquet
+già attivi con i comandi separati. La home propone scorciatoie e l’apertura delle tabelle
+funziona dai Parquet. Le due ricerche indicizzate mostrano il relativo stato.
+
+```powershell
+.\.venv\Scripts\python.exe -m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port 8511
+```
+
+```powershell
+$env:MENTOR_EXPLORER_API = 'http://127.0.0.1:8511'
+.\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port 8503
+```
+
+### Preparare gli input per Ollama da una generazione lessicale
+
+```powershell
+$mentorSnapshot = 'data/processed/lexical/<GENERAZIONE>'
+.\.venv\Scripts\python.exe -m src.semantic.description_inputs $mentorSnapshot "$mentorSnapshot/description-inputs"
+```
+
+Per il launcher Docker o SSH, trasferire insieme il manifest dello snapshot e
+la directory `description-inputs`. Impostare `input` sul percorso dello
+snapshot e `inputMode` su `curated` o `equivalent` nel file di configurazione.
+Il launcher si aspetta il derivato nella sottodirectory `description-inputs`.
+Per una prova accoppiata, mettere un JSON con l’array degli ID in
+`fixed-ids.json` in ciascuna directory di output. Il launcher usa concorrenza 1
+in questo caso. La modalità predefinita resta `legacy` fino alla valutazione.
+
+Con un servizio Ollama già avviato si può usare direttamente il worker:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.semantic.descriptions --input $mentorSnapshot --prepared-input "$mentorSnapshot/description-inputs" --input-mode curated --output data/processed/description-pilot-curated --url http://127.0.0.1:11434 --fixed-selection pilot-ids.json --parallel 1
+```

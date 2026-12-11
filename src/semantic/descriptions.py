@@ -25,6 +25,8 @@ PROMPT = (
 )
 DATE_INSTRUCTION = " Describe the subject and fields only. Leave dates, years and time coverage to the application."
 PROFILE_VERSION = "mentor-ollama-profile-v2"
+INPUT_VERSION = "mentor-description-input-v1"
+CURATED_INSTRUCTION = " Representative headers, when supplied, summarize the whole table schema."
 ISO_DATE = re.compile(r"[0-9]{4}-[0-9]{2}-[0-9]{2}")
 ISO_TIMESTAMP = re.compile(
     r"[0-9]{4}-[0-9]{2}-[0-9]{2}[T ][0-9]{2}:[0-9]{2}"
@@ -124,13 +126,18 @@ def data_value(cell):
     return None
 
 
-def coverage(row):
+def coverage_counts(row):
     cells = (cell for column in row["columns"] for cell in column["cells"])
     positions = row["row_count"] * row["column_count"]
     present = 0
     for cell in cells:
         positions -= cell["is_header"]
         present += data_value(cell) is not None
+    return positions, present
+
+
+def coverage(row, counts=None):
+    positions, present = coverage_counts(row) if counts is None else counts
     missing = positions - present
     if positions and present and missing * 2 <= positions:
         return None
@@ -205,6 +212,99 @@ def inputs(row, profiles):
         yield payload, [col["column_id"] for col in block]
 
 
+def prepared_blocks(row, mode):
+    columns = row["columns"]
+
+    def metadata(block):
+        return [[col[key] for key in ("type", "is_key_column", "date_min", "date_max")] for col in block]
+
+    if mode == "equivalent":
+        for index, saved in enumerate(row["legacy_blocks"]):
+            block = columns[index * 4:index * 4 + 4]
+            payload = saved | {"describe_table": index == 0, "column_metadata": metadata(block)}
+            if len(canonical(payload).encode()) > 650:
+                raise ValueError("Equivalent payload exceeds the 650-byte budget")
+            yield payload, [col["column_id"] for col in block]
+        return
+
+    def fit(block, rows, first):
+        payload = {
+            "describe_table": first, "context": row["context"], "headers": [compact(col["header"], 40) for col in block],
+            "column_metadata": metadata(block), "rows": [values for values in rows if any(v is not None for v in values)],
+        }
+        if first:
+            payload["table_headers"] = row["representative_headers"].copy()
+
+        def too_large():
+            return len(canonical(payload).encode()) > 650
+
+        while payload["rows"] and too_large():
+            payload["rows"].pop()
+        if too_large():
+            payload["context"] = compact(payload["context"], 24)
+        if too_large() and first:
+            payload["table_headers"] = [compact(header, 12) for header in payload["table_headers"]]
+        if too_large():
+            if len(block) == 1:
+                raise ValueError("One column exceeds the 650-byte description budget")
+            middle = len(block) // 2
+            yield from fit(block[:middle], [values[:middle] for values in rows], first)
+            yield from fit(block[middle:], [values[middle:] for values in rows], False)
+        else:
+            yield payload, [col["column_id"] for col in block]
+
+    for saved in row["blocks"]:
+        start = saved["start"]
+        yield from fit(columns[start:start+4], [example["values"] for example in saved["examples"]], start == 0)
+
+
+def validated_prepared(snapshot_path, prepared_path):
+    snapshot = file_digest(snapshot_path / "manifest.json")
+    source = json.loads((snapshot_path / "manifest.json").read_text(encoding="utf-8"))
+    manifest_path = prepared_path / "manifest.json"
+    manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+    path = prepared_path / "description_inputs.parquet"
+    expected = {name: source["artifacts"][name]["sha256"]
+                for name in ("catalog.parquet", "columns.parquet", "cells.parquet")}
+    if (manifest["version"] != INPUT_VERSION or manifest["snapshot"] != snapshot
+            or manifest["source_generation"] != source["generation"]
+            or manifest["source_artifacts"] != expected or manifest["parquet_sha256"] != file_digest(path)):
+        raise ValueError("Description input is incompatible with the selected snapshot")
+    catalog = {}
+    with pq.ParquetFile(path) as file:
+        if (file.schema_arrow.metadata or {}).get(b"description_input_version") != INPUT_VERSION.encode():
+            raise ValueError("Unknown description input schema")
+        for batch in file.iter_batches(columns=["table_id", "row_count", "column_count", "has_context"]):
+            for row in batch.to_pylist():
+                catalog[row["table_id"]] = (row["row_count"], row["column_count"], row["has_context"])
+        if len(catalog) != file.metadata.num_rows or len(catalog) != source["totals"]["accepted_tables"]:
+            raise ValueError("Description input table counts do not reconcile")
+    return catalog, snapshot, manifest["parquet_sha256"], file_digest(manifest_path)
+
+
+def prepared_rows(path, ids, mode):
+    fields = ["table_id", "status", "skip_reason", "data_positions", "present", "missing", "columns"]
+    fields += ["legacy_blocks"] if mode == "equivalent" else ["blocks", "context", "representative_headers"]
+    with pq.ParquetFile(path / "description_inputs.parquet") as file:
+        for batch in file.iter_batches(batch_size=64, columns=fields):
+            mask = [oid in ids for oid in batch.column(0).to_pylist()]
+            if not any(mask):
+                continue
+            selected = batch if all(mask) else batch.filter(pa.array(mask))
+            for row in selected.to_pylist():
+                yield row | {"input_mode": mode}
+
+
+def skip_details(row):
+    if "input_mode" not in row:
+        return coverage(row)
+    if row["status"] == "ready":
+        return None
+    positions = row["data_positions"]
+    return {"reason": row["skip_reason"], "data_positions": positions, "present": row["present"],
+            "missing": row["missing"], "missing_percent": 100 * row["missing"] / positions if positions else None}
+
+
 class Ollama:
     def __init__(self, base, model):
         self.base = base
@@ -235,13 +335,23 @@ class Ollama:
         return entry["digest"]
 
     def describe(self, row, deadline):
-        profiles = [column_profile(column) for column in row["columns"]]
-        blocks = list(inputs(row, profiles))
+        mode = row.get("input_mode")
+        if mode is None:
+            profiles = [column_profile(column) for column in row["columns"]]
+            blocks = list(inputs(row, profiles))
+        else:
+            profiles = [{key: column[key] for key in ("column_id", "type", "is_key_column", "date_min", "date_max")}
+                        for column in row["columns"]]
+            blocks = list(prepared_blocks(row, mode))
+            if [oid for _, ids in blocks for oid in ids] != [p["column_id"] for p in profiles]:
+                raise ValueError("Prepared prompts do not cover the expected columns in order")
         labels = []
         description = ""
         tokens = [0, 0]
         retried = False
         prompt = PROMPT + (DATE_INSTRUCTION if any(p["date_min"] for p in profiles) else "")
+        if mode == "curated":
+            prompt += CURATED_INSTRUCTION
         for payload, ids in blocks:
             schema = {
                 "type": "object", "additionalProperties": False,
@@ -313,7 +423,7 @@ def process(backends, rows, deadline, db, total, progress_interval=100):
                 if row is None:
                     exhausted = True
                     break
-                if (reason := coverage(row)) is not None:
+                if (reason := skip_details(row)) is not None:
                     db.execute("INSERT OR REPLACE INTO skipped VALUES (?, ?)",
                                (row["table_id"], canonical(reason)))
                     db.execute("DELETE FROM errors WHERE id = ?", (row["table_id"],))
@@ -378,7 +488,16 @@ def run(args):
     deadline = started + args.hours * 3600
     args.output.mkdir(parents=True, exist_ok=True)
     print("Verifica del pacchetto Parquet e del modello Ollama", flush=True)
-    catalog, snapshot = validated_catalog(args.input)
+    if getattr(args, "prepared_input", None):
+        catalog, snapshot, prepared_hash, prepared_manifest = validated_prepared(args.input, args.prepared_input)
+
+        def read_rows(ids):
+            return prepared_rows(args.prepared_input, ids, args.input_mode)
+    else:
+        catalog, snapshot = validated_catalog(args.input)
+
+        def read_rows(ids):
+            return rows_for(args.input, ids)
     client = Ollama(args.url, args.model)
     cpu = Ollama(args.cpu_url, args.model) if args.cpu_url else None
     model_digest = client.prepare()
@@ -389,7 +508,20 @@ def run(args):
                 "worker_sha256": file_digest(Path(__file__)), "ollama_image": args.image,
                 "profile_version": PROFILE_VERSION, "prompt_sha256": digest([PROMPT, DATE_INSTRUCTION]),
                 "quantization": "Q4_K_M", "license": "Apache-2.0"}
+    if getattr(args, "prepared_input", None):
+        identity.update(prepared_sha256=prepared_hash, prepared_manifest_sha256=prepared_manifest,
+                        input_mode=args.input_mode)
+        if args.input_mode == "curated":
+            identity["prompt_sha256"] = digest([PROMPT, DATE_INSTRUCTION, CURATED_INSTRUCTION])
     required = json.loads(args.required.read_text(encoding="utf-8")) if args.required else []
+    fixed_file = getattr(args, "fixed_selection", None)
+    fixed_ids = json.loads(fixed_file.read_text(encoding="utf-8-sig")) if fixed_file else None
+    if fixed_ids is not None:
+        if (not isinstance(fixed_ids, list) or not fixed_ids or not all(isinstance(oid, str) for oid in fixed_ids)
+                or len(set(fixed_ids)) != len(fixed_ids) or not set(fixed_ids) <= catalog.keys()
+                or not set(required) <= set(fixed_ids) or len(args.parallel) != 1):
+            raise ValueError("Fixed selection requires unique catalog IDs and one concurrency setting")
+        identity.update(fixed_selection=digest(sorted(fixed_ids)), fixed_workers=args.parallel[0])
     identity.update(seed=args.seed, required=digest(sorted(required)), pilot=args.pilot_only,
                     require_gpu=args.require_gpu, hybrid_available=cpu is not None)
     identity_file = args.output / "identity.json"
@@ -419,6 +551,9 @@ def run(args):
         db.execute("CREATE TABLE IF NOT EXISTS skipped (id TEXT PRIMARY KEY, details TEXT NOT NULL)")
         if selection.exists():
             scope = json.loads(selection.read_text(encoding="utf-8"))
+        elif fixed_ids is not None:
+            scope = {"ids": sorted(fixed_ids), "workers": args.parallel[0], "cpu_workers": 0, "calibration": []}
+            atomic_json(selection, scope)
         else:
             pilot = select(catalog, min(args.pilot_size, len(catalog)), args.seed,
                            required if args.pilot_only else ())
@@ -427,7 +562,7 @@ def run(args):
             trial_seconds = args.calibration_seconds / (len(args.parallel) + bool(cpu))
             for workers in args.parallel:
                 end = min(deadline, time.time() + trial_seconds)
-                result = process([(client, workers)], rows_for(args.input, pilot), end, db, len(pilot))
+                result = process([(client, workers)], read_rows(pilot), end, db, len(pilot))
                 result.update(workers=workers, cpu_workers=0)
                 measurements.append(result)
                 print(f"Calibrazione {workers} richieste: {result['tables_per_second']:.2f} tabelle/s", flush=True)
@@ -441,7 +576,7 @@ def run(args):
                 if cpu.prepare() != model_digest:
                     raise ValueError("Digest non identico tra istanze GPU e CPU")
                 end = min(calibration_start + args.calibration_seconds, deadline, time.time() + trial_seconds)
-                hybrid = process([(client, best["workers"]), (cpu, 4)], rows_for(args.input, pilot),
+                hybrid = process([(client, best["workers"]), (cpu, 4)], read_rows(pilot),
                                  end, db, len(pilot))
                 hybrid.update(workers=best["workers"], cpu_workers=4)
                 measurements.append(hybrid)
@@ -473,7 +608,7 @@ def run(args):
                 if cpu.prepare() != model_digest:
                     raise ValueError("Digest non identico tra istanze GPU e CPU")
                 backends.append((cpu, scope["cpu_workers"]))
-            generation = process(backends, rows_for(args.input, pending), deadline, db, len(pending))
+            generation = process(backends, read_rows(pending), deadline, db, len(pending))
         saved = export(db, args.output, ids)
         skipped = {key: json.loads(value)
                    for key, value in db.execute("SELECT id, details FROM skipped ORDER BY id") if key in ids}
@@ -495,6 +630,8 @@ def run(args):
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--input", type=Path, default=Path("/input"))
+    parser.add_argument("--prepared-input", type=Path)
+    parser.add_argument("--input-mode", choices=("equivalent", "curated"), default="curated")
     parser.add_argument("--output", type=Path, default=Path("/output"))
     parser.add_argument("--url", default="http://ollama:11434")
     parser.add_argument("--cpu-url")
@@ -509,6 +646,7 @@ def main():
     parser.add_argument("--hours", type=float, default=12)
     parser.add_argument("--seed", type=int, default=42)
     parser.add_argument("--required", type=Path)
+    parser.add_argument("--fixed-selection", type=Path, help="JSON array of table IDs for a paired comparison")
     args = parser.parse_args()
     if min(args.parallel + [args.hours, args.pilot_size, args.calibration_seconds]) <= 0:
         parser.error("I budget e la concorrenza devono essere positivi")

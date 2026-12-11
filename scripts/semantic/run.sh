@@ -6,6 +6,7 @@ model="$4"
 model_digest="$5"
 backend="$6"
 mode="${7:-run}"
+input_mode="${8:-legacy}"
 input="$(realpath -e "$SEMANTIC_INPUT")"
 output="$(realpath -m "$SEMANTIC_OUTPUT")"
 case "$output/" in "$input/"*) echo "Output sovrapposto all'input" >&2; exit 2;; esac
@@ -28,6 +29,17 @@ else
 fi
 if [[ "$mode" == pilot ]]; then
     worker_args+=(--pilot-only)
+fi
+case "$input_mode" in
+    legacy) ;;
+    equivalent|curated)
+        test -r "$input/description-inputs/manifest.json"
+        worker_args+=(--prepared-input /input/description-inputs --input-mode "$input_mode")
+        ;;
+    *) echo "Modalità input sconosciuta: $input_mode" >&2; exit 2 ;;
+esac
+if [[ -f "$output/fixed-ids.json" ]]; then
+    worker_args+=(--fixed-selection /output/fixed-ids.json --parallel 1)
 fi
 if [[ -f "$output/required-ids.json" ]]; then
     worker_args+=(--required /output/required-ids.json)
