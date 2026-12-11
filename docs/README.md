@@ -25,7 +25,7 @@ Aprire la root in VS Code e scegliere **Terminale → Esegui attività** (`Tasks
 | **Mentor · Setup repository** | Crea o riusa `.venv` con Python 3.12, installa le dipendenze da `requirements.txt` ed esegue `pip check`. Richiede Python 3.12 con il launcher Windows `py` per creare l'ambiente. |
 | **Mentor · Avvia progetto e apri Explorer** | Avvia Elasticsearch con Docker Compose, avvia o riusa API ed Explorer e apre `http://127.0.0.1:8503` quando risponde. |
 | **Mentor · Genera artefatti full** | Usa la soglia configurata, assegna il prossimo nome progressivo e legge lo SHA-256 dall'inventario. Costruisce e verifica la generazione con le barre di avanzamento. |
-| **Mentor · Attiva generazione verificata** | Chiede il nome e verifica Parquet e indici prima di cambiare la generazione attiva. |
+| **Mentor · Attiva generazione verificata** | Seleziona il full numerato più recente con entrambi i manifest e verifica Parquet e indici prima di cambiare la generazione attiva. |
 | **Mentor · Ferma container Elasticsearch** | Ferma il servizio Compose di questa repository e conserva il volume degli indici. |
 
 Su un clone nuovo partire dal setup. Per avviare Elasticsearch occorre Docker
@@ -172,11 +172,12 @@ passaggi completati, caricamento e verifica dei documenti per entrambi gli
 indici (`exact` e `catalog`). I passaggi Parquet possono avere durate diverse.
 `-Audit` aggiunge il confronto completo tra celle persistite e valori normalizzati.
 La build pubblica i manifest e gli artefatti in `data/processed/lexical/` sotto il nome
-indicato nel terminale. Per attivarla dopo aver controllato l'esito e i manifest,
-sostituire `mentor-full-01` con il nome effettivo.
+indicato nel terminale. La task di attivazione usa il full numerato più recente
+con entrambi i manifest. Da PowerShell si può usare `--latest-full` oppure passare
+il nome esplicito di una generazione.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate mentor-full-01
+.\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate --latest-full
 ```
 
 Per ripristinare una generazione validata usare il comando seguente. Il backend rileva

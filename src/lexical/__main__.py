@@ -2,18 +2,32 @@
 import argparse
 import json
 from pathlib import Path
+import re
 
 from src.index.identity import client_for
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, generation_path, Options, read_manifest, write_json
-from src.lexical.indexes import build_indexes, load_indexes, verify_role
+from src.lexical.indexes import INDEX_FILE, build_indexes, load_indexes, verify_role
 from src.lexical.progress import TerminalProgress
 from src.lexical.sampling import sample
 
 
-def activate(root, name, client):
+def latest_full(root):
+    candidates = []
+    for path in root.glob("mentor-full-*"):
+        match = re.fullmatch(r"mentor-full-([0-9]+)", path.name)
+        if match and (path / "manifest.json").is_file() and (path / INDEX_FILE).is_file():
+            candidates.append((int(match[1]), path.name))
+    if not candidates:
+        raise ValueError(f"Nessuna generazione full con manifest Parquet e indici in {root}")
+    return max(candidates)[1]
+
+
+def activate(root, name, client, *, require_full=False):
     path = generation_path(root, name)
     manifest = read_manifest(path, hashes=True)
+    if require_full and manifest["input"]["scope"] != "full":
+        raise ValueError(f"La generazione {name} non contiene il corpus full")
     for role, identity in load_indexes(path, manifest).items():
         verify_role(client, manifest, role, identity)
     write_json(root / "active.json", {"generation": name})
@@ -57,8 +71,10 @@ def main():
     indexer.add_argument("--max-docs", type=int, default=1000)
     indexer.add_argument("--max-bytes", type=int, default=5 * 1024**2)
     indexer.add_argument("--page-size", type=int, default=1000)
-    for action in ("activate", "rollback"):
-        actions.add_parser(action).add_argument("generation")
+    activation = actions.add_parser("activate").add_mutually_exclusive_group(required=True)
+    activation.add_argument("generation", nargs="?")
+    activation.add_argument("--latest-full", action="store_true")
+    actions.add_parser("rollback").add_argument("generation")
     args = parser.parse_args()
     progress = TerminalProgress() if args.progress else None
     try:
@@ -90,6 +106,8 @@ def run(args, progress):
                 result = build_indexes(client, generation_path(args.root, args.generation),
                                        max_docs=args.max_docs, max_bytes=args.max_bytes,
                                        page_size=args.page_size, progress=progress)
+            elif args.action == "activate" and args.latest_full:
+                result = activate(args.root, latest_full(args.root), client, require_full=True)
             else:
                 result = activate(args.root, args.generation, client)
     return result

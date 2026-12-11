@@ -67,7 +67,7 @@
         "--url",
         "http://127.0.0.1:9220",
         "activate",
-        "${input:activationGeneration}"
+        "--latest-full"
       ],
       "options": {
         "cwd": "${workspaceFolder}"
@@ -90,13 +90,6 @@
         }
       },
       "problemMatcher": []
-    }
-  ],
-  "inputs": [
-    {
-      "id": "activationGeneration",
-      "type": "promptString",
-      "description": "Nome della generazione verificata da attivare"
     }
   ]
 }

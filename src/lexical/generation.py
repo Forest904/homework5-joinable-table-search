@@ -196,51 +196,55 @@ def compact(staging, output, options, audit, report_step):
             report_step(name)
             export_parquet(db, f"SELECT * FROM raw_{name} ANTI JOIN duplicates USING(table_id) ORDER BY {order}",
                            output / f"{name}.parquet", schema, options, register)
-        report_step("riconciliazione e header")
-        totals = reconcile(db, output / "columns.parquet", output / "registry.parquet")
-        db.read_parquet(str(output / "catalog.parquet")).create_view("catalog")
-        db.read_parquet(str(output / "cells.parquet")).create_view("cells")
-        catalog_count, expected_cells = db.execute("SELECT count(*), coalesce(sum(cell_count), 0) FROM catalog").fetchone()
-        cells = db.execute("SELECT count(*) FROM cells").fetchone()[0]
-        if catalog_count != totals["accepted_tables"] or cells != expected_cells:
-            raise ValueError("Catalog or sparse cell totals do not reconcile")
-        header_rows = db.execute("""SELECT table_id, row_index FROM cells
-                                    GROUP BY table_id, row_index HAVING bool_and(is_header)
-                                    ORDER BY table_id, row_index""").to_arrow_reader(options.batch_rows)
-        with closing(header_rows):
-            for block in header_rows:
-                lookup.executemany("INSERT INTO header_rows VALUES (?, ?)",
-                                   zip(*(column.to_pylist() for column in block), strict=True))
-        report_step("frequenze")
-        db.execute("""CREATE TEMP TABLE frequencies AS
-                      SELECT value, count(*) AS df FROM (SELECT unnest(values) AS value FROM checked_columns)
-                      GROUP BY value""")
-        frequency_schema = pa.schema([("value", pa.string()), ("df", pa.int64())])
+        return finish_parquet(db, lookup, output, options, audit, report_step)
 
-        def frequency_group(_, block):
-            lookup.executemany("INSERT INTO frequencies VALUES (?, ?)",
-                               zip(block["value"].to_pylist(), block["df"].to_pylist(), strict=True))
 
-        export_parquet(db, "SELECT * FROM frequencies ORDER BY value", output / "frequencies.parquet",
-                       frequency_schema, options, frequency_group)
-        vocab, memberships = db.execute("SELECT count(*), coalesce(sum(df), 0) FROM frequencies").fetchone()
-        if memberships != totals["distinct_memberships"]:
-            raise ValueError("Frequency sum differs from distinct column memberships")
-        totals.update(cells=cells, vocabulary=vocab)
-        if audit:
-            report_step("audit delle celle")
-            db.create_function("normalize_cell", normalize_value, ["VARCHAR"], "VARCHAR", null_handling="special")
-            failure = db.execute("""
-                WITH observed AS (
-                    SELECT table_id, column_index, list_sort(list_distinct(list(value))) AS values
-                    FROM (SELECT table_id, column_index, normalize_cell(text) AS value FROM cells WHERE NOT is_header)
-                    WHERE value IS NOT NULL GROUP BY table_id, column_index
-                )
-                SELECT count(*) FROM checked_columns c FULL JOIN observed o USING(table_id, column_index)
-                WHERE c.column_id IS NULL OR c.values <> coalesce(o.values, []::VARCHAR[])
-            """).fetchone()[0]
-            if failure:
-                raise ValueError("Persisted cells and exact column memberships disagree")
+def finish_parquet(db, lookup, output, options, audit, report_step):
+    report_step("riconciliazione e header")
+    totals = reconcile(db, output / "columns.parquet", output / "registry.parquet")
+    db.read_parquet(str(output / "catalog.parquet")).create_view("catalog")
+    db.read_parquet(str(output / "cells.parquet")).create_view("cells")
+    catalog_count, expected_cells = db.execute("SELECT count(*), coalesce(sum(cell_count), 0) FROM catalog").fetchone()
+    cells = db.execute("SELECT count(*) FROM cells").fetchone()[0]
+    if catalog_count != totals["accepted_tables"] or cells != expected_cells:
+        raise ValueError("Catalog or sparse cell totals do not reconcile")
+    header_rows = db.execute("""SELECT table_id, row_index FROM cells
+                                GROUP BY table_id, row_index HAVING bool_and(is_header)
+                                ORDER BY table_id, row_index""").to_arrow_reader(options.batch_rows)
+    with closing(header_rows):
+        for block in header_rows:
+            lookup.executemany("INSERT INTO header_rows VALUES (?, ?)",
+                               zip(*(column.to_pylist() for column in block), strict=True))
+    report_step("frequenze")
+    db.execute("""CREATE TEMP TABLE frequencies AS
+                  SELECT value, count(*) AS df FROM (SELECT unnest(values) AS value FROM checked_columns)
+                  GROUP BY value""")
+    frequency_schema = pa.schema([("value", pa.string()), ("df", pa.int64())])
+
+    def frequency_group(_, block):
+        lookup.executemany("INSERT INTO frequencies VALUES (?, ?)",
+                           zip(block["value"].to_pylist(), block["df"].to_pylist(), strict=True))
+
+    export_parquet(db, "SELECT * FROM frequencies ORDER BY value", output / "frequencies.parquet",
+                   frequency_schema, options, frequency_group)
+    vocab, memberships = db.execute("SELECT count(*), coalesce(sum(df), 0) FROM frequencies").fetchone()
+    if memberships != totals["distinct_memberships"]:
+        raise ValueError("Frequency sum differs from distinct column memberships")
+    totals.update(cells=cells, vocabulary=vocab)
+    if audit:
+        report_step("audit delle celle")
+        db.create_function("normalize_cell", normalize_value, ["VARCHAR"], "VARCHAR", null_handling="special")
+        failure = db.execute("""
+            WITH observed AS (
+                SELECT table_id, column_index, list_sort(list_distinct(list(value))) AS values
+                FROM (SELECT table_id, column_index, normalize_cell(text) AS value FROM cells WHERE NOT is_header)
+                WHERE value IS NOT NULL GROUP BY table_id, column_index
+            )
+            SELECT count(*) FROM checked_columns c FULL JOIN observed o USING(table_id, column_index)
+            WHERE c.column_id IS NULL OR c.values <> coalesce(o.values, []::VARCHAR[])
+        """).fetchone()[0]
+        if failure:
+            raise ValueError("Persisted cells and exact column memberships disagree")
     return totals
 
 
