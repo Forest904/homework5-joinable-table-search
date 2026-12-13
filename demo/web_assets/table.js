@@ -211,9 +211,11 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
         const text = col ? header(col) : '…';
         const headingCell = node('div', {class: `column-heading${state}`, role: 'columnheader', 'aria-colindex': x + 2,
           'data-column': colKey, style: position});
-        if (mode === 'select' && col && col.distinct_count) {
+        if (mode === 'select' && col) {
           headingCell.classList.add('selectable');
-          headingCell.append(node('button', {type: 'button', title: text, 'data-focus': colKey,
+          const label = col.distinct_count ? text : `${text} (senza valori validi)`;
+          headingCell.append(node('button', {type: 'button', title: label, 'aria-label': label,
+            'aria-disabled': col.distinct_count ? null : 'true', 'data-focus': colKey,
             'aria-pressed': Boolean(selected).toString(), onclick: event => onColumn(section.table, col, event),
             onkeydown: event => {
               if (event.key === 'Enter' && selected && !event.ctrlKey && !event.metaKey) {
@@ -222,7 +224,7 @@ export function tableViewport({groups, snapshot, mode = 'read', label = 'Tabella
               }
             }}, text));
         } else {
-          headingCell.append(node('span', {title: col && !col.distinct_count && mode === 'select' ? `${text} (senza valori validi)` : text}, text));
+          headingCell.append(node('span', {title: text}, text));
         }
         if (resizable && col) headingCell.append(resizeHandle(x, width, text));
         headerRow.append(headingCell);

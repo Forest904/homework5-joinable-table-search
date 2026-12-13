@@ -57,10 +57,17 @@ export const dimensions = table => `${number.format(table.row_count)} righe · $
 
 export async function api(endpoint, {params, body, signal} = {}) {
   const query = params ? `?${new URLSearchParams(params)}` : '';
-  const response = await fetch(`/api/${endpoint}${query}`, {signal, ...(body ? {
-    method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
-  } : {})});
-  const data = await response.json();
+  let response;
+  let data;
+  try {
+    response = await fetch(`/api/${endpoint}${query}`, {signal, ...(body ? {
+      method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body),
+    } : {})});
+    data = await response.json();
+  } catch (error) {
+    if (error.name === 'AbortError') throw error;
+    throw Object.assign(new Error('Connessione all’API Explorer interrotta. Verifica l’avvio e riprova.'), {code: 'connection'});
+  }
   if (!response.ok) throw Object.assign(new Error(data.message || 'Operazione interrotta. Riprova.'), {code: data.code});
   return data;
 }

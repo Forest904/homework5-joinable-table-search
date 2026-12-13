@@ -22,16 +22,29 @@ from src.data.preprocessing import normalize_value
 from src.index.identity import assert_identity, client_for
 from src.index.postings import require_complete
 from src.lexical.generation import generation_path, read_manifest
-from src.lexical.indexes import load_indexes, TEXT_FIELDS, VerifiedBackend, verify_role
+from src.lexical.indexes import INDEX_FILE, load_indexes, TEXT_FIELDS, VerifiedBackend, verify_role
 from src.lexical.metadata_graph import article_tables, IncompatibleGraph, identity as graph_identity, neighborhood, open_graph, rerank
-from src.lexical.store import join_preview, Store
+from src.lexical.store import IncompatibleStore, join_preview, Store
 from src.lexical.table_matches import rank_tables
 from src.search.mergelist import search
 
 LOG = logging.getLogger(__name__)
 API_VERSION = 2
+SERVICE_VERSION = 3
 MAX_MATCH_COLUMNS = 32
 FEATURED_TABLES = ("5a70d850c868a712fd79bb18", "5a708aebc868a712fd72aed5", "5a708b2cc868a712fd72b2de")
+RECOVERY = {
+    "browse": ("Generazione locale e artefatti del catalogo", "Attiva una generazione verificata.",
+               "Verifica il manifest e gli artefatti della generazione.", "Verifica l’accesso agli artefatti locali e riprova."),
+    "lexical": ("Indice Elasticsearch del catalogo", "Prepara o ripristina l’indice testuale della generazione.",
+                "Verifica identità e mapping dell’indice testuale.", "Verifica la connessione a Elasticsearch e riprova."),
+    "exact": ("Indice Elasticsearch delle colonne", "Prepara o ripristina l’indice esatto della generazione.",
+              "Verifica identità e mapping dell’indice esatto.", "Verifica la connessione a Elasticsearch e riprova."),
+    "preview": ("Celle e metadati dello snapshot", "Ripristina gli artefatti del catalogo attivo.",
+                "Verifica manifest, celle e metadati della generazione.", "Verifica l’accesso alle celle locali e riprova."),
+    "kg": ("Grafo dei metadati dello snapshot", "Esegui python -m src.lexical build-kg <GENERAZIONE>.",
+           "Rigenera il grafo per lo snapshot attivo.", "Verifica l’accesso al grafo locale e riprova."),
+}
 
 
 class Problem(Exception):
@@ -41,30 +54,37 @@ class Problem(Exception):
 
 
 class Snapshot:
-    def __init__(self, path):
+    def __init__(self, path, _manifest_stamp):
         self.path = path
         self.manifest = read_manifest(path)
         self.graph_identity = graph_identity(path, self.manifest)
         self.store = Store(path)
         self.lock = RLock()
         self.checked = {}
-        try:
-            self.identities = load_indexes(path, self.manifest)
-        except FileNotFoundError:
-            self.identities = None
-            self.index_problem = "missing"
-        except (ValueError, KeyError, TypeError):
-            self.identities = None
-            self.index_problem = "incompatible"
+        self.indexes_stamp = None
+        self.identities = {}
 
-    def state(self, client, role):
-        if self.identities is None:
-            return self.index_problem
+    def index_state(self, client, role):
         with self.lock:
-            if role in self.checked and time.monotonic() - self.checked[role][0] < 5:
-                return self.checked[role][1]
             try:
-                verify_role(client.options(request_timeout=2), self.manifest, role, self.identities[role])
+                info = (self.path / INDEX_FILE).stat()
+                stamp = (info.st_mtime_ns, info.st_size)
+                if stamp != self.indexes_stamp:
+                    self.identities = load_indexes(self.path, self.manifest)
+                    self.indexes_stamp = stamp
+                    self.checked.clear()
+            except FileNotFoundError:
+                self.indexes_stamp = None
+                return "missing", None
+            except (ValueError, KeyError, TypeError):
+                return "incompatible", None
+            except OSError:
+                return "unavailable", None
+            identity = self.identities[role]
+            if role in self.checked and time.monotonic() - self.checked[role][0] < 5:
+                return self.checked[role][1], identity
+            try:
+                verify_role(client.options(request_timeout=2, max_retries=0), self.manifest, role, identity)
             except (ValueError, KeyError):
                 state = "incompatible"
             except ApiError as error:
@@ -74,7 +94,7 @@ class Snapshot:
             else:
                 state = "ready"
             self.checked[role] = (time.monotonic(), state)
-            return state
+            return state, identity
 
     def graph(self):
         return open_graph(self.path, self.graph_identity)
@@ -103,38 +123,63 @@ class Explorer:
         self.exact_slots = BoundedSemaphore(2)
         self.open_snapshot = lru_cache(maxsize=2)(Snapshot)
 
-    def snapshot(self):
+    def active_generation(self):
         try:
             name = json.loads((self.root / "active.json").read_text(encoding="utf-8"))["generation"]
-            path = generation_path(self.root, name)
-            return self.open_snapshot(path)
+            return generation_path(self.root, name)
         except FileNotFoundError as error:
             raise Problem(503, "missing", "Attivare una generazione del catalogo.") from error
         except (ValueError, KeyError, TypeError) as error:
             raise Problem(503, "incompatible", "Verificare il manifest della generazione attiva.") from error
+        except OSError as error:
+            raise Problem(503, "unavailable", "Verificare l’accesso alla generazione attiva.") from error
+
+    def snapshot(self):
+        path = self.active_generation()
+        try:
+            info = (path / "manifest.json").stat()
+            return self.open_snapshot(path, (info.st_mtime_ns, info.st_size))
+        except FileNotFoundError as error:
+            raise Problem(503, "missing", "Ripristinare il manifest o gli artefatti del catalogo.") from error
+        except (ValueError, KeyError, TypeError) as error:
+            raise Problem(503, "incompatible", "Verificare il manifest e gli artefatti della generazione attiva.") from error
+        except OSError as error:
+            raise Problem(503, "unavailable", "Verificare l’accesso agli artefatti del catalogo.") from error
 
     def status(self):
+        snapshot = None
+        action = None
         try:
             snapshot = self.snapshot()
+            read_manifest(snapshot.path)
+            snapshot.store.sql("SELECT table_id FROM catalog LIMIT 1")
+            snapshot.store.sql("SELECT row_group FROM cell_groups LIMIT 1")
         except Problem as error:
-            state = error.code
-            return {"api_version": API_VERSION, "snapshot": None, "capabilities": {
-                role: state for role in ("browse", "lexical", "exact", "preview", "hybrid", "semantic", "kg")
-            }, "action": str(error)}
-        return {"api_version": API_VERSION, "snapshot": snapshot.manifest["generation"], "scope": snapshot.manifest["input"]["scope"],
-                "capabilities": {"browse": "ready", "preview": "ready",
-                                 "lexical": snapshot.state(self.client, "catalog"),
-                                 "exact": snapshot.state(self.client, "exact"),
-                                 "hybrid": "missing", "semantic": "missing", "kg": snapshot.graph_state()}}
+            state, action = error.code, str(error)
+        except FileNotFoundError:
+            state = "missing"
+        except (ValueError, KeyError, TypeError, sqlite3.DatabaseError):
+            state = "incompatible"
+        except OSError:
+            state = "unavailable"
+        else:
+            state = "ready"
+        capabilities = dict.fromkeys(RECOVERY, state)
+        if state == "ready":
+            capabilities.update(lexical=snapshot.index_state(self.client, "catalog")[0],
+                                exact=snapshot.index_state(self.client, "exact")[0], kg=snapshot.graph_state())
+        payload = {"api_version": API_VERSION, "snapshot": None, "capabilities": capabilities | {
+            "hybrid": "missing", "semantic": "missing"}, "capability_details": {
+                role: {"prerequisite": RECOVERY[role][0], "action": recovery(role, value)}
+                for role, value in capabilities.items()}}
+        if state != "ready":
+            return payload | {"action": action or recovery("browse", state)}
+        return payload | {"snapshot": snapshot.manifest["generation"], "scope": snapshot.manifest["input"]["scope"]}
 
     def identity(self, snapshot, role):
-        state = snapshot.state(self.client, role)
+        state, identity = snapshot.index_state(self.client, role)
         if state != "ready":
-            message = {"missing": "Preparare l’indice della generazione.",
-                       "incompatible": "Verificare la compatibilità dell’indice e del manifest.",
-                       "unavailable": "Verificare la connessione a Elasticsearch e riprovare."}[state]
-            raise Problem(503, state, message)
-        identity = snapshot.identities[role]
+            raise Problem(503, state, recovery("lexical" if role == "catalog" else role, state))
         self.assert_current(identity)
         return identity
 
@@ -308,6 +353,7 @@ class Explorer:
         return payload
 
     def exact(self, snapshot, body):
+        started = time.perf_counter()
         store = snapshot.store
         oid = string(body.get("column_id"), "column_id")
         k = integer(body.get("k", 10), 1, 50)
@@ -329,11 +375,16 @@ class Explorer:
             if len(shared) != hit.overlap:
                 raise Problem(503, "incompatible", "Il ranking diverge dai distinti del catalogo.")
             table = store.table(hit.table_id)
-            items.append(asdict(hit) | {"table_label": title(table), "column_index": metadata["column_index"],
+            items.append(asdict(hit) | {"table_label": title(table), "table": summary(store, table),
+                                       "column_index": metadata["column_index"],
                                        "header": excerpt(hit.header, 240), "source": excerpt(hit.source, 240),
                                        "shared": [excerpt(value, 240) for value in shared[:5]],
                                        "missing": [excerpt(value, 240) for value in islice(missing, 5)]})
-        return {"items": items, "query_distinct": len(values), "metrics": result.metrics.to_dict()}
+        source = store.table(column["table_id"])
+        return {"items": items, "query_distinct": len(values), "metrics": result.metrics.to_dict(),
+                "query": [{"table": summary(store, source), "columns": [public_column(column)]}],
+                "query_columns": 1, "skipped_columns": 0, "total": result.metrics.candidate_count,
+                "elapsed_ms": (time.perf_counter() - started) * 1000}
 
     def execute(self, action, fields):
         if action == "status":
@@ -412,10 +463,17 @@ class Explorer:
             for examples in payload["examples"].values():
                 for example in examples:
                     example["values"] = [excerpt(value, 500) for value in example["values"]]
-        if action in {"matches", "graph", "graph/article", "matches/evidence"}:
-            if self.snapshot().manifest["generation"] != generation:
-                raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ricaricare e riconfermare la selezione.")
+        try:
+            active = self.active_generation()
+        except Problem:
+            active = None
+        if active != snapshot.path:
+            raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ricaricare e riconfermare la selezione.")
         return payload | {"snapshot": generation}
+
+
+def recovery(role, state):
+    return None if state == "ready" else RECOVERY[role][("missing", "incompatible", "unavailable").index(state) + 1]
 
 
 def integer(value, low, high):
@@ -476,9 +534,13 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
             return JSONResponse({"code": error.code, "message": str(error)}, status_code=error.status)
         except KeyError:
             return JSONResponse({"code": "not_found", "message": "Tabella o colonna assente."}, status_code=404)
+        except IncompatibleStore as error:
+            LOG.warning("Explorer artifact mismatch: %s", error)
+            return JSONResponse({"code": "incompatible", "message": "Verifica gli artefatti della generazione."},
+                                status_code=503)
         except ValueError as error:
             return JSONResponse({"code": "invalid_request", "message": str(error)}, status_code=422)
-        except (ApiError, TransportError, TimeoutError, OSError, RuntimeError) as error:
+        except (ApiError, TransportError, TimeoutError, OSError, RuntimeError, sqlite3.Error) as error:
             LOG.warning("Explorer request failed: %s", error)
             return JSONResponse({"code": "interrupted", "message": "Operazione interrotta. Riprovare."},
                                 status_code=503)
@@ -486,7 +548,11 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
     get = [Route(f"/{action}", dispatch, methods=["GET"]) for action in
            ("status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence")]
     post = [Route(f"/{action}", dispatch, methods=["POST"]) for action in ("exact", "preview", "matches")]
-    return Starlette(routes=get + post)
+    async def health(request):
+        return JSONResponse({"service_version": SERVICE_VERSION, "api_version": API_VERSION,
+                             "root": str(root.resolve()), "elastic_url": url.rstrip("/")})
+
+    return Starlette(routes=get + post + [Route("/health", health)])
 
 
 def app():

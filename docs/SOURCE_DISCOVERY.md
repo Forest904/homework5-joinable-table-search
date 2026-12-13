@@ -6,7 +6,7 @@ Le fonti sono *Ingegneria dei dati — Source Discovery* e *Homework 5*, Paolo M
 
 Tabelle web, open data e data lake aziendali hanno formati e metadati disomogenei. Titoli e descrizioni possono essere incompleti. Partendo dai dati di una tabella, la join search cerca colonne compatibili con cui aggiungere attributi. La union search cerca tabelle compatibili con cui aggiungere righe. Per esempio, un elenco di comuni può acquisire la popolazione con un join oppure ampliare la copertura territoriale con un'union dopo l'allineamento delle colonne.
 
-Nel sito questi sono due percorsi distinti. Il primo fa scegliere le colonne su cui collegare le righe. Il secondo propone una corrispondenza tra gli schemi da confermare.
+L'Explorer mostra le colonne e le tabelle candidate per il join. L'API locale calcola l'anteprima a partire da chiavi confermate. La union search resta un'estensione del progetto.
 
 ## Misurare una corrispondenza · slide 12–17
 
@@ -32,4 +32,4 @@ Una sovrapposizione alta può essere accidentale, ad esempio tra identificativi 
 
 Il progetto adotta la distinzione tra significato delle colonne e uguaglianza dei valori. Il sistema obiettivo genera profili offline e recupera colonne affini tramite embedding. Una ricerca da «paesi» può proporre una tabella con codici paese anche con overlap zero. L'esplorazione usa quell'affinità per far scoprire la fonte. L'anteprima del join usa una regola di uguaglianza esplicita.
 
-I link tra tabelle e l'articolo di provenienza forniscono un ulteriore segnale. Il grafo può ampliare i candidati e riordinarli, lasciando leggibile il motivo del collegamento. Il protocollo misura separatamente il contributo di descrizioni, embedding e grafo e verifica i casi in cui un legame editoriale suggerisce un risultato irrilevante. [Architettura](ARCHITECTURE.md) · [Validazione](VALIDATION.md)
+I link tra tabelle e l'articolo di provenienza forniscono un ulteriore segnale. Il grafo dell'Explorer riordina i candidati del catalogo testuale e mostra il motivo del collegamento. Il protocollo per le evoluzioni valuta il contributo di descrizioni, embedding e grafo e verifica i casi in cui un legame editoriale suggerisce un risultato irrilevante. [Architettura](ARCHITECTURE.md) · [Validazione](VALIDATION.md)

@@ -14,6 +14,10 @@ from src.lexical.generation import COLUMN_BLOCK, ROW_BLOCK
 from src.lexical.indexes import sqlite_lookup
 
 
+class IncompatibleStore(RuntimeError):
+    """A lookup refers to data outside the verified generation."""
+
+
 class Store:
     def __init__(self, path):
         self.path = path
@@ -95,7 +99,7 @@ class Store:
         block = self.read_group("columns.parquet", column["row_group"], ["column_id", "values"])
         row = block.slice(column["row_in_group"], 1).to_pylist()[0]
         if row["column_id"] != column["column_id"]:
-            raise ValueError("Distinct-value locator does not match the column")
+            raise IncompatibleStore("Distinct-value locator does not match the column")
         return row["values"]
 
     def filter_value(self, ids, value):
@@ -108,14 +112,14 @@ class Store:
                 rows = db.execute(f"""SELECT column_id, row_group, row_in_group FROM columns
                                       WHERE column_id IN ({placeholders}) ORDER BY row_group""", chunk).fetchall()
                 if len(rows) != len(chunk):
-                    raise ValueError("Digest candidate is missing from this snapshot")
+                    raise IncompatibleStore("Digest candidate is missing from this snapshot")
                 for row in rows:
                     if row["row_group"] != current_group:
                         current_group = row["row_group"]
                         block = self.read_group("columns.parquet", current_group, ["column_id", "values"])
                     stored = block.slice(row["row_in_group"], 1).to_pylist()[0]
                     if stored["column_id"] != row["column_id"]:
-                        raise ValueError("Digest candidate locator does not match the column")
+                        raise IncompatibleStore("Digest candidate locator does not match the column")
                     if value in stored["values"]:
                         matching.append(row["column_id"])
         return matching
@@ -141,6 +145,7 @@ class Store:
 
 
 def join_preview(store, source, target, pairs, attributes, *, scan_rows=10000, sample_rows=25):
+    scan_cells = 250_000
     left_columns = [left for left, _ in pairs]
     right_keys = [right for _, right in pairs]
     if (not pairs or len(set(left_columns)) != len(pairs) or len(set(right_keys)) != len(pairs)
@@ -152,7 +157,7 @@ def join_preview(store, source, target, pairs, attributes, *, scan_rows=10000, s
         raise ValueError("Le colonne devono appartenere alle tabelle confermate.")
 
     def data(table, columns):
-        limit = min(table["row_count"], scan_rows, 250000 // len(columns))
+        limit = min(table["row_count"], scan_rows, scan_cells // len(columns))
         grid = defaultdict(dict)
         header_rows = {row["row_index"] for row in store.sql(
             "SELECT row_index FROM header_rows WHERE table_id = ? AND row_index < ?", (table["table_id"], limit))}
@@ -167,7 +172,7 @@ def join_preview(store, source, target, pairs, attributes, *, scan_rows=10000, s
         return None if None in result else result
 
     # Limit the left output to a viewport while always reading every confirmed key.
-    left_output = list(dict.fromkeys([*range(min(source["column_count"], 24)), *left_columns]))
+    left_output = sorted(set(range(min(source["column_count"], 24))).union(left_columns))
     left, left_rows, left_limit = data(source, left_output)
     right, right_rows, right_limit = data(target, list(dict.fromkeys(right_keys + attributes)))
     index = defaultdict(list)
@@ -204,6 +209,10 @@ def join_preview(store, source, target, pairs, attributes, *, scan_rows=10000, s
         "normalization": "trim-case-sensitive-v1", "counts": counts, "examples": examples,
         "measurement": "complete" if complete else "sample",
         "source_rows_scanned": left_limit, "target_rows_scanned": right_limit,
+        "source_rows_considered": len(left_rows), "target_rows_considered": len(right_rows),
+        "source_complete": left_limit == source["row_count"], "target_complete": target_complete,
         "source_columns_returned": len(left_output), "source_columns_total": source["column_count"],
+        "limits": {"rows_per_table": scan_rows, "cell_positions_per_table": scan_cells,
+                   "examples_per_outcome": sample_rows},
         "output_rows": output_count if complete else None,
     }

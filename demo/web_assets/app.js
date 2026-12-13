@@ -9,6 +9,7 @@ const selections = new Map();
 const views = new Set();
 const homeCache = new Map();
 const caps = {missing: 'mancante', incompatible: 'incompatibile', unavailable: 'temporaneamente indisponibile'};
+const capabilityLabels = {browse: 'Catalogo', lexical: 'Ricerca testuale', exact: 'Ricerca esatta', kg: 'Grafo dei metadati'};
 const maxColumns = 32;
 const selectionTip = 'Tieni premuto Ctrl (Cmd su Mac) per selezionare più colonne.';
 let state;
@@ -26,7 +27,6 @@ let searchValue = '';
 let selectionBar;
 let modes;
 let searchButton;
-let graphToggle;
 let searchField;
 
 function readSession(key) {
@@ -41,7 +41,11 @@ function deleteSession(key) {
   try { sessionStorage.removeItem(key); } catch { /* Storage may be disabled. */ }
 }
 
-function showNotice(text, type = 'notice') { document.querySelector('#page-notice')?.replaceChildren(message(text, type)); }
+function showNotice(text, type = 'notice', retry) {
+  const notice = message(text, type);
+  if (retry) notice.append(node('button', {class: 'text-button notice-retry', type: 'button', onclick: retry}, 'Riprova'));
+  document.querySelector('#page-notice')?.replaceChildren(notice);
+}
 function path() { return location.pathname; }
 function params() { return new URLSearchParams(location.search); }
 function resultId() { return params().get('id') || lastResult; }
@@ -54,19 +58,25 @@ const inMemoryResults = new Map();
 function reportedError(error) {
   if (error.name === 'AbortError') return;
   if (error.code === 'stale_snapshot') {
-    for (const dialog of document.querySelectorAll('dialog[open]')) dialog.close();
+    closeDialogs();
     refresh({stale: true});
   } else showNotice(error.message, 'error');
 }
 
 function navigate(url, {replace = false} = {}) {
   if (busy) cancelMatches();
+  closeDialogs();
   const old = history.state ?? {};
   if (!replace) history.replaceState({...old, scroll: window.scrollY}, '');
   history[replace ? 'replaceState' : 'pushState']({}, '', url);
   window.scrollTo(0, 0);
   render();
+  if (path() === '/stato') refresh();
   main.focus({preventScroll: true});
+}
+
+function closeDialogs() {
+  [...document.querySelectorAll('dialog[open]')].reverse().forEach(dialog => dialog.close());
 }
 
 function cancelMatches() {
@@ -92,7 +102,6 @@ function countSelection() {
 function changeMode(value) {
   mode = value;
   if (modes) modes.value = value;
-  if (graphToggle) graphToggle.disabled = value === 'exact' || state?.capabilities.kg !== 'ready';
   updateSelection();
 }
 
@@ -104,6 +113,10 @@ function selected(table, column) {
 }
 
 function selectColumn(table, column, event) {
+  if (!column.distinct_count) {
+    showNotice(`${header(column)} in ${title(table)} non contiene valori dati validi.`, 'error');
+    return;
+  }
   if (busy) cancelMatches();
   let group = selections.get(table.table_id);
   if (!(event.ctrlKey || event.metaKey)) {
@@ -190,13 +203,17 @@ function renderCart(amount, exactReady) {
     updateSelection();
     searchField.focus();
   }, {class: 'icon-button cart-clear'});
+  const singleColumn = amount === 1 && [...selections.values()][0].columns?.[0];
   const body = node('div', {id: 'selection-cart-body', class: 'cart-body', hidden: !cartExpanded},
     node('ul', {class: 'cart-list'}, groups),
     amount > maxColumns && message(`La ricerca interattiva accetta fino a ${maxColumns} colonne con dati. Restringi la selezione.`, 'error'),
-    amount <= maxColumns && !exactReady && message('La ricerca esatta è indisponibile per questa generazione.'),
-    node('div', {class: 'cart-actions'}, clear, node('button', {class: 'button primary', type: 'button',
-      disabled: busy || amount > maxColumns || !exactReady, onclick: submitMatches},
-    busy ? 'Ricerca in corso…' : 'Trova corrispondenze')));
+    amount <= maxColumns && !exactReady && message(state?.capability_details?.exact?.action ||
+      'La ricerca esatta è indisponibile per questa generazione.'),
+    singleColumn && node('button', {class: 'button primary cart-column-action', type: 'button',
+      disabled: busy || !exactReady, onclick: () => submitMatches(singleColumn)}, 'Trova colonne per un join'),
+    node('div', {class: 'cart-actions'}, clear, node('button', {class: `button ${singleColumn ? 'secondary' : 'primary'}`, type: 'button',
+      disabled: busy || amount > maxColumns || !exactReady, onclick: () => submitMatches()},
+    busy ? 'Ricerca in corso…' : 'Cerca tabelle per corrispondenze')));
   selectionBar.replaceChildren(toggle, body);
 }
 
@@ -235,6 +252,7 @@ function expand(groups, titleText, subtitle, trigger, snapshot = state.snapshot)
 
 function searchHeader() {
   const graphPage = path() === '/grafo';
+  const statusPage = path() === '/stato';
   searchField = node('input', {type: 'search', name: 'q', maxlength: 500, autocomplete: 'off', value: searchValue,
     'aria-label': graphPage ? 'Trova una tabella nel grafo' : 'Cerca tabelle',
     placeholder: graphPage ? 'Trova una tabella nel grafo…' : 'Cerca tabelle per nome o argomento…', oninput: event => {
@@ -253,12 +271,8 @@ function searchHeader() {
   const limits = node('select', {'aria-label': 'Numero di tabelle', onchange: event => { limit = Number(event.target.value); }},
     [6, 12, 25].map(size => node('option', {value: size}, size.toString())));
   limits.value = limit;
-  graphToggle = node('input', {type: 'checkbox', checked: useGraph, disabled: mode === 'exact' || state?.capabilities.kg !== 'ready',
-    onchange: event => { useGraph = event.target.checked; }});
   const menu = node('div', {class: 'filter-menu', id: 'filter-menu', hidden: true},
-    node('h2', {}, 'Filtri di ricerca'), node('label', {}, 'Modalità', modes), node('label', {}, 'Tabelle da mostrare', limits),
-    node('label', {class: 'check'}, graphToggle, 'Riordina il catalogo con il grafo'),
-    state?.capabilities.kg !== 'ready' && node('small', {class: 'muted'}, 'Riordino per grafo indisponibile.'));
+    node('h2', {}, 'Filtri di ricerca'), node('label', {}, 'Modalità', modes), node('label', {}, 'Risultati da mostrare', limits));
   const toggle = iconButton('filters', 'Filtri', () => {
     menu.hidden = !menu.hidden;
     toggle.setAttribute('aria-expanded', String(!menu.hidden));
@@ -273,10 +287,11 @@ function searchHeader() {
   brand.className = 'brand';
   brand.setAttribute('aria-label', 'Source Discovery · Home');
   brand.append(node('span', {class: 'brand-mark'}, icon('logo', 22)), node('span', {}, 'Source Discovery'));
-  topbar.replaceChildren(node('div', {class: 'topbar-inner'}, brand, node('div', {class: 'search-controls'}, form, !graphPage && filters),
+  topbar.replaceChildren(node('div', {class: 'topbar-inner'}, brand,
+    node('div', {class: 'search-controls', hidden: statusPage}, form, !graphPage && filters),
     node('nav', {'aria-label': 'Navigazione principale'}, link('Home', '/', 'home', path() === '/'),
       link('Risultati', lastResult ? `/risultati?id=${encodeURIComponent(lastResult)}` : '/risultati', 'results', path() === '/risultati'),
-      link('Grafo', '/grafo', 'graph', graphPage))));
+      link('Grafo', '/grafo', 'graph', graphPage), link('Stato', '/stato', null, statusPage))));
 }
 
 function heading(name, description, meta) {
@@ -284,7 +299,8 @@ function heading(name, description, meta) {
 }
 
 function resultMeta(data) {
-  const count = data.total === 1 ? 'tabella trovata' : 'tabelle trovate';
+  const count = data.kind === 'exact' ? (data.total === 1 ? 'colonna trovata' : 'colonne trovate') :
+    (data.total === 1 ? 'tabella trovata' : 'tabelle trovate');
   return node('div', {class: 'result-meta', 'aria-live': 'polite'}, icon('clock', 16),
     `${number.format(data.total)} ${count} in ${seconds.format(data.elapsed_ms / 1000)} s` +
     (data.total > data.items.length ? ` · prime ${number.format(data.items.length)}` : ''));
@@ -315,18 +331,27 @@ function matchDetails(item, result) {
   return details;
 }
 
+function exactDetails(hit, result) {
+  return node('footer', {class: 'card-footer exact-evidence'},
+    node('div', {class: 'card-score'}, node('strong', {}, number.format(hit.overlap)),
+      node('span', {}, `su ${number.format(result.query_distinct)} valori distinti · ${header(hit)}`)),
+    node('p', {}, node('strong', {}, 'Condivisi '), hit.shared.join(', ') || '—'),
+    node('p', {}, node('strong', {}, 'Assenti '), hit.missing.join(', ') || '—'));
+}
+
 function catalogEvidence(item) {
   const text = Object.values(item.evidence || {}).flat()[0];
   const graph = item.kg;
   const safe = text && new DOMParser().parseFromString(text, 'text/html').body.textContent;
   return [safe && node('p', {class: 'catalog-evidence', title: safe}, safe), Boolean(graph?.relations?.length) &&
-    node('details', {class: 'match-details'}, node('summary', {}, `Riordino per grafo · posizione testuale ${graph.lexical_rank}`),
+    node('details', {class: 'match-details'}, node('summary', {}, `Grafo · posizione testuale ${graph.lexical_rank}`),
+      node('p', {class: 'muted'}, `Bonus ${number.format(graph.bonus)}`),
       node('ul', {class: 'match-list'}, graph.relations.map(relation => node('li', {},
         `${({article_link: 'Link verso un articolo', shared_article: 'Stesso articolo', shared_header: 'Intestazione condivisa'})[relation.type]} · ` +
         `${relation.header ?? relation.node} · riferimento ${relation.reference_table_id}`))))];
 }
 
-function card(item, result) {
+function card(item, result, exactHit) {
   const grid = viewport([{table: item}], 'select', title(item));
   views.add(grid);
   return node('article', {class: 'table-card'}, node('header', {class: 'table-card-header'},
@@ -334,14 +359,17 @@ function card(item, result) {
     node('div', {class: 'table-title'}, node('h2', {title: title(item)}, title(item)), node('p', {}, dimensions(item))),
     node('div', {class: 'card-actions'}, iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id)),
       iconButton('expand', `Espandi tabella · ${title(item)}`, event => expand([{table: item}], title(item), dimensions(item), event.currentTarget)))),
-  grid, result ? node('footer', {class: 'card-footer'},
+  grid, exactHit ? exactDetails(exactHit, result) : result ? node('footer', {class: 'card-footer'},
     node('div', {class: 'card-score'}, node('strong', {}, percent.format(item.coverage)),
       node('span', {}, `copertura media · ${item.matches.length}/${result.query_columns} colonne`)),
     matchDetails(item, result)) :
     node('div', {class: 'card-evidence'}, catalogEvidence(item)));
 }
 
-function grid(items, result) { return node('div', {class: 'card-grid'}, items.map(item => card(item, result))); }
+function grid(items, result) {
+  return node('div', {class: 'card-grid'}, items.map((item, index) => result?.kind === 'exact' ?
+    card({...item.table, rank: index + 1}, result, item) : card(item, result)));
+}
 
 function queryPanel(result) {
   const groups = result.query;
@@ -365,20 +393,24 @@ function submitText(graphPage) {
   navigate(`${graphPage ? '/grafo' : '/'}${query.size ? `?${query}` : ''}`);
 }
 
-async function submitMatches() {
+async function submitMatches(exactColumn = null) {
   const amount = countSelection();
   if (!amount || amount > maxColumns || busy || state?.capabilities.exact !== 'ready') return;
   const version = ++requestVersion;
   matchController = new AbortController();
   busy = true;
   updateSelection();
-  showNotice('Ricerca delle corrispondenze in corso…');
+  showNotice(exactColumn ? 'Ricerca delle colonne in corso…' : 'Ricerca delle tabelle in corso…');
   const snapshot = state.snapshot;
   try {
-    const result = await api('matches', {signal: matchController.signal, body: {snapshot, limit, selections: [...selections.values()].map(group => ({
-      table_id: group.table.table_id, ...(group.all ? {all: true, exclude: group.excluded ?? []} : {columns: group.columns.map(column => column.column_id)}),
-    }))}});
+    const body = exactColumn ? {snapshot, column_id: exactColumn.column_id, k: limit} :
+      {snapshot, limit, selections: [...selections.values()].map(group => ({
+        table_id: group.table.table_id,
+        ...(group.all ? {all: true, exclude: group.excluded ?? []} : {columns: group.columns.map(column => column.column_id)}),
+      }))};
+    const data = await api(exactColumn ? 'exact' : 'matches', {signal: matchController.signal, body});
     if (version !== requestVersion || snapshot !== state.snapshot) return;
+    const result = {...data, kind: exactColumn ? 'exact' : 'matches'};
     lastResult = crypto.randomUUID();
     const ids = readSession('mentor.resultIds') || [];
     ids.unshift(lastResult);
@@ -390,7 +422,12 @@ async function submitMatches() {
     selections.clear();
     searchValue = '';
     navigate(`/risultati?id=${encodeURIComponent(lastResult)}`);
-  } catch (error) { if (version === requestVersion) reportedError(error); }
+  } catch (error) {
+    if (version === requestVersion) {
+      if (error.code === 'empty_column' || error.code === 'stale_snapshot') reportedError(error);
+      else if (error.name !== 'AbortError') showNotice(error.message, 'error', () => submitMatches(exactColumn));
+    }
+  }
   finally { if (version === requestVersion) { busy = false; updateSelection(); } }
 }
 
@@ -427,6 +464,41 @@ async function renderGraph(content, signal) {
   content.replaceChildren(view);
 }
 
+function statusPanel() {
+  const refreshButton = node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Aggiorna stato');
+  if (state?.connectionError) {
+    return empty('Connessione all’API indisponibile', state.action, refreshButton);
+  }
+  if (!state) return message('Verifica dei servizi…');
+  return node('section', {class: 'status-panel', 'aria-label': 'Capacità della generazione'},
+    node('div', {class: 'status-heading'}, node('p', {}, state.snapshot ?
+      `${state.snapshot} · ${({full: 'Corpus completo', sample: 'Campione', fixture: 'Fixture'})[state.scope] ?? state.scope}` :
+      'Generazione da attivare'), refreshButton),
+    node('dl', {}, Object.entries(capabilityLabels).map(([role, label]) => {
+      const current = state.capabilities[role];
+      const detail = state.capability_details?.[role];
+      const value = current === 'ready' ? 'Disponibile' : caps[current] ?? 'Indisponibile';
+      return node('div', {class: 'status-row'}, node('dt', {}, label), node('dd', {},
+        node('strong', {class: current === 'ready' ? 'status-ready' : 'status-problem'}, value),
+        detail?.prerequisite && node('span', {}, detail.prerequisite),
+        current !== 'ready' && detail?.action && node('p', {}, detail.action)));
+    })));
+}
+
+function catalogOrder() {
+  return node('div', {class: 'catalog-order', role: 'group', 'aria-label': 'Ordine dei risultati'},
+    [[false, 'Ordine testuale'], [true, 'Con grafo']].map(([kg, label]) => node('button', {
+      class: 'button secondary', type: 'button', 'aria-pressed': String(kg === useGraph), onclick: () => {
+        if (kg === useGraph) return;
+        const query = params();
+        if (kg) query.delete('kg');
+        else query.set('kg', 'false');
+        navigate(`/?${query}`);
+        document.querySelector('.catalog-order button[aria-pressed="true"]')?.focus();
+      },
+    }, label)));
+}
+
 async function render() {
   renderController?.abort();
   renderController = new AbortController();
@@ -436,23 +508,29 @@ async function render() {
   selectionBar = null;
   searchValue = params().get('q') || '';
   document.title = path() === '/grafo' ? 'Knowledge Graph · Source Discovery' :
-    path() === '/risultati' ? 'Risultati · Source Discovery' : 'Source Discovery';
+    path() === '/risultati' ? 'Risultati · Source Discovery' :
+    path() === '/stato' ? 'Stato · Source Discovery' : 'Source Discovery';
   if (path() === '/') {
     const requested = Number(params().get('limite'));
-    if ([6, 12, 25].includes(requested)) limit = requested;
+    limit = [6, 12, 25].includes(requested) ? requested : 12;
     if (params().has('q')) { useGraph = params().get('kg') !== 'false'; mode = 'catalog'; }
   }
   searchHeader();
   const notice = node('div', {id: 'page-notice'});
   const intro = node('div');
   const content = node('div', {class: 'page-content'});
+  if (path() === '/stato') {
+    main.replaceChildren(notice, heading('Stato del sistema', 'Disponibilità dei servizi per la generazione attiva.'), statusPanel());
+    return;
+  }
   if (state?.snapshot && path() !== '/grafo') {
     selectionBar = node('aside', {class: 'selection-cart', 'aria-label': 'Selezione per la ricerca', hidden: true});
     main.replaceChildren(notice, intro, node('div', {class: 'browse-layout'}, content, selectionBar));
     updateSelection();
   } else main.replaceChildren(notice, content);
   if (!state?.snapshot) {
-    content.append(empty('Catalogo da attivare', state?.action || 'Avvia Explorer e attiva una generazione.',
+    content.append(empty(state?.connectionError ? 'Connessione all’API indisponibile' : 'Catalogo indisponibile',
+      state?.action || 'Avvia Explorer e attiva una generazione.',
       node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova')));
     return;
   }
@@ -460,7 +538,9 @@ async function render() {
     const result = currentResult();
     if (!result) { content.append(empty('Nessuna ricerca avviata', 'Scegli una o più colonne dalla Home per trovare corrispondenze.',
       link('Esplora il catalogo', '/', 'arrow', false))); return; }
-    intro.append(heading('Risultati', selectionTip, resultMeta(result)));
+    intro.append(heading(result.kind === 'exact' ? 'Colonne per il join' : 'Tabelle per corrispondenze',
+      result.kind === 'exact' ? 'Ordinate per numero di valori distinti condivisi.' :
+        'Ordinate per copertura media delle colonne selezionate.', resultMeta(result)));
     content.append(node('div', {class: 'results-layout'}, queryPanel(result), result.items.length ? grid(result.items, result) :
         empty('Nessuna corrispondenza', 'Prova a selezionare altre colonne nel catalogo.', link('Torna alla Home', '/', 'arrow', false))));
     return;
@@ -484,6 +564,7 @@ async function render() {
   const lookup = JSON.stringify([snapshot, q, limit, useGraph]);
   const pageTitle = q ? 'Tabelle trovate' : 'Esplora il catalogo';
   intro.append(heading(pageTitle, subtitle));
+  if (q) intro.append(catalogOrder());
   content.append(message('Caricamento delle tabelle…'));
   try {
     const data = homeCache.get(lookup) || await api('home', {params: {snapshot, q, limit, stats: true, kg: useGraph}, signal});
@@ -492,30 +573,41 @@ async function render() {
     if (!q) homeCache.set(lookup, data);
     const meta = q ? resultMeta(data) : state.scope !== 'full' &&
       node('span', {class: 'scope'}, state.scope === 'sample' ? 'Campione' : 'Fixture');
-    intro.replaceChildren(heading(pageTitle, subtitle, meta));
+    intro.firstElementChild.replaceWith(heading(pageTitle, subtitle, meta));
     if (q && useGraph && caps[data.kg]) intro.append(message(`Grafo ${caps[data.kg]}. Le tabelle seguono l’ordine testuale.`));
     content.replaceChildren(data.items.length ? grid(data.items) : empty(q ? 'Nessuna tabella trovata' : 'Catalogo vuoto',
       q ? 'Prova un nome, un’intestazione o un argomento diverso.' : 'Attiva una generazione che contenga tabelle.'));
     updateSelection();
   } catch (error) {
     if (signal.aborted) return;
-    intro.replaceChildren();
     content.replaceChildren(empty(q ? 'Ricerca testuale indisponibile' : 'Catalogo indisponibile', error.message,
-      q ? link('Sfoglia il catalogo', '/', 'grid', false) : node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova')));
-    reportedError(error);
+      node('div', {class: 'catalog-actions'},
+        node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova'),
+        q && link('Sfoglia il catalogo', '/', 'grid', false))));
+    if (error.code === 'stale_snapshot') reportedError(error);
   }
 }
 
 let startup = true;
 let refreshing = false;
+let staleRequested = false;
+let knownSnapshot;
 async function refresh({stale = false} = {}) {
-  if (refreshing) return;
+  if (refreshing) {
+    staleRequested ||= stale;
+    return;
+  }
   refreshing = true;
   try {
     const next = await api('status');
     if (next.api_version !== 2) throw new Error('Aggiorna l’API con il launcher dell’Explorer.');
-    if (stale || (state && next.snapshot !== state.snapshot)) {
+    const changed = knownSnapshot !== undefined && next.snapshot !== knownSnapshot;
+    if (stale || changed) {
+      closeDialogs();
       selections.clear(); homeCache.clear(); lastResult = null; cancelMatches();
+      (readSession('mentor.resultIds') || []).forEach(id => deleteSession(`mentor.result.${id}`));
+      inMemoryResults.clear();
+      deleteSession('mentor.resultIds');
       deleteSession('mentor.selection'); deleteSession('mentor.lastResult');
     } else if (startup) {
       const saved = readSession('mentor.selection');
@@ -526,17 +618,25 @@ async function refresh({stale = false} = {}) {
       mode = selections.size ? 'exact' : 'catalog';
     }
     state = next;
+    knownSnapshot = next.snapshot;
     startup = false;
     render();
-    if (stale) showNotice('Il catalogo è cambiato. Seleziona di nuovo le colonne sullo snapshot attivo.');
+    if (stale || changed) showNotice('Il catalogo è cambiato. Seleziona di nuovo le colonne sullo snapshot attivo.');
   } catch (error) {
-    state = {snapshot: null, capabilities: {}, action: error.message};
+    state = {snapshot: null, capabilities: {}, action: error.message, connectionError: true};
     render();
-  } finally { refreshing = false; }
+  } finally {
+    refreshing = false;
+    if (staleRequested) {
+      staleRequested = false;
+      refresh({stale: true});
+    }
+  }
 }
 
 window.addEventListener('popstate', () => {
   if (busy) cancelMatches();
+  closeDialogs();
   render();
   requestAnimationFrame(() => window.scrollTo(0, history.state?.scroll || 0));
 });

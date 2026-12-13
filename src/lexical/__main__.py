@@ -3,36 +3,74 @@ import argparse
 import json
 from pathlib import Path
 import re
+import sqlite3
 
+from elasticsearch import ApiError, TransportError
+
+from src.data.pipeline import sha256_file
 from src.index.identity import client_for
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, generation_path, Options, read_manifest, write_json
 from src.lexical.indexes import INDEX_FILE, build_indexes, load_indexes, verify_role
-from src.lexical.metadata_graph import build_graph
+from src.lexical.metadata_graph import FILE as GRAPH_FILE, IncompatibleGraph, build_graph, identity, open_graph
 from src.lexical.progress import TerminalProgress
 from src.lexical.sampling import sample
 
 
-def latest_full(root):
+def latest_full(root, *, require_graph=False):
     candidates = []
     for path in root.glob("mentor-full-*"):
         match = re.fullmatch(r"mentor-full-([0-9]+)", path.name)
         if match and (path / "manifest.json").is_file() and (path / INDEX_FILE).is_file():
+            if require_graph and not (path / GRAPH_FILE).is_file():
+                continue
             candidates.append((int(match[1]), path.name))
     if not candidates:
         raise ValueError(f"Nessuna generazione full con manifest Parquet e indici in {root}")
     return max(candidates)[1]
 
 
-def activate(root, name, client, *, require_full=False):
+def verify_indexes(client, path, manifest):
+    for role, index in load_indexes(path, manifest).items():
+        verify_role(client, manifest, role, index)
+
+
+def verify_graph(path, manifest):
+    with open_graph(path, identity(path, manifest)):
+        pass
+
+
+def activate(root, name, client, *, require_full=False, require_graph=False):
     path = generation_path(root, name)
     manifest = read_manifest(path, hashes=True)
     if require_full and manifest["input"]["scope"] != "full":
         raise ValueError(f"La generazione {name} non contiene il corpus full")
-    for role, identity in load_indexes(path, manifest).items():
-        verify_role(client, manifest, role, identity)
+    verify_indexes(client, path, manifest)
+    if require_graph:
+        verify_graph(path, manifest)
     write_json(root / "active.json", {"generation": name})
     return {"active": name}
+
+
+def reusable(args, client):
+    try:
+        active = json.loads((args.root / "active.json").read_text(encoding="utf-8"))["generation"]
+        if args.generation and args.generation != active:
+            return {"reusable": False}
+        path = generation_path(args.root, active)
+        manifest = read_manifest(path)
+        source = manifest["input"]
+        if source["scope"] != args.scope or (args.audit and not source["audit_requested"]):
+            return {"reusable": False}
+        selection = json.loads(args.selection.read_text(encoding="utf-8-sig")) if args.selection else None
+        expected = args.sha256 or sha256_file(args.source)
+        if manifest["raw_sha256"] != expected or source["selection"] != selection:
+            return {"reusable": False}
+        verify_indexes(client.options(request_timeout=2), path, manifest)
+        verify_graph(path, manifest)
+        return {"reusable": True, "generation": active}
+    except (OSError, ValueError, KeyError, TypeError, ApiError, TransportError, IncompatibleGraph, sqlite3.Error):
+        return {"reusable": False}
 
 
 def main():
@@ -72,11 +110,22 @@ def main():
     indexer.add_argument("--max-docs", type=int, default=1000)
     indexer.add_argument("--max-bytes", type=int, default=5 * 1024**2)
     indexer.add_argument("--page-size", type=int, default=1000)
-    actions.add_parser("build-kg").add_argument("generation")
-    activation = actions.add_parser("activate").add_mutually_exclusive_group(required=True)
-    activation.add_argument("generation", nargs="?")
-    activation.add_argument("--latest-full", action="store_true")
+    graph = actions.add_parser("build-kg")
+    graph.add_argument("generation")
+    graph.add_argument("--reuse", action="store_true")
+    activation = actions.add_parser("activate")
+    activation.add_argument("--require-graph", action="store_true")
+    generation = activation.add_mutually_exclusive_group(required=True)
+    generation.add_argument("generation", nargs="?")
+    generation.add_argument("--latest-full", action="store_true")
     actions.add_parser("rollback").add_argument("generation")
+    checker = actions.add_parser("reuse-active")
+    checker.add_argument("source", type=Path)
+    checker.add_argument("--generation")
+    checker.add_argument("--scope", required=True, choices=("fixture", "sample", "full"))
+    checker.add_argument("--sha256")
+    checker.add_argument("--selection", type=Path)
+    checker.add_argument("--audit", action="store_true")
     args = parser.parse_args()
     progress = TerminalProgress() if args.progress else None
     try:
@@ -103,17 +152,30 @@ def run(args, progress):
         result = sample(args.source, args.output, size=args.size, seed=args.seed, targets=targets,
                         expected_sha256=args.sha256)
     elif args.action == "build-kg":
-        result = build_graph(generation_path(args.root, args.generation))
+        path = generation_path(args.root, args.generation)
+        if args.reuse:
+            try:
+                verify_graph(path, read_manifest(path))
+            except (FileNotFoundError, IncompatibleGraph, sqlite3.Error):
+                pass
+            else:
+                return {"artifact": str(path / GRAPH_FILE), "reused": True}
+        result = build_graph(path)
     else:
         with client_for(args.url) as client:
             if args.action == "index":
                 result = build_indexes(client, generation_path(args.root, args.generation),
                                        max_docs=args.max_docs, max_bytes=args.max_bytes,
                                        page_size=args.page_size, progress=progress)
+            elif args.action == "reuse-active":
+                result = reusable(args, client)
             elif args.action == "activate" and args.latest_full:
-                result = activate(args.root, latest_full(args.root), client, require_full=True)
+                result = activate(args.root, latest_full(args.root, require_graph=args.require_graph),
+                                  client, require_full=True,
+                                  require_graph=args.require_graph)
             else:
-                result = activate(args.root, args.generation, client)
+                result = activate(args.root, args.generation, client,
+                                  require_graph=getattr(args, "require_graph", False))
     return result
 
 

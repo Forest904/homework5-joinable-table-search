@@ -103,7 +103,22 @@ Per la pipeline semantica riportare p50 e p95 per encoding, lookup lessicale e v
 
 ## Evidenze per presentazione e demo
 
-Per ogni affermazione riportare domanda, corpus, configurazione, metrica e percorso dell'evidenza. Nella demo mostrare in sequenza una ricerca esatta controllabile contro l'oracolo, una scoperta semantica con overlap basso e un'anteprima composta che elimina un falso abbinamento. Collegare i casi alle misure sul full e alle curve di scala. Indicare esplicitamente quali casi sono fixture e quali provengono dal corpus reale.
+Per ogni affermazione riportare domanda, corpus, configurazione, metrica e percorso dell'evidenza. Per statistiche, figure e risultati della valutazione della consegna usare le evidenze del branch `upstream/analysis/tables-ai-20261211`.
+
+### Traccia per la demo dell'Explorer
+
+Avviare la fixture su una radice e porte dedicate, con Elasticsearch 8.19 del progetto sulla 9220.
+
+```powershell
+.\scripts\data\Start-LexicalExplorer.ps1 -Scope fixture -Generation join-demo -Source data/synthetic/join_demo.jsonl -Root data/processed/demo-join -ElasticPort 9220 -ApiPort 8512 -ExplorerPort 8504 -Audit -OpenBrowser
+```
+
+1. Dalla Home cercare `City`. Confrontare **Ordine testuale** e **Con grafo** e aprire l'evidenza dell'intestazione condivisa.
+2. Selezionare `City` da **City population** e premere **Trova colonne per un join**. **City services** condivide 3 dei 4 distinti. `Empty` è tra gli assenti.
+3. Selezionare `Reference` da **Survey reference** per mostrare un esito valido senza corrispondenze. Poi selezionarla insieme a `City` di **City population** con Ctrl o Cmd e usare **Cerca tabelle per corrispondenze**. **City services** mostra una copertura media di 37,5%. Aprire **Colonne abbinate** per vedere la coppia che contribuisce al punteggio.
+4. Aprire **Stato** e identificare lo snapshot. Sul corpus reale, passare all'Explorer del full attivo e mostrare il catalogo con `population` o la ricerca esatta sulla colonna `UN continental region`.
+
+Gli attesi manuali e i dati della fixture sono documentati accanto al JSONL. Le cardinalità di 9 righe con chiave singola e 6 con chiave composta fanno parte delle prove dell'API locale. [Fixture di demo](../data/synthetic/README.md)
 
 ## Verificare la pipeline lessicale
 
@@ -156,6 +171,13 @@ tabelle candidate e 12 mostrate. Il probe testuale full usa `population`. Le lat
 descrivono questi probe, con query, percorsi e cache diversi tra campione e full.
 La prova in Chrome sul full ha coperto selezione da più fonti, Invio, riepilogo della
 query, anteprima, apertura del grafo dalla scheda e overlay a scorrimento nei due assi.
+
+### Verifica delle ricerche web, dell'API locale e del launcher
+
+- **Offline.** 260 test superati e 6 integrazioni deselezionate. La fixture di demo verifica gli attesi del join singolo e composto sull'API locale e il rifiuto di un piano con snapshot superato. Il test del proxy verifica l'inoltro delle due ricerche e il rifiuto della richiesta di anteprima dal sito. [Comando ordinario](README.md#4-verifiche-offline)
+- **Elasticsearch 8.19.0 isolato.** Con `-m integration`, 5 test superati e 1 saltato perché richiede il Parquet storico del campione M2. La pipeline lessicale è stata verificata contro Brute Force su posting multipagina, compresi ricerca interrotta e cambio di snapshot durante il ranking.
+- **Launcher Windows.** Provata la creazione di `.venv` da un checkout separato, seguita da build e avvio della fixture. Verificati riuso, archivio locale valido, rifiuto di archivio assente o corrotto, spazio insufficiente e indice incompleto simulato con un indice fisico privo di manifest finale. Il rollback tra due fixture rifiuta con HTTP 409 un piano della generazione precedente. Con Elasticsearch irraggiungibile, catalogo e anteprima risultano disponibili.
+- **Chrome.** Sulla fixture, confrontati ordine testuale e grafo, ripetuta una query dopo un errore simulato, provati gli esiti senza risultati e la ricerca da due fonti. Sul campione uniforme di 200 record con seed 42 è stata verificata la ricerca esatta. Sul full esistente `mentor-full-02` sono stati verificati entrambi i percorsi di ricerca, le rispettive schede e la checklist in sola lettura.
 
 ### Confronto accoppiato del derivato per Ollama
 

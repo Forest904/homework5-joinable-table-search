@@ -2,6 +2,12 @@
 
 ## Inventario attuale
 
+`join_demo.jsonl` contiene tre tabelle sintetiche per la demo web e per la verifica dell'API locale. Da **City population** a
+**City services**, `City` da sola produce 9 righe, con un caso senza match, due singoli e due
+multipli. Con `City` e `Province` il risultato ha 6 righe, con tre casi senza match, uno
+singolo e uno multiplo. Il record incompleto resta a sinistra. `Reference` nella tabella
+**Survey reference** permette di mostrare una ricerca esatta valida senza candidati.
+
 `v2_tables.jsonl` è la fixture dell'Explorer: tre tabelle accettate e una con coordinate duplicate da escludere secondo le regole del corpus. Copre celle disordinate, testo originale con spazi/newline, righe miste, header tardivi, testo assente/null/blank, colonna fisica completamente assente, contesto mancante, chiave euristica fuori intervallo e metadati/link duplicati. Gli attesi manuali sono in `tests/test_full_tables.py`; una fixture generata nel test copre 22 righe e 28.999 colonne senza densificare la griglia. Il riferimento M2 sintetico viene creato soltanto in cartelle temporanee, senza rigenerare gli artefatti M2 reali. Comandi e limiti nella [guida Explorer](../../docs/README.md).
 
 `mentor_schema_cases.jsonl` contiene quattro tabelle costruite manualmente dopo l'ispezione M1 delle coordinate reali `row`/`column`. Sono dati sintetici, non estratti del corpus.
