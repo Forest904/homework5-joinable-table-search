@@ -51,6 +51,24 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Contributo della semantica e del grafo
 
+### Pilot del KG sul catalogo lessicale
+
+Il campione uniforme Mentor da 200 tabelle, seed 42, ha SHA-256
+`7bd0deb1ba536dc657741963fff4825f8be35b88d48f35200a2d5d37a681c8d7`.
+Il grafo raccoglie 200 appartenenze ad articoli, 747 associazioni distinte a
+424 intestazioni normalizzate e 6.970 occorrenze di link, di cui 6 risolte verso
+articoli con tabelle nello snapshot.
+
+Su Elasticsearch 8.19 locale, confrontando i primi 10 risultati per `name`, `year`,
+`country`, `population`, `team`, `album`, `film`, `city`, `language` e `football`,
+il KG modifica l'ordine in 4 query e la composizione del top 10 in una (`name`).
+Nei risultati con bonus osservati in queste query l'evidenza è l'intestazione condivisa.
+Su 50 richieste per modalità dopo una richiesta di riscaldamento per query, le
+latenze client–API–Elasticsearch sono 16,37 ms di mediana e 26,19 ms al p95
+per la ricerca lessicale, 17,79 ms e 37,66 ms con il KG. Il pilot usa
+TestClient nello stesso processo e i tempi descrivono questa singola prova.
+Precisione e nDCG richiedono giudizi di pertinenza per le query provate.
+
 ### Pilot Ollama e budget
 
 1. Sul PC locale, eseguire una fixture e poi lo stesso campione deterministico di 2.000 tabelle per `qwen2.5:1.5b-instruct-q4_K_M` e `qwen3:4b-instruct-2507-q4_K_M`, in directory di output distinte. Registrare token, throughput effettivo, numero di richieste per tabella e picco RAM/VRAM durante la prova. Revisionare 200 tabelle, incluse tabelle larghe e con metadati scarsi. Usare come soglie iniziali il 95% di profili fedeli e il 99% di risultati validi al primo tentativo. Confrontare entrambi i modelli con il riferimento di soli metadati sulle stesse query annotate. Fissare il digest del modello più veloce che supera la verifica.
@@ -85,7 +103,22 @@ Per la pipeline semantica riportare p50 e p95 per encoding, lookup lessicale e v
 
 ## Evidenze per presentazione e demo
 
-Per ogni affermazione riportare domanda, corpus, configurazione, metrica e percorso dell'evidenza. Nella demo mostrare in sequenza una ricerca esatta controllabile contro l'oracolo, una scoperta semantica con overlap basso e un'anteprima composta che elimina un falso abbinamento. Collegare i casi alle misure sul full e alle curve di scala. Indicare esplicitamente quali casi sono fixture e quali provengono dal corpus reale.
+Per ogni affermazione riportare domanda, corpus, configurazione, metrica e percorso dell'evidenza. Per statistiche, figure e risultati della valutazione della consegna usare le evidenze del branch `upstream/analysis/tables-ai-20261211`.
+
+### Traccia per la demo dell'Explorer
+
+Avviare la fixture su una radice e porte dedicate, con Elasticsearch 8.19 del progetto sulla 9220.
+
+```powershell
+.\scripts\data\Start-LexicalExplorer.ps1 -Scope fixture -Generation join-demo -Source data/synthetic/join_demo.jsonl -Root data/processed/demo-join -ElasticPort 9220 -ApiPort 8512 -ExplorerPort 8504 -Audit -OpenBrowser
+```
+
+1. Dalla Home cercare `City`. Confrontare **Ordine testuale** e **Con grafo** e aprire l'evidenza dell'intestazione condivisa.
+2. Selezionare `City` da **City population** e premere **Trova colonne per un join**. **City services** condivide 3 dei 4 distinti. `Empty` è tra gli assenti.
+3. Selezionare `Reference` da **Survey reference** per mostrare un esito valido senza corrispondenze. Poi selezionarla insieme a `City` di **City population** con Ctrl o Cmd e usare **Cerca tabelle per corrispondenze**. **City services** mostra una copertura media di 37,5%. Aprire **Colonne abbinate** per vedere la coppia che contribuisce al punteggio.
+4. Aprire **Stato** e identificare lo snapshot. Sul corpus reale, passare all'Explorer del full attivo e mostrare il catalogo con `population` o la ricerca esatta sulla colonna `UN continental region`.
+
+Gli attesi manuali e i dati della fixture sono documentati accanto al JSONL. Le cardinalità di 9 righe con chiave singola e 6 con chiave composta fanno parte delle prove dell'API locale. [Fixture di demo](../data/synthetic/README.md)
 
 ## Verificare la pipeline lessicale
 
@@ -111,9 +144,40 @@ sulla pertinenza. Fissare budget e soglie sul campione prima del full.
 .\.venv\Scripts\python.exe -m scripts.index.benchmark_lexical data/processed/lexical/<GENERAZIONE> <ID_COLONNA> --repeats 20 --output <REPORT_JSON>
 ```
 
-I default di servizio sono 1.000 risultati per pagina e un termine per richiesta.
-Le variabili `MENTOR_POSTING_PAGE_SIZE` e `MENTOR_POSTING_BATCH_SIZE` permettono
-di provare la configurazione del pilot senza ricostruire gli indici.
+Il servizio usa 1.000 risultati per pagina. Il ranking per colonna usa un termine
+per richiesta, mentre il ranking per tabella ne raggruppa fino a otto.
+`MENTOR_POSTING_PAGE_SIZE`, `MENTOR_POSTING_BATCH_SIZE` e `MENTOR_MATCH_BATCH_SIZE`
+permettono di modificare questi valori senza ricostruire gli indici.
+
+### Verifica dell'Explorer web del 13 dicembre 2026
+
+259 test offline superati e prova di integrazione della pipeline lessicale
+superata su Elasticsearch 8.19 locale con indici di fixture univoci. Il ranking
+per tabella è confrontato con Brute Force sulle fixture. L'anteprima composta
+ha verifiche dedicate sulle tuple di riga.
+
+Tempi mediani di tre richieste seriali locali a cache non azzerata, in millisecondi.
+Il campione è stato estratto con seed 42 e costruito in una radice separata. Il full
+usa lo snapshot attivo `mentor-full-02` e passa attraverso il proxy dell'Explorer.
+
+| Dati e chiamate | Finestra tabella | Intorno del grafo | Corrispondenze | Catalogo |
+|---|---:|---:|---:|---:|
+| Campione uniforme di 200 record, chiamate dirette all'app API | 5,5 | 3,7 | 57,0 | — |
+| Full, HTTP locale via Explorer | 9,1 | 8,0 | 1.459,4 | 37,4 |
+
+Il probe esatto sul campione usa una colonna. Quello sul full usa `UN continental region`
+dalla tabella della popolazione ONU e la prima colonna di `Solar System`, con 20.415
+tabelle candidate e 12 mostrate. Il probe testuale full usa `population`. Le latenze
+descrivono questi probe, con query, percorsi e cache diversi tra campione e full.
+La prova in Chrome sul full ha coperto selezione da più fonti, Invio, riepilogo della
+query, anteprima, apertura del grafo dalla scheda e overlay a scorrimento nei due assi.
+
+### Verifica delle ricerche web, dell'API locale e del launcher
+
+- **Offline.** 260 test superati e 6 integrazioni deselezionate. La fixture di demo verifica gli attesi del join singolo e composto sull'API locale e il rifiuto di un piano con snapshot superato. Il test del proxy verifica l'inoltro delle due ricerche e il rifiuto della richiesta di anteprima dal sito. [Comando ordinario](README.md#4-verifiche-offline)
+- **Elasticsearch 8.19.0 isolato.** Con `-m integration`, 5 test superati e 1 saltato perché richiede il Parquet storico del campione M2. La pipeline lessicale è stata verificata contro Brute Force su posting multipagina, compresi ricerca interrotta e cambio di snapshot durante il ranking.
+- **Launcher Windows.** Provata la creazione di `.venv` da un checkout separato, seguita da build e avvio della fixture. Verificati riuso, archivio locale valido, rifiuto di archivio assente o corrotto, spazio insufficiente e indice incompleto simulato con un indice fisico privo di manifest finale. Il rollback tra due fixture rifiuta con HTTP 409 un piano della generazione precedente. Con Elasticsearch irraggiungibile, catalogo e anteprima risultano disponibili.
+- **Chrome.** Sulla fixture, confrontati ordine testuale e grafo, ripetuta una query dopo un errore simulato, provati gli esiti senza risultati e la ricerca da due fonti. Sul campione uniforme di 200 record con seed 42 è stata verificata la ricerca esatta. Sul full esistente `mentor-full-02` sono stati verificati entrambi i percorsi di ricerca, le rispettive schede e la checklist in sola lettura.
 
 ### Confronto accoppiato del derivato per Ollama
 

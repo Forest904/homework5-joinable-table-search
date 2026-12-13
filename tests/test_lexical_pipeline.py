@@ -5,16 +5,20 @@ import os
 from pathlib import Path
 import tarfile
 
+import httpx
 import pytest
 from starlette.testclient import TestClient
 
+from demo import web
 from src.data.pipeline import sha256_file
+from src.lexical import api
 from src.index.identity import client_for
 from src.lexical.__main__ import activate
 from src.lexical.api import create_app
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, write_json
 from src.lexical.indexes import VerifiedSession, build_indexes, encode, parquet_rows
+from src.lexical.metadata_graph import build_graph
 from src.lexical.sampling import sample
 from src.lexical.store import Store, join_preview
 from src.search.brute_force import search as brute_force
@@ -75,11 +79,61 @@ def test_generation_snapshot_and_composite_join(tmp_path, lexical_raw):
 
     write_json(root / "active.json", {"generation": "fixture"})
     with TestClient(create_app(root, client=object())) as client:
-        assert client.get("/status").json()["capabilities"]["exact"] == "missing"
+        status = client.get("/status").json()
+        assert status["capabilities"]["browse"] == status["capabilities"]["preview"] == "ready"
+        assert status["capabilities"]["exact"] == "missing"
+        assert status["capability_details"]["exact"]["action"]
         assert client.get("/home").json()["items"][0]["table_id"] == "left"
         assert client.get("/viewport", params={"snapshot": "fixture", "table_id": "left"}).status_code == 200
+        params = {"snapshot": "fixture", "table_id": "left", "row_offset": 5, "row_limit": 1, "column_limit": 1}
+        assert client.get("/viewport", params=params).json()["cells"][0]["text"] == long_text[:500] + "…"
+        assert client.get("/viewport", params=params | {"full_text": "true"}).json()["cells"][0]["text"] == long_text
         assert client.get("/table", params={"snapshot": "old", "table_id": "left"}).status_code == 409
         assert client.get("/home", params={"q": "city"}).status_code == 503
+
+
+def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
+    source = Path("data/synthetic/join_demo.jsonl")
+    build(source, tmp_path, "join-demo")
+    write_json(tmp_path / "active.json", {"generation": "join-demo"})
+    backend = create_app(tmp_path, client=object())
+    http_client = httpx.AsyncClient
+    monkeypatch.setattr(web.httpx, "AsyncClient", lambda **kwargs:
+                        http_client(transport=httpx.ASGITransport(app=backend), **kwargs))
+    plan = {"snapshot": "join-demo", "source_id": "join-demo-source", "target_id": "join-demo-target",
+            "pairs": [[0, 0]], "attributes": [2]}
+    with TestClient(web.app()) as client:
+        assert client.get("/stato").status_code == 200
+        columns = client.post("/api/exact", json={"snapshot": "join-demo", "column_id": "mentor:join-demo-source:0"})
+        assert columns.status_code == 503 and columns.json()["code"] == "missing"
+        tables = client.post("/api/matches", json={"snapshot": "join-demo", "selections": [
+            {"table_id": "join-demo-source", "columns": ["mentor:join-demo-source:0"]},
+        ]})
+        assert tables.status_code == 503 and tables.json()["code"] == "missing"
+        assert client.post("/api/preview", json=plan).status_code == 404
+
+    with TestClient(backend) as client:
+        single = client.post("/preview", json=plan).json()
+        assert single["counts"] == {"zero": 1, "single": 2, "multiple": 2, "indeterminate": 0}
+        assert single["output_rows"] == 9
+
+        compound = plan | {"pairs": [[0, 0], [1, 1]]}
+        changed = client.post("/preview", json=compound).json()
+        assert changed["counts"] == {"zero": 3, "single": 1, "multiple": 1, "indeterminate": 0}
+        assert changed["output_rows"] == 6 and changed["source_rows_considered"] == 5
+        assert [row["source_row"] for row in changed["examples"]["zero"]] == [1, 3, 4]
+        assert [column["header"] for column in changed["schema"]] == ["City", "Province", "Service"]
+        invalid = client.post("/preview", json=plan | {"pairs": [[0, 0], [0, 1]]})
+        assert invalid.status_code == 422 and invalid.json()["code"] == "invalid_request"
+
+        def switch_during_preview(*args, **kwargs):
+            output = join_preview(*args, **kwargs)
+            write_json(tmp_path / "active.json", {"generation": "replacement"})
+            return output
+
+        monkeypatch.setattr(api, "join_preview", switch_during_preview)
+        stale = client.post("/preview", json=compound)
+        assert stale.status_code == 409 and stale.json()["code"] == "stale_snapshot"
 
 
 def test_digest_collision_and_incomplete_postings(tmp_path, lexical_raw):
@@ -147,7 +201,7 @@ def test_sample_provenance(tmp_path, lexical_raw):
 
 
 @pytest.mark.integration
-def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw):
+def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw, monkeypatch):
     url = os.environ.get("MENTOR_LEXICAL_TEST_URL")
     if not url:
         pytest.skip("Set MENTOR_LEXICAL_TEST_URL to an isolated Elasticsearch 8.19 instance")
@@ -165,14 +219,31 @@ def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw):
             search = app.get("/home", params={"q": "City"}).json()
             assert [item["table_id"] for item in search["items"]] == ["left", "right"]
             assert search["items"][0]["evidence"]["headers"]
+            assert search["kg"] == "missing"
+            build_graph(tmp_path / first)
+            graph_search = app.get("/home", params={"q": "City"}).json()
+            assert graph_search["kg"] == "ready"
+            assert [item["table_id"] for item in graph_search["items"]] == ["left", "right"]
+            assert {edge["type"] for edge in graph_search["items"][0]["kg"]["relations"]} == {"shared_header"}
+            lexical_search = app.get("/home", params={"q": "City", "kg": "false"}).json()
+            assert lexical_search["items"] == search["items"]
             answer = app.post("/exact", json={"snapshot": first, "column_id": "mentor:left:0"}).json()
             assert answer["query_distinct"] == 4
+            assert answer["query"][0]["columns"][0]["column_id"] == "mentor:left:0"
+            assert answer["items"][0]["table"]["table_id"] == "right"
+            assert answer["total"] == 1
             expected = brute_force(parquet_rows(tmp_path / first / "columns.parquet"),
                                    ["Albany", "Empty", "Springfield", lexical_raw[1]], 10,
                                    excluded_ids=["mentor:left:0"])
             assert [(hit["column_id"], hit["overlap"]) for hit in answer["items"]] == [
                 (hit.column_id, hit.overlap) for hit in expected
             ] == [("mentor:right:0", 3)]
+            grouped = app.post("/matches", json={"snapshot": first, "selections": [{"table_id": "left", "all": True}]})
+            assert grouped.status_code == 200
+            grouped_result = grouped.json()
+            assert grouped_result["total"] == 1 and grouped_result["query_columns"] == 2
+            assert grouped_result["items"][0]["table_id"] == "right"
+            assert [(match["overlap"], match["query_distinct"]) for match in grouped_result["items"][0]["matches"]] == [(3, 4), (2, 3)]
             with TestClient(create_app(tmp_path, client=elastic, page_size=2, batch_size=3)) as batched:
                 faster = batched.post("/exact", json={"snapshot": first, "column_id": "mentor:left:0"})
                 assert faster.status_code == 200
@@ -182,6 +253,26 @@ def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw):
                 activate(tmp_path, second, elastic)
             assert app.get("/status").json()["snapshot"] == first
             build_indexes(elastic, tmp_path / second, page_size=2)
+
+            def interrupted(*args, **kwargs):
+                raise TimeoutError("interrupted fixture")
+
+            query = {"snapshot": first, "column_id": "mentor:left:0"}
+            with monkeypatch.context() as patch:
+                patch.setattr(api, "search", interrupted)
+                failed = app.post("/exact", json=query)
+                assert failed.status_code == 503 and failed.json()["code"] == "interrupted"
+
+            def switch_during_search(*args, **kwargs):
+                from src.search.mergelist import search
+                result = search(*args, **kwargs)
+                activate(tmp_path, second, elastic)
+                return result
+
+            with monkeypatch.context() as patch:
+                patch.setattr(api, "search", switch_during_search)
+                stale = app.post("/exact", json=query)
+                assert stale.status_code == 409 and stale.json()["code"] == "stale_snapshot"
             activate(tmp_path, second, elastic)
             assert app.get("/table", params={"snapshot": first, "table_id": "left"}).status_code == 409
             activate(tmp_path, first, elastic)

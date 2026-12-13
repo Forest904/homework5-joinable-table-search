@@ -24,7 +24,8 @@ class SearchRanking:
     metrics: Metrics
 
 
-def _count_matches(session: PostingSession, query: Query, metrics: Metrics) -> dict[str, int]:
+def count_matches(session: PostingSession, query: Query, metrics: Metrics) -> dict[str, int]:
+    """Count positive exact overlaps within an already verified posting session."""
     """Shared complete-posting counter for top-k and the full UI ranking."""
     counts = defaultdict(int)
     batch = getattr(session, "matching_pages", None)
@@ -56,7 +57,7 @@ def rank_all(backend: PostingBackend, values: Iterable[str | None],
         if not query.values:
             return SearchRanking(query.values, [], metrics)
         with backend.snapshot(metrics) as session:
-            counts = _count_matches(session, query, metrics)
+            counts = count_matches(session, query, metrics)
             phase = time.perf_counter()
             rows = heapq.nsmallest(len(counts), counts.items(), key=lambda item: (-item[1], item[0]))
             metrics.ranking_time_ms = (time.perf_counter()-phase)*1000
@@ -78,7 +79,7 @@ def search(backend: PostingBackend, values: Iterable[str | None], k: int,
         if not query.values:
             return SearchResult([], metrics)
         with backend.snapshot(metrics) as session:
-            counts = _count_matches(session, query, metrics)
+            counts = count_matches(session, query, metrics)
             phase = time.perf_counter()
             winners = heapq.nsmallest(query.k, counts.items(), key=lambda item:(-item[1], item[0]))
             metrics.ranking_time_ms = (time.perf_counter()-phase)*1000

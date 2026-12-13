@@ -1,18 +1,18 @@
 # Source Discovery · avvio e stato
 
-L'Explorer apre il catalogo Mentor, costruisce query da celle o colonne e mostra i candidati con un'anteprima del join.
+L'Explorer apre il catalogo Mentor e cerca colonne e tabelle candidate per arricchire i dati.
 
 - [Prodotto](PRD.md)
 - [Dalla lezione al sito](SOURCE_DISCOVERY.md)
 - [Architettura](ARCHITECTURE.md)
 - [Protocollo di validazione](VALIDATION.md)
-- [Dentro il dataset · analisi e pagina interattiva](DATA_ANALYSIS.md)
+- [Statistiche del corpus e figure per la presentazione](DATA_ANALYSIS.md)
 
 ## Stato verificato
 
 Nel checkout Windows del 9 dicembre 2026, .venv usa Python 3.12.2, requirements.txt è installato e pip check è riuscito. Il raw è in data/raw/tables.json (15.278.412.180 byte). Dimensione verificata dopo lo spostamento. Hash non ricalcolato.
 
-L'ultima verifica registrata ha superato 248 test offline con 5 integrazioni deselezionate. Restano aperti i giudizi della campagna sul corpus e le prove manuali del flusso. Il prossimo lavoro sulla consegna è completare la valutazione e preparare presentazione e demo. [Esito test](../results/validation/v2-only-summary.json)
+Gli esiti della pipeline lessicale e le prove dei flussi web sono raccolti nella validazione. [Verifiche e traccia demo](VALIDATION.md)
 
 ## 1. Ambiente
 
@@ -25,10 +25,10 @@ Aprire la root in VS Code e scegliere **Terminale → Esegui attività** (`Tasks
 | **Mentor · Setup repository** | Crea o riusa `.venv` con Python 3.12, installa le dipendenze da `requirements.txt` ed esegue `pip check`. Richiede Python 3.12 con il launcher Windows `py` per creare l'ambiente. |
 | **Mentor · Avvia progetto e apri Explorer** | Avvia Elasticsearch con Docker Compose, avvia o riusa API ed Explorer e apre `http://127.0.0.1:8503` quando risponde. |
 | **Mentor · Genera artefatti full** | Usa la soglia configurata, assegna il prossimo nome progressivo e legge lo SHA-256 dall'inventario. Costruisce e verifica la generazione con le barre di avanzamento. |
-| **Mentor · Attiva generazione verificata** | Seleziona il full numerato più recente con entrambi i manifest e verifica Parquet e indici prima di cambiare la generazione attiva. |
+| **Mentor · Attiva generazione verificata** | Seleziona il full numerato più recente con entrambi i manifest e verifica Parquet, indici e grafo prima di cambiare la generazione attiva. |
 | **Mentor · Ferma container Elasticsearch** | Ferma il servizio Compose di questa repository e conserva il volume degli indici. |
 
-Su un clone nuovo partire dal setup. Per avviare Elasticsearch occorre Docker
+Su un clone nuovo il launcher può creare `.venv` e installare le dipendenze. Per avviare Elasticsearch occorre Docker
 con Compose in esecuzione. Le task usano Elasticsearch sulla porta `9220` e
 l'API sulla `8511`. Per usare la ricerca in Explorer serve una generazione
 lessicale attiva. La sezione [pipeline lessicale](#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
@@ -46,7 +46,9 @@ Unico file dipendenze: `requirements.txt`, versioni esatte verificate su Windows
 
 ## 2. Trasferire gli artefatti esistenti
 
-**Git contiene il codice, non il dataset né l'indice.** Chiedere al gruppo una copia degli artefatti già prodotti e conservare questi percorsi relativi alla root:
+Per riusare l'Explorer web trasferire dal gruppo l'intera directory della generazione lessicale in `data/processed/lexical/` e gli indici fisici corrispondenti. Conservare il grafo insieme al manifest da cui è stato generato. Attivare la generazione con il comando di ripristino documentato più avanti. Se serve consultare una generazione già attiva durante un'interruzione di Elasticsearch, avviare l'Explorer e consultare **Stato**.
+
+Per riprodurre le prove della baseline storica Streamlit usare gli artefatti V2 già prodotti:
 
 | Operazione | File necessari |
 |---|---|
@@ -59,7 +61,17 @@ Il full Parquet delle celle occupa **740.751.135 byte** (circa 706 MiB); il cata
 
 Se manca il pacchetto full: fermarsi e procurarsi il pacchetto dal gruppo. Se manca l'indice: catalogo e visualizzazione rimangono utilizzabili, ricerca candidati indisponibile. Avviare un container vuoto non ripristina l'indice; richiedere un trasferimento/ripristino concordato, senza avviare automaticamente una nuova indicizzazione. Configurazioni in `config/v2.yaml` e `config/settings.yaml`; non aggirare verifiche UUID, provenienza e immutabilità.
 
-## 3. Avviare l'unica interfaccia
+## 3. Avviare Explorer
+
+Avviare **Mentor · Avvia progetto e apri Explorer** da VS Code, oppure eseguire il launcher della [pipeline lessicale](#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http). L'interfaccia corrente è su <http://127.0.0.1:8503>.
+
+- **Home.** Cerca nei metadati o seleziona una colonna da una tabella proposta. **Ordine testuale** e **Con grafo** confrontano gli ordini della stessa ricerca. Tieni premuto Ctrl (Cmd su Mac) per aggiungere colonne di altre tabelle. L'angolo della griglia seleziona la tabella intera.
+- **Risultati.** **Trova colonne per un join** mostra il top-k esatto di una sola colonna. **Cerca tabelle per corrispondenze** ordina le tabelle per copertura media della selezione, fino a 32 colonne con dati. Apri **Colonne abbinate** per vedere coppie ed esempi.
+- **Stato.** Controlla prerequisiti e azioni di ripristino per catalogo, ricerca testuale, ricerca esatta e grafo. **Aggiorna stato** ripete le verifiche di disponibilità.
+- **Grafo.** Apri un esempio dal menu, cerca una tabella o usa l'icona grafo su una scheda. Con **Grafo a schermo intero**, fai clic su una tabella per aggiungere i collegamenti alla mappa o su un articolo per aggiungere le sue tabelle. `Esc` torna alla pagina del grafo.
+- **Espandi tabella.** L'icona di espansione apre una vista a schermo intero di sola lettura. Scorri in orizzontale e verticale. Trascina il bordo destro di un'intestazione per adattare la colonna al testo. Con la maniglia a fuoco puoi usare anche le frecce. Usa **Chiudi** o `Esc` per tornare alla pagina.
+
+Per avviare la baseline storica V2 separatamente:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
@@ -116,18 +128,20 @@ A fine lavoro, `selection.json` elenca le candidate, `profiles.parquet` contiene
 
 ## 7. Avviare la pipeline lessicale e l’Explorer via HTTP
 
-Da PowerShell, una fixture locale prepara i Parquet, costruisce e verifica entrambi gli indici,
-attiva la generazione e avvia API ed Explorer. Il launcher usa Elasticsearch 8.19 del Compose,
-l’API sulla porta 8511 e l’Explorer sulla 8503.
+Da PowerShell, il launcher prepara l'ambiente se necessario, costruisce Parquet, indici
+e grafo, attiva la generazione e avvia API ed Explorer. Per le porte della configurazione
+VS Code, usare Elasticsearch 8.19 sulla 9220, API sulla 8511 ed Explorer sulla 8503.
 
 ```powershell
-.\scripts\data\Start-LexicalExplorer.ps1 -Generation lessicale-fixture -Audit
-.\scripts\data\Start-LexicalExplorer.ps1
+.\scripts\data\Start-LexicalExplorer.ps1 -Scope fixture -ElasticPort 9220 -Audit
+.\scripts\data\Start-LexicalExplorer.ps1 -ElasticPort 9220
 ```
 
-Il secondo comando parte dalla generazione attiva. Per selezionare un diverso server locale
+Ripetere il primo comando per verificare e riusare gli artefatti compatibili. Il secondo
+avvia il sito sulla generazione già attiva. Per selezionare un diverso server locale
 già in esecuzione specificare `-UseRunningElastic -ElasticPort <porta>`. I log di avvio sono
-in `data/processed/lexical/logs/`. L’avvio storico sulla porta 8502 continua a servire
+in `data/processed/lexical/logs/`. Per una prova isolata, specificare `-Root`, `-ApiPort`,
+`-ExplorerPort` e un'istanza Elasticsearch dedicata. L’avvio storico sulla porta 8502 continua a servire
 la baseline V2. La porta 8503 usa esclusivamente l’API.
 
 Per produrre un campione uniforme riproducibile, usare il comando seguente passandogli l’hash
@@ -136,19 +150,24 @@ raw verificato nell’inventario. Sono previsti anche casi mirati tramite `--tar
 
 ```powershell
 .\.venv\Scripts\python.exe -m src.lexical sample data/raw/tables.json data/processed/lexical-sample --sha256 <RAW_SHA256>
-.\scripts\data\Start-LexicalExplorer.ps1 -Generation lessicale-campione -Scope sample -Source data/processed/lexical-sample/sample.jsonl -Selection data/processed/lexical-sample/selection.json -RawSha256 <SAMPLE_SHA256> -Audit
+.\scripts\data\Start-LexicalExplorer.ps1 -Generation lessicale-campione -Scope sample -Source data/processed/lexical-sample/sample.jsonl -Selection data/processed/lexical-sample/selection.json -RawSha256 <SAMPLE_SHA256> -ElasticPort 9220 -Audit
 ```
 
 La selezione produce `selection.json` con hash, righe e offset nel raw originale. Per
-un archivio locale indicare `-Archive`, `-ArchiveSha256` e `-RawSha256`. L’hash
-dell’archivio deve provenire dalla distribuzione concordata. Per il full, fissare prima
+un archivio locale indicare `-Archive` e `-ArchiveSha256`. Il full standard usa lo
+SHA-256 raw dell'inventario versionato. Per fixture, campioni o un corpus full diverso,
+fornire `-RawSha256` insieme all'archivio. L’hash dell’archivio deve provenire dalla distribuzione concordata. Per il full, fissare prima
 criteri di qualità e prestazioni sul campione e concordare lo spazio disponibile. Poi
 usare la modalità full descritta qui sotto e verificare la soglia configurata.
 Una build o un indice interrotto rimangono isolati.
 
 ### Generare gli artefatti lessicali full
 
-Da PowerShell, nella root, eseguire il comando qui sotto.
+Con il corpus locale e le risorse concordate, avviare da checkout con
+`-Scope full -ElasticPort 9220`. La modalità riusa il full attivo compatibile
+oppure costruisce, valida e attiva una nuova generazione prima di aprire il sito.
+Per rigenerare esplicitamente dal raw usare `-Scope full -Rebuild -ElasticPort 9220`.
+Per preparare Parquet, indici e grafo prima dell'attivazione, usare il comando seguente.
 Il launcher assegna il prossimo nome disponibile nella sequenza `mentor-full-01`,
 `mentor-full-02` e successive, tenendo conto anche delle directory di build interrotte.
 Prima di avviare Elasticsearch controlla posizione e dimensione di `data/raw/tables.json`.
@@ -173,23 +192,23 @@ indici (`exact` e `catalog`). I passaggi Parquet possono avere durate diverse.
 `-Audit` aggiunge il confronto completo tra celle persistite e valori normalizzati.
 La build pubblica i manifest e gli artefatti in `data/processed/lexical/` sotto il nome
 indicato nel terminale. La task di attivazione usa il full numerato più recente
-con entrambi i manifest. Da PowerShell si può usare `--latest-full` oppure passare
+con manifest Parquet, manifest degli indici e grafo. Da PowerShell si può usare `--latest-full` oppure passare
 il nome esplicito di una generazione.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate --latest-full
+.\.venv\Scripts\python.exe -m src.lexical --url http://127.0.0.1:9220 activate --require-graph --latest-full
 ```
 
 Per ripristinare una generazione validata usare il comando seguente. Il backend rileva
 il cambio e l’Explorer richiede di riconfermare le selezioni.
 
 ```powershell
-.\.venv\Scripts\python.exe -m src.lexical rollback <GENERAZIONE>
+.\scripts\data\Start-LexicalExplorer.ps1 -Rollback <GENERAZIONE> -ElasticPort 9220
 ```
 
-In caso di Elasticsearch indisponibile, è possibile avviare API ed Explorer sui Parquet
-già attivi con i comandi separati. La home propone scorciatoie e l’apertura delle tabelle
-funziona dai Parquet. Le due ricerche indicizzate mostrano il relativo stato.
+Con Elasticsearch indisponibile, l'avvio ordinario usa i Parquet della generazione attiva.
+La Home propone scorciatoie e **Stato** mostra quali ricerche richiedono un ripristino.
+Per avviare i due processi separatamente usare i comandi seguenti.
 
 ```powershell
 .\.venv\Scripts\python.exe -m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port 8511
@@ -197,8 +216,25 @@ funziona dai Parquet. Le due ricerche indicizzate mostrano il relativo stato.
 
 ```powershell
 $env:MENTOR_EXPLORER_API = 'http://127.0.0.1:8511'
-.\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port 8503
+.\.venv\Scripts\python.exe -m uvicorn demo.web:app --factory --host 127.0.0.1 --port 8503
 ```
+
+### Costruire il grafo dei metadati
+
+Per una generazione lessicale già costruita, usare il suo nome nel comando seguente.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical build-kg <GENERAZIONE>
+```
+
+Il comando verifica gli hash dei Parquet e degli altri artefatti lessicali, costruisce
+`metadata-kg.sqlite` nella directory della generazione e stampa identità e conteggi.
+Per radici alternative, passare `--root` prima di `build-kg`. Il grafo diventa
+disponibile alle nuove ricerche se quella generazione è attiva. In Explorer usare
+«Ordine testuale» e «Con grafo» per confrontare l'ordine con la baseline
+lessicale. La ricerca testuale richiede l'indice Elasticsearch del catalogo. Il
+grafo si costruisce offline. Sul full, concordare spazio e tempo di scansione prima
+di eseguire il comando. [Contratto del grafo](ARCHITECTURE.md#grafo-delle-fonti-e-ranking)
 
 ### Preparare gli input per Ollama da una generazione lessicale
 

@@ -1,27 +1,27 @@
 # Architettura · Source Discovery
 
-## Struttura obiettivo
+## Struttura dell'Explorer
 
 | Componente | Responsabilità |
 |---|---|
-| Streamlit | Navigazione, stato della sessione, input e presentazione. Interagisce con il backend tramite HTTP locale. |
+| Explorer web | Navigazione, stato della sessione, input e presentazione in HTML, CSS e JavaScript. Starlette serve le pagine e inoltra le richieste autorizzate al backend HTTP locale. |
 | Backend Python | Processo separato con API tipizzata per stato, catalogo, ricerca e anteprima. Valida le richieste e traduce indisponibilità, input non valido e snapshot superato in errori distinguibili. |
 | Casi d'uso | Consultazione del catalogo, scoperta di candidati e anteprima dell'integrazione. Dipendono da contratti per dati, posting, ricerca semantica e stato delle generazioni. |
-| Adattatori | DuckDB legge Parquet per catalogo, celle e frequenze. Elasticsearch fornisce indici distinti per catalogo ibrido e ricerca esatta. L'inferenza opera in locale. Il backend collega gli adattatori e valida la configurazione all'avvio. |
+| Adattatori | DuckDB riconcilia gli artefatti durante la build. A runtime SQLite indicizza i metadati e i locator, mentre PyArrow legge le finestre Parquet. Elasticsearch fornisce indici distinti per catalogo testuale e ricerca esatta. |
 | Bootstrap e build | Comando e processo distinti dal sito. Preparano i servizi e producono, validano e attivano le generazioni consumate dal backend. |
 
 Le risposte di catalogo e ricerca identificano lo snapshot usato. Il backend controlla lo snapshot ricevuto nelle operazioni successive. Se è cambiato, restituisce un errore dedicato e la UI chiede di ricaricare e riconfermare la selezione. [Requisiti di prodotto](PRD.md)
 
 ## Bootstrap e ciclo di vita delle generazioni
 
-Il comando unico per Windows parte da un checkout con Python 3.12, Git LFS e un runtime Docker compatibile. Controlla questi prerequisiti, crea o riusa `.venv` e installa le dipendenze fissate. L'input previsto è `tables.tar.gz` (1.037.351.407 byte), distribuito tramite Git LFS previa verifica di supporto e quote del remoto. Il comando accetta anche il percorso di una copia locale. Entrambi gli ingressi richiedono un archivio materializzato e il confronto con lo SHA-256 versionato.
+Il launcher Windows usa Python 3.12 e Docker Compose oppure un Elasticsearch 8.19 già avviato. Da un checkout crea `.venv` e installa le dipendenze fissate. Per il full standard verifica il raw locale `tables.json` contro l'inventario versionato. Accetta anche un archivio locale con SHA-256 esplicito e verifica il raw dopo l'estrazione.
 
 1. Verificare hash e spazio per estrazione, build, indici e conservazione della generazione attiva. Estrarre solo `tables.json` in un file temporaneo e pubblicarlo in `data/raw/` a estrazione completata. Rifiutare membri ambigui e preservare un raw esistente di provenienza diversa.
 2. Avviare Elasticsearch locale e attendere che sia disponibile. Riutilizzare la generazione attiva se compatibile. Per una build esplicita, produrre Parquet, frequenze e indici con nomi isolati per generazione. Registrare hash del raw, revisione del codice, configurazione, versione degli schemi e identità degli indici.
-3. Validare artefatti e indici prima della pubblicazione. Cambiare atomicamente il riferimento alla generazione attiva solo a verifiche concluse. Una build interrotta lascia attivo il riferimento precedente. Il ripristino seleziona una generazione conservata e ne verifica la disponibilità prima di riattivarla.
-4. Avviare backend e Streamlit, controllarne la disponibilità e mostrare URL e stato. All'avvio ordinario verificare manifest, presenza e identità degli artefatti. Riservare ricalcolo degli hash dei file grandi e riconciliazione completa alla build o a un controllo esplicito.
+3. Validare artefatti, indici e grafo prima di attivare una build del sito. Cambiare atomicamente il riferimento alla generazione attiva a verifiche concluse. Ripristinare una generazione conservata dopo aver verificato hash e identità degli indici. Le generazioni interrotte restano disponibili per la diagnosi.
+4. Avviare backend ed Explorer web, controllarne versione, configurazione e disponibilità. Mostrare URL e stato. All'avvio ordinario verificare manifest, presenza e identità degli artefatti. Ricalcolare gli hash dei file grandi e riconciliare il contenuto durante la build o una verifica esplicita.
 
-Il backend espone per ogni capacità i prerequisiti e il relativo esito: soddisfatto, mancante, incompatibile o indisponibile. La UI presenta la checklist per catalogo, ricerca ibrida, ricerca esatta, ricerca semantica e anteprima, con l'azione correttiva. Se il backend è irraggiungibile mostra uno stato dedicato per la connessione. Il comando riporta fase, errore e azione di ripristino anche quando il sito non è raggiungibile.
+Il backend espone in `/status` gli stati e i dettagli di ripristino. La pagina **Stato** presenta catalogo, ricerca testuale, ricerca esatta e grafo, con prerequisito e azione correttiva. La UI segnala un'interruzione di connessione all'API con un messaggio dedicato. Il launcher riporta la fase fallita e un'indicazione di ripristino.
 
 ## Dati e identità
 
@@ -51,7 +51,7 @@ Il lettore scansiona il JSONL in streaming e registra la posizione di origine. D
 | Frequenze globali | Una voce per valore normalizzato con numero di colonne distinte che lo contengono nello scope. |
 | Derivati di scoperta | Profili di tabella e colonna e archi di provenienza, riferiti agli ID e allo snapshot. |
 
-Testo osservato e valore normalizzato hanno ruoli distinti. I letterali validi come `0`, `NA` e `null` restano stringhe. Tipi inferiti, sinonimi e conversioni sono segnali separati. Per stimare l'unicità bastano i conteggi della colonna. Per spiegare la cardinalità di un join, calcolare le frequenze di riga per valore o tupla sulle colonne delle coppie selezionate, a partire dalle celle. Il limite di scansione determina il perimetro della misura. La build iniziale non materializza conteggi di riga per ogni coppia valore–colonna. [Definizioni per l'atlante](DATA_ANALYSIS.md)
+Testo osservato e valore normalizzato hanno ruoli distinti. I letterali validi come `0`, `NA` e `null` restano stringhe. Tipi inferiti, sinonimi e conversioni sono segnali separati. Per stimare l'unicità bastano i conteggi della colonna. Per spiegare la cardinalità di un join, calcolare le frequenze di riga per valore o tupla sulle colonne delle coppie selezionate, a partire dalle celle. Il limite di scansione determina il perimetro della misura. La build iniziale non materializza conteggi di riga per ogni coppia valore–colonna. [Definizioni delle metriche del corpus](DATA_ANALYSIS.md)
 
 ### Ingressi della pipeline e isolamento
 
@@ -61,9 +61,9 @@ Il corpus sintetico manuale è versionato con i suoi attesi. I casi di stress si
 
 La scansione del raw necessaria al campionamento è distinta dalla build full. Il full viene costruito in una nuova generazione dopo i controlli previsti sui livelli ridotti. L'attivazione avviene solo dopo la riconciliazione di artefatti e indici. [Criteri di passaggio](VALIDATION.md) · [Dati sintetici](../data/synthetic/README.md)
 
-## Aggregati per l'atlante
+## Aggregati per la presentazione
 
-Un comando di analisi offline legge uno snapshot validato e produce aggregati con manifest, schema, perimetro e versione delle metriche. Le descrittive full e i probe con seed rimangono distinguibili. Per i probe si registrano selezione e configurazione sperimentale. Il backend verifica la compatibilità con lo snapshot, espone KPI, distribuzioni, segmenti e probe e distingue artefatti mancanti da incompatibili. La pagina filtra segmenti precalcolati. Le figure statiche leggono gli stessi aggregati. Il backend serve questi risultati senza interrogare il raw o rilanciare gli esperimenti durante la navigazione. [Specifica dell'atlante](DATA_ANALYSIS.md)
+L'analisi offline usa snapshot validati e conserva manifest, perimetro e versioni delle metriche. Le figure per la presentazione indicano origine, popolazione e configurazione dei probe. [Metriche e figure](DATA_ANALYSIS.md)
 
 ## Indici per scopo
 
@@ -72,8 +72,8 @@ Il [mapping esatto attuale](../config/mapping.json) usa un documento per colonna
 | Indice | Documenti e campi | Utilizzo |
 |---|---|---|
 | Esatto per colonna | Un documento per colonna indicizzabile con ID stabile, ID tabella, posizione e termini distinti per l'uguaglianza esatta, in un campo `keyword` senza tokenizzazione. | Ogni posting rappresenta appartenenza. MergeList conta al massimo un contributo per valore e colonna. Intestazione, conteggi ed esempi si risolvono per ID dopo il ranking. |
-| Catalogo per tabella | Un documento per tabella con titolo, intestazioni, metadati disponibili e profilo, con campi lessicali e vettoriali. ID articolo e vicini risolti sono campi esatti. | Recupero ibrido dalla home e lookup dei legami. La provenienza del legame si verifica negli archi dello snapshot. |
-| Scoperta per colonna | ID di colonna e tabella, intestazione, profilo, vettore, indicatori di tipo e copertura. | Recupero semantico ed evidenze. Il grafo può ampliare o riordinare questo insieme. |
+| Catalogo per tabella | Un documento per tabella con titolo, intestazioni, metadati disponibili e profilo, con campi lessicali e vettoriali. | Recupero del catalogo dalla home. Le relazioni osservate risiedono nell'artefatto KG della generazione. |
+| Scoperta per colonna | ID di colonna e tabella, intestazione, profilo, vettore, indicatori di tipo e copertura. | Recupero semantico ed evidenze. |
 
 ### Valori esatti oltre il limite del termine
 
@@ -112,7 +112,7 @@ Il prompt usa contesto, intestazioni, tipi, flag di chiave, estremi temporali e 
 
 Il launcher avvia un worker Docker remoto via SSH. SQLite conserva i checkpoint per tabella. Il Parquet dei profili LLM viene pubblicato con rinomina atomica e comprende le sole descrizioni validate. Il report conserva identità, hash e conteggi distinti per descritte, saltate e pendenti. Per le saltate conserva anche il motivo e la misura di copertura. Una run è completa quando tutte le candidate sono descritte oppure saltate per copertura. Per gli embedding registrare anche l'identità dell'encoder e il fingerprint del profilo. Se l'indice usa profili da metadati, registrarli con origine esplicita.
 
-Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. Applicare lo stesso perimetro all'espansione semantica via grafo. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
+Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
 
 ### Encoder e recupero ibrido
 
@@ -122,28 +122,23 @@ Elasticsearch indicizza profili ed embedding di tabelle e colonne in indici sepa
 
 ## Grafo delle fonti e ranking
 
-### Grafo osservato e proiezione di ricerca
+### Grafo osservato del catalogo
 
-Ogni snapshot conserva in Parquet nodi tabella e articolo, archi diretti per i link espliciti risolti e archi di appartenenza all'articolo. Registrare direzione, fonte, identificatori e motivo di mancata risoluzione. Un articolo condiviso si rappresenta con il nodo articolo e i suoi archi di appartenenza. L'idea di navigare tra fonti tramite relazioni si rifà ad [Aurum](https://dspace.mit.edu/entities/publication/95356453-b1c6-45cf-8909-655696b90479).
+`build-kg` legge i Parquet della generazione lessicale in batch e pubblica `metadata-kg.sqlite` dopo la verifica di integrità. L'artefatto registra versione, impronta del manifest lessicale, scope e conteggi. Le tabelle appartengono agli articoli ricavati da `source`, puntano ad articoli tramite i link delle celle e sono associate alle intestazioni normalizzate. Il grafo conserva la direzione e le coordinate di ogni link, gli `Href` anche quando irrisolti e il testo originale delle intestazioni. Un link può contribuire solo se l'articolo di destinazione ha almeno una tabella nello snapshot. Il conteggio delle intestazioni usa tabelle distinte.
 
-La build conserva il grafo osservato e produce una proiezione distinta per il ranking. Ogni arco osservato ha un esito di selezione e un motivo. La proiezione esclude link ambigui e archi deboli identificati sul pilot. Limita la visibilità degli articoli ad alto grado con penalità e tetti per fonte. Rimuove i nodi isolati dopo pruning e inferenza. Il catalogo continua a contenere le relative tabelle. Vicini ammessi e ID articolo sono disponibili per lookup esatti.
+### Contratto di reranking
 
-### Inferenza e audit offline
+1. Per una query testuale, Elasticsearch recupera fino a `max(50, 4 × limit)` candidati. Il KG confronta ciascun candidato con le prime cinque tabelle dell'ordine lessicale, escludendo l'autocollegamento. Valuta link verso l'articolo dell'altra tabella in entrambe le direzioni, articolo condiviso e intestazione condivisa presente in 2–50 tabelle dello snapshot.
+2. Ogni evidenza distinta per tipo e nodo contribuisce una volta. I tre pesi iniziali sono rispettivamente 1, 0,5 e 0,25, divisi per `max(1, log2(grado))`. Il punteggio finale è `score lessicale / massimo lessicale + 0,15 × min(1, somma dei contributi)`. Con massimo nullo la base vale zero. I pari merito mantengono l'ordine lessicale. Il taglio a `limit` avviene dopo il riordino.
+3. `/home` accetta `kg=true|false` e restituisce lo stato del contributo. Con KG attivo, ogni risultato riporta rango lessicale, bonus e relazioni con la tabella di riferimento. Se l'artefatto manca o non è utilizzabile, la ricerca restituisce l'ordine lessicale. Le ricerche esatte e l'anteprima mantengono i propri contratti.
 
-Generare un insieme limitato di coppie per tabella usando vicinato indicizzato e recupero semantico. Un arco inferito richiede affinità semantica e almeno un riscontro indipendente, per esempio compatibilità strutturale o overlap informativo. Una seconda misura sullo stesso embedding non soddisfa il requisito. Stimare la confidenza con un modello leggero calibrato su coppie annotate del pilot, incluse coppie simili ma irrilevanti. Fissare sul pilot le soglie per ammettere un arco inferito ed escludere dalla proiezione un arco osservato fuorviante. Salvare confidenza, evidenze, versione del modello e motivo della decisione. Se la calibrazione è insufficiente, pubblicare la proiezione dei soli archi osservati verificabili e dichiarare l'inferenza indisponibile.
-
-### Espansione e ranking online
-
-1. Dalla colonna unire ai candidati ibridi una quota limitata di colonne delle tabelle vicine. Consultare link diretti, partenze da articolo condiviso e archi inferiti ammessi. Il passaggio via articolo vale come una sola relazione di provenienza. Applicare tetti per fonte, senza espansioni ricorsive.
-2. Calcolare anche per i candidati aggiunti i segnali lessicali e vettoriali. Sulla lista unita assegnare i ranghi per ciascun segnale, con ID come spareggio e contributo nullo per un segnale assente. Calcolare RRF come somma dei reciproci di rango traslato e normalizzare rispetto al massimo teorico per due liste. Applicare la soglia minima di contenuto prima del contributo del grafo.
-3. Usare `score finale = score contenuto normalizzato + λ × bonus grafo`. Per ogni relazione usare un peso per tipo, ridotto per il grado della fonte quando applicabile. Moltiplicare il contributo inferito per la sua confidenza. Sommare contributi distinti con tetto a 1. Il link diretto verificato pesa più dell'articolo condiviso. Congelare sul pilot offset RRF, soglia, pesi, penalità, λ e budget. Risolvere i pari merito finali per ID.
-4. Registrare per ogni candidato canale di ingresso, rango prima del bonus e relazione che ha contribuito. La UI distingue link diretto, articolo condiviso e relazione inferita. Quando il grafo è indisponibile, restituire risultati ibridi con stato dichiarato. Le posting e il ranking di MergeList restano separati. [Confronti sperimentali](VALIDATION.md)
+Il recupero semantico usa profili e vettori per trovare candidati per significato. Il KG implementato riceve una lista ordinata con punteggi base e usa le relazioni osservate per riordinarla. Il suo ingresso attuale è il catalogo lessicale. Espansione dei candidati, archi inferiti e integrazione con il recupero semantico sono evoluzioni da valutare separatamente. [Protocollo di validazione](VALIDATION.md)
 
 ## Contratto di anteprima
 
 La richiesta contiene un piano tipizzato con snapshot, ID delle due tabelle, coppie ordinate di colonne chiave e attributi confermati. Il servizio valida che gli ID appartengano alle tabelle e allo snapshot richiesto. Per una chiave composta, costruisce per ogni riga una tupla di componenti normalizzate secondo la baseline. Confronta tuple complete nello stesso ordine. Una componente mancante o vuota rende la chiave non abbinabile. Il left join conserva queste righe a sinistra e produce una riga di output per ogni abbinamento valido. Coppie aggiuntive sono scelte dall'utente dopo la ricerca a colonna singola.
 
-La risposta contiene schema ordinato, righe esemplificative e diagnostica riferite al piano richiesto. Cercare esempi senza match, con match singolo e multiplo entro limiti di scansione, righe e celle restituite. Dichiarare ogni misura come completa, stimata, relativa al campione o indeterminata. Modificare le coppie o gli attributi invalida l'anteprima. Un nuovo snapshot richiede di ricaricare e riconfermare il piano.
+La risposta contiene schema ordinato, esempi senza match, con match singolo e multiplo e diagnostica relativa al piano richiesto. Il servizio dichiara i limiti di scansione e il perimetro delle misure. L'anteprima si calcola con `POST /preview` direttamente sull'API locale, per esempio nelle prove di correttezza.
 
 ## Baseline V1 e V2 nelle prove storiche
 
@@ -151,7 +146,7 @@ La risposta contiene schema ordinato, righe esemplificative e diagnostica riferi
 |---|---|
 | Interfaccia e catalogo | L’[Explorer V2](../demo/explorer.py) usa direttamente il [lettore Parquet](../src/tables/table_catalog.py). |
 | Build | Il [builder Parquet V2](../src/tables/full_tables.py) e l’[indicizzazione M3](../src/index/m3.py) hanno ingressi separati. |
-| Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). I profili semantici e il grafo appartengono al sistema obiettivo. |
+| Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). |
 | Integrazione | [Piano left join](../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
 
 Verificare offline con una fixture dichiarata: avvio da checkout pulito, riuso, archivio assente o corrotto, spazio insufficiente, indicizzazione interrotta e ripristino. Provare una ricerca seguita da un cambio di snapshot prima dell'anteprima. Verificare anche la navigazione con indice indisponibile e i casi di anteprima definiti nel PRD. Separare la prova sul full con servizi reali e misurare tempi, risorse e copertura. Conservare generazioni e configurazioni di riferimento per confrontare qualità, copertura e prestazioni delle rigenerazioni.
@@ -178,15 +173,33 @@ L’indice della home usa BM25 sui campi testuali con indizi per campo. Mentor
 fornisce contesto e fonte come descrittori quando manca un titolo esplicito.
 L’indice lessicale copre il ramo testuale del recupero ibrido previsto dal PRD.
 
-Il [backend](../src/lexical/api.py) legge il riferimento atomico alla generazione
-attiva. Espone `GET /status`, `/home`, `/table` e `/viewport` e
-`POST /exact` e `/preview`. Le richieste successive alla home portano
-lo snapshot. Una selezione superata restituisce HTTP 409. JOIN-1 parte da una
-colonna fisica e restituisce colonne ordinate per overlap con esempi verificati.
-L’anteprima riceve ID delle tabelle, coppie di indici fisici di colonna e attributi,
-conta tuple complete sulle righe e dichiara i limiti di scansione. Nella pagina
-lessicale Streamlit chiama queste API. Il flusso V2 sopra descritto resta accessibile
-per confronti e dimostrazioni. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+Il [backend](../src/lexical/api.py) risolve la generazione attiva e dà HTTP 409 se
+la richiesta porta uno snapshot superato o se la generazione cambia prima della risposta.
+`GET /home` con `stats=true` restituisce
+il totale esatto dei risultati testuali e i millisecondi di elaborazione. `GET /viewport`
+accetta intervalli di righe e colonne oppure un elenco ordinato `column_indexes` di
+posizioni fisiche. La vista a schermo intero usa `full_text=true` per ricevere il testo
+integrale delle celle nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
+`GET /graph/article` sfoglia le tabelle dell'articolo. Entrambe le letture del grafo
+verificano l'identità di `metadata-kg.sqlite` e limitano il numero di nodi restituiti.
+
+`POST /matches` usa MergeList sullo stesso snapshot verificato per tutte le colonne
+sorgenti. Esclude le tabelle selezionate, ricava il miglior overlap per colonna
+sorgente e tabella candidata e ordina prima per media delle coperture dei distinti,
+poi per numero di colonne abbinate, somma degli overlap e ID tabella. Una colonna
+senza corrispondenza contribuisce zero alla media. La UI ammette 32 colonne con
+dati per ricerca. `/exact` mantiene il contratto JOIN-1 per il ranking per colonna.
+`POST /exact` aggiunge metadati della query e delle tabelle candidate, totale e durata.
+`POST /preview` riceve coppie ordinate di posizioni fisiche e attributi, conta tuple
+complete sulle righe e restituisce perimetro e limiti di scansione. Se la parte candidata
+è incompleta, un match osservato singolo o nullo su una chiave completa resta indeterminato.
+
+La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Stato.
+Le schede di ricerca per colonna mostrano overlap ed esempi. Quelle di ricerca per tabella
+mostrano copertura media, abbinamenti ed evidenze consultabili. Il proxy del sito inoltra
+`POST /exact` e `POST /matches`. Il componente tabella riusa `/viewport`
+per le schede, la proiezione della query e la vista a schermo intero.
+La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
 
 ### Derivato per le descrizioni Ollama
 

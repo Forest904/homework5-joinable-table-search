@@ -57,6 +57,17 @@ def display_cards(items):
                 for text in snippets:
                     plain = html.unescape(re.sub(r"</?em>", "", text))
                     st.text(f"{names.get(field, field)} · {plain}")
+            if (graph := item.get("kg")) and graph["relations"]:
+                with st.expander(f"Grafo · rango lessicale {graph['lexical_rank']} · bonus {graph['bonus']:.3f}"):
+                    for relation in graph["relations"]:
+                        if relation["type"] == "article_link":
+                            description = f"Link da {relation['link_from']} verso {relation['node']}"
+                            description += f" · riga {relation['row'] + 1}, colonna {relation['column'] + 1}"
+                        elif relation["type"] == "shared_article":
+                            description = f"Stesso articolo · {relation['node']}"
+                        else:
+                            description = f"Intestazione condivisa · {relation['header']}"
+                        st.text(f"{description} · tabella {relation['reference_table_id']}")
             st.button("Apri tabella", on_click=open_table, args=(oid,), key=f"home:{oid}")
             if item["columns"]:
                 options = {col["column_id"]: col for col in item["columns"]}
@@ -143,7 +154,8 @@ def main():
         status = request("status")
         snapshot = status["snapshot"]
         labels = {"browse": "Catalogo", "lexical": "Ricerca lessicale", "exact": "Ricerca esatta",
-                  "preview": "Anteprima", "hybrid": "Ricerca ibrida", "semantic": "Ricerca semantica"}
+                  "preview": "Anteprima", "hybrid": "Ricerca ibrida", "semantic": "Ricerca semantica",
+                  "kg": "Grafo dei metadati"}
         states = {"ready": "Disponibile", "missing": "Mancante", "incompatible": "Incompatibile",
                   "unavailable": "Temporaneamente indisponibile"}
         with st.expander("Disponibilità", expanded=snapshot is None):
@@ -165,13 +177,19 @@ def main():
                 st.session_state.lexical_query = q.strip()
                 st.session_state.pop("lexical_home_results", None)
         query = st.session_state.get("lexical_query", "")
+        use_graph = st.checkbox("Riordina con il grafo dei metadati", value=True) if query else False
         try:
-            cache_key = (snapshot, query, status["capabilities"]["lexical"] if query else "shortcuts")
+            capabilities = status["capabilities"]
+            cache_key = (snapshot, query, capabilities["lexical"], capabilities.get("kg"), use_graph)
             cached = st.session_state.get("lexical_home_results")
             if not cached or cached[0] != cache_key:
-                cached = (cache_key, request("home", q=query, snapshot=snapshot))
-                st.session_state.lexical_home_results = cached
+                home = request("home", q=query, snapshot=snapshot, kg=str(use_graph).lower())
+                cached = (cache_key, home)
+                if home.get("kg") == capabilities.get("kg") or not use_graph:
+                    st.session_state.lexical_home_results = cached
             home = cached[1]
+            if use_graph and home.get("kg") in ("missing", "incompatible", "unavailable"):
+                st.info(f"Grafo dei metadati · {states[home['kg']]}. Risultati in ordine lessicale.")
             if query and not home["items"]:
                 st.info("Nessuna tabella trovata. Prova a riformulare la ricerca.")
             display_cards(home["items"])

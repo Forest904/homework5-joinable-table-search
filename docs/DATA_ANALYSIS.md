@@ -1,6 +1,6 @@
-# Dentro il dataset · Atlante di Mentor Tables
+# Analisi del corpus Mentor Tables
 
-L'atlante spiega come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e l'anteprima del join. Le descrittive riguardano il full. I probe sono query reali selezionate con un protocollo ripetibile. Gli esempi scelti per illustrare un caso hanno un'etichetta distinta. I [grafici esistenti](../results/figures/overview/index.html) costituiscono il punto di partenza.
+Le figure per la presentazione spiegano come forma, qualità e contenuto del corpus condizionano la ricerca di colonne e il join. Le descrittive riguardano il full. I probe sono query reali selezionate con un protocollo ripetibile. Gli esempi illustrativi riportano la propria origine. [Figure di riferimento](../results/figures/overview/index.html)
 
 ## Domande a cui rispondono i grafici
 
@@ -22,14 +22,8 @@ Le frequenze globali contano le appartenenze ai distinti normalizzati per colonn
 
 1. **Descrittive full.** Partire da una generazione validata. Usare scansioni streaming per le riconciliazioni con il raw e aggregazioni DuckDB sui Parquet per colonne, frequenze e segmenti. Conservare separatamente unità di tabella, colonna, cella, valore, query e coppia verificata.
 2. **Probe reali.** Selezionare colonne con seed 42 per fasce dichiarate di cardinalità e costo atteso delle posting. Registrare snapshot, algoritmo di selezione, fasce e ID delle colonne. Usare il pilot per fissare il numero di query per fascia, k, ripetizioni e regime di cache. Congelare poi il manifest ed eseguire tutte le varianti confrontate sulle stesse query. I casi illustrativi vengono registrati separatamente. [Protocollo sperimentale](VALIDATION.md)
-3. **Pubblicazione.** Un comando esplicito, dato uno snapshot validato e una configurazione, produce un manifest e aggregati versionati per KPI, distribuzioni, segmenti e probe. Registrare hash del raw, snapshot, revisione del codice, configurazione delle metriche e ambiente di misura. La UI e le figure statiche consumano gli stessi aggregati. Selezioni e aggregati deterministici si riconciliano a parità di input. Per latenza e risorse si riproduce la procedura di misura.
-
-## Pagina interattiva
-
-Organizzare la pagina in quattro capitoli: **Forma e qualità**, **Colonne e valori**, **Costo della ricerca**, **Effetto del join**. Inserire la provenienza nel capitolo in cui contribuisce alla lettura. Ogni grafico apre con una domanda e chiude con una risposta verificabile. Mostrare popolazione, unità, denominatore, snapshot e origine della misura.
-
-I tooltip riportano conteggio e percentuale. I filtri per fasce di dimensione e cardinalità selezionano segmenti già aggregati. Le percentuali relative usano il totale del segmento, che rimane in vista. Le scale logaritmiche sono etichettate e gli zeri sono indicati a parte. Dai probe si può aprire la relativa tabella o colonna nello snapshot. La UI legge i dati tramite il backend e mostra come produrre gli aggregati mancanti.
+3. **Pubblicazione.** Un comando esplicito, dato uno snapshot validato e una configurazione, produce un manifest e aggregati versionati per indicatori, distribuzioni, segmenti e probe. Registrare hash del raw, snapshot, revisione del codice, configurazione delle metriche e ambiente di misura. Le figure statiche usano questi aggregati. Selezioni e aggregati deterministici si riconciliano a parità di input. Per latenza e risorse si riproduce la procedura di misura.
 
 ## Verifiche prima del full
 
-Usare fixture con attesi manuali per riconciliazioni, estremi delle classi, percentuali, casi vuoti e segmenti filtrati. Eseguire due selezioni con lo stesso seed e confrontare gli ID e l'ordine. Verificare che gli aggregati si riconcilino con il manifest e che figure e dashboard mostrino gli stessi valori. Controllare che filtri e navigazione sui grafici usino gli aggregati esistenti senza scansioni raw o nuove esecuzioni dei probe.
+Usare fixture con attesi manuali per riconciliazioni, estremi delle classi, percentuali, casi vuoti e segmenti. Eseguire due selezioni con lo stesso seed e confrontare gli ID e l'ordine. Verificare che gli aggregati si riconcilino con il manifest e che le figure riportino gli stessi valori.
