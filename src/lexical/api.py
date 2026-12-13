@@ -8,6 +8,7 @@ import json
 import logging
 import os
 from pathlib import Path
+import sqlite3
 from threading import BoundedSemaphore, RLock
 import time
 
@@ -21,6 +22,7 @@ from src.index.identity import assert_identity, client_for
 from src.index.postings import require_complete
 from src.lexical.generation import generation_path, read_manifest
 from src.lexical.indexes import load_indexes, TEXT_FIELDS, VerifiedBackend, verify_role
+from src.lexical.metadata_graph import IncompatibleGraph, identity as graph_identity, open_graph, rerank
 from src.lexical.store import join_preview, Store
 from src.search.mergelist import search
 
@@ -35,7 +37,9 @@ class Problem(Exception):
 
 class Snapshot:
     def __init__(self, path):
+        self.path = path
         self.manifest = read_manifest(path)
+        self.graph_identity = graph_identity(path, self.manifest)
         self.store = Store(path)
         self.lock = RLock()
         self.checked = {}
@@ -67,6 +71,24 @@ class Snapshot:
             self.checked[role] = (time.monotonic(), state)
             return state
 
+    def graph(self):
+        return open_graph(self.path, self.graph_identity)
+
+    def graph_state(self):
+        try:
+            with self.graph():
+                return "ready"
+        except (FileNotFoundError, IncompatibleGraph, OSError, sqlite3.Error) as error:
+            return graph_error_state(error)
+
+
+def graph_error_state(error):
+    if isinstance(error, FileNotFoundError):
+        return "missing"
+    if isinstance(error, IncompatibleGraph):
+        return "incompatible"
+    return "unavailable"
+
 
 class Explorer:
     def __init__(self, root, client, page_size, timeout, batch_size):
@@ -91,13 +113,13 @@ class Explorer:
         except Problem as error:
             state = error.code
             return {"snapshot": None, "capabilities": {
-                role: state for role in ("browse", "lexical", "exact", "preview", "hybrid", "semantic")
+                role: state for role in ("browse", "lexical", "exact", "preview", "hybrid", "semantic", "kg")
             }, "action": str(error)}
         return {"snapshot": snapshot.manifest["generation"], "scope": snapshot.manifest["input"]["scope"],
                 "capabilities": {"browse": "ready", "preview": "ready",
                                  "lexical": snapshot.state(self.client, "catalog"),
                                  "exact": snapshot.state(self.client, "exact"),
-                                 "hybrid": "missing", "semantic": "missing"}}
+                                 "hybrid": "missing", "semantic": "missing", "kg": snapshot.graph_state()}}
 
     def identity(self, snapshot, role):
         state = snapshot.state(self.client, role)
@@ -116,13 +138,15 @@ class Explorer:
         except ValueError as error:
             raise Problem(503, "incompatible", "L’identità dell’indice è cambiata.") from error
 
-    def home(self, snapshot, query, limit):
+    def home(self, snapshot, query, limit, *, kg=True):
         store = snapshot.store
         if not query:
             return {"items": [summary(store, table) for table in store.shortcuts(limit)]}
         identity = self.identity(snapshot, "catalog")
+        graph_state = snapshot.graph_state() if kg else "disabled"
+        size = max(50, 4 * limit) if graph_state == "ready" else limit
         result = self.client.search(
-            index=identity["index"], allow_partial_search_results=False, size=limit, track_total_hits=False,
+            index=identity["index"], allow_partial_search_results=False, size=size, track_total_hits=False,
             source=False, sort=[{"_score": "desc"}, {"table_id": "asc"}],
             query={"multi_match": {"query": query, "fields": ["title^3", "headers^2", "context", "source"]}},
             highlight={"encoder": "html", "fields": {
@@ -130,9 +154,21 @@ class Explorer:
         )
         require_complete(result)
         self.assert_current(identity)
-        return {"items": [summary(store, store.table(hit["_id"])) | {
-            "evidence": hit.get("highlight", {}),
-        } for hit in result["hits"]["hits"]]}
+        hits = {hit["_id"]: hit for hit in result["hits"]["hits"]}
+        ranking = [(oid, None) for oid in hits]
+        if graph_state == "ready":
+            try:
+                with snapshot.graph() as graph:
+                    ranking = rerank(graph, [(oid, hit["_score"]) for oid, hit in hits.items()])
+            except (FileNotFoundError, IncompatibleGraph, OSError, sqlite3.Error) as error:
+                graph_state = graph_error_state(error)
+        items = []
+        for oid, explanation in ranking[:limit]:
+            item = summary(store, store.table(oid)) | {"evidence": hits[oid].get("highlight", {})}
+            if explanation is not None:
+                item["kg"] = explanation
+            items.append(item)
+        return {"items": items, "kg": graph_state}
 
     def exact(self, snapshot, body):
         store = snapshot.store
@@ -175,7 +211,11 @@ class Explorer:
             q = fields.get("q", "")
             if not isinstance(q, str) or len(q) > 500:
                 raise ValueError("La ricerca accetta fino a 500 caratteri.")
-            payload = self.home(snapshot, q.strip(), integer(fields.get("limit", "12"), 1, 25))
+            kg = fields.get("kg", "true")
+            if kg not in ("true", "false"):
+                raise ValueError("Il parametro kg accetta true o false.")
+            payload = self.home(snapshot, q.strip(), integer(fields.get("limit", "12"), 1, 25),
+                                kg=kg == "true")
         elif action in {"table", "viewport"}:
             table = store.table(string(fields.get("table_id"), "table_id"))
             start = integer(fields.get("column_offset", "0"), 0, table["column_count"])

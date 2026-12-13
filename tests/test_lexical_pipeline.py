@@ -15,6 +15,7 @@ from src.lexical.api import create_app
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, write_json
 from src.lexical.indexes import VerifiedSession, build_indexes, encode, parquet_rows
+from src.lexical.metadata_graph import build_graph
 from src.lexical.sampling import sample
 from src.lexical.store import Store, join_preview
 from src.search.brute_force import search as brute_force
@@ -165,6 +166,14 @@ def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw):
             search = app.get("/home", params={"q": "City"}).json()
             assert [item["table_id"] for item in search["items"]] == ["left", "right"]
             assert search["items"][0]["evidence"]["headers"]
+            assert search["kg"] == "missing"
+            build_graph(tmp_path / first)
+            graph_search = app.get("/home", params={"q": "City"}).json()
+            assert graph_search["kg"] == "ready"
+            assert [item["table_id"] for item in graph_search["items"]] == ["left", "right"]
+            assert {edge["type"] for edge in graph_search["items"][0]["kg"]["relations"]} == {"shared_header"}
+            lexical_search = app.get("/home", params={"q": "City", "kg": "false"}).json()
+            assert lexical_search["items"] == search["items"]
             answer = app.post("/exact", json={"snapshot": first, "column_id": "mentor:left:0"}).json()
             assert answer["query_distinct"] == 4
             expected = brute_force(parquet_rows(tmp_path / first / "columns.parquet"),

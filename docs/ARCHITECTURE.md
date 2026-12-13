@@ -72,8 +72,8 @@ Il [mapping esatto attuale](../config/mapping.json) usa un documento per colonna
 | Indice | Documenti e campi | Utilizzo |
 |---|---|---|
 | Esatto per colonna | Un documento per colonna indicizzabile con ID stabile, ID tabella, posizione e termini distinti per l'uguaglianza esatta, in un campo `keyword` senza tokenizzazione. | Ogni posting rappresenta appartenenza. MergeList conta al massimo un contributo per valore e colonna. Intestazione, conteggi ed esempi si risolvono per ID dopo il ranking. |
-| Catalogo per tabella | Un documento per tabella con titolo, intestazioni, metadati disponibili e profilo, con campi lessicali e vettoriali. ID articolo e vicini risolti sono campi esatti. | Recupero ibrido dalla home e lookup dei legami. La provenienza del legame si verifica negli archi dello snapshot. |
-| Scoperta per colonna | ID di colonna e tabella, intestazione, profilo, vettore, indicatori di tipo e copertura. | Recupero semantico ed evidenze. Il grafo può ampliare o riordinare questo insieme. |
+| Catalogo per tabella | Un documento per tabella con titolo, intestazioni, metadati disponibili e profilo, con campi lessicali e vettoriali. | Recupero del catalogo dalla home. Le relazioni osservate risiedono nell'artefatto KG della generazione. |
+| Scoperta per colonna | ID di colonna e tabella, intestazione, profilo, vettore, indicatori di tipo e copertura. | Recupero semantico ed evidenze. |
 
 ### Valori esatti oltre il limite del termine
 
@@ -112,7 +112,7 @@ Il prompt usa contesto, intestazioni, tipi, flag di chiave, estremi temporali e 
 
 Il launcher avvia un worker Docker remoto via SSH. SQLite conserva i checkpoint per tabella. Il Parquet dei profili LLM viene pubblicato con rinomina atomica e comprende le sole descrizioni validate. Il report conserva identità, hash e conteggi distinti per descritte, saltate e pendenti. Per le saltate conserva anche il motivo e la misura di copertura. Una run è completa quando tutte le candidate sono descritte oppure saltate per copertura. Per gli embedding registrare anche l'identità dell'encoder e il fingerprint del profilo. Se l'indice usa profili da metadati, registrarli con origine esplicita.
 
-Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. Applicare lo stesso perimetro all'espansione semantica via grafo. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
+Il manifest di selezione congela il full oppure il campione rappresentativo dimensionato dalla calibrazione e stratificato per righe, colonne e presenza di contesto. Nello sviluppo dell'indice semantico, usare gli ID di questa generazione come perimetro dei candidati e mostrarlo nella UI. [Procedura operativa](README.md#5-generare-le-descrizioni-con-ollama) · [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
 
 ### Encoder e recupero ibrido
 
@@ -122,22 +122,17 @@ Elasticsearch indicizza profili ed embedding di tabelle e colonne in indici sepa
 
 ## Grafo delle fonti e ranking
 
-### Grafo osservato e proiezione di ricerca
+### Grafo osservato del catalogo
 
-Ogni snapshot conserva in Parquet nodi tabella e articolo, archi diretti per i link espliciti risolti e archi di appartenenza all'articolo. Registrare direzione, fonte, identificatori e motivo di mancata risoluzione. Un articolo condiviso si rappresenta con il nodo articolo e i suoi archi di appartenenza. L'idea di navigare tra fonti tramite relazioni si rifà ad [Aurum](https://dspace.mit.edu/entities/publication/95356453-b1c6-45cf-8909-655696b90479).
+`build-kg` legge i Parquet della generazione lessicale in batch e pubblica `metadata-kg.sqlite` dopo la verifica di integrità. L'artefatto registra versione, impronta del manifest lessicale, scope e conteggi. Le tabelle appartengono agli articoli ricavati da `source`, puntano ad articoli tramite i link delle celle e sono associate alle intestazioni normalizzate. Il grafo conserva la direzione e le coordinate di ogni link, gli `Href` anche quando irrisolti e il testo originale delle intestazioni. Un link può contribuire solo se l'articolo di destinazione ha almeno una tabella nello snapshot. Il conteggio delle intestazioni usa tabelle distinte.
 
-La build conserva il grafo osservato e produce una proiezione distinta per il ranking. Ogni arco osservato ha un esito di selezione e un motivo. La proiezione esclude link ambigui e archi deboli identificati sul pilot. Limita la visibilità degli articoli ad alto grado con penalità e tetti per fonte. Rimuove i nodi isolati dopo pruning e inferenza. Il catalogo continua a contenere le relative tabelle. Vicini ammessi e ID articolo sono disponibili per lookup esatti.
+### Contratto di reranking
 
-### Inferenza e audit offline
+1. Per una query testuale, Elasticsearch recupera fino a `max(50, 4 × limit)` candidati. Il KG confronta ciascun candidato con le prime cinque tabelle dell'ordine lessicale, escludendo l'autocollegamento. Valuta link verso l'articolo dell'altra tabella in entrambe le direzioni, articolo condiviso e intestazione condivisa presente in 2–50 tabelle dello snapshot.
+2. Ogni evidenza distinta per tipo e nodo contribuisce una volta. I tre pesi iniziali sono rispettivamente 1, 0,5 e 0,25, divisi per `max(1, log2(grado))`. Il punteggio finale è `score lessicale / massimo lessicale + 0,15 × min(1, somma dei contributi)`. Con massimo nullo la base vale zero. I pari merito mantengono l'ordine lessicale. Il taglio a `limit` avviene dopo il riordino.
+3. `/home` accetta `kg=true|false` e restituisce lo stato del contributo. Con KG attivo, ogni risultato riporta rango lessicale, bonus e relazioni con la tabella di riferimento. Se l'artefatto manca o non è utilizzabile, la ricerca restituisce l'ordine lessicale. Le ricerche esatte e l'anteprima mantengono i propri contratti.
 
-Generare un insieme limitato di coppie per tabella usando vicinato indicizzato e recupero semantico. Un arco inferito richiede affinità semantica e almeno un riscontro indipendente, per esempio compatibilità strutturale o overlap informativo. Una seconda misura sullo stesso embedding non soddisfa il requisito. Stimare la confidenza con un modello leggero calibrato su coppie annotate del pilot, incluse coppie simili ma irrilevanti. Fissare sul pilot le soglie per ammettere un arco inferito ed escludere dalla proiezione un arco osservato fuorviante. Salvare confidenza, evidenze, versione del modello e motivo della decisione. Se la calibrazione è insufficiente, pubblicare la proiezione dei soli archi osservati verificabili e dichiarare l'inferenza indisponibile.
-
-### Espansione e ranking online
-
-1. Dalla colonna unire ai candidati ibridi una quota limitata di colonne delle tabelle vicine. Consultare link diretti, partenze da articolo condiviso e archi inferiti ammessi. Il passaggio via articolo vale come una sola relazione di provenienza. Applicare tetti per fonte, senza espansioni ricorsive.
-2. Calcolare anche per i candidati aggiunti i segnali lessicali e vettoriali. Sulla lista unita assegnare i ranghi per ciascun segnale, con ID come spareggio e contributo nullo per un segnale assente. Calcolare RRF come somma dei reciproci di rango traslato e normalizzare rispetto al massimo teorico per due liste. Applicare la soglia minima di contenuto prima del contributo del grafo.
-3. Usare `score finale = score contenuto normalizzato + λ × bonus grafo`. Per ogni relazione usare un peso per tipo, ridotto per il grado della fonte quando applicabile. Moltiplicare il contributo inferito per la sua confidenza. Sommare contributi distinti con tetto a 1. Il link diretto verificato pesa più dell'articolo condiviso. Congelare sul pilot offset RRF, soglia, pesi, penalità, λ e budget. Risolvere i pari merito finali per ID.
-4. Registrare per ogni candidato canale di ingresso, rango prima del bonus e relazione che ha contribuito. La UI distingue link diretto, articolo condiviso e relazione inferita. Quando il grafo è indisponibile, restituire risultati ibridi con stato dichiarato. Le posting e il ranking di MergeList restano separati. [Confronti sperimentali](VALIDATION.md)
+Il recupero semantico usa profili e vettori per trovare candidati per significato. Il KG implementato riceve una lista ordinata con punteggi base e usa le relazioni osservate per riordinarla. Il suo ingresso attuale è il catalogo lessicale. Espansione dei candidati, archi inferiti e integrazione con il recupero semantico sono evoluzioni da valutare separatamente. [Protocollo di validazione](VALIDATION.md)
 
 ## Contratto di anteprima
 
@@ -151,7 +146,7 @@ La risposta contiene schema ordinato, righe esemplificative e diagnostica riferi
 |---|---|
 | Interfaccia e catalogo | L’[Explorer V2](../demo/explorer.py) usa direttamente il [lettore Parquet](../src/tables/table_catalog.py). |
 | Build | Il [builder Parquet V2](../src/tables/full_tables.py) e l’[indicizzazione M3](../src/index/m3.py) hanno ingressi separati. |
-| Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). I profili semantici e il grafo appartengono al sistema obiettivo. |
+| Ricerca esatta | [Servizio di query](../src/query/service.py), [MergeList](../src/search/mergelist.py) e [Brute Force](../src/search/brute_force.py). |
 | Integrazione | [Piano left join](../src/join/left_join.py) a chiave singola con iterazione, anteprima ed export CSV nel codice attuale. L'obiettivo è la sola anteprima con chiave singola o composta. |
 
 Verificare offline con una fixture dichiarata: avvio da checkout pulito, riuso, archivio assente o corrotto, spazio insufficiente, indicizzazione interrotta e ripristino. Provare una ricerca seguita da un cambio di snapshot prima dell'anteprima. Verificare anche la navigazione con indice indisponibile e i casi di anteprima definiti nel PRD. Separare la prova sul full con servizi reali e misurare tempi, risorse e copertura. Conservare generazioni e configurazioni di riferimento per confrontare qualità, copertura e prestazioni delle rigenerazioni.

@@ -8,6 +8,7 @@ from src.index.identity import client_for
 from src.lexical.archive import extract_archive
 from src.lexical.generation import build, generation_path, Options, read_manifest, write_json
 from src.lexical.indexes import INDEX_FILE, build_indexes, load_indexes, verify_role
+from src.lexical.metadata_graph import build_graph
 from src.lexical.progress import TerminalProgress
 from src.lexical.sampling import sample
 
@@ -71,6 +72,7 @@ def main():
     indexer.add_argument("--max-docs", type=int, default=1000)
     indexer.add_argument("--max-bytes", type=int, default=5 * 1024**2)
     indexer.add_argument("--page-size", type=int, default=1000)
+    actions.add_parser("build-kg").add_argument("generation")
     activation = actions.add_parser("activate").add_mutually_exclusive_group(required=True)
     activation.add_argument("generation", nargs="?")
     activation.add_argument("--latest-full", action="store_true")
@@ -100,6 +102,8 @@ def run(args, progress):
         targets = json.loads(args.targets.read_text(encoding="utf-8-sig")) if args.targets else None
         result = sample(args.source, args.output, size=args.size, seed=args.seed, targets=targets,
                         expected_sha256=args.sha256)
+    elif args.action == "build-kg":
+        result = build_graph(generation_path(args.root, args.generation))
     else:
         with client_for(args.url) as client:
             if args.action == "index":

@@ -51,6 +51,24 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Contributo della semantica e del grafo
 
+### Pilot del KG sul catalogo lessicale
+
+Il campione uniforme Mentor da 200 tabelle, seed 42, ha SHA-256
+`7bd0deb1ba536dc657741963fff4825f8be35b88d48f35200a2d5d37a681c8d7`.
+Il grafo raccoglie 200 appartenenze ad articoli, 747 associazioni distinte a
+424 intestazioni normalizzate e 6.970 occorrenze di link, di cui 6 risolte verso
+articoli con tabelle nello snapshot.
+
+Su Elasticsearch 8.19 locale, confrontando i primi 10 risultati per `name`, `year`,
+`country`, `population`, `team`, `album`, `film`, `city`, `language` e `football`,
+il KG modifica l'ordine in 4 query e la composizione del top 10 in una (`name`).
+Nei risultati con bonus osservati in queste query l'evidenza è l'intestazione condivisa.
+Su 50 richieste per modalità dopo una richiesta di riscaldamento per query, le
+latenze client–API–Elasticsearch sono 16,37 ms di mediana e 26,19 ms al p95
+per la ricerca lessicale, 17,79 ms e 37,66 ms con il KG. Il pilot usa
+TestClient nello stesso processo e i tempi descrivono questa singola prova.
+Precisione e nDCG richiedono giudizi di pertinenza per le query provate.
+
 ### Pilot Ollama e budget
 
 1. Sul PC locale, eseguire una fixture e poi lo stesso campione deterministico di 2.000 tabelle per `qwen2.5:1.5b-instruct-q4_K_M` e `qwen3:4b-instruct-2507-q4_K_M`, in directory di output distinte. Registrare token, throughput effettivo, numero di richieste per tabella e picco RAM/VRAM durante la prova. Revisionare 200 tabelle, incluse tabelle larghe e con metadati scarsi. Usare come soglie iniziali il 95% di profili fedeli e il 99% di risultati validi al primo tentativo. Confrontare entrambi i modelli con il riferimento di soli metadati sulle stesse query annotate. Fissare il digest del modello più veloce che supera la verifica.

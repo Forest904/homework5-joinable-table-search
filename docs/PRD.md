@@ -18,12 +18,14 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 - **CAT-1 · Scorciatoie.** La home mostra una selezione di tabelle con titolo, intestazioni selezionabili e accesso a un campione di righe. Selezionare una colonna da una scorciatoia apre lo stesso flusso di join disponibile dai risultati di ricerca.
 - **CAT-2 · Ricerca in linguaggio naturale.** Una richiesta come «tabelle sui comuni con dati di popolazione» restituisce tabelle reali del catalogo. I risultati mostrano gli indizi disponibili, come titoli, intestazioni o descrizioni pertinenti. Ogni risultato consente di aprire la tabella, vedere intestazioni ed esempi e selezionare una colonna.
 - **CAT-3 · Stati della ricerca.** Una query vuota mostra le scorciatoie. Per una query senza risultati, la pagina esplicita l'esito e consente di riformularla. Se la ricerca fallisce, mostra un errore distinto e permette di riprovare con la stessa richiesta.
+- **CAT-4 · Reranking tramite metadati.** La home permette di confrontare l'ordine lessicale con quello riordinato dal grafo. Per i risultati che ricevono un bonus, mostra il rango lessicale e le evidenze di collegamento a una tabella di riferimento: link verso un articolo, articolo condiviso o intestazione condivisa. Se il grafo è indisponibile, la home restituisce l'ordine lessicale e indica lo stato del grafo.
 
 ### Esplorare tabelle a partire da una colonna
 
 - **NAV-1 · Due azioni dalla colonna.** «Esplora tabelle simili» apre un elenco di tabelle con le colonne affini. «Trova colonne per un join» permette di scegliere tra ricerca esatta e semantica. La home offre esempi cliccabili che portano a entrambi i percorsi.
 - **NAV-2 · Evidenze leggibili.** Ogni scheda distingue il significato della colonna, il motivo di un eventuale legame tra fonti e i valori effettivamente condivisi quando verificati. L'esplorazione resta utile con zero match. Da una lista di paesi si può trovare una colonna di codici paese e aprire la relativa fonte.
-- **NAV-3 · Provenienza e disponibilità.** Se il grafo contribuisce a recuperare o riordinare un risultato, la scheda distingue link diretto, stesso articolo e relazione inferita e mostra le evidenze consultabili. Se il grafo è indisponibile, la ricerca ibrida resta utilizzabile e il sito indica che i risultati sono calcolati senza quel contributo.
+
+Il recupero semantico individua candidati affini per significato, anche con poco overlap. Il KG della home riordina candidati lessicali già recuperati sulla base delle relazioni osservate. L'estensione del grafo ai flussi da colonna richiede una valutazione dedicata.
 
 ### Aggiungere attributi con un join
 

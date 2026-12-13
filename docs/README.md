@@ -200,6 +200,23 @@ $env:MENTOR_EXPLORER_API = 'http://127.0.0.1:8511'
 .\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port 8503
 ```
 
+### Costruire il grafo dei metadati
+
+Per una generazione lessicale già costruita, usare il suo nome nel comando seguente.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.lexical build-kg <GENERAZIONE>
+```
+
+Il comando verifica gli hash dei Parquet e degli altri artefatti lessicali, costruisce
+`metadata-kg.sqlite` nella directory della generazione e stampa identità e conteggi.
+Per radici alternative, passare `--root` prima di `build-kg`. Il grafo diventa
+disponibile alle nuove ricerche se quella generazione è attiva. In Explorer usare
+«Riordina con il grafo dei metadati» per confrontare l'ordine con la baseline
+lessicale. La ricerca testuale richiede l'indice Elasticsearch del catalogo. Il
+grafo si costruisce offline. Sul full, concordare spazio e tempo di scansione prima
+di eseguire il comando. [Contratto del grafo](ARCHITECTURE.md#grafo-delle-fonti-e-ranking)
+
 ### Preparare gli input per Ollama da una generazione lessicale
 
 ```powershell
