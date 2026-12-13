@@ -129,9 +129,33 @@ sulla pertinenza. Fissare budget e soglie sul campione prima del full.
 .\.venv\Scripts\python.exe -m scripts.index.benchmark_lexical data/processed/lexical/<GENERAZIONE> <ID_COLONNA> --repeats 20 --output <REPORT_JSON>
 ```
 
-I default di servizio sono 1.000 risultati per pagina e un termine per richiesta.
-Le variabili `MENTOR_POSTING_PAGE_SIZE` e `MENTOR_POSTING_BATCH_SIZE` permettono
-di provare la configurazione del pilot senza ricostruire gli indici.
+Il servizio usa 1.000 risultati per pagina. Il ranking per colonna usa un termine
+per richiesta, mentre il ranking per tabella ne raggruppa fino a otto.
+`MENTOR_POSTING_PAGE_SIZE`, `MENTOR_POSTING_BATCH_SIZE` e `MENTOR_MATCH_BATCH_SIZE`
+permettono di modificare questi valori senza ricostruire gli indici.
+
+### Verifica dell'Explorer web del 13 dicembre 2026
+
+259 test offline superati e prova di integrazione della pipeline lessicale
+superata su Elasticsearch 8.19 locale con indici di fixture univoci. Il ranking
+per tabella è confrontato con Brute Force sulle fixture. L'anteprima composta
+ha verifiche dedicate sulle tuple di riga.
+
+Tempi mediani di tre richieste seriali locali a cache non azzerata, in millisecondi.
+Il campione è stato estratto con seed 42 e costruito in una radice separata. Il full
+usa lo snapshot attivo `mentor-full-02` e passa attraverso il proxy dell'Explorer.
+
+| Dati e chiamate | Finestra tabella | Intorno del grafo | Corrispondenze | Catalogo |
+|---|---:|---:|---:|---:|
+| Campione uniforme di 200 record, chiamate dirette all'app API | 5,5 | 3,7 | 57,0 | — |
+| Full, HTTP locale via Explorer | 9,1 | 8,0 | 1.459,4 | 37,4 |
+
+Il probe esatto sul campione usa una colonna. Quello sul full usa `UN continental region`
+dalla tabella della popolazione ONU e la prima colonna di `Solar System`, con 20.415
+tabelle candidate e 12 mostrate. Il probe testuale full usa `population`. Le latenze
+descrivono questi probe, con query, percorsi e cache diversi tra campione e full.
+La prova in Chrome sul full ha coperto selezione da più fonti, Invio, riepilogo della
+query, anteprima, apertura del grafo dalla scheda e overlay a scorrimento nei due assi.
 
 ### Confronto accoppiato del derivato per Ollama
 

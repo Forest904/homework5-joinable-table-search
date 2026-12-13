@@ -42,6 +42,33 @@ function Wait-Endpoint {
     throw "Nessuna risposta da $Uri"
 }
 
+function Start-ExplorerService {
+    param([int]$Port, [string]$Endpoint, [string]$VersionProperty, [string]$Arguments,
+          [string]$OwnedCommand, [string]$LogName)
+    $uri = "http://127.0.0.1:$Port/$Endpoint"
+    $running = $null
+    try { $running = Invoke-RestMethod -Uri $uri -TimeoutSec 2 } catch {}
+    if ($running -and $running.$VersionProperty -eq 2) { return $running }
+
+    $listeners = @(Get-NetTCPConnection -LocalPort $Port -State Listen -ErrorAction SilentlyContinue)
+    foreach ($listener in ($listeners | Sort-Object OwningProcess -Unique)) {
+        $process = Get-CimInstance Win32_Process -Filter "ProcessId = $($listener.OwningProcess)"
+        $parent = if ($process) { Get-CimInstance Win32_Process -Filter "ProcessId = $($process.ParentProcessId)" }
+        if ($process.CommandLine -notmatch $OwnedCommand -or
+            ($process.ExecutablePath -ine $python -and
+             ($parent.ExecutablePath -ine $python -or $parent.CommandLine -notmatch $OwnedCommand))) {
+            throw "La porta $Port è occupata da un altro servizio. Indicare una porta libera."
+        }
+        Stop-Process -Id $process.ProcessId
+        Wait-Process -Id $process.ProcessId -Timeout 8 -ErrorAction SilentlyContinue
+    }
+    $service = Start-Process $python -ArgumentList $Arguments -WindowStyle Hidden -PassThru `
+        -RedirectStandardOutput "$root/logs/$LogName.out.log" -RedirectStandardError "$root/logs/$LogName.err.log"
+    $health = Wait-Endpoint $uri $service
+    if ($health.$VersionProperty -ne 2) { throw "Versione inattesa del servizio sulla porta $Port." }
+    return $health
+}
+
 $fullLock = $null
 try {
     if ($Scope -eq 'full' -and ($BuildOnly -or $Generation)) {
@@ -100,7 +127,7 @@ try {
     if (-not (Test-Path -LiteralPath $python)) {
         & (Join-Path (Split-Path $PSScriptRoot -Parent) 'Setup-Repo.ps1')
     }
-    Invoke-Checked $python @('-c', "import sys, duckdb, pyarrow, elasticsearch, starlette, uvicorn, streamlit; assert sys.version_info[:2] == (3, 12)")
+    Invoke-Checked $python @('-c', "import sys, duckdb, pyarrow, elasticsearch, httpx, starlette, uvicorn; assert sys.version_info[:2] == (3, 12)")
     $phase = 'avvio Elasticsearch'
     try {
         Write-Host "Elasticsearch: $env:MENTOR_ELASTIC_URL"
@@ -147,20 +174,12 @@ try {
 
     $phase = 'Avvio API ed Explorer'
     New-Item -ItemType Directory -Force -Path "$root/logs" | Out-Null
-    try { $state = Invoke-RestMethod -Uri "$env:MENTOR_EXPLORER_API/status" -TimeoutSec 2 }
-    catch {
-        $service = Start-Process $python -ArgumentList "-m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port $ApiPort" `
-            -WindowStyle Hidden -PassThru -RedirectStandardOutput "$root/logs/api.out.log" `
-            -RedirectStandardError "$root/logs/api.err.log"
-        $state = Wait-Endpoint "$env:MENTOR_EXPLORER_API/status" $service
-    }
-    try { $null = Invoke-RestMethod -Uri "http://127.0.0.1:$ExplorerPort/_stcore/health" -TimeoutSec 2 }
-    catch {
-        $ui = Start-Process $python -ArgumentList "-m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port $ExplorerPort --server.headless true" `
-            -WindowStyle Hidden -PassThru -RedirectStandardOutput "$root/logs/ui.out.log" `
-            -RedirectStandardError "$root/logs/ui.err.log"
-        $null = Wait-Endpoint "http://127.0.0.1:$ExplorerPort/_stcore/health" $ui
-    }
+    $state = Start-ExplorerService -Port $ApiPort -Endpoint 'status' -VersionProperty 'api_version' -LogName 'api' `
+        -Arguments "-m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port $ApiPort" `
+        -OwnedCommand "uvicorn\s+src\.lexical\.api:app\s.*--port\s+${ApiPort}(?:\s|$)"
+    $null = Start-ExplorerService -Port $ExplorerPort -Endpoint 'health' -VersionProperty 'explorer_version' -LogName 'ui' `
+        -Arguments "-m uvicorn demo.web:app --factory --host 127.0.0.1 --port $ExplorerPort" `
+        -OwnedCommand "(?:uvicorn\s+demo\.web:app\s.*--port|streamlit\s+run\s+demo/explorer\.py\s.*--server\.port)\s+${ExplorerPort}(?:\s|$)"
     Write-Host "Explorer http://127.0.0.1:$ExplorerPort"
     Write-Host "API $env:MENTOR_EXPLORER_API/status"
     $state | ConvertTo-Json -Depth 5

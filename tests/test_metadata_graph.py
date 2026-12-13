@@ -80,9 +80,11 @@ def test_home_graph_opt_out_and_fallback(graph_snapshot, monkeypatch):
     class CatalogSearch:
         def search(self, *, size, **kwargs):
             self.size = size
+            self.query = kwargs["query"]
             hits = [("anchor", 10), ("isolated", 9.5), ("same", 9), ("target", 8.6)]
             return {"timed_out": False, "_shards": {"total": 1, "successful": 1, "failed": 0},
-                    "hits": {"hits": [{"_id": oid, "_score": score} for oid, score in hits[:size]]}}
+                    "hits": {"total": {"value": len(hits), "relation": "eq"},
+                             "hits": [{"_id": oid, "_score": score} for oid, score in hits[:size]]}}
 
     backend = CatalogSearch()
     monkeypatch.setattr(Explorer, "identity", lambda *args: {"index": "test"})
@@ -97,13 +99,24 @@ def test_home_graph_opt_out_and_fallback(graph_snapshot, monkeypatch):
         assert home() == ("missing", ["anchor", "isolated"])
         build_graph(path)
         assert client.get("/status").json()["capabilities"]["kg"] == "ready"
+        graph = client.get("/graph", params={"snapshot": "fixture", "table_id": "anchor", "headers": "true"}).json()
+        assert graph["article"] == {"id": "Main_Article", "degree": 51}
+        assert graph["links"] == [{"id": "Target_Article", "degree": 1, "count": 2}]
+        assert graph["headers"] == [{"id": "name", "degree": 2, "label": "Name"}]
+        assert graph["more_peers"] and len(graph["peers"]) == 8
+        article = client.get("/graph/article", params={"snapshot": "fixture", "article": "Target_Article"}).json()
+        assert [table["table_id"] for table in article["items"]] == ["target"]
         assert home() == ("ready", ["anchor", "target"])
         assert backend.size == 50
         assert home(kg="false") == ("disabled", ["anchor", "isolated"])
         assert backend.size == 2
+        stats = client.get("/home", params={"q": "Target Article", "stats": "true", "kg": "false"}).json()
+        assert stats["total"] == 4 and stats["elapsed_ms"] >= 0
+        assert backend.query["bool"]["should"][1]["match_phrase"]["context"]["query"] == "Target_Article"
         build(source, root, "other")
         (root / "other" / FILE).write_bytes((path / FILE).read_bytes())
         write_json(root / "active.json", {"generation": "other"})
+        assert client.get("/graph", params={"snapshot": "fixture", "table_id": "anchor"}).status_code == 409
         assert home() == ("incompatible", ["anchor", "isolated"])
         (root / "other" / FILE).write_bytes(b"corrupt")
         assert home() == ("unavailable", ["anchor", "isolated"])

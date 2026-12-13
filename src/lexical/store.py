@@ -44,6 +44,31 @@ class Store:
             raise KeyError(oid)
         return rows[0]
 
+    def columns_by_id(self, ids):
+        ids = list(dict.fromkeys(ids))
+        rows = {}
+        with closing(sqlite_lookup(self.path / "lookup.sqlite")) as db:
+            for start in range(0, len(ids), 500):
+                batch = ids[start:start + 500]
+                marks = ",".join("?" for _ in batch)
+                rows.update((row["column_id"], dict(row)) for row in db.execute(
+                    f"SELECT * FROM columns WHERE column_id IN ({marks})", batch))
+        return rows
+
+    def searchable_count(self, oid):
+        return self.sql("SELECT count(*) AS n FROM columns WHERE table_id = ? AND distinct_count > 0", (oid,))[0]["n"]
+
+    def searchable(self, oid, limit):
+        return self.sql("""SELECT * FROM columns WHERE table_id = ? AND distinct_count > 0
+                         ORDER BY column_index LIMIT ?""", (oid, limit))
+
+    def projected_headers(self, oid, indexes):
+        marks = ",".join("?" for _ in indexes)
+        rows = self.sql(f"""SELECT column_index, column_id, header, distinct_count FROM columns
+                         WHERE table_id = ? AND column_index IN ({marks})""", (oid, *indexes))
+        positions = {row["column_index"]: row for row in rows}
+        return [positions[index] for index in indexes]
+
     def selected_headers(self, oid, columns):
         placeholders = ",".join("?" for _ in columns)
         rows = self.sql(f"""SELECT column_index, header FROM columns

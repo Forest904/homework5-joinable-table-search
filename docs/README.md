@@ -1,6 +1,6 @@
 # Source Discovery · avvio e stato
 
-L'Explorer apre il catalogo Mentor, costruisce query da celle o colonne e mostra i candidati con un'anteprima del join.
+L'Explorer apre il catalogo Mentor, costruisce query da colonne e mostra le tabelle candidate e le loro relazioni nel grafo.
 
 - [Prodotto](PRD.md)
 - [Dalla lezione al sito](SOURCE_DISCOVERY.md)
@@ -59,7 +59,16 @@ Il full Parquet delle celle occupa **740.751.135 byte** (circa 706 MiB); il cata
 
 Se manca il pacchetto full: fermarsi e procurarsi il pacchetto dal gruppo. Se manca l'indice: catalogo e visualizzazione rimangono utilizzabili, ricerca candidati indisponibile. Avviare un container vuoto non ripristina l'indice; richiedere un trasferimento/ripristino concordato, senza avviare automaticamente una nuova indicizzazione. Configurazioni in `config/v2.yaml` e `config/settings.yaml`; non aggirare verifiche UUID, provenienza e immutabilità.
 
-## 3. Avviare l'unica interfaccia
+## 3. Avviare Explorer
+
+Avviare **Mentor · Avvia progetto e apri Explorer** da VS Code, oppure eseguire il launcher della [pipeline lessicale](#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http). L'interfaccia corrente è su <http://127.0.0.1:8503>.
+
+- **Home.** Cerca per nome o argomento o scegli una colonna da una tabella proposta. Il pannello della selezione occupa una colonna a destra e si richiude in una linguetta laterale. Su schermi stretti il pannello aperto si dispone sopra la griglia. Tieni premuto Ctrl (Cmd su Mac) per aggiungere colonne anche da altre tabelle. L'angolo della griglia seleziona la tabella intera. **Trova corrispondenze** avvia la ricerca con un massimo di 32 colonne con dati e il cestino svuota la selezione.
+- **Risultati.** La query rimane a sinistra e le tabelle sono ordinate per copertura media a destra. Apri **Colonne abbinate** per vedere le coppie e gli esempi oppure seleziona nuove colonne per un'altra ricerca.
+- **Grafo.** Apri un esempio dal menu, cerca una tabella o usa l'icona grafo su una scheda. Con **Grafo a schermo intero**, fai clic su una tabella per aggiungere i collegamenti alla mappa o su un articolo per aggiungere le sue tabelle. `Esc` torna alla pagina del grafo.
+- **Espandi tabella.** L'icona di espansione apre una vista a schermo intero di sola lettura. Scorri in orizzontale e verticale. Trascina il bordo destro di un'intestazione per adattare la colonna al testo. Con la maniglia a fuoco puoi usare anche le frecce. Usa **Chiudi** o `Esc` per tornare alla pagina.
+
+Per avviare la baseline storica V2 separatamente:
 
 ```powershell
 .\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.port 8502
@@ -197,7 +206,7 @@ funziona dai Parquet. Le due ricerche indicizzate mostrano il relativo stato.
 
 ```powershell
 $env:MENTOR_EXPLORER_API = 'http://127.0.0.1:8511'
-.\.venv\Scripts\python.exe -m streamlit run demo/explorer.py --server.address 127.0.0.1 --server.port 8503
+.\.venv\Scripts\python.exe -m uvicorn demo.web:app --factory --host 127.0.0.1 --port 8503
 ```
 
 ### Costruire il grafo dei metadati
@@ -212,7 +221,7 @@ Il comando verifica gli hash dei Parquet e degli altri artefatti lessicali, cost
 `metadata-kg.sqlite` nella directory della generazione e stampa identità e conteggi.
 Per radici alternative, passare `--root` prima di `build-kg`. Il grafo diventa
 disponibile alle nuove ricerche se quella generazione è attiva. In Explorer usare
-«Riordina con il grafo dei metadati» per confrontare l'ordine con la baseline
+«Riordina il catalogo con il grafo» per confrontare l'ordine con la baseline
 lessicale. La ricerca testuale richiede l'indice Elasticsearch del catalogo. Il
 grafo si costruisce offline. Sul full, concordare spazio e tempo di scansione prima
 di eseguire il comando. [Contratto del grafo](ARCHITECTURE.md#grafo-delle-fonti-e-ranking)

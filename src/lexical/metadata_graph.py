@@ -192,6 +192,38 @@ def pair_evidence(table, reference, articles, headers, links):
         yield "shared_header", header, degree, {"header": original}
 
 
+def neighborhood(db, table_id, *, include_headers=False):
+    row = db.execute("""SELECT tables.article, articles.degree FROM tables
+                        LEFT JOIN articles USING (article) WHERE table_id = ?""", (table_id,)).fetchone()
+    if row is None:
+        raise KeyError(table_id)
+    article, degree = row
+    peers = article_tables(db, article, 0, 8, exclude=table_id) if article else {"items": [], "more": False}
+    links = db.execute("""SELECT links.article, articles.degree, count(*) FROM links
+                          JOIN articles ON articles.article = links.article
+                          WHERE links.table_id = ? AND links.article IS NOT NULL AND articles.degree > 0
+                          GROUP BY links.article ORDER BY count(*) DESC, links.article LIMIT 11""",
+                       (table_id,)).fetchall()
+    headers = db.execute("""SELECT header, degree, min(original) FROM table_headers JOIN headers USING (header)
+                            WHERE table_id = ? AND degree BETWEEN 2 AND 50
+                            GROUP BY header ORDER BY degree, header LIMIT 9""",
+                         (table_id,)).fetchall() if include_headers else []
+    return {
+        "article": {"id": article, "degree": degree} if article else None,
+        "peers": peers["items"], "more_peers": peers["more"],
+        "links": [{"id": name, "degree": tables, "count": count} for name, tables, count in links[:10]],
+        "more_links": len(links) > 10,
+        "headers": [{"id": name, "degree": tables, "label": original} for name, tables, original in headers[:8]],
+        "more_headers": len(headers) > 8,
+    }
+
+
+def article_tables(db, article, offset, limit, *, exclude=""):
+    ids = db.execute("""SELECT table_id FROM tables WHERE article = ? AND table_id != ?
+                        ORDER BY table_id LIMIT ? OFFSET ?""", (article, exclude, limit + 1, offset)).fetchall()
+    return {"items": [oid for (oid,) in ids[:limit]], "more": len(ids) > limit}
+
+
 def rerank(db, candidates):
     """Return (table ID, explanation) from ordered (table ID, base score) pairs."""
     if not candidates:

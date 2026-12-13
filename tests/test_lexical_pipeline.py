@@ -79,6 +79,9 @@ def test_generation_snapshot_and_composite_join(tmp_path, lexical_raw):
         assert client.get("/status").json()["capabilities"]["exact"] == "missing"
         assert client.get("/home").json()["items"][0]["table_id"] == "left"
         assert client.get("/viewport", params={"snapshot": "fixture", "table_id": "left"}).status_code == 200
+        params = {"snapshot": "fixture", "table_id": "left", "row_offset": 5, "row_limit": 1, "column_limit": 1}
+        assert client.get("/viewport", params=params).json()["cells"][0]["text"] == long_text[:500] + "…"
+        assert client.get("/viewport", params=params | {"full_text": "true"}).json()["cells"][0]["text"] == long_text
         assert client.get("/table", params={"snapshot": "old", "table_id": "left"}).status_code == 409
         assert client.get("/home", params={"q": "city"}).status_code == 503
 
@@ -182,6 +185,12 @@ def test_elasticsearch_lexical_pipeline(tmp_path, lexical_raw):
             assert [(hit["column_id"], hit["overlap"]) for hit in answer["items"]] == [
                 (hit.column_id, hit.overlap) for hit in expected
             ] == [("mentor:right:0", 3)]
+            grouped = app.post("/matches", json={"snapshot": first, "selections": [{"table_id": "left", "all": True}]})
+            assert grouped.status_code == 200
+            grouped_result = grouped.json()
+            assert grouped_result["total"] == 1 and grouped_result["query_columns"] == 2
+            assert grouped_result["items"][0]["table_id"] == "right"
+            assert [(match["overlap"], match["query_distinct"]) for match in grouped_result["items"][0]["matches"]] == [(3, 4), (2, 3)]
             with TestClient(create_app(tmp_path, client=elastic, page_size=2, batch_size=3)) as batched:
                 faster = batched.post("/exact", json={"snapshot": first, "column_id": "mentor:left:0"})
                 assert faster.status_code == 200

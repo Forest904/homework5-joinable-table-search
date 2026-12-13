@@ -173,15 +173,28 @@ L’indice della home usa BM25 sui campi testuali con indizi per campo. Mentor
 fornisce contesto e fonte come descrittori quando manca un titolo esplicito.
 L’indice lessicale copre il ramo testuale del recupero ibrido previsto dal PRD.
 
-Il [backend](../src/lexical/api.py) legge il riferimento atomico alla generazione
-attiva. Espone `GET /status`, `/home`, `/table` e `/viewport` e
-`POST /exact` e `/preview`. Le richieste successive alla home portano
-lo snapshot. Una selezione superata restituisce HTTP 409. JOIN-1 parte da una
-colonna fisica e restituisce colonne ordinate per overlap con esempi verificati.
-L’anteprima riceve ID delle tabelle, coppie di indici fisici di colonna e attributi,
-conta tuple complete sulle righe e dichiara i limiti di scansione. Nella pagina
-lessicale Streamlit chiama queste API. Il flusso V2 sopra descritto resta accessibile
-per confronti e dimostrazioni. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+Il [backend](../src/lexical/api.py) risolve la generazione attiva e dà HTTP 409 se
+la richiesta porta uno snapshot superato. `GET /home` con `stats=true` restituisce
+il totale esatto dei risultati testuali e i millisecondi di elaborazione. `GET /viewport`
+accetta intervalli di righe e colonne oppure un elenco ordinato `column_indexes` di
+posizioni fisiche. La vista a schermo intero usa `full_text=true` per ricevere il testo
+integrale delle celle nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
+`GET /graph/article` sfoglia le tabelle dell'articolo. Entrambe le letture del grafo
+verificano l'identità di `metadata-kg.sqlite` e limitano il numero di nodi restituiti.
+
+`POST /matches` usa MergeList sullo stesso snapshot verificato per tutte le colonne
+sorgenti. Esclude le tabelle selezionate, ricava il miglior overlap per colonna
+sorgente e tabella candidata e ordina prima per media delle coperture dei distinti,
+poi per numero di colonne abbinate, somma degli overlap e ID tabella. Una colonna
+senza corrispondenza contribuisce zero alla media. La UI ammette 32 colonne con
+dati per ricerca. `/exact` mantiene il contratto JOIN-1 per il ranking per colonna.
+`/preview` riceve coppie di posizioni fisiche e attributi, conta tuple complete sulle
+righe e dichiara i limiti di scansione.
+
+La [UI Explorer](../demo/web.py) serve Home, Risultati e Knowledge Graph e inoltra
+solo le chiamate previste all'API locale. Il componente tabella riusa `/viewport`
+per le schede, la proiezione della query e la vista di sola lettura a schermo intero.
+La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
 
 ### Derivato per le descrizioni Ollama
 
