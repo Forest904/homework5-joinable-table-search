@@ -1,0 +1,207 @@
+{
+  "snapshot_sha256": "5377e27c4add04255d81616bd55fc19e2b965e3489ca6ebc0bf23e1235b0f3bd",
+  "generation": "analisi-full-02",
+  "index_identity": {
+    "index": "mentor-lexical-analisi-full-02-exact",
+    "uuid": "4wScrFdIQSKXVMJv9zSBhw",
+    "posting_probes": [
+      {
+        "value_excerpt": "! -attention-",
+        "encoded_as_digest": false,
+        "df": 1
+      },
+      {
+        "value_excerpt": "! 0021 230",
+        "encoded_as_digest": false,
+        "df": 1
+      },
+      {
+        "value_excerpt": "\"(Sittin' On) The Dock of the Bay\"",
+        "encoded_as_digest": false,
+        "df": 10
+      },
+      {
+        "value_excerpt": "\"7/11\"",
+        "encoded_as_digest": false,
+        "df": 10
+      },
+      {
+        "value_excerpt": "\"(Love Is Like A) Heat Wave\"",
+        "encoded_as_digest": false,
+        "df": 100
+      },
+      {
+        "value_excerpt": "\"(Sweet Sweet Baby) Since You've Been Gone\"",
+        "encoded_as_digest": false,
+        "df": 100
+      },
+      {
+        "value_excerpt": "Turnout",
+        "encoded_as_digest": false,
+        "df": 341216
+      },
+      {
+        "value_excerpt": "Majority",
+        "encoded_as_digest": false,
+        "df": 233152
+      }
+    ],
+    "bulk_calls": 2356,
+    "retries": 0,
+    "documents": 2355380,
+    "store_bytes": 734795204,
+    "seconds": 558.8862653999968
+  },
+  "source_policy": {
+    "version": "informative-words-v2",
+    "minimum_valid_records": 7,
+    "minimum_distinct_values": 6,
+    "minimum_external_candidates": 20,
+    "values": "Every distinct value contains letters, no digits, controls, symbols or Roman numerals; ordinary name punctuation allowed.",
+    "manual_review": "Header, context and complete distinct values reviewed before retrieval; coherent semantic role required.",
+    "selection": "Purposive textual exploration from the previously screened same-snapshot frame; no filtering by judgment.",
+    "holdout": "Exclude all provenance groups already reserved by the parent campaign."
+  },
+  "kind": "semantic-relevance-evaluation",
+  "protocol": "mentor-semantic-relevance-v2",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "depth": 10,
+  "config": {
+    "seed": 42,
+    "minimum_candidates": 20,
+    "pool_depth": 10,
+    "ranking": "overlap-information-v2"
+  },
+  "source_selection_sha256": "4bf4a4dca96c3f36ee14042aa6c374cb011eeb2107913f41353fe9da43070037",
+  "population": "Purposive textual exploration with user corrections; 27 retained sources, three replacements and five additional sources. Separate from final benchmark.",
+  "mini_query_ids": [
+    "pilot-002",
+    "pilot-003",
+    "pilot-004",
+    "replace-004",
+    "text-002",
+    "text-003",
+    "text-004",
+    "text-005",
+    "text-006",
+    "text-007",
+    "text-008",
+    "text-009",
+    "text-010",
+    "text-011",
+    "text-012",
+    "text-013",
+    "text-014",
+    "text-015",
+    "text-016",
+    "replace-020",
+    "text-018",
+    "text-019",
+    "text-020",
+    "text-021",
+    "text-022",
+    "replace-026",
+    "text-024",
+    "text-025",
+    "text-026",
+    "text-027",
+    "extra-031",
+    "extra-032",
+    "extra-033",
+    "extra-034",
+    "extra-035"
+  ],
+  "query_counts": {
+    "retained": 27,
+    "exploratory": 8
+  },
+  "pair_counts": {
+    "retained": 270,
+    "exploratory": 80
+  },
+  "refresh_from": {
+    "evaluation_id": "95dad5e06c1cd8755a9556a37de902c38fe4cbf37ef5625a917cc95357d9ab20",
+    "evaluation_manifest_sha256": "498e9344ac39788478d482adb5cf0a7bc25119cba370b3169e09520068886636",
+    "html_sha256": "d595e23ab5780def0cac8d8e4a5f1e8e91facb6f4e131c9cffec1cbb7eaae066"
+  },
+  "reuse": {
+    "retained": 270,
+    "new": 80,
+    "removed": 30,
+    "unchanged_judgments": 257,
+    "user_corrections": 13
+  },
+  "replaced_source_positions": [
+    4,
+    20,
+    26
+  ],
+  "added_source_positions": [
+    31,
+    32,
+    33,
+    34,
+    35
+  ],
+  "regrade": {
+    "query_position": 5,
+    "query_id": "text-002",
+    "evaluation_manifest_sha256": "cb1063c87cfbc97d3a412ac7334878e4e7cbdc7dad78cb1460a55976d2d7a392",
+    "evaluation_id": "90d933d1327aeac9bf68445380efe9bea944d516ca77c3cd6252b58c4b76259e",
+    "decisions_sha256": "362e1a84699ea1b032189cae33508615e890a9a3959689f2038ccfeee833c490",
+    "limitations": "Same conversation: earlier user corrections already visible. Evidence presented without rank, overlap, score or previous labels; not an independent blind audit. Decisions recorded before comparison with previous labels.",
+    "retained": 340,
+    "rejudged": 10
+  },
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "environment": {
+    "created_at_utc": "2026-12-13T10:37:28.278074+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 641915785216,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1074589696,
+      "process_peak_working_set_bytes": 102027264,
+      "process_working_set_bytes": 95064064
+    },
+    "git_revision": "fb5e56742598954e92a46250b4e030a395d8a8a9",
+    "code_sha256": {
+      "experiments\\ai_binary.py": "56269c854ec1f4350098fb3b62fc1c69519cd0ce48c3267ac1524b99ffed2f69",
+      "experiments\\ai_campaign.py": "45d3f404f76d37a8acbf964d0ac60fa3c5b0b3366bd58397dbc05801c1db387b",
+      "experiments\\ai_common.py": "cbdaf1e68321c35fe73ecaf1db0d5ffa2ac9cdabb246401f9de661d3d495c1eb",
+      "experiments\\ai_join.py": "412de1aeaeb4d895d37516c3827ab7026e9552666bcc6e83fdaadbaa237c80aa",
+      "experiments\\ai_metrics.py": "57ded8bdea97f105f73e6b1609cabde3ba47146037ef3e82f057c12bb5f9557f",
+      "experiments\\ai_refresh.py": "43c8102a296dd3750c9ea9467c458b30c2fde1c54640a1c9e132946fe88d2d31",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_rerank.py": "30fe72035d502cbf263bba8842005a6f43bebf167af37d0b67b609ed0d9de911",
+      "experiments\\ai_source_policy.py": "ad1db8ffcac917200d05a2e740e9f0a7a2642f15454895358ff3129c4008b259",
+      "experiments\\ai_source_pool.py": "4dc05fe2ec094b2637f9a6fa2e78e293dbc2885afc57517c543f2b80aafa8a1c",
+      "experiments\\ai_text_expansion.py": "5a851eed32cfbe5004d9c8ce8792b6230597a8214351fea38efb874d22e3bee0",
+      "experiments\\ai_v2.py": "fdcd10262790a963a07572845b81b5809471831526236f65fb144b90e677a61f",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "ef6cf70cf820be33b8e2e7c269b19dbe24da0f4d0e5161bbb1ab91b386ef7358",
+      "experiments\\ai_v2_revise.py": "8962bad61efd731e76a70b320cbde88741b98b6e3ad25c328861e8f636fdd24e",
+      "experiments\\ai_v2_synthetic.py": "984f7fd126b9a9abbc59f9e704ead4ea6f48cd69f636637c9075a93abf26ab65"
+    }
+  },
+  "files": {
+    "pairs.json": "8d0e10c310af8033522341fd2bcc99401399bc9b6fe074b7d742867913b26e3b",
+    "parent-originals.json": "3a080b2dcc4032d8dd76de1abcb60adf54475ddfe2fa0a961d9b30ab3367920d",
+    "queries.json": "e9e71076ac3db2a9345ca55b7fda55fb100a3d4fb25240ff14091e80be2ed42b",
+    "regrading-decisions.json": "02dfbfbddc8818e2ab59165725eee9b323bb5972f525d0a16e29c2c65cbf0535",
+    "responses/carried-000.json": "a4666ce987bae1a0fb83adc4dcd3a4eb373a53f38a3be657c54c01b687d997f4",
+    "responses/carried-001.json": "8a9cb2ad5c1e3c181a9ca78695f45937ad7b2b66cf575483e82f309500047fb5",
+    "responses/carried-002.json": "3658eba7c6ca771fb1911454e1a3391883e12100bb46bbb7f54c7918b95cf478",
+    "responses/carried-003.json": "58191fe91b9b8359361a5c96f5be9694b4aaf15b68d3b5f899a1a5efef0959b0",
+    "responses/carried-004.json": "b8ed34fdaa278aa1af0a406330b717124043eb7eed0db334c5022c341228c32f",
+    "responses/carried-005.json": "cbf7957ff5085e7e6fa3698b90dbd989d2f046fd8866a477b76419b0d9ebf366",
+    "responses/carried-006.json": "d9f6e4ecd8f331bc6d9e90172217c16ff1e4c076bf77fd5ff3f45617d817affc",
+    "responses/carried-007.json": "baac9325b571289b9639806816e9f74ac1e588e5c8d31f54d0776ba8195dcd98",
+    "responses/query-regrading.json": "8db65079b27e3b1bb8607ae901d707a7ce6b6a39ca7b85f4d31c2d1bdf9f5260",
+    "rubric.txt": "7b07e1de197e7471bd308d96e4c146f762c6143544c86b008bcbae0300fcff41"
+  }
+}

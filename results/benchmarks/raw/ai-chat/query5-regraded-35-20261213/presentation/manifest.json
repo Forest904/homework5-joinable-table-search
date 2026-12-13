@@ -1,0 +1,52 @@
+{
+  "kind": "semantic-relevance-column-presentation",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "evaluation_manifest_sha256": "cb31688bce64586177f26fc62e48693c2aa2956cff507bb3346122dad216bd89",
+  "scores_manifest_sha256": "bfb027a05ae8884d7bfcda58d08efc03bc60ff5eada0793d7cbd51690231d67a",
+  "query_count": 35,
+  "results": 350,
+  "labels": {
+    "relevant": 329,
+    "not_relevant": 14,
+    "undetermined": 7
+  },
+  "records": "original judged examples; not a new sample or complete columns",
+  "environment": {
+    "created_at_utc": "2026-12-13T10:37:49.593274+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 641913450496,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1187868672,
+      "process_peak_working_set_bytes": 103976960,
+      "process_working_set_bytes": 98594816
+    },
+    "git_revision": "fb5e56742598954e92a46250b4e030a395d8a8a9",
+    "code_sha256": {
+      "experiments\\ai_binary.py": "56269c854ec1f4350098fb3b62fc1c69519cd0ce48c3267ac1524b99ffed2f69",
+      "experiments\\ai_campaign.py": "45d3f404f76d37a8acbf964d0ac60fa3c5b0b3366bd58397dbc05801c1db387b",
+      "experiments\\ai_common.py": "cbdaf1e68321c35fe73ecaf1db0d5ffa2ac9cdabb246401f9de661d3d495c1eb",
+      "experiments\\ai_join.py": "412de1aeaeb4d895d37516c3827ab7026e9552666bcc6e83fdaadbaa237c80aa",
+      "experiments\\ai_metrics.py": "57ded8bdea97f105f73e6b1609cabde3ba47146037ef3e82f057c12bb5f9557f",
+      "experiments\\ai_refresh.py": "43c8102a296dd3750c9ea9467c458b30c2fde1c54640a1c9e132946fe88d2d31",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_rerank.py": "30fe72035d502cbf263bba8842005a6f43bebf167af37d0b67b609ed0d9de911",
+      "experiments\\ai_source_policy.py": "ad1db8ffcac917200d05a2e740e9f0a7a2642f15454895358ff3129c4008b259",
+      "experiments\\ai_source_pool.py": "4dc05fe2ec094b2637f9a6fa2e78e293dbc2885afc57517c543f2b80aafa8a1c",
+      "experiments\\ai_text_expansion.py": "5a851eed32cfbe5004d9c8ce8792b6230597a8214351fea38efb874d22e3bee0",
+      "experiments\\ai_v2.py": "fdcd10262790a963a07572845b81b5809471831526236f65fb144b90e677a61f",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "ef6cf70cf820be33b8e2e7c269b19dbe24da0f4d0e5161bbb1ab91b386ef7358",
+      "experiments\\ai_v2_revise.py": "8962bad61efd731e76a70b320cbde88741b98b6e3ad25c328861e8f636fdd24e",
+      "experiments\\ai_v2_synthetic.py": "984f7fd126b9a9abbc59f9e704ead4ea6f48cd69f636637c9075a93abf26ab65"
+    }
+  },
+  "files": {
+    "columns.json": "d28df37a67b082ec90954f1ba3d32d4a552d26aceb113be0dad3f2ac9997fe26",
+    "index.html": "2ec525507ccd9489840b63b1918904bdf65b8f77ca2c52c61b63678c6208d4dd"
+  }
+}

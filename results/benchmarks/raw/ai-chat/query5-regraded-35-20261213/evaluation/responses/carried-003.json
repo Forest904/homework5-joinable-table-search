@@ -1,0 +1,50 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-mini-semantic-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "8abb1cd8ec72491007a21f3a4ce077db",
+      "evidence_hash": "65389bdb8feebba86a1ec9e4aa458c8aca4b0a3cc545bf0ee22889e14a08faf4",
+      "label": "relevant",
+      "reason": "La sorgente contiene soltanto le etichette elettorali Majority e Turnout. La candidata le usa nello stesso ruolo di riepilogo, insieme a persone: compatibilità limitata alle righe riepilogative, da separare prima del collegamento.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5f88fee1c489be78fe8ded656a42540b",
+      "evidence_hash": "b7ea9213b390877cb5c6379a1b9972dd5db558e3352d59aa0b198eed2f26a03b",
+      "label": "relevant",
+      "reason": "Le due colonne contengono le stesse tipologie di riepilogo elettorale Majority e Turnout. La candidata include anche partiti: il collegamento è semanticamente sensato solo dopo aver distinto le righe riepilogative.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c88e9334f55525ccf5121a1a896744fd",
+      "evidence_hash": "7f3e19ef1c971661104a0a9128b8f86bdaa04e8e48105201fd8d1c69103c3508",
+      "label": "relevant",
+      "reason": "Pur chiamandosi Candidate, la candidata contiene esplicitamente Majority e Turnout come riepiloghi elettorali. Queste righe hanno lo stesso ruolo dei due valori sorgenti; occorre separarle dai candidati personali.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

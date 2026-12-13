@@ -1,0 +1,107 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "user-positional-corrections-20261213",
+    "model": "human"
+  },
+  "judgments": [
+    {
+      "pair_id": "74af0f0e75f61435b3e3298cc8615384",
+      "evidence_hash": "ef089d9794bc82020a1062c06c33215310ee28a3c95272b53b06657cb073422d",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "7d4a1bc4acc70018dee89f11ac806358",
+      "evidence_hash": "fa15f2683e3fcffa96e2ed519aef72b8350a1a84da22d13eb6f2d64ff6aae263",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "600ad8b589266113a5e5271331856989",
+      "evidence_hash": "059e2b8d67fc4622f56266f65a9228a800d99399cb43392df6d543159fb67cd2",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "2ebbc90f648e58a495d44353fb075efc",
+      "evidence_hash": "76e86f3b79813c557089923ec972cb9fd8a4993d76724553c352b86530fac0e7",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "5dea67701b38a3561e1d61b78e2bff7a",
+      "evidence_hash": "a5a2a5785013131893014e6c038560451e667f4ad0e60a95088f8b57832f30b8",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "a025107fe501e1007f20464466d0254d",
+      "evidence_hash": "6c49aa45a3cd1da4599df5dcd2b14b588298b00dd20d651bfe1f7100ee6df350",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "130ebf24bb908bd052f01e30654efe8e",
+      "evidence_hash": "bd3aa1c1c145bff1a12293fae5be312c90bbf1d74ce1385f59e462dca64c3e2f",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    },
+    {
+      "pair_id": "b49c81960d8f40f694476597163c2694",
+      "evidence_hash": "29d6cf484fa0434270aac579d7e8c5a56ff8b25598aec065d092aece9b053353",
+      "label": "relevant",
+      "reason": "Correzione esplicita dell'utente: rilevante. Non è stata fornita una motivazione aggiuntiva.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "candidate.header",
+        "candidate.context"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,5332 @@
+[
+  {
+    "column_id": "mentor:5a70e0a5c868a712fd7a63ce:0",
+    "table_id": "5a70e0a5c868a712fd7a63ce",
+    "distinct_count": 2,
+    "expected_postings": 574368,
+    "cardinality_band": "1-5",
+    "cost_band": "10001+",
+    "turn": 64,
+    "source": "http://dbpedia.org/resource/Liverpool_City_Council_election,_1996?dbpv=2016-10&nif=table&ref=2.26_2",
+    "reference_context": "Liverpool_City_Council_election,_1996",
+    "candidate_count": 350539,
+    "eligible": true,
+    "values": [
+      "Majority",
+      "Turnout"
+    ],
+    "excluded_ids": [
+      "mentor:5a70e0a5c868a712fd7a63ce:0",
+      "mentor:5a70e0a5c868a712fd7a63ce:1",
+      "mentor:5a70e0a5c868a712fd7a63ce:2"
+    ],
+    "posting_contributions": [
+      {
+        "value": "Turnout",
+        "df": 341216
+      },
+      {
+        "value": "Majority",
+        "df": 233152
+      }
+    ],
+    "hits": [
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70a:0",
+        "table_id": "5a708a77c868a712fd72a70a",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "5ef8515790db279288e3ca512f607991"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70a:1",
+        "table_id": "5a708a77c868a712fd72a70a",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "4c6907dea0ca80310e96435cf98e7693"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70a:2",
+        "table_id": "5a708a77c868a712fd72a70a",
+        "header": "Candidate",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "8abb1cd8ec72491007a21f3a4ce077db"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70b:0",
+        "table_id": "5a708a77c868a712fd72a70b",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "2b87d2cf37fae968ba33eb1cc5d5886c"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70b:1",
+        "table_id": "5a708a77c868a712fd72a70b",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "d2662000e172f68dec67119e7e05a813"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70b:2",
+        "table_id": "5a708a77c868a712fd72a70b",
+        "header": "Candidate",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "c88e9334f55525ccf5121a1a896744fd"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70c:0",
+        "table_id": "5a708a77c868a712fd72a70c",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "f4b5d22298a4559942bb614d2f5840e9"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70c:1",
+        "table_id": "5a708a77c868a712fd72a70c",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "5f88fee1c489be78fe8ded656a42540b"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70c:2",
+        "table_id": "5a708a77c868a712fd72a70c",
+        "header": "Candidate",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "a19afdd0f1559576968d46e0e09cfabd"
+      },
+      {
+        "column_id": "mentor:5a708a77c868a712fd72a70d:0",
+        "table_id": "5a708a77c868a712fd72a70d",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 1.0,
+        "information": 4.244708395267384,
+        "pair_id": "326b4ede2c5553641e0677ae9747bb24"
+      }
+    ],
+    "article_group": "article:liverpool city council election, 1996",
+    "query_id": "pilot-002",
+    "split": "pilot",
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a708ac1c868a712fd72ac0d:4",
+    "table_id": "5a708ac1c868a712fd72ac0d",
+    "distinct_count": 4,
+    "expected_postings": 180,
+    "cardinality_band": "1-5",
+    "cost_band": "101-10000",
+    "turn": 35,
+    "source": "http://dbpedia.org/resource/Outline_of_linguistics?dbpv=2016-10&nif=table&ref=9_2",
+    "reference_context": "Outline_of_linguistics",
+    "candidate_count": 176,
+    "eligible": true,
+    "values": [
+      "Coptic",
+      "ICAO spelling",
+      "IPA",
+      "Thai"
+    ],
+    "excluded_ids": [
+      "mentor:5a708ac1c868a712fd72ac0d:0",
+      "mentor:5a708ac1c868a712fd72ac0d:1",
+      "mentor:5a708ac1c868a712fd72ac0d:2",
+      "mentor:5a708ac1c868a712fd72ac0d:3",
+      "mentor:5a708ac1c868a712fd72ac0d:4",
+      "mentor:5a708ac1c868a712fd72ac0d:5"
+    ],
+    "posting_contributions": [
+      {
+        "value": "Thai",
+        "df": 128
+      },
+      {
+        "value": "IPA",
+        "df": 38
+      },
+      {
+        "value": "Coptic",
+        "df": 13
+      },
+      {
+        "value": "ICAO spelling",
+        "df": 1
+      }
+    ],
+    "hits": [
+      {
+        "column_id": "mentor:5a708cc9c868a712fd72ca23:0",
+        "table_id": "5a708cc9c868a712fd72ca23",
+        "header": "Church",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "7b83a0d39b89340a137c00382fde084d"
+      },
+      {
+        "column_id": "mentor:5a708f95c868a712fd730032:0",
+        "table_id": "5a708f95c868a712fd730032",
+        "header": "Language",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "74af0f0e75f61435b3e3298cc8615384"
+      },
+      {
+        "column_id": "mentor:5a708f95c868a712fd730032:1",
+        "table_id": "5a708f95c868a712fd730032",
+        "header": "Language",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "7d4a1bc4acc70018dee89f11ac806358"
+      },
+      {
+        "column_id": "mentor:5a7094fcc868a712fd7384ea:0",
+        "table_id": "5a7094fcc868a712fd7384ea",
+        "header": "Language",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "600ad8b589266113a5e5271331856989"
+      },
+      {
+        "column_id": "mentor:5a709562c868a712fd73921b:0",
+        "table_id": "5a709562c868a712fd73921b",
+        "header": "Church",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "db39ff1ea52f1bdf929cc7ef6b918ddd"
+      },
+      {
+        "column_id": "mentor:5a709584c868a712fd739672:0",
+        "table_id": "5a709584c868a712fd739672",
+        "header": "Language",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "2ebbc90f648e58a495d44353fb075efc"
+      },
+      {
+        "column_id": "mentor:5a709584c868a712fd739672:1",
+        "table_id": "5a709584c868a712fd739672",
+        "header": "Language",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "5dea67701b38a3561e1d61b78e2bff7a"
+      },
+      {
+        "column_id": "mentor:5a709cd6c868a712fd746e2b:2",
+        "table_id": "5a709cd6c868a712fd746e2b",
+        "header": "Producer(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "baeee4e7c1a34ff49d8aabd469298430"
+      },
+      {
+        "column_id": "mentor:5a70a199c868a712fd74eb29:0",
+        "table_id": "5a70a199c868a712fd74eb29",
+        "header": "West Eurasian component",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "18d2fa61a81f8a8f3a522cb737e4a46a"
+      },
+      {
+        "column_id": "mentor:5a70b583c868a712fd76bf3e:1",
+        "table_id": "5a70b583c868a712fd76bf3e",
+        "header": "Producer(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.25,
+        "information": 12.107263273765225,
+        "pair_id": "dfa5d81c07af2a6615416ad7b9dfcbef"
+      }
+    ],
+    "article_group": "article:outline of linguistics",
+    "query_id": "pilot-003",
+    "split": "pilot",
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70bad3c868a712fd771db9:1",
+    "table_id": "5a70bad3c868a712fd771db9",
+    "distinct_count": 40,
+    "expected_postings": 86,
+    "cardinality_band": "21+",
+    "cost_band": "1-100",
+    "turn": 36,
+    "source": "http://dbpedia.org/resource/List_of_windmills_in_Wiltshire?dbpv=2016-10&nif=table&ref=1_2",
+    "reference_context": "List_of_windmills_in_Wiltshire",
+    "candidate_count": 45,
+    "eligible": true,
+    "values": [
+      "Amesbury Junction",
+      "Bolesbro' Knoll",
+      "Bowood House",
+      "Bradford Mill ST 828 612",
+      "Burderop Estate",
+      "Chisbury Farm",
+      "Chiseldon Mill SU 106 835",
+      "Clench Mill",
+      "Courtleigh",
+      "East Knoyle Mill ST 874 310",
+      "Elm Farm Mill ST 999 443",
+      "Fyfield Mill",
+      "Hannington Hall",
+      "Hill Farm",
+      "Idmiston Mill SU 177 358",
+      "Ludgershall Common",
+      "Maddington",
+      "Nett Road",
+      "North Mill, Devizes Castle SU 001 614",
+      "Okus Farm Mill",
+      "Pyt House",
+      "SU 270 761",
+      "SU 276 616",
+      "Saxon Mill SU 170 799",
+      "Search Farm",
+      "South Mill, Devizes Castle",
+      "Swindon Wharf",
+      "Swindon Works",
+      "The Beeches",
+      "Tilshead Windmill",
+      "Town Mill",
+      "Tytherington Estate",
+      "Vastern Manor Mill",
+      "Wilton Mill SU 276 616",
+      "Windmill Street",
+      "Wood Street",
+      "Woodhill",
+      "Wootton Manor Mill",
+      "north of Hunt's Mill (watermill)",
+      "west of village"
+    ],
+    "excluded_ids": [
+      "mentor:5a70bad3c868a712fd771db9:0",
+      "mentor:5a70bad3c868a712fd771db9:1",
+      "mentor:5a70bad3c868a712fd771db9:2"
+    ],
+    "posting_contributions": [
+      {
+        "value": "Wood Street",
+        "df": 11
+      },
+      {
+        "value": "Swindon Works",
+        "df": 9
+      },
+      {
+        "value": "The Beeches",
+        "df": 7
+      },
+      {
+        "value": "Town Mill",
+        "df": 7
+      },
+      {
+        "value": "Maddington",
+        "df": 6
+      },
+      {
+        "value": "Woodhill",
+        "df": 5
+      },
+      {
+        "value": "Hill Farm",
+        "df": 3
+      },
+      {
+        "value": "Bowood House",
+        "df": 2
+      },
+      {
+        "value": "Courtleigh",
+        "df": 2
+      },
+      {
+        "value": "Hannington Hall",
+        "df": 2
+      },
+      {
+        "value": "Windmill Street",
+        "df": 2
+      },
+      {
+        "value": "west of village",
+        "df": 2
+      },
+      {
+        "value": "Amesbury Junction",
+        "df": 1
+      },
+      {
+        "value": "Bolesbro' Knoll",
+        "df": 1
+      },
+      {
+        "value": "Bradford Mill ST 828 612",
+        "df": 1
+      },
+      {
+        "value": "Burderop Estate",
+        "df": 1
+      },
+      {
+        "value": "Chisbury Farm",
+        "df": 1
+      },
+      {
+        "value": "Chiseldon Mill SU 106 835",
+        "df": 1
+      },
+      {
+        "value": "Clench Mill",
+        "df": 1
+      },
+      {
+        "value": "East Knoyle Mill ST 874 310",
+        "df": 1
+      },
+      {
+        "value": "Elm Farm Mill ST 999 443",
+        "df": 1
+      },
+      {
+        "value": "Fyfield Mill",
+        "df": 1
+      },
+      {
+        "value": "Idmiston Mill SU 177 358",
+        "df": 1
+      },
+      {
+        "value": "Ludgershall Common",
+        "df": 1
+      },
+      {
+        "value": "Nett Road",
+        "df": 1
+      },
+      {
+        "value": "North Mill, Devizes Castle SU 001 614",
+        "df": 1
+      },
+      {
+        "value": "Okus Farm Mill",
+        "df": 1
+      },
+      {
+        "value": "Pyt House",
+        "df": 1
+      },
+      {
+        "value": "SU 270 761",
+        "df": 1
+      },
+      {
+        "value": "SU 276 616",
+        "df": 1
+      },
+      {
+        "value": "Saxon Mill SU 170 799",
+        "df": 1
+      },
+      {
+        "value": "Search Farm",
+        "df": 1
+      },
+      {
+        "value": "South Mill, Devizes Castle",
+        "df": 1
+      },
+      {
+        "value": "Swindon Wharf",
+        "df": 1
+      },
+      {
+        "value": "Tilshead Windmill",
+        "df": 1
+      },
+      {
+        "value": "Tytherington Estate",
+        "df": 1
+      },
+      {
+        "value": "Vastern Manor Mill",
+        "df": 1
+      },
+      {
+        "value": "Wilton Mill SU 276 616",
+        "df": 1
+      },
+      {
+        "value": "Wootton Manor Mill",
+        "df": 1
+      },
+      {
+        "value": "north of Hunt's Mill (watermill)",
+        "df": 1
+      }
+    ],
+    "hits": [
+      {
+        "column_id": "mentor:5a70aa8ac868a712fd75bc50:0",
+        "table_id": "5a70aa8ac868a712fd75bc50",
+        "header": null,
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.05,
+        "information": 25.337092077221055,
+        "pair_id": "a025107fe501e1007f20464466d0254d"
+      },
+      {
+        "column_id": "mentor:5a70abeec868a712fd75ddb2:1",
+        "table_id": "5a70abeec868a712fd75ddb2",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.979065450666818,
+        "pair_id": "7341fa2414fa30968c8ee31cfdda8799"
+      },
+      {
+        "column_id": "mentor:5a70b547c868a712fd76b934:1",
+        "table_id": "5a70b547c868a712fd76b934",
+        "header": "Name of mill",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.979065450666818,
+        "pair_id": "130ebf24bb908bd052f01e30654efe8e"
+      },
+      {
+        "column_id": "mentor:5a70baccc868a712fd771d50:1",
+        "table_id": "5a70baccc868a712fd771d50",
+        "header": "Name of mill and grid reference",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.979065450666818,
+        "pair_id": "b49c81960d8f40f694476597163c2694"
+      },
+      {
+        "column_id": "mentor:5a70c223c868a712fd77bc34:0",
+        "table_id": "5a70c223c868a712fd77bc34",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.979065450666818,
+        "pair_id": "c640714aedf7348f8722033da18095fa"
+      },
+      {
+        "column_id": "mentor:5a70c663c868a712fd781580:0",
+        "table_id": "5a70c663c868a712fd781580",
+        "header": "Townland",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.979065450666818,
+        "pair_id": "2f22ae08b7266e023ae9613a217681b1"
+      },
+      {
+        "column_id": "mentor:5a70beabc868a712fd776ef8:0",
+        "table_id": "5a70beabc868a712fd776ef8",
+        "header": "Name on the Register",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.573600342558652,
+        "pair_id": "6f013c79efd3c1b0e76d51836e8c4395"
+      },
+      {
+        "column_id": "mentor:5a70d32dc868a712fd793ae2:0",
+        "table_id": "5a70d32dc868a712fd793ae2",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.573600342558652,
+        "pair_id": "c67a19ae2bcb1a2ee17ad81a4a46a69e"
+      },
+      {
+        "column_id": "mentor:5a709084c868a712fd731536:0",
+        "table_id": "5a709084c868a712fd731536",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.062774718792662,
+        "pair_id": "396d0da44a4308def9901a9eaa7031b3"
+      },
+      {
+        "column_id": "mentor:5a70c02dc868a712fd778fc2:1",
+        "table_id": "5a70c02dc868a712fd778fc2",
+        "header": "Suburb",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.025,
+        "information": 13.062774718792662,
+        "pair_id": "2ec6226c859a361e5da7bea7be82d7a8"
+      }
+    ],
+    "article_group": "article:list of windmills in wiltshire",
+    "query_id": "pilot-004",
+    "split": "pilot",
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70b1c1c868a712fd766c53:0",
+    "table_id": "5a70b1c1c868a712fd766c53",
+    "article_group": "article:andriy yarmolenko",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "replace-004",
+    "split": "exploratory",
+    "values": [
+      "Antonis Papadopoulos Stadium, Larnaca, Cyprus",
+      "Arena Lviv, Lviv, Ukraine",
+      "Chornomorets Stadium, Odessa, Ukraine",
+      "Estadi Comunal d'Andorra la Vella, Andorra la Vella, Andora",
+      "Estadio de La Cartuja, Seville, Spain",
+      "HaMoshava Stadium, Petah Tikva, Israel",
+      "Kufstein Arena, Kufstein, Austria",
+      "Marshal Józef Piłsudski Stadium, Kraków, Poland",
+      "Metalist Oblast Sports Complex, Kharkiv, Ukraine",
+      "National Stadium, Warsaw, Poland",
+      "Olimpiyskiy National Sports Complex, Kiev, Ukraine",
+      "San Marino Stadium, Serravalle, San Marino",
+      "Stade Josy Barthel, Luxembourg, Luxembourg",
+      "Stade de Genève, Geneva, Switzerland",
+      "Stadio Atleti Azzurri d'Italia, Bergamo, Italy",
+      "Stadio Olimpico Grande Torino, Turin, Italy",
+      "Stožice Stadium, Ljubljana, Slovenia",
+      "Torku Arena, Konya, Turkey",
+      "Valeriy Lobanovskyi Dynamo Stadium, Kiev, Ukraine"
+    ],
+    "excluded_ids": [
+      "mentor:5a70b1c1c868a712fd766c53:0",
+      "mentor:5a70b1c1c868a712fd766c53:1",
+      "mentor:5a70b1c1c868a712fd766c53:2"
+    ],
+    "expected_postings": 183,
+    "candidate_count": 136,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a70b3f0c868a712fd769fea:0",
+        "table_id": "5a70b3f0c868a712fd769fea",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.2631578947368421,
+        "information": 62.74071189642042,
+        "pair_id": "eca98f8d02852aa224fac3b0606903b8"
+      },
+      {
+        "column_id": "mentor:5a70e743c868a712fd7b0422:0",
+        "table_id": "5a70e743c868a712fd7b0422",
+        "header": "Venue",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.21052631578947367,
+        "information": 47.196944427160894,
+        "pair_id": "b91ba4867ca245ce4975df48dc86b7ea"
+      },
+      {
+        "column_id": "mentor:5a70c26bc868a712fd77c3dc:0",
+        "table_id": "5a70c26bc868a712fd77c3dc",
+        "header": "Venue",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.15789473684210525,
+        "information": 37.74754160997402,
+        "pair_id": "683503596b660e9bd5b78746e14f9220"
+      },
+      {
+        "column_id": "mentor:5a70a0d8c868a712fd74d389:0",
+        "table_id": "5a70a0d8c868a712fd74d389",
+        "header": "Venue",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.15789473684210525,
+        "information": 37.013572434893824,
+        "pair_id": "22ffbfe6e929af99804f4d9e3050610d"
+      },
+      {
+        "column_id": "mentor:5a70e676c868a712fd7af0b6:0",
+        "table_id": "5a70e676c868a712fd7af0b6",
+        "header": "Venue",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.15789473684210525,
+        "information": 34.88794151074462,
+        "pair_id": "764d7f242bb5a33b5e25ded3cea7f3bc"
+      },
+      {
+        "column_id": "mentor:5a70a717c868a712fd756f29:0",
+        "table_id": "5a70a717c868a712fd756f29",
+        "header": "Venue",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.10526315789473684,
+        "information": 26.859518612665525,
+        "pair_id": "52116d931fedb43a6c6573c19d223e80"
+      },
+      {
+        "column_id": "mentor:5a709e48c868a712fd7490b5:0",
+        "table_id": "5a709e48c868a712fd7490b5",
+        "header": "Venue",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.10526315789473684,
+        "information": 25.847917700987047,
+        "pair_id": "8682ab6bfcb172c74a1dde486ab681d3"
+      },
+      {
+        "column_id": "mentor:5a70bbb9c868a712fd772f7e:0",
+        "table_id": "5a70bbb9c868a712fd772f7e",
+        "header": "Venue",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.10526315789473684,
+        "information": 25.250080700231422,
+        "pair_id": "d500070de8dd63a91d7b2be87a0156e2"
+      },
+      {
+        "column_id": "mentor:5a709f23c868a712fd74a663:0",
+        "table_id": "5a709f23c868a712fd74a663",
+        "header": "Venue",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.10526315789473684,
+        "information": 24.78007707098569,
+        "pair_id": "f1c18bff4fbf212c317c54c2e75857b1"
+      },
+      {
+        "column_id": "mentor:5a70bd40c868a712fd774e98:0",
+        "table_id": "5a70bd40c868a712fd774e98",
+        "header": "Venue",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.10526315789473684,
+        "information": 24.739255076465433,
+        "pair_id": "5be3ff162610a47f800e241fe47f5df2"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a70d68cc868a712fd798f69:1",
+    "table_id": "5a70d68cc868a712fd798f69",
+    "article_group": "article:list of members of the house of representatives (cyprus)",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-002",
+    "split": "exploratory",
+    "values": [
+      "Citizens Alliance",
+      "Democratic Party",
+      "Democratic Rally",
+      "Ecological and Environmental Movement",
+      "European Party",
+      "Movement for Social Democracy",
+      "Progressive Party of Working People"
+    ],
+    "excluded_ids": [
+      "mentor:5a70d68cc868a712fd798f69:0",
+      "mentor:5a70d68cc868a712fd798f69:1",
+      "mentor:5a70d68cc868a712fd798f69:2"
+    ],
+    "expected_postings": 240,
+    "candidate_count": 217,
+    "hits": [
+      {
+        "column_id": "mentor:5a70baefc868a712fd771f7d:1",
+        "table_id": "5a70baefc868a712fd771f7d",
+        "header": "National party",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.5714285714285714,
+        "information": 46.92501071167725,
+        "pair_id": "5b9b2be4cde7f37835b8d8af968edad8"
+      },
+      {
+        "column_id": "mentor:5a7091bcc868a712fd732cef:1",
+        "table_id": "5a7091bcc868a712fd732cef",
+        "header": "National party",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.42857142857142855,
+        "information": 34.198708229505804,
+        "pair_id": "cfa8f85ad20e2b1f852b48ff1eb3d2df"
+      },
+      {
+        "column_id": "mentor:5a709543c868a712fd738dd7:3",
+        "table_id": "5a709543c868a712fd738dd7",
+        "header": "Party",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.42857142857142855,
+        "information": 34.198708229505804,
+        "pair_id": "0da7b998fca8baad1327be5681842bd0"
+      },
+      {
+        "column_id": "mentor:5a708ae0c868a712fd72adfc:1",
+        "table_id": "5a708ae0c868a712fd72adfc",
+        "header": "Name | Name | Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 22.080395119553998,
+        "pair_id": "6ccf1fcfab57030a5dd5b3697b6adb24"
+      },
+      {
+        "column_id": "mentor:5a708f27c868a712fd72f778:1",
+        "table_id": "5a708f27c868a712fd72f778",
+        "header": "Party name | Party name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 22.080395119553998,
+        "pair_id": "edaef8c453806058e2edeeee43a60489"
+      },
+      {
+        "column_id": "mentor:5a70b26dc868a712fd767ee2:1",
+        "table_id": "5a70b26dc868a712fd767ee2",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 22.080395119553998,
+        "pair_id": "f9d0bb812ab01b334f1738dabf1e65fc"
+      },
+      {
+        "column_id": "mentor:5a70d646c868a712fd798885:1",
+        "table_id": "5a70d646c868a712fd798885",
+        "header": "National party | Total",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 22.080395119553998,
+        "pair_id": "045f5c7757fb84228744fe34a118306d"
+      },
+      {
+        "column_id": "mentor:5a70d87bc868a712fd79be66:1",
+        "table_id": "5a70d87bc868a712fd79be66",
+        "header": "Party/Organization",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 22.080395119553998,
+        "pair_id": "361ff65bffec30d5e01ab554ba6b5c08"
+      },
+      {
+        "column_id": "mentor:5a70b221c868a712fd7676d8:1",
+        "table_id": "5a70b221c868a712fd7676d8",
+        "header": "Centre-left/Left-wing major party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 21.82908069127309,
+        "pair_id": "b1d5a393468033da661bebe9d3d08b2b"
+      },
+      {
+        "column_id": "mentor:5a708d18c868a712fd72d03c:1",
+        "table_id": "5a708d18c868a712fd72d03c",
+        "header": "Party",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2857142857142857,
+        "information": 21.723720175615263,
+        "pair_id": "b71b038e4843a7b03b39fba3e8b80299"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a709ddfc868a712fd7484e4:1",
+    "table_id": "5a709ddfc868a712fd7484e4",
+    "article_group": "article:eva air destinations",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "text-003",
+    "split": "exploratory",
+    "values": [
+      "Australia",
+      "Austria",
+      "Belgium",
+      "Cambodia",
+      "Canada",
+      "France",
+      "Germany",
+      "Guam",
+      "Hong Kong",
+      "India",
+      "Indonesia",
+      "Japan",
+      "Korea",
+      "Laos",
+      "Macao",
+      "Malaysia",
+      "Maldives",
+      "Myanmar",
+      "Netherlands",
+      "New Zealand",
+      "Panama",
+      "People's Republic of China (Anhui)",
+      "People's Republic of China (Beijing)",
+      "People's Republic of China (Chongqing)",
+      "People's Republic of China (Fujian)",
+      "People's Republic of China (Guangdong)",
+      "People's Republic of China (Hainan)",
+      "People's Republic of China (Hebei)",
+      "People's Republic of China (Heilongjiang)",
+      "People's Republic of China (Henan)",
+      "People's Republic of China (Hubei)",
+      "People's Republic of China (Inner Mongolia)",
+      "People's Republic of China (Jiangsu)",
+      "People's Republic of China (Liaoning)",
+      "People's Republic of China (Shaanxi)",
+      "People's Republic of China (Shandong)",
+      "People's Republic of China (Shanghai)",
+      "People's Republic of China (Shanxi)",
+      "People's Republic of China (Sichuan)",
+      "People's Republic of China (Tianjin)",
+      "People's Republic of China (Zhejiang)",
+      "Philippines",
+      "Russia",
+      "Singapore",
+      "Taiwan",
+      "Thailand",
+      "Turkey",
+      "United Arab Emirates",
+      "United Kingdom",
+      "United States",
+      "Vietnam"
+    ],
+    "excluded_ids": [
+      "mentor:5a709ddfc868a712fd7484e4:0",
+      "mentor:5a709ddfc868a712fd7484e4:1",
+      "mentor:5a709ddfc868a712fd7484e4:2"
+    ],
+    "expected_postings": 30402,
+    "candidate_count": 9262,
+    "hits": [
+      {
+        "column_id": "mentor:5a709006c868a712fd730825:0",
+        "table_id": "5a709006c868a712fd730825",
+        "header": "Country",
+        "source": null,
+        "overlap": 29,
+        "coverage": 0.5686274509803921,
+        "information": 236.81151144698276,
+        "pair_id": "dc53235cf949b7ebbadfd7bdc3c27d8d"
+      },
+      {
+        "column_id": "mentor:5a70aa27c868a712fd75b3a4:3",
+        "table_id": "5a70aa27c868a712fd75b3a4",
+        "header": "Country",
+        "source": null,
+        "overlap": 28,
+        "coverage": 0.5490196078431373,
+        "information": 228.90224506220397,
+        "pair_id": "944b156c41b0c1689da0e2adb7c4986e"
+      },
+      {
+        "column_id": "mentor:5a709f5cc868a712fd74ac14:0",
+        "table_id": "5a709f5cc868a712fd74ac14",
+        "header": "Country name | Country name",
+        "source": null,
+        "overlap": 28,
+        "coverage": 0.5490196078431373,
+        "information": 228.32961422160915,
+        "pair_id": "dad31abcc62d048dfdeb67c4b02c76cf"
+      },
+      {
+        "column_id": "mentor:5a70a083c868a712fd74cbd6:0",
+        "table_id": "5a70a083c868a712fd74cbd6",
+        "header": "Country or unrecognized territory",
+        "source": null,
+        "overlap": 27,
+        "coverage": 0.5294117647058824,
+        "information": 222.49903206601803,
+        "pair_id": "d5a6b87a22dac418e469bced5de84cad"
+      },
+      {
+        "column_id": "mentor:5a70c6dac868a712fd781ee8:0",
+        "table_id": "5a70c6dac868a712fd781ee8",
+        "header": "Country | Country",
+        "source": null,
+        "overlap": 27,
+        "coverage": 0.5294117647058824,
+        "information": 221.76306411532804,
+        "pair_id": "b03516d38a0580f8219324240f1b2ed2"
+      },
+      {
+        "column_id": "mentor:5a70d859c868a712fd79bbb2:0",
+        "table_id": "5a70d859c868a712fd79bbb2",
+        "header": "Country",
+        "source": null,
+        "overlap": 27,
+        "coverage": 0.5294117647058824,
+        "information": 216.9747123650999,
+        "pair_id": "b7289d758d40f84ae74a4a5ae7086222"
+      },
+      {
+        "column_id": "mentor:5a708d36c868a712fd72d1f9:1",
+        "table_id": "5a708d36c868a712fd72d1f9",
+        "header": "Country name",
+        "source": null,
+        "overlap": 26,
+        "coverage": 0.5098039215686274,
+        "information": 213.47372593853513,
+        "pair_id": "162ea5e4e4adb581ad73668a724532cf"
+      },
+      {
+        "column_id": "mentor:5a70ab6fc868a712fd75d1df:0",
+        "table_id": "5a70ab6fc868a712fd75d1df",
+        "header": "Country",
+        "source": null,
+        "overlap": 26,
+        "coverage": 0.5098039215686274,
+        "information": 211.98308780908016,
+        "pair_id": "6155f485d0ef2453ee41df1fe98632cf"
+      },
+      {
+        "column_id": "mentor:5a708ee7c868a712fd72f285:0",
+        "table_id": "5a708ee7c868a712fd72f285",
+        "header": "Country",
+        "source": null,
+        "overlap": 26,
+        "coverage": 0.5098039215686274,
+        "information": 210.8351650648677,
+        "pair_id": "3e42186df1ea5ed67a21618f56f7ec7f"
+      },
+      {
+        "column_id": "mentor:5a70ca3ec868a712fd7871c6:0",
+        "table_id": "5a70ca3ec868a712fd7871c6",
+        "header": null,
+        "source": null,
+        "overlap": 26,
+        "coverage": 0.5098039215686274,
+        "information": 210.8351650648677,
+        "pair_id": "57aedb876b387b760049363179e4765a"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a709a83c868a712fd7435e0:2",
+    "table_id": "5a709a83c868a712fd7435e0",
+    "article_group": "article:list of awards and nominations received by kylie minogue",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-004",
+    "split": "exploratory",
+    "values": [
+      "ARIA Hall of Fame",
+      "Album Of The Year",
+      "Album of the Year",
+      "Best Female Artist",
+      "Best Music DVD",
+      "Best Pop Release",
+      "Best Video",
+      "Breakthrough Artist - Album",
+      "Highest Selling Album",
+      "Highest Selling Single",
+      "Outstanding Achievement Award",
+      "Single Of The Year",
+      "Single of the Year",
+      "Song of the Year",
+      "Special Achievement Award"
+    ],
+    "excluded_ids": [
+      "mentor:5a709a83c868a712fd7435e0:0",
+      "mentor:5a709a83c868a712fd7435e0:1",
+      "mentor:5a709a83c868a712fd7435e0:2"
+    ],
+    "expected_postings": 811,
+    "candidate_count": 504,
+    "hits": [
+      {
+        "column_id": "mentor:5a70a24ac868a712fd74fa54:2",
+        "table_id": "5a70a24ac868a712fd74fa54",
+        "header": "Award",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.6,
+        "information": 102.22171048467906,
+        "pair_id": "64c99e987eba8f24d8d154bcce2fced8"
+      },
+      {
+        "column_id": "mentor:5a70acf0c868a712fd75f7e0:1",
+        "table_id": "5a70acf0c868a712fd75f7e0",
+        "header": "Award",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.6,
+        "information": 101.61697426146316,
+        "pair_id": "c062e82b884b63d87fc4a1018abd75d0"
+      },
+      {
+        "column_id": "mentor:5a70bd8fc868a712fd7755f9:2",
+        "table_id": "5a70bd8fc868a712fd7755f9",
+        "header": "Award",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5333333333333333,
+        "information": 88.53869535613454,
+        "pair_id": "2d5045814ca95a148a03ee3c63842032"
+      },
+      {
+        "column_id": "mentor:5a70a408c868a712fd752b50:2",
+        "table_id": "5a70a408c868a712fd752b50",
+        "header": "Award",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5333333333333333,
+        "information": 85.98925018520899,
+        "pair_id": "729f4e449e379aa0aab786744491f63f"
+      },
+      {
+        "column_id": "mentor:5a70c4dfc868a712fd77f235:1",
+        "table_id": "5a70c4dfc868a712fd77f235",
+        "header": "Category",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 77.55340714418591,
+        "pair_id": "f56af34c72bfe8849f38a2a7fc9c259e"
+      },
+      {
+        "column_id": "mentor:5a70bb3bc868a712fd7724d2:2",
+        "table_id": "5a70bb3bc868a712fd7724d2",
+        "header": "Award",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 76.18457200443781,
+        "pair_id": "ade3eda5263f85d3217111b67ff23374"
+      },
+      {
+        "column_id": "mentor:5a70a949c868a712fd75a136:2",
+        "table_id": "5a70a949c868a712fd75a136",
+        "header": "Award",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 75.67374638067182,
+        "pair_id": "e31cbc332f7533f9d2baf43c76544e77"
+      },
+      {
+        "column_id": "mentor:5a70de1ac868a712fd7a264a:2",
+        "table_id": "5a70de1ac868a712fd7a264a",
+        "header": "Award",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 74.13841644039142,
+        "pair_id": "f0a13b7b8d4bdca5c7d6250b5aa83d72"
+      },
+      {
+        "column_id": "mentor:5a70b3bbc868a712fd769b16:2",
+        "table_id": "5a70b3bbc868a712fd769b16",
+        "header": "Award",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.4,
+        "information": 64.04605618716846,
+        "pair_id": "ce6c5f778c0cec5a2a8d66bef708a524"
+      },
+      {
+        "column_id": "mentor:5a709fd5c868a712fd74b9c1:2",
+        "table_id": "5a709fd5c868a712fd74b9c1",
+        "header": "Category",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.4,
+        "information": 62.94744389850036,
+        "pair_id": "fe0235cd8eca267f6005c759438c46dd"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70a849c868a712fd75869f:2",
+    "table_id": "5a70a849c868a712fd75869f",
+    "article_group": "article:list of disney animated shorts",
+    "cardinality_band": "6-20",
+    "cost_band": "1-100",
+    "query_id": "text-005",
+    "split": "exploratory",
+    "values": [
+      "Chris Buck Jennifer Lee",
+      "Dean Wellins",
+      "John Kahrs",
+      "Lauren MacMullan",
+      "Leo Matsuda",
+      "Nathan Greno Byron Howard",
+      "Patrick Osborne",
+      "Stevie Wermers Kevin Deters"
+    ],
+    "excluded_ids": [
+      "mentor:5a70a849c868a712fd75869f:0",
+      "mentor:5a70a849c868a712fd75869f:1",
+      "mentor:5a70a849c868a712fd75869f:2",
+      "mentor:5a70a849c868a712fd75869f:3",
+      "mentor:5a70a849c868a712fd75869f:4"
+    ],
+    "expected_postings": 34,
+    "candidate_count": 26,
+    "hits": [
+      {
+        "column_id": "mentor:5a7091b4c868a712fd732bd8:3",
+        "table_id": "5a7091b4c868a712fd732bd8",
+        "header": "Recipients and nominees",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.979065450666818,
+        "pair_id": "1a3d843429fd20a675ed66a9e882700c"
+      },
+      {
+        "column_id": "mentor:5a70a84bc868a712fd7586f5:1",
+        "table_id": "5a70a84bc868a712fd7586f5",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.979065450666818,
+        "pair_id": "844c4a01c1e1c70894dfc6979deef4d1"
+      },
+      {
+        "column_id": "mentor:5a70c9e4c868a712fd7868a5:2",
+        "table_id": "5a70c9e4c868a712fd7868a5",
+        "header": "Recipients and nominees",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.979065450666818,
+        "pair_id": "f27771506a95b56c2cf8aa2c22ab5163"
+      },
+      {
+        "column_id": "mentor:5a70d392c868a712fd794308:1",
+        "table_id": "5a70d392c868a712fd794308",
+        "header": "Director",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.979065450666818,
+        "pair_id": "4035d73c4ed8bf1aa7eb7b758a1dedc5"
+      },
+      {
+        "column_id": "mentor:5a70a849c868a712fd75869e:2",
+        "table_id": "5a70a849c868a712fd75869e",
+        "header": "Director",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.573600342558652,
+        "pair_id": "5217064b7cfe57dd0aac76ff380241f7"
+      },
+      {
+        "column_id": "mentor:5a70a849c868a712fd7586a0:2",
+        "table_id": "5a70a849c868a712fd7586a0",
+        "header": "Director",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.573600342558652,
+        "pair_id": "eca88ca1f5fa991988a851a10f873f71"
+      },
+      {
+        "column_id": "mentor:5a70b75dc868a712fd76dc5e:2",
+        "table_id": "5a70b75dc868a712fd76dc5e",
+        "header": "Recipient (if any)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.573600342558652,
+        "pair_id": "a6ec328c2ee3c8b657cb5a688bc4a8c1"
+      },
+      {
+        "column_id": "mentor:5a70b75dc868a712fd76dc60:2",
+        "table_id": "5a70b75dc868a712fd76dc60",
+        "header": "Recipient (if any)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.573600342558652,
+        "pair_id": "5f63c436cdccbe410de58f653808fad6"
+      },
+      {
+        "column_id": "mentor:5a70c3bbc868a712fd77df23:0",
+        "table_id": "5a70c3bbc868a712fd77df23",
+        "header": "Player | Player",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.062774718792662,
+        "pair_id": "2cb015b7e55e6658b54310724d1918e3"
+      },
+      {
+        "column_id": "mentor:5a70d5eac868a712fd7980ef:0",
+        "table_id": "5a70d5eac868a712fd7980ef",
+        "header": "Player | Player",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.125,
+        "information": 13.062774718792662,
+        "pair_id": "54ea9da6f1f8e4f46e04d75cdd947ec7"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a708e1fc868a712fd72e3b8:1",
+    "table_id": "5a708e1fc868a712fd72e3b8",
+    "article_group": "article:list of television stations in maine",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-006",
+    "split": "exploratory",
+    "values": [
+      "Augusta",
+      "Bangor",
+      "Biddeford",
+      "Calais",
+      "Lewiston",
+      "Orono",
+      "Poland Spring",
+      "Portland",
+      "Presque Isle",
+      "Waterville"
+    ],
+    "excluded_ids": [
+      "mentor:5a708e1fc868a712fd72e3b8:0",
+      "mentor:5a708e1fc868a712fd72e3b8:1",
+      "mentor:5a708e1fc868a712fd72e3b8:2",
+      "mentor:5a708e1fc868a712fd72e3b8:3",
+      "mentor:5a708e1fc868a712fd72e3b8:4"
+    ],
+    "expected_postings": 2028,
+    "candidate_count": 1731,
+    "hits": [
+      {
+        "column_id": "mentor:5a70cbc2c868a712fd7891ab:2",
+        "table_id": "5a70cbc2c868a712fd7891ab",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 79.66484339591672,
+        "pair_id": "3b3c23e35fe53e644d39ee1384999d44"
+      },
+      {
+        "column_id": "mentor:5a7096fbc868a712fd73dd17:1",
+        "table_id": "5a7096fbc868a712fd73dd17",
+        "header": "Location(s)",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 79.03913749615229,
+        "pair_id": "1dfed51eb78623298efe477b13471280"
+      },
+      {
+        "column_id": "mentor:5a70ae49c868a712fd7619b9:1",
+        "table_id": "5a70ae49c868a712fd7619b9",
+        "header": "Location",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 79.03913749615229,
+        "pair_id": "bb964d55f4756903bfb8746361d0739d"
+      },
+      {
+        "column_id": "mentor:5a709f46c868a712fd74a9a2:1",
+        "table_id": "5a709f46c868a712fd74a9a2",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 68.82127216117904,
+        "pair_id": "43e7b0ac05be0b1e7a26fa75d8ff0086"
+      },
+      {
+        "column_id": "mentor:5a70b03fc868a712fd7649ee:1",
+        "table_id": "5a70b03fc868a712fd7649ee",
+        "header": "Location",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 68.82127216117904,
+        "pair_id": "1f10afe73ec773ea2d66ac4a6bb3d003"
+      },
+      {
+        "column_id": "mentor:5a709c4dc868a712fd7463e5:1",
+        "table_id": "5a709c4dc868a712fd7463e5",
+        "header": "Location",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 68.7538308803835,
+        "pair_id": "60ea7314a89ac1847f98ba778f42ec25"
+      },
+      {
+        "column_id": "mentor:5a70b82cc868a712fd76e91e:1",
+        "table_id": "5a70b82cc868a712fd76e91e",
+        "header": "Residence",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 68.12812498061909,
+        "pair_id": "5a61fb252f9ac18016f219ea4d23fdfd"
+      },
+      {
+        "column_id": "mentor:5a70aaf7c868a712fd75c62e:1",
+        "table_id": "5a70aaf7c868a712fd75c62e",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.6,
+        "information": 60.611544630923305,
+        "pair_id": "3c5d97b9981faa9c2dc33b94afc2138a"
+      },
+      {
+        "column_id": "mentor:5a709d6bc868a712fd747ab1:2",
+        "table_id": "5a709d6bc868a712fd747ab1",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.6,
+        "information": 59.69838934682332,
+        "pair_id": "c751fc66e2f0dc53be3fab72e86cf8eb"
+      },
+      {
+        "column_id": "mentor:5a70d7a5c868a712fd79ac4a:1",
+        "table_id": "5a70d7a5c868a712fd79ac4a",
+        "header": "Residence",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.6,
+        "information": 59.69838934682332,
+        "pair_id": "cb4d3c0cc875cc3878982cedf790d874"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70d410c868a712fd7953f1:2",
+    "table_id": "5a70d410c868a712fd7953f1",
+    "article_group": "article:list of united kingdom by-elections (1806–18)",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-007",
+    "split": "exploratory",
+    "values": [
+      "Adolphus John Dalrymple",
+      "Alexander Abercromby",
+      "Alexander Boswell",
+      "Alexander Don",
+      "Alexander Maconochie",
+      "Alexander Stewart",
+      "Anthony Maitland",
+      "Archibald Campbell Colquhoun",
+      "Augustus John Foster",
+      "Barrington Pope Blachford",
+      "Benjamin Hall",
+      "Charles Barclay",
+      "Charles Compton Cavendish",
+      "Charles Edward Wilsonn",
+      "Charles Grant",
+      "Charles Harward Blunden",
+      "Charles Hulse",
+      "Charles Mackenzie Fraser",
+      "Charles Nicholas Pallmer",
+      "Charles Rodolph Trefusis",
+      "Charles Trelawny Brereton",
+      "Charles Wetherell",
+      "Cholmeley Dering",
+      "Christopher Idle",
+      "Coningsby Waldo Sibthorp",
+      "Daniel Webb Webber",
+      "Dominick Browne",
+      "Earl Gower",
+      "Earl of Rocksavage",
+      "Ebenezer John Collett",
+      "Edmond Alexander MacNaghten",
+      "Edmund Pollexfen Bastard",
+      "Edmund Wodehouse",
+      "Edward Bootle Wilbraham",
+      "Edward Golding",
+      "Edward Law",
+      "Edward Webb",
+      "Francis Horner",
+      "Frank Frank",
+      "Frederick John Robinson",
+      "George Allan",
+      "George Bankes",
+      "George Canning",
+      "George Canning II",
+      "George Dashwood",
+      "George Eden",
+      "George Hay Dawkins Pennant",
+      "George Henry Rose",
+      "George Macpherson Grant",
+      "George Ponsonby",
+      "George Purefoy-Jervoise",
+      "George Robert Dawson",
+      "George Tierney",
+      "George Watson Taylor",
+      "Granville Leveson Proby",
+      "Granville Venables Vernon",
+      "Henry Beauchamp Lygon",
+      "Henry Caulfeild",
+      "Henry Charles Sturt",
+      "Henry Fownes Luttrell",
+      "Henry Gally Knight",
+      "Henry Peter Brougham",
+      "Henry William Fitzgerald De Ros",
+      "Horatio George Powys Townshend",
+      "Hudson Gurney",
+      "James Barnett",
+      "James Beckford Wildman",
+      "James Evan Baillie",
+      "James Hamilton Stanhope",
+      "James Henry Leigh",
+      "James Hunter Blair",
+      "James Lenox William Naper",
+      "James Macdonald",
+      "John Bacon Sawrey Morritt",
+      "John Bastard",
+      "John Bolland",
+      "John Broadhurst",
+      "John Carter",
+      "John Christian Curwen",
+      "John Delgarno",
+      "John Fish",
+      "John Frederick Campbell",
+      "John George Lambton",
+      "John Henry Lowther",
+      "John Jacob Buxton",
+      "John Jones",
+      "John Leslie Foster",
+      "John Maberly",
+      "John Maitland",
+      "John Michel",
+      "John Paine Tudway",
+      "John Prendergast Vereker",
+      "John Singleton Copley",
+      "John Taylor",
+      "John Thomas Fane",
+      "Jonathan Raine",
+      "Joseph Birch",
+      "Joseph Phillimore",
+      "Joshua Spencer",
+      "Lord Arthur Moyses William Hill",
+      "Lord Binning",
+      "Lord Cochrane",
+      "Lord Evelyn James Stuart",
+      "Lord Frederick Cavendish Bentinck",
+      "Lord George Thomas Beresford",
+      "Lord Granville Somerset",
+      "Lord John Russell",
+      "Lord Proby",
+      "Lord Robert Spencer",
+      "Lord Strathavon",
+      "Lord William Charles O'Brien Fitzgerald",
+      "Lord William Henry Cavendish Bentinck",
+      "Lyndon Evelyn",
+      "Mark Wood",
+      "Marquess of Worcester",
+      "Masterton Ure",
+      "Matthew Wood",
+      "Nicholas Vansittart",
+      "Peter Patten",
+      "Ralph Franco",
+      "Richard Arkwright",
+      "Richard Ellison",
+      "Richard Lyster",
+      "Richard Nevill",
+      "Richard Power",
+      "Richard Sharp",
+      "Robert Anthony Latouche",
+      "Robert Frankland",
+      "Robert Gifford",
+      "Robert Peel",
+      "Robert Rickards",
+      "Robert William Newman",
+      "Samuel Romilly",
+      "Samuel Shepherd",
+      "Samuel Thornton",
+      "Sandford Graham",
+      "Sir Brent Spencer",
+      "Sir Charles Cockerell",
+      "Sir Charles John Greville",
+      "Sir Christopher Cole",
+      "Sir Edward Paget",
+      "Sir George Fitzgerald Hill",
+      "Sir George Johnstone Hope",
+      "Sir Gerard Noel Noel",
+      "Sir James Mackintosh",
+      "Sir James Suttie",
+      "Sir John Abercromby",
+      "Sir John Chetwode",
+      "Sir John Poo Beresford",
+      "Sir John Shelley",
+      "Sir John Thomas Duckworth",
+      "Sir Oswald Mosley",
+      "Sir Samuel Shepherd",
+      "Sir Thomas Brooke Pechell",
+      "Sir Thomas Picton",
+      "Sir William Abdy",
+      "Sir William Burroughs",
+      "Sir William Congreve",
+      "Sir William Garrow",
+      "Stephen Edward May",
+      "The Earl of Carhampton",
+      "The Earl of Sefton",
+      "The Lord Graves",
+      "The Lord Huntingfield",
+      "Thomas Charles Stewart Corry",
+      "Thomas Grenville",
+      "Thomas Legh",
+      "Thomas Potter MacQueen",
+      "Thomas Wallace",
+      "Viscount Barnard",
+      "Viscount Cranborne",
+      "Viscount Deerhurst",
+      "Viscount Ebrington",
+      "Viscount FitzHarris",
+      "Viscount Glerawly",
+      "Viscount Lowther",
+      "Viscount Mahon",
+      "Viscount Pollington",
+      "Viscount Valletort",
+      "William A'court",
+      "William Chamberlayne",
+      "William Cust",
+      "William Douglas",
+      "William Dundas",
+      "William Edward Powell",
+      "William Fitzgerald",
+      "William Henry Ashhurst",
+      "William Hill",
+      "William Huskisson",
+      "William John Frederick Vane Powlett",
+      "William Lamb",
+      "William Parnell Hayes",
+      "William Sturges Bourne",
+      "William Taylor Money",
+      "William Thornton",
+      "William Tierney Robarts",
+      "William Waldegrave",
+      "William Wellesley Pole",
+      "William Yates Peel"
+    ],
+    "excluded_ids": [
+      "mentor:5a70d410c868a712fd7953f1:0",
+      "mentor:5a70d410c868a712fd7953f1:1",
+      "mentor:5a70d410c868a712fd7953f1:2",
+      "mentor:5a70d410c868a712fd7953f1:3"
+    ],
+    "expected_postings": 1507,
+    "candidate_count": 864,
+    "hits": [
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975ec:1",
+        "table_id": "5a70d569c868a712fd7975ec",
+        "header": "Former Incumbent",
+        "source": null,
+        "overlap": 32,
+        "coverage": 0.16080402010050251,
+        "information": 406.910310144678,
+        "pair_id": "ac39d8fc9f8ebaaaadff54f147963bf2"
+      },
+      {
+        "column_id": "mentor:5a70d40fc868a712fd7953f0:2",
+        "table_id": "5a70d40fc868a712fd7953f0",
+        "header": "Winner",
+        "source": null,
+        "overlap": 25,
+        "coverage": 0.12562814070351758,
+        "information": 314.0311196399356,
+        "pair_id": "0b5a663195f79a911cb87411e0fd0efa"
+      },
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975ed:1",
+        "table_id": "5a70d569c868a712fd7975ed",
+        "header": "Former Incumbent",
+        "source": null,
+        "overlap": 20,
+        "coverage": 0.10050251256281408,
+        "information": 248.1921255538661,
+        "pair_id": "791d573c362a08da09c67845038827b7"
+      },
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975ec:2",
+        "table_id": "5a70d569c868a712fd7975ec",
+        "header": "Winner",
+        "source": null,
+        "overlap": 18,
+        "coverage": 0.09045226130653267,
+        "information": 220.95118899287527,
+        "pair_id": "dfe313d7ba94c31fbb622cf990cc689a"
+      },
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975eb:1",
+        "table_id": "5a70d569c868a712fd7975eb",
+        "header": "Former incumbent",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.08040201005025126,
+        "information": 198.85553705003045,
+        "pair_id": "6d41b7156dd9cec40d5ca30c12ee4132"
+      },
+      {
+        "column_id": "mentor:5a70cdd6c868a712fd78d956:3",
+        "table_id": "5a70cdd6c868a712fd78d956",
+        "header": "Winner",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.07537688442211055,
+        "information": 180.52643828732167,
+        "pair_id": "1455049a287eea8276d1004b152cd733"
+      },
+      {
+        "column_id": "mentor:5a70cdd6c868a712fd78d956:2",
+        "table_id": "5a70cdd6c868a712fd78d956",
+        "header": "Former Incumbent",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.07035175879396985,
+        "information": 171.74032968754506,
+        "pair_id": "6783d9edc0670ffb06d14f853b5cf5b3"
+      },
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975ed:2",
+        "table_id": "5a70d569c868a712fd7975ed",
+        "header": "Winner",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.07035175879396985,
+        "information": 167.3824579949062,
+        "pair_id": "82b264e6787a09aa91c9e6485e8305da"
+      },
+      {
+        "column_id": "mentor:5a70d40fc868a712fd7953f0:1",
+        "table_id": "5a70d40fc868a712fd7953f0",
+        "header": "Former Incumbent",
+        "source": null,
+        "overlap": 13,
+        "coverage": 0.06532663316582915,
+        "information": 159.68085707761617,
+        "pair_id": "f58190cd8684284b5f1f2165bfc4efca"
+      },
+      {
+        "column_id": "mentor:5a70d569c868a712fd7975eb:2",
+        "table_id": "5a70d569c868a712fd7975eb",
+        "header": "Winner",
+        "source": null,
+        "overlap": 11,
+        "coverage": 0.05527638190954774,
+        "information": 139.95629156557504,
+        "pair_id": "0e911de1a268a6b5585cf5e1fb60f201"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70dbe9c868a712fd79f134:1",
+    "table_id": "5a70dbe9c868a712fd79f134",
+    "article_group": "article:yamna oubouhou",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-008",
+    "split": "exploratory",
+    "values": [
+      "Berlin, Germany",
+      "Edmonton, Canada",
+      "Maebashi, Japan",
+      "New Delhi, India",
+      "Rio de Janeiro, Brazil",
+      "Seville, Spain",
+      "Sydney, Australia"
+    ],
+    "excluded_ids": [
+      "mentor:5a70dbe9c868a712fd79f134:0",
+      "mentor:5a70dbe9c868a712fd79f134:1",
+      "mentor:5a70dbe9c868a712fd79f134:2"
+    ],
+    "expected_postings": 6847,
+    "candidate_count": 4806,
+    "hits": [
+      {
+        "column_id": "mentor:5a70a233c868a712fd74f893:1",
+        "table_id": "5a70a233c868a712fd74f893",
+        "header": "Venue",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.8571428571428571,
+        "information": 48.80844918849451,
+        "pair_id": "38c2f36772148320a93f89a74119968b"
+      },
+      {
+        "column_id": "mentor:5a709791c868a712fd73ee1d:1",
+        "table_id": "5a709791c868a712fd73ee1d",
+        "header": "Venue",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.8571428571428571,
+        "information": 46.90430845231549,
+        "pair_id": "444808a19258961cbf190d2936f59ba4"
+      },
+      {
+        "column_id": "mentor:5a70db53c868a712fd79e4fe:1",
+        "table_id": "5a70db53c868a712fd79e4fe",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 41.36317257576104,
+        "pair_id": "eb1c8c39de19c12d6c5a4313d3f362c4"
+      },
+      {
+        "column_id": "mentor:5a709bc8c868a712fd745799:1",
+        "table_id": "5a709bc8c868a712fd745799",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.52986410362011,
+        "pair_id": "625ff53a0571356113337c05b896c528"
+      },
+      {
+        "column_id": "mentor:5a709d2bc868a712fd747728:1",
+        "table_id": "5a709d2bc868a712fd747728",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.52986410362011,
+        "pair_id": "7c9560dda08a4567a8b0296e2bc8dd5e"
+      },
+      {
+        "column_id": "mentor:5a70a0aec868a712fd74d00e:1",
+        "table_id": "5a70a0aec868a712fd74d00e",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.52986410362011,
+        "pair_id": "9aff09f6675470faee8ada21f6289dba"
+      },
+      {
+        "column_id": "mentor:5a70a191c868a712fd74e9ce:1",
+        "table_id": "5a70a191c868a712fd74e9ce",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.52986410362011,
+        "pair_id": "3fb097ba00b20bf75ac19972810260fb"
+      },
+      {
+        "column_id": "mentor:5a70a1d2c868a712fd74f10c:1",
+        "table_id": "5a70a1d2c868a712fd74f10c",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.52986410362011,
+        "pair_id": "d99772016eca05cdec80bc02fc8f23d3"
+      },
+      {
+        "column_id": "mentor:5a709849c868a712fd73fc7d:1",
+        "table_id": "5a709849c868a712fd73fc7d",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.459031839582025,
+        "pair_id": "7b6cdbdf0279021e5658115eb1f4be32"
+      },
+      {
+        "column_id": "mentor:5a709e32c868a712fd748e34:1",
+        "table_id": "5a709e32c868a712fd748e34",
+        "header": "Venue",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.7142857142857143,
+        "information": 39.459031839582025,
+        "pair_id": "25aec4b52ff6bf6997460dd0dc5dcecc"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70e8dfc868a712fd7b2fb0:1",
+    "table_id": "5a70e8dfc868a712fd7b2fb0",
+    "article_group": "article:2001 winton v8 supercar round",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-009",
+    "split": "exploratory",
+    "values": [
+      "Brad Jones Racing",
+      "Briggs Motor Sport",
+      "Dick Johnson Racing",
+      "Garry Rogers Motorsport",
+      "Gibson Motor Sport",
+      "Glenn Seton Racing",
+      "Holden Racing Team",
+      "Imrie Motor Sport",
+      "John Faulkner Racing",
+      "K-mart Racing Team",
+      "Lansvale Racing Team",
+      "Larkham Motor Sport",
+      "McDougall Motorsport",
+      "Melbournes Cheapest Cars",
+      "Paragon Motorsport",
+      "Paul Little Racing",
+      "Paul Morris Motorsport",
+      "Paul Weel Racing",
+      "Perkins Engineering",
+      "Rod Nash Racing",
+      "Romano Racing",
+      "Steven Ellery Racing",
+      "Stone Brothers Racing",
+      "Team Kiwi Racing"
+    ],
+    "excluded_ids": [
+      "mentor:5a70e8dfc868a712fd7b2fb0:0",
+      "mentor:5a70e8dfc868a712fd7b2fb0:1",
+      "mentor:5a70e8dfc868a712fd7b2fb0:2"
+    ],
+    "expected_postings": 3678,
+    "candidate_count": 669,
+    "hits": [
+      {
+        "column_id": "mentor:5a70e8dfc868a712fd7b2fb2:1",
+        "table_id": "5a70e8dfc868a712fd7b2fb2",
+        "header": "Team",
+        "source": null,
+        "overlap": 24,
+        "coverage": 1.0,
+        "information": 240.67183376170615,
+        "pair_id": "5f27cb1b806079a369c69ef11216e780"
+      },
+      {
+        "column_id": "mentor:5a70e8dfc868a712fd7b2fb3:1",
+        "table_id": "5a70e8dfc868a712fd7b2fb3",
+        "header": "Team",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 231.64152820141751,
+        "pair_id": "fd78899fb978c56435963294a1f1967e"
+      },
+      {
+        "column_id": "mentor:5a70a5c9c868a712fd755594:0",
+        "table_id": "5a70a5c9c868a712fd755594",
+        "header": "Team",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 230.15850421383905,
+        "pair_id": "343ae8887d901540dbf8af5f14ab8b50"
+      },
+      {
+        "column_id": "mentor:5a70e8d5c868a712fd7b2e53:1",
+        "table_id": "5a70e8d5c868a712fd7b2e53",
+        "header": "Team",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 227.3859154915993,
+        "pair_id": "c5c7cb5d18188559607cc3541ea5b21b"
+      },
+      {
+        "column_id": "mentor:5a70e8d5c868a712fd7b2e55:1",
+        "table_id": "5a70e8d5c868a712fd7b2e55",
+        "header": "Team",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 227.3859154915993,
+        "pair_id": "331471fbdbfc77422a1659431c9287b9"
+      },
+      {
+        "column_id": "mentor:5a70e8d5c868a712fd7b2e56:1",
+        "table_id": "5a70e8d5c868a712fd7b2e56",
+        "header": "Team",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.9583333333333334,
+        "information": 227.3859154915993,
+        "pair_id": "6789edcab1bd42edb8f39fe28283795a"
+      },
+      {
+        "column_id": "mentor:5a70e8d5c868a712fd7b2e57:1",
+        "table_id": "5a70e8d5c868a712fd7b2e57",
+        "header": "Team",
+        "source": null,
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 218.35560993131065,
+        "pair_id": "c201c5f1902ff8072b6891ca715832a7"
+      },
+      {
+        "column_id": "mentor:5a70e8c7c868a712fd7b2d0c:1",
+        "table_id": "5a70e8c7c868a712fd7b2d0c",
+        "header": "Team",
+        "source": null,
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 216.60552315848312,
+        "pair_id": "1d5b5301a1dcc02dce08630c9985c1a9"
+      },
+      {
+        "column_id": "mentor:5a70e8c7c868a712fd7b2d0e:1",
+        "table_id": "5a70e8c7c868a712fd7b2d0e",
+        "header": "Team",
+        "source": null,
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 216.60552315848312,
+        "pair_id": "7de78c17146655504dab0dd4577dc6e5"
+      },
+      {
+        "column_id": "mentor:5a70e8c7c868a712fd7b2d0f:1",
+        "table_id": "5a70e8c7c868a712fd7b2d0f",
+        "header": "Team",
+        "source": null,
+        "overlap": 22,
+        "coverage": 0.9166666666666666,
+        "information": 216.60552315848312,
+        "pair_id": "230305511b6515c47268bdbc93988495"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70c854c868a712fd783ebb:1",
+    "table_id": "5a70c854c868a712fd783ebb",
+    "article_group": "article:italy at the 2012 summer olympics",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-010",
+    "split": "exploratory",
+    "values": [
+      "Bantamweight",
+      "Flyweight",
+      "Heavyweight",
+      "Light flyweight",
+      "Light welterweight",
+      "Lightweight",
+      "Super heavyweight"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c854c868a712fd783ebb:0",
+      "mentor:5a70c854c868a712fd783ebb:1",
+      "mentor:5a70c854c868a712fd783ebb:2",
+      "mentor:5a70c854c868a712fd783ebb:3",
+      "mentor:5a70c854c868a712fd783ebb:4",
+      "mentor:5a70c854c868a712fd783ebb:5",
+      "mentor:5a70c854c868a712fd783ebb:6"
+    ],
+    "expected_postings": 1458,
+    "candidate_count": 548,
+    "hits": [
+      {
+        "column_id": "mentor:5a70912ec868a712fd732186:0",
+        "table_id": "5a70912ec868a712fd732186",
+        "header": "Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "03b62b5a39ba78a9b5c6f6ffa1d649f5"
+      },
+      {
+        "column_id": "mentor:5a70919cc868a712fd732977:0",
+        "table_id": "5a70919cc868a712fd732977",
+        "header": "Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "34b13685a41cf7c393d1e6f0d638b621"
+      },
+      {
+        "column_id": "mentor:5a709223c868a712fd7338f6:1",
+        "table_id": "5a709223c868a712fd7338f6",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "54615ca999e6a757cb92bf9d3435adba"
+      },
+      {
+        "column_id": "mentor:5a709224c868a712fd733909:1",
+        "table_id": "5a709224c868a712fd733909",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "f867dc4353079305484abb4eec981038"
+      },
+      {
+        "column_id": "mentor:5a70957dc868a712fd73956d:1",
+        "table_id": "5a70957dc868a712fd73956d",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "7883924c8e5c099d6beb30cef3913774"
+      },
+      {
+        "column_id": "mentor:5a70a17dc868a712fd74e73d:0",
+        "table_id": "5a70a17dc868a712fd74e73d",
+        "header": "Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "e983c7f2118562e4d71cbe3f9139d4e5"
+      },
+      {
+        "column_id": "mentor:5a70afa6c868a712fd763bdd:1",
+        "table_id": "5a70afa6c868a712fd763bdd",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "ef8360ed246878c00e224776e9a3688e"
+      },
+      {
+        "column_id": "mentor:5a70b150c868a712fd76641d:1",
+        "table_id": "5a70b150c868a712fd76641d",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "8db9a397e357351878d4c5f43a2a240b"
+      },
+      {
+        "column_id": "mentor:5a70b152c868a712fd766442:1",
+        "table_id": "5a70b152c868a712fd766442",
+        "header": "Event | Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "59746aa15317fd6bd6d5ffc0eeccece1"
+      },
+      {
+        "column_id": "mentor:5a70bc4ec868a712fd773845:0",
+        "table_id": "5a70bc4ec868a712fd773845",
+        "header": "Event",
+        "source": null,
+        "overlap": 7,
+        "coverage": 1.0,
+        "information": 66.06159468778063,
+        "pair_id": "fe607aa5a0b32e0400dbc42e58b1b48f"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70ce62c868a712fd78e387:0",
+    "table_id": "5a70ce62c868a712fd78e387",
+    "article_group": "article:athletics at the 2009 summer universiade – men's 110 metres hurdles",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-011",
+    "split": "exploratory",
+    "values": [
+      "Adnan Malkić",
+      "Ahmad Hazer",
+      "Antti Korkealaakso",
+      "Augusto Stanley",
+      "Aydar Gilyazov",
+      "Christian de la Calle",
+      "Emanuele Abate",
+      "Ernesto Stanley",
+      "Ian McDonald",
+      "Ilija Cvijetić",
+      "John Burstow",
+      "Jon Yole Bentsen",
+      "Jorge McFarlane",
+      "Juha Sonck",
+      "Jurica Grabušić",
+      "Justin Merlino",
+      "Lehann Fourie",
+      "Matúš Janecek",
+      "Nenad Lončar",
+      "Nikola Marović",
+      "Ronald Bennett",
+      "Samuel Coco-Viloin",
+      "Wong Wai In",
+      "Xie Wenjun",
+      "Yin Jing"
+    ],
+    "excluded_ids": [
+      "mentor:5a70ce62c868a712fd78e387:0",
+      "mentor:5a70ce62c868a712fd78e387:1",
+      "mentor:5a70ce62c868a712fd78e387:2"
+    ],
+    "expected_postings": 133,
+    "candidate_count": 91,
+    "hits": [
+      {
+        "column_id": "mentor:5a70ccc8c868a712fd78b243:0",
+        "table_id": "5a70ccc8c868a712fd78b243",
+        "header": "Name",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.28,
+        "information": 90.59680811906581,
+        "pair_id": "9d094006a363d5c7a1ea60b678ab6182"
+      },
+      {
+        "column_id": "mentor:5a70c837c868a712fd783c2f:0",
+        "table_id": "5a70c837c868a712fd783c2f",
+        "header": "Name",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.16,
+        "information": 51.70413420478879,
+        "pair_id": "475c7c8b10a6f854a217172930d5664f"
+      },
+      {
+        "column_id": "mentor:5a70bc74c868a712fd773b4a:0",
+        "table_id": "5a70bc74c868a712fd773b4a",
+        "header": "Name",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.12,
+        "information": 38.75914252165251,
+        "pair_id": "34119a6145817b92c64f199656006db5"
+      },
+      {
+        "column_id": "mentor:5a70bcc0c868a712fd774249:1",
+        "table_id": "5a70bcc0c868a712fd774249",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 27.147200685117305,
+        "pair_id": "5bcab821df7ed79533dbd951dcd36875"
+      },
+      {
+        "column_id": "mentor:5a70d17bc868a712fd791acb:0",
+        "table_id": "5a70d17bc868a712fd791acb",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 25.760906323997414,
+        "pair_id": "b9bb9b6353e3d3ad7db41c72af40de75"
+      },
+      {
+        "column_id": "mentor:5a70cadac868a712fd787fdd:0",
+        "table_id": "5a70cadac868a712fd787fdd",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 25.43240225702538,
+        "pair_id": "825c7b3e2a9faacf8c9c61dc56ae474f"
+      },
+      {
+        "column_id": "mentor:5a70e22ec868a712fd7a89b6:0",
+        "table_id": "5a70e22ec868a712fd7a89b6",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 25.43240225702538,
+        "pair_id": "69c4c908b9eec561a14108d8067a0ac3"
+      },
+      {
+        "column_id": "mentor:5a70c0a3c868a712fd779a4b:0",
+        "table_id": "5a70c0a3c868a712fd779a4b",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 24.962398627779642,
+        "pair_id": "06abc3192c85f89ce1beb6896f80ec4c"
+      },
+      {
+        "column_id": "mentor:5a70c956c868a712fd785bcb:0",
+        "table_id": "5a70c956c868a712fd785bcb",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.08,
+        "information": 24.78007707098569,
+        "pair_id": "f4b1739f415fb5e96058d952fb9cf2a8"
+      },
+      {
+        "column_id": "mentor:5a70c9b2c868a712fd786413:1",
+        "table_id": "5a70c9b2c868a712fd786413",
+        "header": "Men's Track Winners | Name | Men's Field Winners | Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.04,
+        "information": 13.979065450666818,
+        "pair_id": "5257ae146cdfca4b21d257a2d4263ef0"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a708a8ec868a712fd72a8ba:1",
+    "table_id": "5a708a8ec868a712fd72a8ba",
+    "article_group": "article:cahiers du cinéma",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-012",
+    "split": "exploratory",
+    "values": [
+      "Alain Resnais",
+      "Alfred Hitchcock",
+      "François Truffaut",
+      "Fritz Lang",
+      "Howard Hawks",
+      "Ingmar Bergman",
+      "Kenji Mizoguchi",
+      "Robert Bresson",
+      "Sergei Eisenstein"
+    ],
+    "excluded_ids": [
+      "mentor:5a708a8ec868a712fd72a8ba:0",
+      "mentor:5a708a8ec868a712fd72a8ba:1",
+      "mentor:5a708a8ec868a712fd72a8ba:2"
+    ],
+    "expected_postings": 597,
+    "candidate_count": 482,
+    "hits": [
+      {
+        "column_id": "mentor:5a70aea0c868a712fd76241e:1",
+        "table_id": "5a70aea0c868a712fd76241e",
+        "header": "Director",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.6666666666666666,
+        "information": 64.46072582231619,
+        "pair_id": "ae5b2a9105cc2ff5a4958e22dc42e6c7"
+      },
+      {
+        "column_id": "mentor:5a70adbbc868a712fd760c89:1",
+        "table_id": "5a70adbbc868a712fd760c89",
+        "header": "Director",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.4444444444444444,
+        "information": 42.165555401118496,
+        "pair_id": "ba60a3d7fc724c710f6689583a70cd20"
+      },
+      {
+        "column_id": "mentor:5a70adc0c868a712fd760cca:1",
+        "table_id": "5a70adc0c868a712fd760cca",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.924159568735046,
+        "pair_id": "5b86922cc064e8f5e2a2376454d615c4"
+      },
+      {
+        "column_id": "mentor:5a70aafbc868a712fd75c67f:1",
+        "table_id": "5a70aafbc868a712fd75c67f",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.92288324437544,
+        "pair_id": "e6d826bb9a89692518abd7a6ffc70d88"
+      },
+      {
+        "column_id": "mentor:5a7092ccc868a712fd734911:1",
+        "table_id": "5a7092ccc868a712fd734911",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.55378578043815,
+        "pair_id": "05e1740d2368f2206cdba0fc30b16d5c"
+      },
+      {
+        "column_id": "mentor:5a708a8ec868a712fd72a8c1:1",
+        "table_id": "5a708a8ec868a712fd72a8c1",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.512963785917897,
+        "pair_id": "e1fa631b6b472dd9394b1acc84942e8f"
+      },
+      {
+        "column_id": "mentor:5a708a8ec868a712fd72a8bb:1",
+        "table_id": "5a708a8ec868a712fd72a8bb",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.399635100610894,
+        "pair_id": "75959d1f0aba02905dd7c6c69385c7a6"
+      },
+      {
+        "column_id": "mentor:5a70aa76c868a712fd75bb65:1",
+        "table_id": "5a70aa76c868a712fd75bb65",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.399635100610894,
+        "pair_id": "fbcbf8f26202919011d157560fb4ea4e"
+      },
+      {
+        "column_id": "mentor:5a708a8ec868a712fd72a8be:1",
+        "table_id": "5a708a8ec868a712fd72a8be",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.36454378079962,
+        "pair_id": "87f52e6d31a432fc7507c74c1a789dd6"
+      },
+      {
+        "column_id": "mentor:5a708a8ec868a712fd72a8bd:1",
+        "table_id": "5a708a8ec868a712fd72a8bd",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3333333333333333,
+        "information": 31.09175032084159,
+        "pair_id": "97908b5c92169a11edd8bf04a011231f"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70e0b9c868a712fd7a65f3:0",
+    "table_id": "5a70e0b9c868a712fd7a65f3",
+    "article_group": "article:2014–15 liga panameña de fútbol season",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-013",
+    "split": "exploratory",
+    "values": [
+      "Alianza",
+      "Atlético Chiriquí",
+      "Chepo",
+      "Chorrillo",
+      "Independiente",
+      "Plaza Amador",
+      "San Francisco",
+      "Sporting San Miguelito",
+      "Tauro",
+      "Árabe Unido"
+    ],
+    "excluded_ids": [
+      "mentor:5a70e0b9c868a712fd7a65f3:0",
+      "mentor:5a70e0b9c868a712fd7a65f3:1",
+      "mentor:5a70e0b9c868a712fd7a65f3:2",
+      "mentor:5a70e0b9c868a712fd7a65f3:3"
+    ],
+    "expected_postings": 1846,
+    "candidate_count": 1572,
+    "hits": [
+      {
+        "column_id": "mentor:5a70e0b9c868a712fd7a65f5:0",
+        "table_id": "5a70e0b9c868a712fd7a65f5",
+        "header": null,
+        "source": null,
+        "overlap": 10,
+        "coverage": 1.0,
+        "information": 104.12412721549425,
+        "pair_id": "3bee82c5975ca912a1ca193655696882"
+      },
+      {
+        "column_id": "mentor:5a70e0b9c868a712fd7a65f6:0",
+        "table_id": "5a70e0b9c868a712fd7a65f6",
+        "header": "Team",
+        "source": null,
+        "overlap": 10,
+        "coverage": 1.0,
+        "information": 104.12412721549425,
+        "pair_id": "b3449f8647011238ff08064aa5931852"
+      },
+      {
+        "column_id": "mentor:5a70e0b9c868a712fd7a65f7:0",
+        "table_id": "5a70e0b9c868a712fd7a65f7",
+        "header": null,
+        "source": null,
+        "overlap": 10,
+        "coverage": 1.0,
+        "information": 104.12412721549425,
+        "pair_id": "090057a01707daee236c8f1abd636a88"
+      },
+      {
+        "column_id": "mentor:5a70b67ac868a712fd76cfdc:0",
+        "table_id": "5a70b67ac868a712fd76cfdc",
+        "header": "Club",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "528a16806905be443d913931d515e696"
+      },
+      {
+        "column_id": "mentor:5a70bf07c868a712fd777675:0",
+        "table_id": "5a70bf07c868a712fd777675",
+        "header": "Club",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "676a7b0e0be1ec906aa5874b030333f0"
+      },
+      {
+        "column_id": "mentor:5a70bf07c868a712fd777676:0",
+        "table_id": "5a70bf07c868a712fd777676",
+        "header": null,
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "4b02fd60022ae14d0f2246864d7a51e0"
+      },
+      {
+        "column_id": "mentor:5a70bf07c868a712fd777677:0",
+        "table_id": "5a70bf07c868a712fd777677",
+        "header": null,
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "58c8ccf6e351a8c19ff1202cc4f4f394"
+      },
+      {
+        "column_id": "mentor:5a70ca96c868a712fd787a23:0",
+        "table_id": "5a70ca96c868a712fd787a23",
+        "header": "Club",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "1c49e8f3545dcf8c9b0137c9429dd649"
+      },
+      {
+        "column_id": "mentor:5a70ca96c868a712fd787a24:0",
+        "table_id": "5a70ca96c868a712fd787a24",
+        "header": null,
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "93c9384364c9c3d968bf4f5021bbe29a"
+      },
+      {
+        "column_id": "mentor:5a70ca96c868a712fd787a25:0",
+        "table_id": "5a70ca96c868a712fd787a25",
+        "header": null,
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 94.82719299195165,
+        "pair_id": "9b3fcc23cc3088c86ba6d622775c1509"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70d75cc868a712fd79a4e6:1",
+    "table_id": "5a70d75cc868a712fd79a4e6",
+    "article_group": "article:2013 challengers league",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-014",
+    "split": "exploratory",
+    "values": [
+      "Asan",
+      "Cheonan",
+      "Cheongju",
+      "Chuncheon",
+      "Gimpo",
+      "Goyang",
+      "Gwangju",
+      "Gyeongju",
+      "Hwaseong",
+      "Icheon",
+      "Jeonju",
+      "Paju",
+      "Pocheon",
+      "Seoul",
+      "Yangju",
+      "Yeonggwang"
+    ],
+    "excluded_ids": [
+      "mentor:5a70d75cc868a712fd79a4e6:0",
+      "mentor:5a70d75cc868a712fd79a4e6:1",
+      "mentor:5a70d75cc868a712fd79a4e6:2",
+      "mentor:5a70d75cc868a712fd79a4e6:3"
+    ],
+    "expected_postings": 1130,
+    "candidate_count": 825,
+    "hits": [
+      {
+        "column_id": "mentor:5a708aecc868a712fd72aedf:0",
+        "table_id": "5a708aecc868a712fd72aedf",
+        "header": "City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.9375,
+        "information": 168.50612004234497,
+        "pair_id": "f5c4a42097114c3fc96ed03e965832be"
+      },
+      {
+        "column_id": "mentor:5a70e3efc868a712fd7aaeab:1",
+        "table_id": "5a70e3efc868a712fd7aaeab",
+        "header": "City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.9375,
+        "information": 168.50612004234495,
+        "pair_id": "db0dd250b48a0b6cab0deb2512e37096"
+      },
+      {
+        "column_id": "mentor:5a70e4e6c868a712fd7acaaa:1",
+        "table_id": "5a70e4e6c868a712fd7acaaa",
+        "header": "City",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.875,
+        "information": 158.1243668522666,
+        "pair_id": "0a2d8e5caefaf0a6b6ab2ff722a2d44b"
+      },
+      {
+        "column_id": "mentor:5a70b2c9c868a712fd768582:1",
+        "table_id": "5a70b2c9c868a712fd768582",
+        "header": "City",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.875,
+        "information": 156.47296474073343,
+        "pair_id": "d460298dc37eae126fd1d3817c8583d6"
+      },
+      {
+        "column_id": "mentor:5a70ea5bc868a712fd7b51eb:1",
+        "table_id": "5a70ea5bc868a712fd7b51eb",
+        "header": "City",
+        "source": null,
+        "overlap": 13,
+        "coverage": 0.8125,
+        "information": 146.88614142552498,
+        "pair_id": "f813f86baa32b192d4672db09b1aab8a"
+      },
+      {
+        "column_id": "mentor:5a70cf0dc868a712fd78f07f:1",
+        "table_id": "5a70cf0dc868a712fd78f07f",
+        "header": "City",
+        "source": null,
+        "overlap": 13,
+        "coverage": 0.8125,
+        "information": 144.97880593985465,
+        "pair_id": "1ac38058ad69e6d1d94be53893586236"
+      },
+      {
+        "column_id": "mentor:5a70e5eec868a712fd7ae598:3",
+        "table_id": "5a70e5eec868a712fd7ae598",
+        "header": "Municipal",
+        "source": null,
+        "overlap": 12,
+        "coverage": 0.75,
+        "information": 138.75236721781434,
+        "pair_id": "bd5cb9a050b3f4573fce057b318d735f"
+      },
+      {
+        "column_id": "mentor:5a708df4c868a712fd72e100:1",
+        "table_id": "5a708df4c868a712fd72e100",
+        "header": "Name",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5,
+        "information": 92.32969029375275,
+        "pair_id": "9171fec932433805652725071df92216"
+      },
+      {
+        "column_id": "mentor:5a70b0a1c868a712fd76527c:0",
+        "table_id": "5a70b0a1c868a712fd76527c",
+        "header": "Municipal",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5,
+        "information": 92.32969029375275,
+        "pair_id": "e78058440466ea6757be02f6c6d76183"
+      },
+      {
+        "column_id": "mentor:5a70a7a4c868a712fd7576d6:1",
+        "table_id": "5a70a7a4c868a712fd7576d6",
+        "header": "City",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5,
+        "information": 85.69760281381043,
+        "pair_id": "263aa0279aa8bc81f52a04816e0312b2"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70b202c868a712fd7672d4:0",
+    "table_id": "5a70b202c868a712fd7672d4",
+    "article_group": "article:2008 cup of russia",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-015",
+    "split": "exploratory",
+    "values": [
+      "Alexandra Zaretski / Roman Zaretski",
+      "Allie Hann-McCurdy / Michael Coreno",
+      "Anastasia Platonova / Alexander Grachev",
+      "Anna Cappellini / Luca Lanotte",
+      "Anna Zadorozhniuk / Sergei Verbillo",
+      "Jana Khokhlova / Sergei Novitski",
+      "Katherine Copely / Deividas Stagniūnas",
+      "Meryl Davis / Charlie White",
+      "Oksana Domnina / Maxim Shabalin",
+      "Zoé Blanc / Pierre-Loup Bouquet"
+    ],
+    "excluded_ids": [
+      "mentor:5a70b202c868a712fd7672d4:0",
+      "mentor:5a70b202c868a712fd7672d4:1",
+      "mentor:5a70b202c868a712fd7672d4:2",
+      "mentor:5a70b202c868a712fd7672d4:3",
+      "mentor:5a70b202c868a712fd7672d4:4",
+      "mentor:5a70b202c868a712fd7672d4:5",
+      "mentor:5a70b202c868a712fd7672d4:6",
+      "mentor:5a70b202c868a712fd7672d4:7"
+    ],
+    "expected_postings": 393,
+    "candidate_count": 220,
+    "hits": [
+      {
+        "column_id": "mentor:5a70bc25c868a712fd773725:0",
+        "table_id": "5a70bc25c868a712fd773725",
+        "header": "Name",
+        "source": null,
+        "overlap": 10,
+        "coverage": 1.0,
+        "information": 111.70514218781584,
+        "pair_id": "a12fd848c7dfa289f6bfa8f72ba6eab7"
+      },
+      {
+        "column_id": "mentor:5a70bdf5c868a712fd775fab:0",
+        "table_id": "5a70bdf5c868a712fd775fab",
+        "header": "Name",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.9,
+        "information": 100.40022538657557,
+        "pair_id": "8b247402f82809e831a151448560e7ea"
+      },
+      {
+        "column_id": "mentor:5a70b0cbc868a712fd7656f0:0",
+        "table_id": "5a70b0cbc868a712fd7656f0",
+        "header": "Name",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 88.14146044115465,
+        "pair_id": "44ea0ef4aeda53087bf0e48fa95b2914"
+      },
+      {
+        "column_id": "mentor:5a70b0cbc868a712fd7656f1:0",
+        "table_id": "5a70b0cbc868a712fd7656f1",
+        "header": "Name",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 88.14146044115465,
+        "pair_id": "da5085c08efb87a9f4ec3d817658266c"
+      },
+      {
+        "column_id": "mentor:5a70b0cbc868a712fd7656f2:0",
+        "table_id": "5a70b0cbc868a712fd7656f2",
+        "header": "Name",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 88.14146044115465,
+        "pair_id": "4d6cfea57d17eef147fc02af0dcfcfbd"
+      },
+      {
+        "column_id": "mentor:5a70b0cbc868a712fd7656f3:0",
+        "table_id": "5a70b0cbc868a712fd7656f3",
+        "header": "Name",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.8,
+        "information": 88.14146044115465,
+        "pair_id": "87cd18092da4accb33a5945f864004fe"
+      },
+      {
+        "column_id": "mentor:5a70a704c868a712fd756dc4:0",
+        "table_id": "5a70a704c868a712fd756dc4",
+        "header": "Name",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 77.13565440818977,
+        "pair_id": "073a09019578a559e179c1b4757b4fda"
+      },
+      {
+        "column_id": "mentor:5a70d016c868a712fd790a99:0",
+        "table_id": "5a70d016c868a712fd790a99",
+        "header": "Skaters",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 77.12422571236614,
+        "pair_id": "e86481103cb8281a966508bd34342317"
+      },
+      {
+        "column_id": "mentor:5a70a5bbc868a712fd755464:0",
+        "table_id": "5a70a5bbc868a712fd755464",
+        "header": "Name",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.7,
+        "information": 76.64730164027583,
+        "pair_id": "311b8fdf378a990257164dd2dc2f4859"
+      },
+      {
+        "column_id": "mentor:5a70a53dc868a712fd754981:0",
+        "table_id": "5a70a53dc868a712fd754981",
+        "header": "Name",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.6,
+        "information": 66.45242582352728,
+        "pair_id": "b1a31713e61f9dfe3227f5cacd8c3045"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70e22ac868a712fd7a892b:0",
+    "table_id": "5a70e22ac868a712fd7a892b",
+    "article_group": "article:1920 college football all-southern team",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-016",
+    "split": "exploratory",
+    "values": [
+      "Al Clemens",
+      "Albert Staton",
+      "Artie Pew",
+      "Bill Fincher",
+      "Bill James",
+      "Bo McMillin",
+      "Buck Cheves",
+      "Buck Flowers",
+      "Buck Hatcher",
+      "Bum Day",
+      "Dummy Lebey",
+      "Ed Sherling",
+      "Emmett Sizemore",
+      "Fatty Warren",
+      "Frank Stubbs",
+      "Georgie Ratterman",
+      "Gink Hendrick",
+      "James Pearce",
+      "Joe Bennett",
+      "John Staton",
+      "Judy Harlan",
+      "Manning Jeter",
+      "Noah Caton",
+      "Noisy Grisham",
+      "Oscar Davis",
+      "Owen Reynolds",
+      "Puss Whelchel",
+      "Red Barron",
+      "Red Weaver",
+      "Riggs Stephenson",
+      "Speedy Speer",
+      "Sully Montgomery",
+      "Terry Snoddy",
+      "Tram Sessions",
+      "Yen Lightsey"
+    ],
+    "excluded_ids": [
+      "mentor:5a70e22ac868a712fd7a892b:0",
+      "mentor:5a70e22ac868a712fd7a892b:1",
+      "mentor:5a70e22ac868a712fd7a892b:2"
+    ],
+    "expected_postings": 177,
+    "candidate_count": 66,
+    "hits": [
+      {
+        "column_id": "mentor:5a70e6a8c868a712fd7af4be:1",
+        "table_id": "5a70e6a8c868a712fd7af4be",
+        "header": "Name",
+        "source": null,
+        "overlap": 11,
+        "coverage": 0.3142857142857143,
+        "information": 141.0393996677072,
+        "pair_id": "a8fa324341d8793f6db43e35af23ab0a"
+      },
+      {
+        "column_id": "mentor:5a70e22ac868a712fd7a892c:0",
+        "table_id": "5a70e22ac868a712fd7a892c",
+        "header": "Name",
+        "source": null,
+        "overlap": 11,
+        "coverage": 0.3142857142857143,
+        "information": 139.77908949357644,
+        "pair_id": "97ea7413285613f5c316b7759b85425e"
+      },
+      {
+        "column_id": "mentor:5a70e22ac868a712fd7a8933:0",
+        "table_id": "5a70e22ac868a712fd7a8933",
+        "header": "Name",
+        "source": null,
+        "overlap": 10,
+        "coverage": 0.2857142857142857,
+        "information": 128.34477069305365,
+        "pair_id": "69268795a80cfc6a871b695190938318"
+      },
+      {
+        "column_id": "mentor:5a70e69bc868a712fd7af37e:1",
+        "table_id": "5a70e69bc868a712fd7af37e",
+        "header": "Name",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.2571428571428571,
+        "information": 115.32501335934467,
+        "pair_id": "f8d473548b14d8cd4b93c054f281fcc1"
+      },
+      {
+        "column_id": "mentor:5a70e6d0c868a712fd7af8ac:1",
+        "table_id": "5a70e6d0c868a712fd7af8ac",
+        "header": "Name",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.2,
+        "information": 89.06333174743476,
+        "pair_id": "0c8557bbbd2587b61f291e9e3c341001"
+      },
+      {
+        "column_id": "mentor:5a70e43fc868a712fd7ab43d:0",
+        "table_id": "5a70e43fc868a712fd7ab43d",
+        "header": "Player",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.14285714285714285,
+        "information": 66.02152546072614,
+        "pair_id": "dda0720cfa07e686877f4653cc0e23c4"
+      },
+      {
+        "column_id": "mentor:5a70e6d5c868a712fd7af90d:1",
+        "table_id": "5a70e6d5c868a712fd7af90d",
+        "header": "Name",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.14285714285714285,
+        "information": 62.5846099964619,
+        "pair_id": "63007ec882f632f7e42eb42cc81ab472"
+      },
+      {
+        "column_id": "mentor:5a70abb1c868a712fd75d719:0",
+        "table_id": "5a70abb1c868a712fd75d719",
+        "header": "Name",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.14285714285714285,
+        "information": 62.50699939375698,
+        "pair_id": "07e0bbe224ad864e00abab5f3a3bb024"
+      },
+      {
+        "column_id": "mentor:5a70c0abc868a712fd779b2f:0",
+        "table_id": "5a70c0abc868a712fd779b2f",
+        "header": "Player",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.11428571428571428,
+        "information": 53.71903722533105,
+        "pair_id": "7850bdaf23155c6e4599e1540e3f63f1"
+      },
+      {
+        "column_id": "mentor:5a70e1bfc868a712fd7a7fab:0",
+        "table_id": "5a70e1bfc868a712fd7a7fab",
+        "header": "Player",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.11428571428571428,
+        "information": 50.607375484769996,
+        "pair_id": "5452d4e630b8d8d6d5ecdf14e026df66"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70bda3c868a712fd7757eb:0",
+    "table_id": "5a70bda3c868a712fd7757eb",
+    "article_group": "article:fifa puskás award",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "replace-020",
+    "split": "exploratory",
+    "values": [
+      "Andrés Iniesta",
+      "Cristiano Ronaldo",
+      "Eliran Atar",
+      "Emmanuel Adebayor",
+      "Fernando Torres",
+      "Grafite",
+      "Katlego Mphela",
+      "Luis Ángel Landín",
+      "Michael Essien",
+      "Nilmar"
+    ],
+    "excluded_ids": [
+      "mentor:5a70bda3c868a712fd7757eb:0",
+      "mentor:5a70bda3c868a712fd7757eb:1",
+      "mentor:5a70bda3c868a712fd7757eb:2",
+      "mentor:5a70bda3c868a712fd7757eb:3",
+      "mentor:5a70bda3c868a712fd7757eb:4"
+    ],
+    "expected_postings": 162,
+    "candidate_count": 124,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a70a699c868a712fd75659a:0",
+        "table_id": "5a70a699c868a712fd75659a",
+        "header": "Player",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.4,
+        "information": 45.53610538301665,
+        "pair_id": "ce39fad2949541fd29aebac65a2a592a"
+      },
+      {
+        "column_id": "mentor:5a709fb8c868a712fd74b4e1:0",
+        "table_id": "5a709fb8c868a712fd74b4e1",
+        "header": "Name",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3,
+        "information": 35.071565999318985,
+        "pair_id": "577908e7bbbc73651929922b39203c7e"
+      },
+      {
+        "column_id": "mentor:5a70c29bc868a712fd77c94c:0",
+        "table_id": "5a70c29bc868a712fd77c94c",
+        "header": "Name",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3,
+        "information": 34.81513647037131,
+        "pair_id": "a6c452bda3b702b4b5952f620f9f220a"
+      },
+      {
+        "column_id": "mentor:5a70b5d5c868a712fd76c552:0",
+        "table_id": "5a70b5d5c868a712fd76c552",
+        "header": "Player",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3,
+        "information": 34.45846152643257,
+        "pair_id": "b52109cfd7779464a5caf31d35ddce44"
+      },
+      {
+        "column_id": "mentor:5a70bd9ac868a712fd775730:0",
+        "table_id": "5a70bd9ac868a712fd775730",
+        "header": "Player",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.3,
+        "information": 33.42884210925142,
+        "pair_id": "38c16cb413c414409893619af1a02f8c"
+      },
+      {
+        "column_id": "mentor:5a7096c4c868a712fd73d76f:0",
+        "table_id": "5a7096c4c868a712fd73d76f",
+        "header": "Player",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 24.47689081199794,
+        "pair_id": "15482cd0e7a580510cab4c5a6959cf5d"
+      },
+      {
+        "column_id": "mentor:5a70b63bc868a712fd76cc49:0",
+        "table_id": "5a70b63bc868a712fd76cc49",
+        "header": "Player",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 23.60142207464404,
+        "pair_id": "d3cde5365b22412c2f057260b5939406"
+      },
+      {
+        "column_id": "mentor:5a70c164c868a712fd77ac47:0",
+        "table_id": "5a70c164c868a712fd77ac47",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 23.60142207464404,
+        "pair_id": "b9fe7a5fc9a47663433560a68c27c0c0"
+      },
+      {
+        "column_id": "mentor:5a70c899c868a712fd7846c6:0",
+        "table_id": "5a70c899c868a712fd7846c6",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 23.60142207464404,
+        "pair_id": "46616ef0a4bc42aba0e4341649c30961"
+      },
+      {
+        "column_id": "mentor:5a70a45ec868a712fd7533b5:0",
+        "table_id": "5a70a45ec868a712fd7533b5",
+        "header": "Scorer",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 22.964302725553758,
+        "pair_id": "23bf047b91ae11b9633cfbf6aad5ec5e"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a708cd4c868a712fd72cb18:0",
+    "table_id": "5a708cd4c868a712fd72cb18",
+    "article_group": "article:list of drug-related deaths",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-018",
+    "split": "exploratory",
+    "values": [
+      "Bam Bam Bigelow",
+      "Barbette",
+      "Big George",
+      "Big Moe",
+      "Branwell Brontë",
+      "Brendan Behan",
+      "Charles Boyer",
+      "Chet Baker",
+      "Christopher Bowman",
+      "Clara Blandick",
+      "Count Gottfried von Bismarck",
+      "Dave Brockie",
+      "Derek Boogaard",
+      "Dianne Brimble",
+      "Duncan Gordon Boyes",
+      "Elisa Bridges",
+      "Erica Blasberg",
+      "Erik Brødreskift",
+      "George Best",
+      "Gertrude Bell",
+      "Jay Bennett",
+      "Jean-Michel Basquiat",
+      "Jennie Bosschieter",
+      "John Belushi",
+      "John Bonham",
+      "Jovan Belcher",
+      "Julia Bruns",
+      "Leah Betts",
+      "Len Bias",
+      "Lenny Bruce",
+      "Lester Bangs",
+      "Mattie Blaylock",
+      "Michael Carl Baze",
+      "Mike Bloomfield",
+      "Paul Butterfield",
+      "Richard Burton",
+      "Robert Barlow",
+      "Robert Bingham",
+      "Scot Breithaupt",
+      "Scotty Beckett",
+      "Sid Barnes",
+      "Steve Bechler",
+      "Ted Binion",
+      "Tim Buckley",
+      "Tom Baker",
+      "Tommy Bolin",
+      "Walter Patrick Bissell",
+      "Wes Berggren"
+    ],
+    "excluded_ids": [
+      "mentor:5a708cd4c868a712fd72cb18:0",
+      "mentor:5a708cd4c868a712fd72cb18:1",
+      "mentor:5a708cd4c868a712fd72cb18:2"
+    ],
+    "expected_postings": 247,
+    "candidate_count": 188,
+    "hits": [
+      {
+        "column_id": "mentor:5a708eeec868a712fd72f333:0",
+        "table_id": "5a708eeec868a712fd72f333",
+        "header": "Name",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.10416666666666667,
+        "information": 62.29504998918592,
+        "pair_id": "026e6ae609637fb26bb2027451281347"
+      },
+      {
+        "column_id": "mentor:5a70a1a1c868a712fd74ec18:0",
+        "table_id": "5a70a1a1c868a712fd74ec18",
+        "header": "Name",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.08333333333333333,
+        "information": 50.85683634440158,
+        "pair_id": "eafbd67dfcf2906184e51be6b239efe8"
+      },
+      {
+        "column_id": "mentor:5a708ce3c868a712fd72cca0:1",
+        "table_id": "5a708ce3c868a712fd72cca0",
+        "header": "Actor",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.041666666666666664,
+        "information": 23.232957922950845,
+        "pair_id": "0a3a5ddf5bbbbe16279f3fecbc84bb6b"
+      },
+      {
+        "column_id": "mentor:5a7097f2c868a712fd73f64c:1",
+        "table_id": "5a7097f2c868a712fd73f64c",
+        "header": "Actor",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.041666666666666664,
+        "information": 23.232957922950845,
+        "pair_id": "ee24fd88c232939bce05e1b929b31ff2"
+      },
+      {
+        "column_id": "mentor:5a70ea84c868a712fd7b55c7:3",
+        "table_id": "5a70ea84c868a712fd7b55c7",
+        "header": "Leading man",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.041666666666666664,
+        "information": 23.232957922950845,
+        "pair_id": "07bab6d36a872e9f8e0c5fc34e631f4c"
+      },
+      {
+        "column_id": "mentor:5a709f7fc868a712fd74afcd:2",
+        "table_id": "5a709f7fc868a712fd74afcd",
+        "header": "Subject(s)/based on",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.041666666666666664,
+        "information": 22.922802994647007,
+        "pair_id": "e0f8adcd5fa32f6e4dbf1b272d0fcefd"
+      },
+      {
+        "column_id": "mentor:5a708daac868a712fd72da91:1",
+        "table_id": "5a708daac868a712fd72da91",
+        "header": "Role",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.020833333333333332,
+        "information": 13.979065450666818,
+        "pair_id": "e4e8d88555fdd2a516268e866bd7e021"
+      },
+      {
+        "column_id": "mentor:5a70914fc868a712fd7323e3:0",
+        "table_id": "5a70914fc868a712fd7323e3",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.020833333333333332,
+        "information": 13.979065450666818,
+        "pair_id": "ddadc3028a708ac40201466f90ad26a8"
+      },
+      {
+        "column_id": "mentor:5a70926dc868a712fd7340a8:0",
+        "table_id": "5a70926dc868a712fd7340a8",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.020833333333333332,
+        "information": 13.979065450666818,
+        "pair_id": "1d431101097ad9a071535ab3aea382e8"
+      },
+      {
+        "column_id": "mentor:5a7094e6c868a712fd7381ef:1",
+        "table_id": "5a7094e6c868a712fd7381ef",
+        "header": "Centerfold model",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.020833333333333332,
+        "information": 13.979065450666818,
+        "pair_id": "6991242eea796066da9069b0ddedb4b1"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a7099c9c868a712fd741ff1:1",
+    "table_id": "5a7099c9c868a712fd741ff1",
+    "article_group": "article:jean nicod prize",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-019",
+    "split": "exploratory",
+    "values": [
+      "Central European University",
+      "Columbia University",
+      "Harvard University",
+      "Max Planck Institute for Evolutionary Anthropology, Leipzig",
+      "New York University",
+      "Princeton University",
+      "Rutgers University",
+      "Stanford University",
+      "Tufts University",
+      "University College London",
+      "University of California, Berkeley",
+      "University of California, Los Angeles",
+      "University of Connecticut",
+      "University of Stuttgart",
+      "Victoria University of Wellington"
+    ],
+    "excluded_ids": [
+      "mentor:5a7099c9c868a712fd741ff1:0",
+      "mentor:5a7099c9c868a712fd741ff1:1",
+      "mentor:5a7099c9c868a712fd741ff1:2",
+      "mentor:5a7099c9c868a712fd741ff1:3"
+    ],
+    "expected_postings": 827,
+    "candidate_count": 457,
+    "hits": [
+      {
+        "column_id": "mentor:5a709936c868a712fd741030:1",
+        "table_id": "5a709936c868a712fd741030",
+        "header": "University",
+        "source": null,
+        "overlap": 10,
+        "coverage": 0.6666666666666666,
+        "information": 104.13067889320672,
+        "pair_id": "5ad18579217e13bd2ce8c19c489babdc"
+      },
+      {
+        "column_id": "mentor:5a70ac63c868a712fd75e90c:0",
+        "table_id": "5a70ac63c868a712fd75e90c",
+        "header": "Institution",
+        "source": null,
+        "overlap": 10,
+        "coverage": 0.6666666666666666,
+        "information": 104.13067889320672,
+        "pair_id": "8605e5e14736f1bd34f4d17468282f54"
+      },
+      {
+        "column_id": "mentor:5a70cb05c868a712fd7883cb:1",
+        "table_id": "5a70cb05c868a712fd7883cb",
+        "header": "Administration",
+        "source": null,
+        "overlap": 9,
+        "coverage": 0.6,
+        "information": 92.71656280000143,
+        "pair_id": "ba37be4d7957939ffceb4b157c143282"
+      },
+      {
+        "column_id": "mentor:5a70b501c868a712fd76b3b2:2",
+        "table_id": "5a70b501c868a712fd76b3b2",
+        "header": "From",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5333333333333333,
+        "information": 83.06823068962095,
+        "pair_id": "0a43710c2c44556d7bbe1be7af09df83"
+      },
+      {
+        "column_id": "mentor:5a708b29c868a712fd72b2a2:2",
+        "table_id": "5a708b29c868a712fd72b2a2",
+        "header": "College",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5333333333333333,
+        "information": 82.51025828742925,
+        "pair_id": "f02635c66eca5d9d92730236177c6609"
+      },
+      {
+        "column_id": "mentor:5a70adddc868a712fd760fcb:1",
+        "table_id": "5a70adddc868a712fd760fcb",
+        "header": "University",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.5333333333333333,
+        "information": 82.51025828742925,
+        "pair_id": "023efd43b524bfd2941511c0c5d7ba55"
+      },
+      {
+        "column_id": "mentor:5a70aac0c868a712fd75c144:5",
+        "table_id": "5a70aac0c868a712fd75c144",
+        "header": "Education",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 72.75665097271917,
+        "pair_id": "6bd3d48ff51ab63d867b6ee85e8444f5"
+      },
+      {
+        "column_id": "mentor:5a70d7e4c868a712fd79b206:1",
+        "table_id": "5a70d7e4c868a712fd79b206",
+        "header": "Alma mater",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.4666666666666667,
+        "information": 72.14211074940665,
+        "pair_id": "72129f90b75f838875995f226c343d03"
+      },
+      {
+        "column_id": "mentor:5a70d3b8c868a712fd79478c:1",
+        "table_id": "5a70d3b8c868a712fd79478c",
+        "header": "Institution",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.4,
+        "information": 63.108318862338685,
+        "pair_id": "0be96dfd399689a7dc058c2832457696"
+      },
+      {
+        "column_id": "mentor:5a70996ac868a712fd7415b6:0",
+        "table_id": "5a70996ac868a712fd7415b6",
+        "header": "Institution",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.4,
+        "information": 62.58685897936339,
+        "pair_id": "c2559ee372bdcffebce12b9d83c3a64d"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70b0d9c868a712fd76580f:1",
+    "table_id": "5a70b0d9c868a712fd76580f",
+    "article_group": "article:list of greek films of the 1980s",
+    "cardinality_band": "21+",
+    "cost_band": "1-100",
+    "query_id": "text-020",
+    "split": "exploratory",
+    "values": [
+      "Christos Siopahas",
+      "Costas Ferris",
+      "Dimis Dadiras",
+      "Giannis Dalianidis",
+      "Giorgos Apostolidis",
+      "Giorgos Karypidis",
+      "Giorgos Katakouzinos",
+      "Giorgos Konstadinou",
+      "Giorgos Panousopoulos",
+      "Kostas Karayannis",
+      "Lakis Papastathis",
+      "Nikos Nikolaidis",
+      "Nikos Perakis",
+      "Nikos Tzimas",
+      "Pantelis Voulgaris",
+      "Takis Vougiouklakis",
+      "Theo Angelopoulos",
+      "Theodoros Angelopoulos",
+      "Thodoros Marangos",
+      "Yannis Smaragdis",
+      "Yiannis Hartomatzidis"
+    ],
+    "excluded_ids": [
+      "mentor:5a70b0d9c868a712fd76580f:0",
+      "mentor:5a70b0d9c868a712fd76580f:1",
+      "mentor:5a70b0d9c868a712fd76580f:2",
+      "mentor:5a70b0d9c868a712fd76580f:3"
+    ],
+    "expected_postings": 94,
+    "candidate_count": 57,
+    "hits": [
+      {
+        "column_id": "mentor:5a70b0d9c868a712fd765814:1",
+        "table_id": "5a70b0d9c868a712fd765814",
+        "header": "Director",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.2857142857142857,
+        "information": 75.77841297766096,
+        "pair_id": "1da21d6249c9d6c1e85e64150fe03f88"
+      },
+      {
+        "column_id": "mentor:5a70b0d9c868a712fd76580d:1",
+        "table_id": "5a70b0d9c868a712fd76580d",
+        "header": "Director",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.23809523809523808,
+        "information": 61.72238648585802,
+        "pair_id": "c9378626846320a7f093f5003e4e6db6"
+      },
+      {
+        "column_id": "mentor:5a70b0d9c868a712fd76580e:1",
+        "table_id": "5a70b0d9c868a712fd76580e",
+        "header": "Director",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.19047619047619047,
+        "information": 48.14878614329937,
+        "pair_id": "99538425ece11fc8fb7d7f026706b220"
+      },
+      {
+        "column_id": "mentor:5a70b0d9c868a712fd765812:1",
+        "table_id": "5a70b0d9c868a712fd765812",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.14285714285714285,
+        "information": 41.12626613578412,
+        "pair_id": "1b7bdb6d2bed1f47d2d48bafd36f6726"
+      },
+      {
+        "column_id": "mentor:5a70da2ac868a712fd79d3d7:1",
+        "table_id": "5a70da2ac868a712fd79d3d7",
+        "header": "Director",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.14285714285714285,
+        "information": 38.38184829051104,
+        "pair_id": "dd2ccfa4a6e41565bfaa961ec16ddb60"
+      },
+      {
+        "column_id": "mentor:5a70ab54c868a712fd75cf2f:2",
+        "table_id": "5a70ab54c868a712fd75cf2f",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.047619047619047616,
+        "information": 13.979065450666818,
+        "pair_id": "cbf15d378fb445de2100c1c42bd7551f"
+      },
+      {
+        "column_id": "mentor:5a70ab5bc868a712fd75cf9a:2",
+        "table_id": "5a70ab5bc868a712fd75cf9a",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.047619047619047616,
+        "information": 13.979065450666818,
+        "pair_id": "885634034e91e3f35d544c3bbde445b5"
+      },
+      {
+        "column_id": "mentor:5a70c5f4c868a712fd780a57:2",
+        "table_id": "5a70c5f4c868a712fd780a57",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.047619047619047616,
+        "information": 13.979065450666818,
+        "pair_id": "a7beacb60e4925fd9838270be41def5e"
+      },
+      {
+        "column_id": "mentor:5a70c6dbc868a712fd781f0c:2",
+        "table_id": "5a70c6dbc868a712fd781f0c",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.047619047619047616,
+        "information": 13.979065450666818,
+        "pair_id": "f5823cb4a5315020cb8446db5d4935f0"
+      },
+      {
+        "column_id": "mentor:5a70ab5bc868a712fd75cfa1:2",
+        "table_id": "5a70ab5bc868a712fd75cfa1",
+        "header": "Director(s)",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.047619047619047616,
+        "information": 13.573600342558652,
+        "pair_id": "91c49eb15bb21828da2c0acbd5036972"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70a347c868a712fd7517f3:1",
+    "table_id": "5a70a347c868a712fd7517f3",
+    "article_group": "article:jacques sernas",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-021",
+    "split": "exploratory",
+    "values": [
+      "Comedy",
+      "Drama",
+      "Historical",
+      "Spaghetti western",
+      "Spy film",
+      "adventure",
+      "biographical",
+      "comedy",
+      "drama",
+      "epic",
+      "historical drama",
+      "war"
+    ],
+    "excluded_ids": [
+      "mentor:5a70a347c868a712fd7517f3:0",
+      "mentor:5a70a347c868a712fd7517f3:1",
+      "mentor:5a70a347c868a712fd7517f3:2",
+      "mentor:5a70a347c868a712fd7517f3:3"
+    ],
+    "expected_postings": 3031,
+    "candidate_count": 1787,
+    "hits": [
+      {
+        "column_id": "mentor:5a70adacc868a712fd760b06:3",
+        "table_id": "5a70adacc868a712fd760b06",
+        "header": "Genre",
+        "source": null,
+        "overlap": 8,
+        "coverage": 0.6666666666666666,
+        "information": 83.63027287578453,
+        "pair_id": "e817c4f3bc060d5099d472c9c780e6dd"
+      },
+      {
+        "column_id": "mentor:5a70adacc868a712fd760b05:3",
+        "table_id": "5a70adacc868a712fd760b05",
+        "header": "Genre",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.5833333333333334,
+        "information": 72.06712120341876,
+        "pair_id": "7ee138ee360d4d46a12a83676c127a37"
+      },
+      {
+        "column_id": "mentor:5a70adadc868a712fd760b1d:3",
+        "table_id": "5a70adadc868a712fd760b1d",
+        "header": "Genre",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.5833333333333334,
+        "information": 71.99301323126504,
+        "pair_id": "acb5ff5de8a66721c54d05ee54493bd3"
+      },
+      {
+        "column_id": "mentor:5a70adacc868a712fd760b14:4",
+        "table_id": "5a70adacc868a712fd760b14",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 61.88904743192178,
+        "pair_id": "8841e207c20c65bdcc35c843462ee191"
+      },
+      {
+        "column_id": "mentor:5a70adadc868a712fd760b2b:3",
+        "table_id": "5a70adadc868a712fd760b2b",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 60.39064084574599,
+        "pair_id": "3c03f2d59d83b01f652ab3ee13b59ab8"
+      },
+      {
+        "column_id": "mentor:5a70adadc868a712fd760b17:3",
+        "table_id": "5a70adadc868a712fd760b17",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 59.92063721650026,
+        "pair_id": "f66db849cadc4472113c4b7a2cee18eb"
+      },
+      {
+        "column_id": "mentor:5a70adacc868a712fd760b04:3",
+        "table_id": "5a70adacc868a712fd760b04",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 59.489854300407806,
+        "pair_id": "455b07c4597832d09b55542e676d67cf"
+      },
+      {
+        "column_id": "mentor:5a70adadc868a712fd760b1e:3",
+        "table_id": "5a70adadc868a712fd760b1e",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 58.930238512472386,
+        "pair_id": "374e3c49347655e3f2d02ea4600a4b02"
+      },
+      {
+        "column_id": "mentor:5a70a163c868a712fd74e213:3",
+        "table_id": "5a70a163c868a712fd74e213",
+        "header": "Genre",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5,
+        "information": 57.187269207413756,
+        "pair_id": "5efa0bfbaf3ba2f9cbfac61461e464b6"
+      },
+      {
+        "column_id": "mentor:5a70adacc868a712fd760b08:3",
+        "table_id": "5a70adacc868a712fd760b08",
+        "header": "Genre",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.4166666666666667,
+        "information": 51.37703897052871,
+        "pair_id": "315eda344b08c6c8537692a26df72325"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70afd4c868a712fd7641b9:0",
+    "table_id": "5a70afd4c868a712fd7641b9",
+    "article_group": "article:california lieutenant gubernatorial election, 2002",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "text-022",
+    "split": "exploratory",
+    "values": [
+      "Alameda",
+      "Alpine",
+      "Amador",
+      "Butte",
+      "Calaveras",
+      "Colusa",
+      "Contra Costa",
+      "Del Norte",
+      "El Dorado",
+      "Fresno",
+      "Glenn",
+      "Humboldt",
+      "Imperial",
+      "Inyo",
+      "Kern",
+      "Kings",
+      "Lake",
+      "Lassen",
+      "Los Angeles",
+      "Madera",
+      "Marin",
+      "Mariposa",
+      "Mendocino",
+      "Merced",
+      "Modoc",
+      "Mono",
+      "Monterey",
+      "Napa",
+      "Nevada",
+      "Orange",
+      "Placer",
+      "Plumas",
+      "Riverside",
+      "Sacramento",
+      "San Benito",
+      "San Bernardino",
+      "San Diego",
+      "San Francisco",
+      "San Joaquin",
+      "San Luis Obispo",
+      "San Mateo",
+      "Santa Barbara",
+      "Santa Clara",
+      "Santa Cruz",
+      "Shasta",
+      "Sierra",
+      "Siskiyou",
+      "Solano",
+      "Sonoma",
+      "Stanislaus",
+      "Sutter",
+      "Tehama",
+      "Trinity",
+      "Tulare",
+      "Tuolumne",
+      "Ventura",
+      "Yolo",
+      "Yuba"
+    ],
+    "excluded_ids": [
+      "mentor:5a70afd4c868a712fd7641b9:0",
+      "mentor:5a70afd4c868a712fd7641b9:1",
+      "mentor:5a70afd4c868a712fd7641b9:2"
+    ],
+    "expected_postings": 14642,
+    "candidate_count": 6692,
+    "hits": [
+      {
+        "column_id": "mentor:5a7093eec868a712fd73669e:0",
+        "table_id": "5a7093eec868a712fd73669e",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "7de09bf639e85e0b60e9704c05dc9ccf"
+      },
+      {
+        "column_id": "mentor:5a7095a5c868a712fd739d6c:0",
+        "table_id": "5a7095a5c868a712fd739d6c",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "560b0abce106a6089b939a7ae352cfea"
+      },
+      {
+        "column_id": "mentor:5a70999bc868a712fd741b45:0",
+        "table_id": "5a70999bc868a712fd741b45",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "f1727e1ec3407c85830d66b4c40db4de"
+      },
+      {
+        "column_id": "mentor:5a709ab4c868a712fd743b2b:0",
+        "table_id": "5a709ab4c868a712fd743b2b",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "39b8d500e6e203da7cafa341642adf1c"
+      },
+      {
+        "column_id": "mentor:5a709ab4c868a712fd743b2e:0",
+        "table_id": "5a709ab4c868a712fd743b2e",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "5c58ff60e1dffa912a629d0142ba31cc"
+      },
+      {
+        "column_id": "mentor:5a709ab4c868a712fd743b30:0",
+        "table_id": "5a709ab4c868a712fd743b30",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "b981e430dce9bbe47f58097a4f74bd3e"
+      },
+      {
+        "column_id": "mentor:5a709ab4c868a712fd743b32:0",
+        "table_id": "5a709ab4c868a712fd743b32",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "c7c5ba803f4af6c51733d241a6041a3c"
+      },
+      {
+        "column_id": "mentor:5a709abec868a712fd743c25:0",
+        "table_id": "5a709abec868a712fd743c25",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "fd9aa8ac9cea1361e852693675829edf"
+      },
+      {
+        "column_id": "mentor:5a709abec868a712fd743c28:0",
+        "table_id": "5a709abec868a712fd743c28",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "4bf198f470b21e7066680f2db8841564"
+      },
+      {
+        "column_id": "mentor:5a709ac3c868a712fd743cf7:0",
+        "table_id": "5a709ac3c868a712fd743cf7",
+        "header": "County",
+        "source": null,
+        "overlap": 58,
+        "coverage": 1.0,
+        "information": 556.3960216087737,
+        "pair_id": "3b168ab8ce20405ec48aa4c05f16b226"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70948ac868a712fd73797b:0",
+    "table_id": "5a70948ac868a712fd73797b",
+    "article_group": "article:greatest britons spin-offs",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "replace-026",
+    "split": "exploratory",
+    "values": [
+      "Argentina",
+      "Australia",
+      "Belgium",
+      "Brazil",
+      "Bulgaria",
+      "Canada",
+      "Catalonia",
+      "Chile",
+      "Colombia",
+      "Croatia",
+      "Czech Republic",
+      "Europe",
+      "Finland",
+      "Flanders, Belgium",
+      "France",
+      "Georgia",
+      "Germany",
+      "Greece",
+      "Hungary",
+      "India",
+      "Ireland",
+      "Italy",
+      "Japan",
+      "Netherlands",
+      "New Zealand",
+      "Poland",
+      "Portugal",
+      "Romania",
+      "Russia",
+      "South Africa",
+      "Spain",
+      "Ukraine",
+      "United States",
+      "Wales",
+      "Wallonia, Belgium"
+    ],
+    "excluded_ids": [
+      "mentor:5a70948ac868a712fd73797b:0",
+      "mentor:5a70948ac868a712fd73797b:1",
+      "mentor:5a70948ac868a712fd73797b:2",
+      "mentor:5a70948ac868a712fd73797b:3"
+    ],
+    "expected_postings": 39685,
+    "candidate_count": 10762,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a7093cbc868a712fd73631b:2",
+        "table_id": "5a7093cbc868a712fd73631b",
+        "header": "Entity",
+        "source": null,
+        "overlap": 31,
+        "coverage": 0.8857142857142857,
+        "information": 239.22625605603218,
+        "pair_id": "d6a6311d2c686358f52032280e6bc0ab"
+      },
+      {
+        "column_id": "mentor:5a70ab6fc868a712fd75d1df:0",
+        "table_id": "5a70ab6fc868a712fd75d1df",
+        "header": "Country",
+        "source": null,
+        "overlap": 31,
+        "coverage": 0.8857142857142857,
+        "information": 239.22625605603218,
+        "pair_id": "38988a096d309c95bca6d2923d048d5e"
+      },
+      {
+        "column_id": "mentor:5a709f5cc868a712fd74ac14:0",
+        "table_id": "5a709f5cc868a712fd74ac14",
+        "header": "Country name | Country name",
+        "source": null,
+        "overlap": 31,
+        "coverage": 0.8857142857142857,
+        "information": 238.5631772862151,
+        "pair_id": "3cb28ae0f91b6cc74219207f05fe6118"
+      },
+      {
+        "column_id": "mentor:5a708ee7c868a712fd72f285:0",
+        "table_id": "5a708ee7c868a712fd72f285",
+        "header": "Country",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "6b304549e163494de07d9a6c2f130653"
+      },
+      {
+        "column_id": "mentor:5a709006c868a712fd730825:0",
+        "table_id": "5a709006c868a712fd730825",
+        "header": "Country",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "13023a4bbe328d612441f4c30ede48ca"
+      },
+      {
+        "column_id": "mentor:5a70aa27c868a712fd75b3a4:3",
+        "table_id": "5a70aa27c868a712fd75b3a4",
+        "header": "Country",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "42dde972deac20280e835d8668b92f07"
+      },
+      {
+        "column_id": "mentor:5a70b839c868a712fd76ea42:0",
+        "table_id": "5a70b839c868a712fd76ea42",
+        "header": "Country (current name and territory)",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "0f15c9d1489442cac17643e0d095acef"
+      },
+      {
+        "column_id": "mentor:5a70c407c868a712fd77e6b2:0",
+        "table_id": "5a70c407c868a712fd77e6b2",
+        "header": "Country/Territory",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "8eac860c46167b111fc84edc1ce402aa"
+      },
+      {
+        "column_id": "mentor:5a70ca3ec868a712fd7871c6:0",
+        "table_id": "5a70ca3ec868a712fd7871c6",
+        "header": null,
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "fbd709d83dbb8fc158564400107b234f"
+      },
+      {
+        "column_id": "mentor:5a70d859c868a712fd79bbb2:0",
+        "table_id": "5a70d859c868a712fd79bbb2",
+        "header": "Country",
+        "source": null,
+        "overlap": 30,
+        "coverage": 0.8571428571428571,
+        "information": 230.59904873884142,
+        "pair_id": "4a3edabc99baf399f2b73d6481f5d35f"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a70c35dc868a712fd77d703:1",
+    "table_id": "5a70c35dc868a712fd77d703",
+    "article_group": "article:asian cup table tennis tournament",
+    "cardinality_band": "21+",
+    "cost_band": "101-10000",
+    "query_id": "text-024",
+    "split": "exploratory",
+    "values": [
+      "Beijing",
+      "Changsha",
+      "Dhaka",
+      "Dubai",
+      "Guangzhou",
+      "Hangzhou",
+      "Hanoi",
+      "Hong Kong",
+      "Jaipur",
+      "Karachi",
+      "Kitakyushu",
+      "Kobe",
+      "Manila",
+      "Mumbai",
+      "New Delhi",
+      "Pune",
+      "Sapporo",
+      "Seoul",
+      "Shanghai",
+      "Shunde",
+      "Singapore",
+      "Wuhan",
+      "Wuxi"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c35dc868a712fd77d703:0",
+      "mentor:5a70c35dc868a712fd77d703:1",
+      "mentor:5a70c35dc868a712fd77d703:2",
+      "mentor:5a70c35dc868a712fd77d703:3",
+      "mentor:5a70c35dc868a712fd77d703:4"
+    ],
+    "expected_postings": 8806,
+    "candidate_count": 4864,
+    "hits": [
+      {
+        "column_id": "mentor:5a70c35dc868a712fd77d702:1",
+        "table_id": "5a70c35dc868a712fd77d702",
+        "header": "Host city",
+        "source": null,
+        "overlap": 22,
+        "coverage": 0.9565217391304348,
+        "information": 200.619698912101,
+        "pair_id": "466f7f1b04758281f3acdc56e45eed0a"
+      },
+      {
+        "column_id": "mentor:5a70a7a4c868a712fd7576d6:1",
+        "table_id": "5a70a7a4c868a712fd7576d6",
+        "header": "City",
+        "source": null,
+        "overlap": 17,
+        "coverage": 0.7391304347826086,
+        "information": 155.08069821580366,
+        "pair_id": "ff539011131a067a56b76b6f1ae9c93b"
+      },
+      {
+        "column_id": "mentor:5a70951ec868a712fd7389cd:0",
+        "table_id": "5a70951ec868a712fd7389cd",
+        "header": "City",
+        "source": null,
+        "overlap": 17,
+        "coverage": 0.7391304347826086,
+        "information": 150.59397323979906,
+        "pair_id": "cc551e84578915e25fe93a072e3fba29"
+      },
+      {
+        "column_id": "mentor:5a708b07c868a712fd72b06b:0",
+        "table_id": "5a708b07c868a712fd72b06b",
+        "header": "City",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.6956521739130435,
+        "information": 141.42238754314,
+        "pair_id": "f5fe288e9e0d9087138655065a31f208"
+      },
+      {
+        "column_id": "mentor:5a70a704c868a712fd756dcb:0",
+        "table_id": "5a70a704c868a712fd756dcb",
+        "header": "City",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.6956521739130435,
+        "information": 141.01551080937904,
+        "pair_id": "3b2bba525581232d90f487ca53dfc647"
+      },
+      {
+        "column_id": "mentor:5a70a75ec868a712fd7570df:1",
+        "table_id": "5a70a75ec868a712fd7570df",
+        "header": "City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.6521739130434783,
+        "information": 134.57258349460406,
+        "pair_id": "218411a444c2f7f243d85b027800ecf2"
+      },
+      {
+        "column_id": "mentor:5a709103c868a712fd731f44:0",
+        "table_id": "5a709103c868a712fd731f44",
+        "header": "City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.6521739130434783,
+        "information": 133.04508100993428,
+        "pair_id": "7c751404a6eccca2423162362e344945"
+      },
+      {
+        "column_id": "mentor:5a7094eac868a712fd738267:0",
+        "table_id": "5a7094eac868a712fd738267",
+        "header": "City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.6521739130434783,
+        "information": 132.52538308486893,
+        "pair_id": "00621c526513f6fe0a71de8f503681a3"
+      },
+      {
+        "column_id": "mentor:5a709145c868a712fd732334:1",
+        "table_id": "5a709145c868a712fd732334",
+        "header": "Location",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.6086956521739131,
+        "information": 123.18683759793011,
+        "pair_id": "4db7fcc0ef8fa9148f60c3cc52df1306"
+      },
+      {
+        "column_id": "mentor:5a70b4bfc868a712fd76aea6:1",
+        "table_id": "5a70b4bfc868a712fd76aea6",
+        "header": "City",
+        "source": null,
+        "overlap": 14,
+        "coverage": 0.6086956521739131,
+        "information": 122.97322347904898,
+        "pair_id": "b09ceff5676ae712a66be2c37c01bc7b"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70cbb0c868a712fd789043:0",
+    "table_id": "5a70cbb0c868a712fd789043",
+    "article_group": "article:athletics at the 2011 all-africa games – men's 3000 metres steeplechase",
+    "cardinality_band": "6-20",
+    "cost_band": "1-100",
+    "query_id": "text-025",
+    "split": "exploratory",
+    "values": [
+      "Abel Kiprop Mutai",
+      "Birhan Getahun",
+      "Idriss Yousif",
+      "Jacob Araptany",
+      "Jairus Kipchoge Birech",
+      "Myiramsabimama Angelime",
+      "Roba Gari",
+      "Roberto Mandje",
+      "Sisay Koreme",
+      "Weynay Ghebreselasse"
+    ],
+    "excluded_ids": [
+      "mentor:5a70cbb0c868a712fd789043:0",
+      "mentor:5a70cbb0c868a712fd789043:1",
+      "mentor:5a70cbb0c868a712fd789043:2"
+    ],
+    "expected_postings": 33,
+    "candidate_count": 22,
+    "hits": [
+      {
+        "column_id": "mentor:5a70cb62c868a712fd788a65:0",
+        "table_id": "5a70cb62c868a712fd788a65",
+        "header": "Name",
+        "source": null,
+        "overlap": 2,
+        "coverage": 0.2,
+        "information": 25.760906323997414,
+        "pair_id": "77f336d1fc6e48ffcf4fd14cf535a607"
+      },
+      {
+        "column_id": "mentor:5a70bc86c868a712fd773d02:1",
+        "table_id": "5a70bc86c868a712fd773d02",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.979065450666818,
+        "pair_id": "29f352f2544a05dc26a52b2f76b811fb"
+      },
+      {
+        "column_id": "mentor:5a70c9a7c868a712fd786374:0",
+        "table_id": "5a70c9a7c868a712fd786374",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.979065450666818,
+        "pair_id": "4414de1093e96af231b0776e8211a9b4"
+      },
+      {
+        "column_id": "mentor:5a70c9f4c868a712fd786a02:1",
+        "table_id": "5a70c9f4c868a712fd786a02",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.573600342558652,
+        "pair_id": "0de916b29ba6565d9e891280c3f0d277"
+      },
+      {
+        "column_id": "mentor:5a70d170c868a712fd7919e2:1",
+        "table_id": "5a70d170c868a712fd7919e2",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.573600342558652,
+        "pair_id": "c9ad732c9c7c17b23b8f620972d73c48"
+      },
+      {
+        "column_id": "mentor:5a70921cc868a712fd733803:0",
+        "table_id": "5a70921cc868a712fd733803",
+        "header": "Name",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.285918270106873,
+        "pair_id": "bf32d8b9d7f1caedf893002b369dad18"
+      },
+      {
+        "column_id": "mentor:5a70924fc868a712fd733db3:0",
+        "table_id": "5a70924fc868a712fd733db3",
+        "header": "Athlete | Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.285918270106873,
+        "pair_id": "b05a9c1774f521e021cf142d3ccfe58b"
+      },
+      {
+        "column_id": "mentor:5a70c133c868a712fd77a670:1",
+        "table_id": "5a70c133c868a712fd77a670",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 13.285918270106873,
+        "pair_id": "5392a5c9f9179eea175198b8d306a87b"
+      },
+      {
+        "column_id": "mentor:5a70a0dbc868a712fd74d3d0:1",
+        "table_id": "5a70a0dbc868a712fd74d3d0",
+        "header": "Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 12.880453161998707,
+        "pair_id": "680e6f711dddebffa6bd983860d4cdee"
+      },
+      {
+        "column_id": "mentor:5a70b156c868a712fd7664ad:0",
+        "table_id": "5a70b156c868a712fd7664ad",
+        "header": "Athlete | Athlete",
+        "source": null,
+        "overlap": 1,
+        "coverage": 0.1,
+        "information": 12.880453161998707,
+        "pair_id": "3a7af2062ac906200f55cc187505877b"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70d561c868a712fd797579:1",
+    "table_id": "5a70d561c868a712fd797579",
+    "article_group": "article:2013 campeonato ecuatoriano de fútbol serie a",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-026",
+    "split": "exploratory",
+    "values": [
+      "Ambato",
+      "Cuenca",
+      "Guayaquil",
+      "Loja",
+      "Manta",
+      "Quevedo",
+      "Quito",
+      "Sangolquí"
+    ],
+    "excluded_ids": [
+      "mentor:5a70d561c868a712fd797579:0",
+      "mentor:5a70d561c868a712fd797579:1",
+      "mentor:5a70d561c868a712fd797579:2",
+      "mentor:5a70d561c868a712fd797579:3",
+      "mentor:5a70d561c868a712fd797579:4"
+    ],
+    "expected_postings": 542,
+    "candidate_count": 355,
+    "hits": [
+      {
+        "column_id": "mentor:5a70cd40c868a712fd78c3b9:1",
+        "table_id": "5a70cd40c868a712fd78c3b9",
+        "header": "Home city",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.875,
+        "information": 74.97350924299688,
+        "pair_id": "bcc88800f750ff773c116e1b2fe50ecb"
+      },
+      {
+        "column_id": "mentor:5a70dc8fc868a712fd7a0163:1",
+        "table_id": "5a70dc8fc868a712fd7a0163",
+        "header": "Home city",
+        "source": null,
+        "overlap": 7,
+        "coverage": 0.875,
+        "information": 74.97350924299688,
+        "pair_id": "314f25ee8f889415573fc9c3f1b6b9b8"
+      },
+      {
+        "column_id": "mentor:5a709830c868a712fd73fb1f:1",
+        "table_id": "5a709830c868a712fd73fb1f",
+        "header": "Home city",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 64.683323246444,
+        "pair_id": "90e2b10023e882aaca479a4fbbcc1ee3"
+      },
+      {
+        "column_id": "mentor:5a70e2b4c868a712fd7a979a:1",
+        "table_id": "5a70e2b4c868a712fd7a979a",
+        "header": "Home city",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 64.683323246444,
+        "pair_id": "64602749b410e7cb1ac607292fc89f25"
+      },
+      {
+        "column_id": "mentor:5a70bd9ac868a712fd775729:1",
+        "table_id": "5a70bd9ac868a712fd775729",
+        "header": "Home city",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 63.7978041732366,
+        "pair_id": "e4092d15ca5661846526a77b00f28df2"
+      },
+      {
+        "column_id": "mentor:5a70ea1fc868a712fd7b4c8b:1",
+        "table_id": "5a70ea1fc868a712fd7b4c8b",
+        "header": "Home city",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 63.7978041732366,
+        "pair_id": "dcb90189ff106374b3cec6ad696337b8"
+      },
+      {
+        "column_id": "mentor:5a70c5fbc868a712fd780aa4:1",
+        "table_id": "5a70c5fbc868a712fd780aa4",
+        "header": "Home city",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 63.47935044211806,
+        "pair_id": "00b5d80a4212ae359fa8d6a0d1593049"
+      },
+      {
+        "column_id": "mentor:5a70b771c868a712fd76dd6a:2",
+        "table_id": "5a70b771c868a712fd76dd6a",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.75,
+        "information": 62.49852118910634,
+        "pair_id": "464ea20ebf27ed65e9bd39c515125091"
+      },
+      {
+        "column_id": "mentor:5a70d22dc868a712fd7927b3:2",
+        "table_id": "5a70d22dc868a712fd7927b3",
+        "header": "Hometown",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.625,
+        "information": 54.12892753362448,
+        "pair_id": "cafac978090b50f23604cda681dd3d13"
+      },
+      {
+        "column_id": "mentor:5a70bda2c868a712fd7757ad:1",
+        "table_id": "5a70bda2c868a712fd7757ad",
+        "header": "Meeting place of the Constituent Assembly",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.625,
+        "information": 53.50761817668372,
+        "pair_id": "d6a79379306c78a35700fef8a81df80a"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70c187c868a712fd77af31:1",
+    "table_id": "5a70c187c868a712fd77af31",
+    "article_group": "article:list of pretty little liars episodes",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "text-027",
+    "split": "exploratory",
+    "values": [
+      "Arlene Sanford",
+      "Chris Grismer",
+      "Elodie Keene",
+      "Jamie Babbit",
+      "Lesli Linka Glatter",
+      "Liz Friedlander",
+      "Michael Grossman",
+      "Norman Buckley",
+      "Paul Lazarus",
+      "Ron Lagomarsino",
+      "Wendey Stanzler"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c187c868a712fd77af31:0",
+      "mentor:5a70c187c868a712fd77af31:1",
+      "mentor:5a70c187c868a712fd77af31:2"
+    ],
+    "expected_postings": 380,
+    "candidate_count": 281,
+    "hits": [
+      {
+        "column_id": "mentor:5a70c187c868a712fd77af1d:1",
+        "table_id": "5a70c187c868a712fd77af1d",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 11,
+        "coverage": 1.0,
+        "information": 123.85966358833366,
+        "pair_id": "c5e1e670a862fccbe7ac2591d8f5218c"
+      },
+      {
+        "column_id": "mentor:5a70b176c868a712fd7666fc:1",
+        "table_id": "5a70b176c868a712fd7666fc",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5454545454545454,
+        "information": 67.86127364240954,
+        "pair_id": "4f1c2f36efe6f09c91666eeb41dc5090"
+      },
+      {
+        "column_id": "mentor:5a70b381c868a712fd7694c5:1",
+        "table_id": "5a70b381c868a712fd7694c5",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 6,
+        "coverage": 0.5454545454545454,
+        "information": 67.86127364240954,
+        "pair_id": "1ca4e4cfb5bd357c4385b8556a2cabd4"
+      },
+      {
+        "column_id": "mentor:5a70c187c868a712fd77af32:1",
+        "table_id": "5a70c187c868a712fd77af32",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.45454545454545453,
+        "information": 55.58901093849481,
+        "pair_id": "2d8e310f5df9acf6f07f1a44e2f6e909"
+      },
+      {
+        "column_id": "mentor:5a70d69cc868a712fd799079:1",
+        "table_id": "5a70d69cc868a712fd799079",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.45454545454545453,
+        "information": 55.58901093849481,
+        "pair_id": "40d3bd01870057b74844c1d1d55f25b6"
+      },
+      {
+        "column_id": "mentor:5a70c187c868a712fd77af33:1",
+        "table_id": "5a70c187c868a712fd77af33",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.36363636363636365,
+        "information": 44.942149998003195,
+        "pair_id": "8ed834ce8e1faaf8481f8ac75ce8e430"
+      },
+      {
+        "column_id": "mentor:5a70c187c868a712fd77af34:1",
+        "table_id": "5a70c187c868a712fd77af34",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.36363636363636365,
+        "information": 44.942149998003195,
+        "pair_id": "275bf8ea5ffcb3c29a8c1c7c63318ae3"
+      },
+      {
+        "column_id": "mentor:5a70de09c868a712fd7a24a9:1",
+        "table_id": "5a70de09c868a712fd7a24a9",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.36363636363636365,
+        "information": 44.942149998003195,
+        "pair_id": "a4318878c35485cf66e3edf3e09f2901"
+      },
+      {
+        "column_id": "mentor:5a70e47cc868a712fd7ab9ed:1",
+        "table_id": "5a70e47cc868a712fd7ab9ed",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.36363636363636365,
+        "information": 44.942149998003195,
+        "pair_id": "d54ffc73f5d78ab1e2982101ece4ddd7"
+      },
+      {
+        "column_id": "mentor:5a70c187c868a712fd77af35:1",
+        "table_id": "5a70c187c868a712fd77af35",
+        "header": "Directed by",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.2727272727272727,
+        "information": 34.0541270006947,
+        "pair_id": "678f414b0492f1d566ddce6feeb387c7"
+      }
+    ],
+    "ranking": "overlap-information-v2"
+  },
+  {
+    "column_id": "mentor:5a70c21cc868a712fd77bbe9:0",
+    "table_id": "5a70c21cc868a712fd77bbe9",
+    "article_group": "article:2010 heluva good! sour cream dips at the glen",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "extra-031",
+    "split": "exploratory",
+    "values": [
+      "A. J. Allmendinger",
+      "Andy Lally",
+      "Bobby Labonte",
+      "Boris Said",
+      "Brad Keselowski",
+      "Carl Edwards",
+      "Clint Bowyer",
+      "Dale Earnhardt, Jr.",
+      "Dave Blaney",
+      "David Gilliland",
+      "David Ragan",
+      "David Reutimann",
+      "Denny Hamlin",
+      "Elliott Sadler",
+      "Greg Biffle",
+      "J. J. Yeley",
+      "Jamie McMurray",
+      "Jeff Burton",
+      "Jeff Gordon",
+      "Jimmie Johnson",
+      "Joe Nemechek",
+      "Joey Logano",
+      "Juan Pablo Montoya",
+      "Kasey Kahne",
+      "Kevin Conway",
+      "Kevin Harvick",
+      "Kurt Busch",
+      "Kyle Busch",
+      "Marcos Ambrose",
+      "Mark Martin",
+      "Martin Truex, Jr.",
+      "Matt Kenseth",
+      "Max Papis",
+      "Michael McDowell",
+      "P. J. Jones",
+      "Patrick Carpentier",
+      "Paul Menard",
+      "Regan Smith",
+      "Robby Gordon",
+      "Ron Fellows",
+      "Ryan Newman",
+      "Sam Hornish, Jr.",
+      "Scott Speed",
+      "Tony Ave",
+      "Tony Stewart",
+      "Travis Kvapil"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c21cc868a712fd77bbe9:0",
+      "mentor:5a70c21cc868a712fd77bbe9:1",
+      "mentor:5a70c21cc868a712fd77bbe9:2"
+    ],
+    "expected_postings": 16554,
+    "candidate_count": 1467,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a70b822c868a712fd76e826:0",
+        "table_id": "5a70b822c868a712fd76e826",
+        "header": "Driver | Driver",
+        "source": null,
+        "overlap": 46,
+        "coverage": 1.0,
+        "information": 421.33055101950754,
+        "pair_id": "c77c5b91d6962e9b3350715ebfa7ccf5"
+      },
+      {
+        "column_id": "mentor:5a70b2b9c868a712fd7683fc:0",
+        "table_id": "5a70b2b9c868a712fd7683fc",
+        "header": "Driver | Driver | Driver",
+        "source": null,
+        "overlap": 43,
+        "coverage": 0.9347826086956522,
+        "information": 394.28488675360967,
+        "pair_id": "d3d197faf84fb0daafe657b18744e2cc"
+      },
+      {
+        "column_id": "mentor:5a70c2c6c868a712fd77cd0f:0",
+        "table_id": "5a70c2c6c868a712fd77cd0f",
+        "header": "Driver | Driver | Driver",
+        "source": null,
+        "overlap": 43,
+        "coverage": 0.9347826086956522,
+        "information": 390.29921890083057,
+        "pair_id": "75896447f5863bef7e38e51c6af88762"
+      },
+      {
+        "column_id": "mentor:5a70c21cc868a712fd77bbea:0",
+        "table_id": "5a70c21cc868a712fd77bbea",
+        "header": "Driver",
+        "source": null,
+        "overlap": 41,
+        "coverage": 0.8913043478260869,
+        "information": 369.19216806259334,
+        "pair_id": "fec19d50f3d15b57d4fa779b5b257397"
+      },
+      {
+        "column_id": "mentor:5a70c14dc868a712fd77a92a:0",
+        "table_id": "5a70c14dc868a712fd77a92a",
+        "header": "Driver",
+        "source": null,
+        "overlap": 41,
+        "coverage": 0.8913043478260869,
+        "information": 365.9981255195496,
+        "pair_id": "50652cf08c24afa968f600b019e7c6ee"
+      },
+      {
+        "column_id": "mentor:5a70c38dc868a712fd77da29:0",
+        "table_id": "5a70c38dc868a712fd77da29",
+        "header": "Driver",
+        "source": null,
+        "overlap": 41,
+        "coverage": 0.8913043478260869,
+        "information": 363.37993164756926,
+        "pair_id": "f29cb07e0199fb62508ffbc41015add8"
+      },
+      {
+        "column_id": "mentor:5a70c22ac868a712fd77bd31:0",
+        "table_id": "5a70c22ac868a712fd77bd31",
+        "header": "Driver",
+        "source": null,
+        "overlap": 40,
+        "coverage": 0.8695652173913043,
+        "information": 355.3585638815396,
+        "pair_id": "62d6a8d10c05c17bc9a68c8a7706167e"
+      },
+      {
+        "column_id": "mentor:5a70d313c868a712fd7938af:0",
+        "table_id": "5a70d313c868a712fd7938af",
+        "header": "Driver | Driver | Driver | Driver",
+        "source": null,
+        "overlap": 40,
+        "coverage": 0.8695652173913043,
+        "information": 354.17882399940146,
+        "pair_id": "d193029c6db6db8b9528f21305fa63bd"
+      },
+      {
+        "column_id": "mentor:5a70c02ac868a712fd778fab:0",
+        "table_id": "5a70c02ac868a712fd778fab",
+        "header": "Driver",
+        "source": null,
+        "overlap": 40,
+        "coverage": 0.8695652173913043,
+        "information": 353.75747355740555,
+        "pair_id": "2ac694db109b4648f6093071586cfa34"
+      },
+      {
+        "column_id": "mentor:5a70c02ec868a712fd778ff5:0",
+        "table_id": "5a70c02ec868a712fd778ff5",
+        "header": "Driver",
+        "source": null,
+        "overlap": 40,
+        "coverage": 0.8695652173913043,
+        "information": 353.75747355740555,
+        "pair_id": "6a57a100ae47e9ec790ffe4550a6634f"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a70c29fc868a712fd77c994:1",
+    "table_id": "5a70c29fc868a712fd77c994",
+    "article_group": "article:list of welsh premier league champions",
+    "cardinality_band": "6-20",
+    "cost_band": "101-10000",
+    "query_id": "extra-032",
+    "split": "exploratory",
+    "values": [
+      "Bangor City",
+      "Barry Town",
+      "Llanelli",
+      "Rhyl",
+      "The New Saints",
+      "Total Network Solutions"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c29fc868a712fd77c994:0",
+      "mentor:5a70c29fc868a712fd77c994:1",
+      "mentor:5a70c29fc868a712fd77c994:2",
+      "mentor:5a70c29fc868a712fd77c994:3",
+      "mentor:5a70c29fc868a712fd77c994:4"
+    ],
+    "expected_postings": 388,
+    "candidate_count": 268,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a708dc8c868a712fd72dd1d:2",
+        "table_id": "5a708dc8c868a712fd72dd1d",
+        "header": "Runners-up",
+        "source": null,
+        "overlap": 6,
+        "coverage": 1.0,
+        "information": 64.46891432274982,
+        "pair_id": "82230f2bf3bd9a4036a495d09a585092"
+      },
+      {
+        "column_id": "mentor:5a70bc11c868a712fd7735d0:1",
+        "table_id": "5a70bc11c868a712fd7735d0",
+        "header": "Winner | Home Team | Winner",
+        "source": null,
+        "overlap": 6,
+        "coverage": 1.0,
+        "information": 64.46891432274982,
+        "pair_id": "ab2026bf472c1c47f08b676b09f30524"
+      },
+      {
+        "column_id": "mentor:5a70c2a5c868a712fd77ca0e:1",
+        "table_id": "5a70c2a5c868a712fd77ca0e",
+        "header": "Champions | Champions",
+        "source": null,
+        "overlap": 6,
+        "coverage": 1.0,
+        "information": 64.46891432274982,
+        "pair_id": "33ef64012bb52207dfff547d3ad3e83d"
+      },
+      {
+        "column_id": "mentor:5a70bc11c868a712fd7735d0:3",
+        "table_id": "5a70bc11c868a712fd7735d0",
+        "header": "Runner-up | Away Team | Runner-up",
+        "source": null,
+        "overlap": 5,
+        "coverage": 0.8333333333333334,
+        "information": 53.93983641791459,
+        "pair_id": "2bb388d1f430e801124c5ce1db6010b9"
+      },
+      {
+        "column_id": "mentor:5a70a59bc868a712fd75516f:0",
+        "table_id": "5a70a59bc868a712fd75516f",
+        "header": "Team",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 43.977153988000154,
+        "pair_id": "d8e46073201320f9fd3da2d453983a19"
+      },
+      {
+        "column_id": "mentor:5a708dc8c868a712fd72dd1d:3",
+        "table_id": "5a708dc8c868a712fd72dd1d",
+        "header": "Third place",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 41.06466031301672,
+        "pair_id": "063c6dd892ef4a39d44dc13f7c328461"
+      },
+      {
+        "column_id": "mentor:5a70a472c868a712fd753599:1",
+        "table_id": "5a70a472c868a712fd753599",
+        "header": "Manager of the Month | Club",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 41.06466031301672,
+        "pair_id": "7c82107ddfb23c7498e56ec78f4a3e06"
+      },
+      {
+        "column_id": "mentor:5a70ae40c868a712fd7618f0:1",
+        "table_id": "5a70ae40c868a712fd7618f0",
+        "header": "Manager of the Month | Club",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 41.06466031301672,
+        "pair_id": "bdf66d818e3ad26a33c54a828d86a0bf"
+      },
+      {
+        "column_id": "mentor:5a70b3b4c868a712fd769a7e:0",
+        "table_id": "5a70b3b4c868a712fd769a7e",
+        "header": "Team 1",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 41.06466031301672,
+        "pair_id": "59bdb8f0e66ac0bf6f66943bb0ee0592"
+      },
+      {
+        "column_id": "mentor:5a70bb26c868a712fd77232d:1",
+        "table_id": "5a70bb26c868a712fd77232d",
+        "header": "Manager of the Month | Club",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 41.06466031301672,
+        "pair_id": "2bc6a6287dbebbfeac1d7fc51bc30d45"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a708dbcc868a712fd72dbe8:0",
+    "table_id": "5a708dbcc868a712fd72dbe8",
+    "article_group": "article:briana banks",
+    "cardinality_band": "6-20",
+    "cost_band": "1-100",
+    "query_id": "extra-033",
+    "split": "exploratory",
+    "values": [
+      "AFWG Award",
+      "AVN Award",
+      "Exotic Dancer Award",
+      "Hot d'Or Award",
+      "NightMoves Award",
+      "XRCO Award"
+    ],
+    "excluded_ids": [
+      "mentor:5a708dbcc868a712fd72dbe8:0",
+      "mentor:5a708dbcc868a712fd72dbe8:1",
+      "mentor:5a708dbcc868a712fd72dbe8:2"
+    ],
+    "expected_postings": 79,
+    "candidate_count": 32,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a708b97c868a712fd72b9dc:0",
+        "table_id": "5a708b97c868a712fd72b9dc",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 48.63840955941476,
+        "pair_id": "1239da28bfd64af0286d8aaa4582112a"
+      },
+      {
+        "column_id": "mentor:5a709755c868a712fd73e7b5:0",
+        "table_id": "5a709755c868a712fd73e7b5",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 4,
+        "coverage": 0.6666666666666666,
+        "information": 48.232944451306594,
+        "pair_id": "510060e354bff50654038ec9dc6cdefe"
+      },
+      {
+        "column_id": "mentor:5a70adcbc868a712fd760df1:0",
+        "table_id": "5a70adcbc868a712fd760df1",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 36.12568117754137,
+        "pair_id": "73b9a21cf271261f98f8f057bb7131b3"
+      },
+      {
+        "column_id": "mentor:5a709a58c868a712fd742fa3:0",
+        "table_id": "5a709a58c868a712fd742fa3",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "33ac6236c6a4a6841588fb3ca348d412"
+      },
+      {
+        "column_id": "mentor:5a70ae66c868a712fd761c0c:0",
+        "table_id": "5a70ae66c868a712fd761c0c",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "d0f7c4887128b34305e95d5f0eef371d"
+      },
+      {
+        "column_id": "mentor:5a70bb4cc868a712fd772682:0",
+        "table_id": "5a70bb4cc868a712fd772682",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "81f5a0287f49a075499cb3f58103f778"
+      },
+      {
+        "column_id": "mentor:5a70be4ec868a712fd77682f:0",
+        "table_id": "5a70be4ec868a712fd77682f",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "4bf49e801a996893a3c0785a6e0feabc"
+      },
+      {
+        "column_id": "mentor:5a70ddebc868a712fd7a21e0:0",
+        "table_id": "5a70ddebc868a712fd7a21e0",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "4f4ac519c3ebbccde48b2c8ab9cd9f54"
+      },
+      {
+        "column_id": "mentor:5a70e259c868a712fd7a8dcf:0",
+        "table_id": "5a70e259c868a712fd7a8dcf",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "771ad83a2633f5aa5e9baa18649e1272"
+      },
+      {
+        "column_id": "mentor:5a70e840c868a712fd7b1ebe:0",
+        "table_id": "5a70e840c868a712fd7b1ebe",
+        "header": "Ceremony",
+        "source": null,
+        "overlap": 3,
+        "coverage": 0.5,
+        "information": 34.659344108747945,
+        "pair_id": "cc7fe89e5a8e50dc575e8ae97fed95d0"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a70a681c868a712fd756464:1",
+    "table_id": "5a70a681c868a712fd756464",
+    "article_group": "article:list of ncaa division i men's basketball conference tournament champions",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "extra-034",
+    "split": "exploratory",
+    "values": [
+      "Akron",
+      "Alabama State",
+      "American",
+      "Binghamton",
+      "Cal State Northridge",
+      "Chattanooga",
+      "Cleveland State",
+      "Duke",
+      "East Tennessee State",
+      "Gonzaga",
+      "Louisville",
+      "Memphis",
+      "Mississippi State",
+      "Missouri",
+      "Morehead State",
+      "Morgan State",
+      "North Dakota State",
+      "Northern Iowa",
+      "Portland State",
+      "Purdue",
+      "Radford",
+      "Robert Morris",
+      "Siena",
+      "Stephen F. Austin",
+      "Temple",
+      "USC",
+      "Utah",
+      "Utah State",
+      "Virginia Commonwealth",
+      "WKU"
+    ],
+    "excluded_ids": [
+      "mentor:5a70a681c868a712fd756464:0",
+      "mentor:5a70a681c868a712fd756464:1",
+      "mentor:5a70a681c868a712fd756464:2",
+      "mentor:5a70a681c868a712fd756464:3"
+    ],
+    "expected_postings": 13827,
+    "candidate_count": 9664,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a70b52ec868a712fd76b71d:5",
+        "table_id": "5a70b52ec868a712fd76b71d",
+        "header": "Tournament Winner",
+        "source": null,
+        "overlap": 28,
+        "coverage": 0.9333333333333333,
+        "information": 244.6817030998513,
+        "pair_id": "2f67c500d69cd9937ddcd33477df1c2a"
+      },
+      {
+        "column_id": "mentor:5a70b866c868a712fd76ed1b:0",
+        "table_id": "5a70b866c868a712fd76ed1b",
+        "header": "Qualifying School | Qualifying School",
+        "source": null,
+        "overlap": 28,
+        "coverage": 0.9333333333333333,
+        "information": 244.6817030998513,
+        "pair_id": "82a045522e0139c2b6aada8bdc19f939"
+      },
+      {
+        "column_id": "mentor:5a70d3e2c868a712fd794e34:3",
+        "table_id": "5a70d3e2c868a712fd794e34",
+        "header": "Team",
+        "source": null,
+        "overlap": 27,
+        "coverage": 0.9,
+        "information": 239.15833066198516,
+        "pair_id": "58fb9ddabc3971d98803918759b71f54"
+      },
+      {
+        "column_id": "mentor:5a70a6bbc868a712fd75680a:0",
+        "table_id": "5a70a6bbc868a712fd75680a",
+        "header": "School",
+        "source": null,
+        "overlap": 27,
+        "coverage": 0.9,
+        "information": 236.81521302204152,
+        "pair_id": "d48970186d47c0aa936ba114089fb1a7"
+      },
+      {
+        "column_id": "mentor:5a70a6f1c868a712fd756c31:0",
+        "table_id": "5a70a6f1c868a712fd756c31",
+        "header": "School",
+        "source": null,
+        "overlap": 23,
+        "coverage": 0.7666666666666667,
+        "information": 201.99527350703312,
+        "pair_id": "b636eb3d48e6200ccb58d9a1d785736a"
+      },
+      {
+        "column_id": "mentor:5a70d418c868a712fd7954f1:3",
+        "table_id": "5a70d418c868a712fd7954f1",
+        "header": "Team",
+        "source": null,
+        "overlap": 19,
+        "coverage": 0.6333333333333333,
+        "information": 166.2325449653345,
+        "pair_id": "6e24f3fd97336c5ec3e0900a7b63a628"
+      },
+      {
+        "column_id": "mentor:5a70baaac868a712fd771a98:0",
+        "table_id": "5a70baaac868a712fd771a98",
+        "header": "Program",
+        "source": null,
+        "overlap": 18,
+        "coverage": 0.6,
+        "information": 155.14385127256386,
+        "pair_id": "de3d5fcbead903a2be64ce193f55b76a"
+      },
+      {
+        "column_id": "mentor:5a70b52ec868a712fd76b71d:1",
+        "table_id": "5a70b52ec868a712fd76b71d",
+        "header": "Regular Season Winner",
+        "source": null,
+        "overlap": 12,
+        "coverage": 0.4,
+        "information": 106.86108046238837,
+        "pair_id": "ace81966b759c4f290e2ab6c737fcf70"
+      },
+      {
+        "column_id": "mentor:5a70b501c868a712fd76b3bd:3",
+        "table_id": "5a70b501c868a712fd76b3bd",
+        "header": "From",
+        "source": null,
+        "overlap": 12,
+        "coverage": 0.4,
+        "information": 101.51646892296648,
+        "pair_id": "2f1f86555f43ab940620d75e1019b003"
+      },
+      {
+        "column_id": "mentor:5a70de54c868a712fd7a2af9:0",
+        "table_id": "5a70de54c868a712fd7a2af9",
+        "header": "School",
+        "source": null,
+        "overlap": 11,
+        "coverage": 0.36666666666666664,
+        "information": 100.63703091077974,
+        "pair_id": "5bc6a64e5f29077bc9b42630d52738e1"
+      }
+    ]
+  },
+  {
+    "column_id": "mentor:5a70c086c868a712fd779833:1",
+    "table_id": "5a70c086c868a712fd779833",
+    "article_group": "article:miss chinese international pageant 1992",
+    "cardinality_band": "21+",
+    "cost_band": "10001+",
+    "query_id": "extra-035",
+    "split": "exploratory",
+    "values": [
+      "Auckland",
+      "Bangkok",
+      "Brisbane",
+      "Calgary",
+      "Chicago",
+      "Edmonton",
+      "Hong Kong",
+      "Johannesburg",
+      "Macau",
+      "Manila",
+      "Montréal",
+      "Penang",
+      "San Francisco",
+      "Seattle",
+      "Singapore",
+      "Sydney",
+      "Tahiti",
+      "Taipei",
+      "Toronto",
+      "Vancouver",
+      "Victoria"
+    ],
+    "excluded_ids": [
+      "mentor:5a70c086c868a712fd779833:0",
+      "mentor:5a70c086c868a712fd779833:1",
+      "mentor:5a70c086c868a712fd779833:2"
+    ],
+    "expected_postings": 18139,
+    "candidate_count": 9924,
+    "ranking": "overlap-information-v2",
+    "hits": [
+      {
+        "column_id": "mentor:5a70cdcdc868a712fd78d8a9:1",
+        "table_id": "5a70cdcdc868a712fd78d8a9",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 20,
+        "coverage": 0.9523809523809523,
+        "information": 163.12918874609608,
+        "pair_id": "d0330ad43a337c5664de7aaff6f28445"
+      },
+      {
+        "column_id": "mentor:5a70c086c868a712fd77982f:1",
+        "table_id": "5a70c086c868a712fd77982f",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 17,
+        "coverage": 0.8095238095238095,
+        "information": 141.22601350440857,
+        "pair_id": "679ea084267c82a0c910f0b905e345f5"
+      },
+      {
+        "column_id": "mentor:5a70c086c868a712fd779832:1",
+        "table_id": "5a70c086c868a712fd779832",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 17,
+        "coverage": 0.8095238095238095,
+        "information": 138.27955397941528,
+        "pair_id": "89f18bd0bbd0d040a0e780be83244316"
+      },
+      {
+        "column_id": "mentor:5a70b6cdc868a712fd76d4ff:1",
+        "table_id": "5a70b6cdc868a712fd76d4ff",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.7619047619047619,
+        "information": 129.7913201897845,
+        "pair_id": "50ad6937f3920e488e9b43c14967f060"
+      },
+      {
+        "column_id": "mentor:5a70a704c868a712fd756dcb:0",
+        "table_id": "5a70a704c868a712fd756dcb",
+        "header": "City",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.7619047619047619,
+        "information": 128.6112642255266,
+        "pair_id": "55c4d9699ee41be91322674c91d87484"
+      },
+      {
+        "column_id": "mentor:5a70c74fc868a712fd7829fd:0",
+        "table_id": "5a70c74fc868a712fd7829fd",
+        "header": "City",
+        "source": null,
+        "overlap": 16,
+        "coverage": 0.7619047619047619,
+        "information": 126.87609230665628,
+        "pair_id": "044e3de5eb98da6ebda90c56747640f5"
+      },
+      {
+        "column_id": "mentor:5a70b6d2c868a712fd76d57b:1",
+        "table_id": "5a70b6d2c868a712fd76d57b",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.7142857142857143,
+        "information": 122.25479490558588,
+        "pair_id": "06400357f52b66e5547d797586e13c78"
+      },
+      {
+        "column_id": "mentor:5a70a500c868a712fd754476:1",
+        "table_id": "5a70a500c868a712fd754476",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.7142857142857143,
+        "information": 121.9964360632139,
+        "pair_id": "f7a8c7de3efceecbdf3b23901a9d4e9d"
+      },
+      {
+        "column_id": "mentor:5a70b782c868a712fd76de7c:1",
+        "table_id": "5a70b782c868a712fd76de7c",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.7142857142857143,
+        "information": 121.67730536137002,
+        "pair_id": "05c54f86f7106191b7f38d805ae4c36a"
+      },
+      {
+        "column_id": "mentor:5a70b9a7c868a712fd7705f3:1",
+        "table_id": "5a70b9a7c868a712fd7705f3",
+        "header": "Represented City",
+        "source": null,
+        "overlap": 15,
+        "coverage": 0.7142857142857143,
+        "information": 121.67730536137002,
+        "pair_id": "6a0e4e2da072cb7bca827f52c5020236"
+      }
+    ]
+  }
+]

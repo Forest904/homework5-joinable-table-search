@@ -1,0 +1,76 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-mini-semantic-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "4c6907dea0ca80310e96435cf98e7693",
+      "evidence_hash": "174d817617e27e742ab2c15666762031185f9e35977c113c3b0b7a3c8dd6e236",
+      "label": "relevant",
+      "reason": "La candidata mescola partiti e riepiloghi ma include esplicitamente Majority e Turnout. Le categorie di riepilogo sono compatibili con tutta la sorgente; occorre filtrare o tipizzare le righe prima di usarle.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "396d0da44a4308def9901a9eaa7031b3",
+      "evidence_hash": "3c304500873574173630c1a071c6969e39158ac1a937b1828c1b91f52c967984",
+      "label": "not_relevant",
+      "reason": "I nomi di carceri e i nomi di mulini rappresentano entità di tipi diversi. Nomi geografici condivisi senza identità di sito dimostrata non rendono le colonne semanticamente compatibili.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a19afdd0f1559576968d46e0e09cfabd",
+      "evidence_hash": "1c651720e8537a88f138359a02a97bcf83a003ef52b4dc70378f5eb658003e52",
+      "label": "relevant",
+      "reason": "La candidata contiene persone ma anche le righe Majority e Turnout, nello stesso ruolo riepilogativo dei valori sorgenti. La compatibilità riguarda quelle righe, da disambiguare rispetto alle persone.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "326b4ede2c5553641e0677ae9747bb24",
+      "evidence_hash": "05109570b1dae59c6b82d2178db0f72dec21de6241d76682f0bdc2f0250a8ffe",
+      "label": "relevant",
+      "reason": "Le due colonne contengono Majority e Turnout come categorie di riepilogo elettorale. Le categorie sono compatibili; per collegare misure servono anche il contesto dell’elezione e la distinzione fra indicatori.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d2662000e172f68dec67119e7e05a813",
+      "evidence_hash": "c0c09a4e0f95960a3eb9df22869c3fcedf76976943242ab3a1dabeab1f4d6785",
+      "label": "relevant",
+      "reason": "La candidata include partiti e riepiloghi elettorali. Majority e Turnout condividono il ruolo della sorgente; il collegamento è condizionato all’isolamento delle righe di riepilogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,37 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-mini-semantic-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "2b87d2cf37fae968ba33eb1cc5d5886c",
+      "evidence_hash": "982053773cf5c6370119a5fdc7ba6a6cf5e4f33b85d1061f35822c7ecda73b64",
+      "label": "relevant",
+      "reason": "I dati osservati delle due colonne sono le stesse due etichette riepilogative elettorali. Sono semanticamente compatibili come tipi di indicatore, conservando separato il contesto di ciascuna elezione.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f4b5d22298a4559942bb614d2f5840e9",
+      "evidence_hash": "b4236664b592ea66a40bad379b87b5feb8b4f816f575dcab4b6d10f9bb02665f",
+      "label": "relevant",
+      "reason": "Entrambe le colonne osservate elencano soltanto Majority e Turnout. È la stessa categorizzazione di indicatori elettorali, pur con elezioni diverse da mantenere nel contesto del collegamento.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,739 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-informative-new-only-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "db39ff1ea52f1bdf929cc7ef6b918ddd",
+      "evidence_hash": "746fa6649d6353682c6642acd522ac11e4bef5f7ba23adb0302c0f8b8813afec",
+      "label": "not_relevant",
+      "reason": "Church identifica chiese o tradizioni ecclesiali, mentre la sorgente contiene notazioni linguistiche e nomi di scritture o lingue. La parola condivisa non ha lo stesso ruolo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "baeee4e7c1a34ff49d8aabd469298430",
+      "evidence_hash": "76bd867c29e534e6324c0e8b6d6ce819fde02874ab424999f41f4e8d81c1cbc8",
+      "label": "not_relevant",
+      "reason": "Producer(s) elenca produttori musicali. Un nome coincidente con una lingua o notazione della sorgente è uno pseudonimo o nome personale, non la stessa entità linguistica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dfa5d81c07af2a6615416ad7b9dfcbef",
+      "evidence_hash": "0f7e790d415d350fbc351016d63217526580db73c55188e12a8741088a85f623",
+      "label": "not_relevant",
+      "reason": "Coptic è riportato come produttore musicale, mentre nella sorgente è associato a IPA e ICAO spelling in un contesto linguistico. È una coincidenza fra domini diversi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7b83a0d39b89340a137c00382fde084d",
+      "evidence_hash": "fe600298a0b9d89c1b429508bea9a898f135235e338d988ae396bd43769f9ac1",
+      "label": "not_relevant",
+      "reason": "Church contiene chiese o tradizioni ecclesiali come Maronite e Syro-Malabar. La sorgente riguarda notazioni e categorie linguistiche, non istituzioni religiose.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "18d2fa61a81f8a8f3a522cb737e4a46a",
+      "evidence_hash": "7ebe7b1e9796a2a6dc23edbdcb5a6a57ba995996625d62c345f60ce0c930b199",
+      "label": "not_relevant",
+      "reason": "West Eurasian component identifica componenti di ascendenza genetica, inclusa Coptic. Non identifica la lingua o scrittura del contesto linguistico della query.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6f013c79efd3c1b0e76d51836e8c4395",
+      "evidence_hash": "82dafa226c9f1a2fbfc50828b15eee62e0021291029fd71f018cc765b47a59a9",
+      "label": "not_relevant",
+      "reason": "La candidata identifica edifici e siti storici della White County in Arkansas; la sorgente riguarda mulini del Wiltshire. Un nome di edificio ripetuto non identifica lo stesso sito.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c640714aedf7348f8722033da18095fa",
+      "evidence_hash": "97d2be53953a38f6e67a9ea017f66e7a0e391df5c3865db5305ce0a8c16e536a",
+      "label": "undetermined",
+      "reason": "Entrambe possono menzionare luoghi del Wiltshire, ma la candidata identifica musei e residenze, mentre la sorgente mulini o tenute associate. Manca una chiave che confermi sito e granularità coincidenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "2ec6226c859a361e5da7bea7be82d7a8",
+      "evidence_hash": "88c8435f7b4553b50afb13b376778ae74c072f2cdb7d18be7ca353bf30210433",
+      "label": "not_relevant",
+      "reason": "Suburb identifica sobborghi dell'area di Brisbane; la sorgente identifica mulini e siti nel Wiltshire. Sono entità e aree geografiche differenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "2f22ae08b7266e023ae9613a217681b1",
+      "evidence_hash": "fdcf5c12498b89386e463d487105d0274ab141dc9d0bce47e9d072914990f905",
+      "label": "not_relevant",
+      "reason": "Townland identifica suddivisioni territoriali di Kinalmeaky, non mulini del Wiltshire. La somiglianza del toponimo non crea identità tra le entità.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c67a19ae2bcb1a2ee17ad81a4a46a69e",
+      "evidence_hash": "de8215eefd825cf6fa39b1954293cc963d34106f2f954d495db4d6a523f8009c",
+      "label": "not_relevant",
+      "reason": "La candidata elenca siti storici del Capital Regional District, con edifici militari e abitazioni; la sorgente riguarda mulini del Wiltshire. I nomi comuni non provano un sito condiviso.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7341fa2414fa30968c8ee31cfdda8799",
+      "evidence_hash": "9dfea0e719e1ef533048078823fefed11a96b04489a16e4b4a07b71d3713f089",
+      "label": "not_relevant",
+      "reason": "Name identifica locomotive della classe GWR 4900, anche quando prendono il nome da edifici. La query identifica mulini o siti: il nome commemorativo non è l'entità fisica originale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6155f485d0ef2453ee41df1fe98632cf",
+      "evidence_hash": "49d08008804daf3432a75c73e6ca555ccfebee80faa893a51c009ed741ee42d2",
+      "label": "relevant",
+      "reason": "Country identifica paesi come nella sorgente. Escludere aggregati sovranazionali come Europe e uniformare denominazioni storiche e qualifiche provinciali cinesi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "57aedb876b387b760049363179e4765a",
+      "evidence_hash": "f77624422c5f1191bcf1dd674c4a017823ab7416c13747d924034300a81f28f8",
+      "label": "relevant",
+      "reason": "Pur senza header, i record sono paesi e il contesto riguarda rappresentanze diplomatiche cinesi. Sono compatibili con Country; qualificare le varianti geopolitiche.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "844c4a01c1e1c70894dfc6979deef4d1",
+      "evidence_hash": "92eb7488e692b5d3e146aee2d93a972baa17214e2f27feb2868431be93b21eb1",
+      "label": "relevant",
+      "reason": "Director(s) contiene registi di animazione, con Chris Buck Jennifer Lee espliciti anche nella sorgente. Separare le co-regie conservando le identità dei componenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5f63c436cdccbe410de58f653808fad6",
+      "evidence_hash": "e9564978400432ee2f2d13dc186ba441e49a9b7368fe9154bae15b4d69a29848",
+      "label": "relevant",
+      "reason": "Recipient contiene persone accreditate o premiate per film Pixar, coerenti con il dominio personale dei registi di animazione. Separare crediti multipli e verificare l'identità delle persone.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "54ea9da6f1f8e4f46e04d75cdd947ec7",
+      "evidence_hash": "8f67211aee953a70fa5d4b7b516ef30a4defc221450d9cd369cd2037da4d15d2",
+      "label": "not_relevant",
+      "reason": "Player identifica giocatori della ITM Cup di rugby, mentre Director identifica registi Disney. La coincidenza di un nome non dimostra l'identità tra queste popolazioni professionali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4035d73c4ed8bf1aa7eb7b758a1dedc5",
+      "evidence_hash": "60d2e06b4c99e29ed19bfe75a34b96aa617ad1fe57b6f14b40c5b522cf124ebb",
+      "label": "relevant",
+      "reason": "Director identifica registi di lungometraggi animati, come la sorgente dei cortometraggi. Separare le co-regie e verificare varianti dei nomi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a6ec328c2ee3c8b657cb5a688bc4a8c1",
+      "evidence_hash": "41fe7202a2b6aa68bb56ab63f267dd9f469732aea7e51326b54fe4e0a6ce4268",
+      "label": "relevant",
+      "reason": "Recipient contiene professionisti del cinema d'animazione nominati individualmente o in gruppo. Il collegamento è sulla persona, dopo separazione dei nomi, non sull'identità del premio.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f27771506a95b56c2cf8aa2c22ab5163",
+      "evidence_hash": "d317d6bff18f4e716c77dce4c97b2b0c2f31877f171fc9aba84d6632745c1ab3",
+      "label": "relevant",
+      "reason": "Leo Matsuda e Jennifer Lee confermano persone del medesimo contesto d'animazione. Separare i destinatari multipli ed escludere voci non personali come Dreams.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "2cb015b7e55e6658b54310724d1918e3",
+      "evidence_hash": "e84b8c076067cb541b9647726748545a6b716a0c7f59beded15e171184d90c10",
+      "label": "not_relevant",
+      "reason": "La candidata identifica giocatori di rugby, non registi cinematografici. Le evidenze non offrono un'identità personale condivisa che giustifichi l'overlap nominale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "cb4d3c0cc875cc3878982cedf790d874",
+      "evidence_hash": "1592fd40c678dbe3d74d778b89a5540c39d37e8a36e9344e8b0d6af071af760f",
+      "label": "relevant",
+      "reason": "Residence identifica località del Maine come Bangor e Waterville, coerenti con City of license. Residenza e licenza sono relazioni diverse sulla stessa entità geografica; distinguere Poland da Poland Spring.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d99772016eca05cdec80bc02fc8f23d3",
+      "evidence_hash": "fec836f163bd846b977c0bdd5bbe4cb1466eb9162a73d4fe39f6a3060bc568fb",
+      "label": "relevant",
+      "reason": "Venue contiene città e paesi delle competizioni, con Sydney, Edmonton e Maebashi condivise. Stessa granularità geografica della query, distinta dall'identità dell'evento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3fb097ba00b20bf75ac19972810260fb",
+      "evidence_hash": "5dbbc2615c33523d35e79e97cc8adea35c52b4b4dede6b465c73160361168a68",
+      "label": "relevant",
+      "reason": "Le due Venue descrivono sedi cittadine delle gare, inclusa Sydney. Uniformare varianti come Gothenburg e Göteborg senza equiparare le competizioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "9aff09f6675470faee8ada21f6289dba",
+      "evidence_hash": "854cdbf11fb408f5c4092b20f2e545eabb10200aa312315581ada2ac4cd6765a",
+      "label": "relevant",
+      "reason": "Edmonton, Seville e Sydney compaiono come sedi città-paese in entrambe le colonne. Il diverso atleta non cambia l'identità del luogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "eb1c8c39de19c12d6c5a4313d3f362c4",
+      "evidence_hash": "5fd676230739d6904f41e49d6b5b411508faabc644331506565449f73d20c7e2",
+      "label": "relevant",
+      "reason": "Venue identifica le città delle competizioni; Maebashi, Edmonton e Seville sono evidenze dirette. Collegamento sul luogo, non sulla medesima gara.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "230305511b6515c47268bdbc93988495",
+      "evidence_hash": "f5e222e54fff37a3d3daf30ec5f702a72878d7e5ccce6440a68be40e5f1d6bd3",
+      "label": "relevant",
+      "reason": "Team identifica scuderie V8 del 2001 come Garry Rogers Motorsport e Perkins Engineering. Stessa granularità organizzativa della sorgente, con la gara come attributo separato.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7de78c17146655504dab0dd4577dc6e5",
+      "evidence_hash": "85f8a8d40c3e61db44a9f50e6745702d7a36c307ce8227233a9bbb344e90073c",
+      "label": "relevant",
+      "reason": "Lansvale Racing Team e McDougall Motorsport sono scuderie presenti anche nella query. Il collegamento riguarda il team, non automaticamente la stessa iscrizione alla gara.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c201c5f1902ff8072b6891ca715832a7",
+      "evidence_hash": "36c42f1dd6e731fc54a0438b6024fb03144620fa2fb0c25b09a8800a5e063230",
+      "label": "relevant",
+      "reason": "Le colonne rappresentano scuderie della stessa stagione V8; John Faulkner Racing e McDougall Motorsport confermano il dominio e il ruolo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5257ae146cdfca4b21d257a2d4263ef0",
+      "evidence_hash": "c8d6401a6c7b80bfce7bea0bef22758061ce15ba5389da698e8f7601e3dff0c3",
+      "label": "relevant",
+      "reason": "La candidata identifica atleti vincitori dei campionati finlandesi e mostra Antti Korkealaakso, presente nella sorgente. La specialità e il risultato restano separati dall'identità personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e6d826bb9a89692518abd7a6ffc70d88",
+      "evidence_hash": "144d8148f3b347411c42eb8e18692fb4d4a8b90afc37c9496ee5305aba989c9b",
+      "label": "relevant",
+      "reason": "Director identifica registi cinematografici, con Fritz Lang esplicito anche nella sorgente. La diversa selezione dei film non cambia la chiave personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5b86922cc064e8f5e2a2376454d615c4",
+      "evidence_hash": "41d08216a5744ce2a894eff7018ef0950fda2030c01df96e754ac310b37b74c0",
+      "label": "relevant",
+      "reason": "Alain Resnais e Robert Bresson compaiono come registi in entrambe le colonne. Stesso dominio personale; conservare l'anno come attributo del film.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "fbcbf8f26202919011d157560fb4ea4e",
+      "evidence_hash": "23cf14a7bd063c25b88fa497604f813476b7703a7586fe5422a0c96f4f8642aa",
+      "label": "relevant",
+      "reason": "Director dei film polizieschi contiene registi come Alfred Hitchcock, coerenti con la sorgente. Il genere del film non altera l'identità del regista.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "9b3fcc23cc3088c86ba6d622775c1509",
+      "evidence_hash": "5a0fdb85284fd668b75e156815b931c5caa474092fd385759378cccdfa0244c5",
+      "label": "relevant",
+      "reason": "Il contesto panamense e i nomi dei club, come Alianza e Tauro, identificano squadre compatibili con Team. Escludere Home Away, che è un'etichetta strutturale della matrice.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1d431101097ad9a071535ab3aea382e8",
+      "evidence_hash": "dfa8f35e6f9290d2f33d124634c6ceed31cea55af3a6bfa80854dc4e0eb5adb4",
+      "label": "relevant",
+      "reason": "Name identifica persone reali originarie dello Yorkshire, come la sorgente identifica persone decedute. Collegamento sull'identità personale, da disambiguare con dati biografici e non con la sola appartenenza a una lista.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6991242eea796066da9069b0ddedb4b1",
+      "evidence_hash": "5def94e3cbcd2d1e5176644aaec7599667f3dd56f0a3924bce13901c206c5648",
+      "label": "relevant",
+      "reason": "Centerfold model contiene nomi di persone, comprese modelle come Elisa Bridges. È compatibile con una chiave personale della sorgente; verificare identità e pseudonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e4e8d88555fdd2a516268e866bd7e021",
+      "evidence_hash": "d083beafa0b74734459c53432f15bb5df329789414ee75655aa5cbadafdc190b",
+      "label": "not_relevant",
+      "reason": "Role contiene personaggi interpretati da Fred Willard, con qualifiche voice e host; la sorgente contiene persone reali decedute. Il nome di un personaggio non identifica la persona omonima.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ddadc3028a708ac40201466f90ad26a8",
+      "evidence_hash": "68eb3bd4b1d3eb4568d6148690576880630b780454358ad3ef353509378b5e0a",
+      "label": "relevant",
+      "reason": "Name identifica persone insignite della Victoria Cross. Il diverso criterio di inclusione rispetto alla sorgente non cambia il tipo di entità personale; disambiguare con biografia e date.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0be96dfd399689a7dc058c2832457696",
+      "evidence_hash": "dc4ce81888018bb4ca69e80789ec4176dd31b5ef785801817325f54adbc8a479",
+      "label": "relevant",
+      "reason": "Institution contiene atenei come Harvard, Princeton e University of California Los Angeles, coerenti con Affiliation. La relazione con un giornale universitario non cambia l'identità dell'istituzione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "91c49eb15bb21828da2c0acbd5036972",
+      "evidence_hash": "b777e477108444b4d60bf3952752be0e100b9ce39fae56df6ad9c9b5c53c1826",
+      "label": "relevant",
+      "reason": "Director(s) identifica registi dei film candidati all'Oscar, coerenti con il dominio personale della sorgente. Verificare varianti dei nomi e separare eventuali co-regie.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "885634034e91e3f35d544c3bbde445b5",
+      "evidence_hash": "161440242d43a783e1e7409c5cd6acb4a82f66dfae89c7d49d62ec0abacc24e9",
+      "label": "relevant",
+      "reason": "Director(s) contiene persone che dirigono film, incluso un nome greco come Giorgos Katakouzinos. Stesso ruolo della query; separare crediti con più registi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "cbf15d378fb445de2100c1c42bd7551f",
+      "evidence_hash": "6e7f97ce57986ae094649b873294eb7a950b59eca95530a929dceacf2f971c57",
+      "label": "relevant",
+      "reason": "Director(s) identifica registi cinematografici, fra cui Giorgos Karypidis. Dominio e granularità personale sono compatibili con la sorgente, con verifica delle traslitterazioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a7beacb60e4925fd9838270be41def5e",
+      "evidence_hash": "991299817230c8a810201eea2915d4c0a9cfec6819c112459c3300eb6d1d0276",
+      "label": "relevant",
+      "reason": "La candidata elenca registi dei film del festival di Berlino. Il contesto del festival e quello della filmografia greca descrivono lo stesso tipo di persona professionale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f5823cb4a5315020cb8446db5d4935f0",
+      "evidence_hash": "5b40f4d4e4d71735d832fab42d36671b0cb512ecc6b9e2d2bbd327113f2cbfd5",
+      "label": "relevant",
+      "reason": "Director(s) contiene registi cinematografici, incluso Giorgos Panousopoulos. Il festival è un attributo del film e non un'identità diversa del regista.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "315eda344b08c6c8537692a26df72325",
+      "evidence_hash": "f1dece8f1478899c88a7260b98a3de24de1565377c0012240f3751fa97fee21b",
+      "label": "relevant",
+      "reason": "Genre contiene generi cinematografici come Drama e comedy, coerenti con la sorgente. Normalizzare maiuscole e combinazioni come Comedy Drama senza perdere i sottogeneri.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b09ceff5676ae712a66be2c37c01bc7b",
+      "evidence_hash": "a75be8a5ff46acccf99fb1fadb6a03cb077e18006f72eb3f6bff2dbf2a1fbbf1",
+      "label": "relevant",
+      "reason": "City identifica località dei World Trade Centers, come Pune, coerenti con Host city. Il diverso oggetto ospitato non cambia la città; aggiungere il paese per disambiguare gli omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c9ad732c9c7c17b23b8f620972d73c48",
+      "evidence_hash": "0b2a17ad75de38e544e5480fe86ff3f2a34b030b18e79501d0ea252506a25325",
+      "label": "relevant",
+      "reason": "Athlete contiene persone dell'atletica, con Birhan Getahun esplicito anche nella sorgente. Il meeting e la prestazione restano attributi separati dalla persona.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4414de1093e96af231b0776e8211a9b4",
+      "evidence_hash": "36102eb4218a731898f2526af43c3e8035ee820c343a45c4a6dcc933733cdcc3",
+      "label": "relevant",
+      "reason": "Name identifica atleti della squadra olimpica kenyana e mostra Abel Kiprop Mutai, presente nella sorgente. Stessa identità personale fra competizioni diverse.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0de916b29ba6565d9e891280c3f0d277",
+      "evidence_hash": "e73fd9f4a7487c5d6c3ba46463c43557a81536131f389789d641aa2beeb026e4",
+      "label": "relevant",
+      "reason": "Athlete elenca atleti, incluso Birhan Getahun della query. Separare le righe con più componenti di una staffetta per mantenere la granularità individuale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5392a5c9f9179eea175198b8d306a87b",
+      "evidence_hash": "bfcc2b1728e9b974788ab6d0302797c4c634f5490564980e0e01a44ec003db27",
+      "label": "relevant",
+      "reason": "Roberto Mandje compare in entrambe le colonne di atleti. Rimuovere le righe spurie delle bandiere, separare le staffette e verificare la variante estesa Roberto Caracciolo Mandje.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d6a79379306c78a35700fef8a81df80a",
+      "evidence_hash": "9c6e709836747d78d59d1bda119153dafd1f16e82fe950ddca781fa7ab7d4a08",
+      "label": "relevant",
+      "reason": "I record del luogo di riunione sono città ecuadoriane come Quito, Ambato e Guayaquil. Stesso livello geografico di Home city, pur con una relazione istituzionale diversa.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "cafac978090b50f23604cda681dd3d13",
+      "evidence_hash": "500196c91f201ba6e52ccb2acbffc13d20c2d11b2f9299ab36310503f428b4cc",
+      "label": "relevant",
+      "reason": "Hometown contiene città ecuadoriane delle concorrenti, come Quito e Manta. È compatibile con le città delle squadre, con paese e località a disambiguare.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "678f414b0492f1d566ddce6feeb387c7",
+      "evidence_hash": "e73e44e19556eb1b951b7de7e5734c9e32aba8f2a57affb468e1732ef30ab216",
+      "label": "relevant",
+      "reason": "Directed by contiene registi della stessa serie, inclusi Ron Lagomarsino e Norman Buckley. Gli episodi sono relazioni distinte sulle medesime persone.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

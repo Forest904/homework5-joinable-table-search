@@ -1,0 +1,2657 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-text-expansion-27-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "162ea5e4e4adb581ad73668a724532cf",
+      "evidence_hash": "a1ebb41f82772ecd2c50a3c30ae3f47e8cf0d44df64b3eca22d918fdb202e04e",
+      "label": "relevant",
+      "reason": "Entrambe identificano paesi o territori. Allineare Korea e le varianti ISO; separare le qualifiche provinciali cinesi prima del confronto a livello di paese.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b03516d38a0580f8219324240f1b2ed2",
+      "evidence_hash": "7019e579375b63d2225b654196edde8805587efc4d3b5a4080cfa98d1397e489",
+      "label": "relevant",
+      "reason": "Country e Country della query hanno granularita geografica compatibile; le convenzioni di data sono attributi associabili al paese. Normalizzare territori e qualifiche cinesi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d5a6b87a22dac418e469bced5de84cad",
+      "evidence_hash": "41c6288ca63b8a931b89da1215dde2f058d105d658492fbe05fc6cd72da7706b",
+      "label": "relevant",
+      "reason": "La candidata identifica paesi e territori cui si applicano numerazioni telefoniche. Stesso dominio geografico della query, con normalizzazione delle denominazioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3e42186df1ea5ed67a21618f56f7ec7f",
+      "evidence_hash": "fd8353de2ec047855824dcf2e9c0eb4df97aeef6417d2e098204ceb15fdf5340",
+      "label": "relevant",
+      "reason": "Entrambe contengono nomi di paesi; si possono associare le destinazioni ai governi, distinguendo le due Cine e le qualificazioni provinciali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b7289d758d40f84ae74a4a5ae7086222",
+      "evidence_hash": "2e400474f756996dca4a4336f667f55b4d1604e09d12351cc0ad2e67f05d309d",
+      "label": "relevant",
+      "reason": "Country identifica gli stessi tipi di entita geopolitiche della sorgente. Il tema del rapporto non cambia la compatibilita della chiave geografica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dc53235cf949b7ebbadfd7bdc3c27d8d",
+      "evidence_hash": "75dbf22fad172037df613ec9084b8bfea8fb6be923e414ed28898d7c747d6104",
+      "label": "relevant",
+      "reason": "Entrambe riportano paesi e territori nominativi; i codici postali sono attributi collegabili dopo armonizzazione delle varianti geografiche.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dad31abcc62d048dfdeb67c4b02c76cf",
+      "evidence_hash": "be35af03e505a5335f816127125d4fd205f30686bd7c476f3ec2d8e5bd9b8a58",
+      "label": "relevant",
+      "reason": "La candidata elenca paesi per associare forme aggettivali e demonimi. Country della query puo collegarsi allo stesso paese dopo normalizzazione dei nomi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "944b156c41b0c1689da0e2adb7c4986e",
+      "evidence_hash": "d249910f17e2883adbf058914f1cb048f686bb32a4cb4137198e5422ae2659e5",
+      "label": "relevant",
+      "reason": "La candidata indica il paese delle compagnie aeree, la query quello delle destinazioni. Ruoli relazionali diversi ma stessa entita paese; normalizzare le qualifiche.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "64c99e987eba8f24d8d154bcce2fced8",
+      "evidence_hash": "c9594a404a6a1e39b2805b146cc7ee2b91fb8bf40b342e14c71542135caa6ec2",
+      "label": "relevant",
+      "reason": "Entrambe contengono categorie di premi musicali, incluse Best Female Artist e Highest Selling Single. Per identificare ledizione del premio servono anche cerimonia e anno.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ce6c5f778c0cec5a2a8d66bef708a524",
+      "evidence_hash": "f256fd50652d3a85b32dc1d8682faf3a9d658add0f620bf8d42ec86b8e036de1",
+      "label": "relevant",
+      "reason": "Award indica categorie musicali come Album of the Year e Best Music DVD, compatibili con la sorgente. Non confondere categorie omonime di cerimonie diverse.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "729f4e449e379aa0aab786744491f63f",
+      "evidence_hash": "266fe6624b830bc813928125f9d549e8e671a9caa65707607fa448edbe089b33",
+      "label": "relevant",
+      "reason": "Le categorie Best Female Artist, Best Pop Release e Highest Selling Album coincidono nel dominio musicale. Conservare lorganizzazione e ledizione per unidentita puntuale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ade3eda5263f85d3217111b67ff23374",
+      "evidence_hash": "cfc250ee501bbcaa4327376bceadbdcd4ed5ef0a33b5ed05ac3e74273a244368",
+      "label": "relevant",
+      "reason": "La candidata contiene categorie di premi musicali presenti anche nella query, tra cui Outstanding Achievement Award. Distinguere premio e anno oltre al nome della categoria.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "fe0235cd8eca267f6005c759438c46dd",
+      "evidence_hash": "70307609cd922aecf740738ee15539fb44fbd0c673685a51fbcbce8c1cfeaa22",
+      "label": "relevant",
+      "reason": "Category rappresenta categorie di riconoscimenti musicali, come Best Pop Release e Best Video. Separare eventuali nomi dei destinatari fra parentesi e disambiguare la cerimonia.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "2d5045814ca95a148a03ee3c63842032",
+      "evidence_hash": "33f34e415dbdb42c1b59502a15293070a810f5c0b506c04faefbd2394c8e6302",
+      "label": "relevant",
+      "reason": "Le categorie musicali Highest Selling Single e Best Female Artist hanno lo stesso ruolo della query. Un collegamento a edizioni richiede cerimonia e anno.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e31cbc332f7533f9d2baf43c76544e77",
+      "evidence_hash": "12bdb4f03d0ff6f2dc24ac293922277fe52d4e21b9601947a51829a97ddf91d7",
+      "label": "relevant",
+      "reason": "Award contiene categorie musicali, incluse Album of the Year e Single of the Year. Le categorie sono compatibili, con controllo dellorganizzazione che assegna il premio.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f0a13b7b8d4bdca5c7d6250b5aa83d72",
+      "evidence_hash": "e2347ac54e2e4c90c1178cc5fec540ba2df1be1d560ebbc03013d1b1cb17f1d9",
+      "label": "relevant",
+      "reason": "Le colonne descrivono categorie di premi musicali; Best Video e Best Music DVD sono evidenze dirette. Occorre distinguere cerimonie ed edizioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c062e82b884b63d87fc4a1018abd75d0",
+      "evidence_hash": "8b7f2e0902a69e3e524b6fccd74c2d44103c1857092016c86af070cb43303d6f",
+      "label": "relevant",
+      "reason": "Album of the Year e Highest Selling Single sono categorie dello stesso dominio musicale. Identificare il premio specifico con cerimonia e anno.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f56af34c72bfe8849f38a2a7fc9c259e",
+      "evidence_hash": "6b8590d7e22d5e50f65beeafb5759ed4e70c43b258de50d17d95575fae6e2312",
+      "label": "relevant",
+      "reason": "Category contiene riconoscimenti musicali come ARIA Hall of Fame e Best Female Artist, compatibili con Award. Distinguere categoria, cerimonia e riconoscimenti speciali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "eca88ca1f5fa991988a851a10f873f71",
+      "evidence_hash": "af7ebd48fed6f9e549bf7856d66b3346735604b8c614c74ac38bdc753510c6ef",
+      "label": "relevant",
+      "reason": "Director riguarda cortometraggi Disney in entrambe le tabelle; Stevie Wermers Kevin Deters e una co-regia condivisa. Separare i nomi multipli ed escludere TBA.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1a3d843429fd20a675ed66a9e882700c",
+      "evidence_hash": "e47d529ce099434c3e84a4e52f3afc241fc35ea681e4939586826a4899a35d78",
+      "label": "relevant",
+      "reason": "Recipients and nominees contiene persone del cinema, fra cui Dean Wellins, presente nella query. Estrarre i nomi dai crediti multipli e dalle note sui ruoli; i ruoli diversi non cambiano lidentita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5217064b7cfe57dd0aac76ff380241f7",
+      "evidence_hash": "4d250a84c0c06c913fe1f7da7f77487185327573fa5f6320dfb609dc201209c3",
+      "label": "relevant",
+      "reason": "Le due colonne Director descrivono registi Disney e condividono la co-regia Stevie Wermers Kevin Deters. Eventuale normalizzazione deve preservare i singoli componenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3b3c23e35fe53e644d39ee1384999d44",
+      "evidence_hash": "f4003a8b2d719ff8cd8d8bda6ce0dff2b7c1c8e0d0e22598252b45430931d287",
+      "label": "relevant",
+      "reason": "Hometown e City of license identificano localita del Maine; Portland e Bangor sono coerenti. I diversi rapporti con persone ed emittenti non cambiano lentita luogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3c5d97b9981faa9c2dc33b94afc2138a",
+      "evidence_hash": "69dcf6b777487babecc841faac9198758cfbb346f3b3e4e2695332d1744078b1",
+      "label": "relevant",
+      "reason": "Hometown riporta localita del Maine come Augusta e Calais. Stesso livello geografico delle citta di licenza, con lo stato a disambiguare.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1dfed51eb78623298efe477b13471280",
+      "evidence_hash": "db365ce8a2898c16ad87a82902b656f9890a44c52c0e76eceb015fdad4516916",
+      "label": "relevant",
+      "reason": "Location identifica citta del Maine, incluse Orono e Lewiston. Separare record multipli come Biddeford and Portland prima dellabbinamento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c751fc66e2f0dc53be3fab72e86cf8eb",
+      "evidence_hash": "6dd88a96e2a8fd1f6b635812dd29b083265d45f8b6644cbfb3dee02c8a286125",
+      "label": "relevant",
+      "reason": "Le citta di provenienza delle concorrenti appartengono al Maine, come le localita di licenza. Scartare TBA e conservare la qualificazione statale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "60ea7314a89ac1847f98ba778f42ec25",
+      "evidence_hash": "57480921671b753de68509c0a6db831dc81a16857cc806ca9b668259bf31918c",
+      "label": "relevant",
+      "reason": "Location riporta localita attraversate dallInterstate nel Maine, fra cui Augusta e Bangor. Le chiavi identificano gli stessi luoghi, pur con relazioni diverse.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "bb964d55f4756903bfb8746361d0739d",
+      "evidence_hash": "bcdf7a16bae9c9912ae70ac5f0866dbfcebd185228ef4f11e227d4471187b6e0",
+      "label": "relevant",
+      "reason": "La candidata contiene localita dei musei del Maine. Il dominio geografico e compatibile con City of license; verificare il comune per eventuali frazioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5a61fb252f9ac18016f219ea4d23fdfd",
+      "evidence_hash": "e7355b19b4734772387881b97858510415f0d852ce38639b86aa92b7e36e140f",
+      "label": "relevant",
+      "reason": "Residence identifica localita del Maine, incluse Portland e Augusta. Le localita sono collegabili indipendentemente dalla relazione residenza o licenza.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "43e7b0ac05be0b1e7a26fa75d8ff0086",
+      "evidence_hash": "a0aed6591e7644ebfb89341df4113ca6218f1692ce3cb735497ebf96c9bfdaa9",
+      "label": "relevant",
+      "reason": "Hometown contiene localita del Maine come Portland e Bangor. Allineare frazioni e comuni se necessario, senza interpretare il luogo come identita della persona.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1f10afe73ec773ea2d66ac4a6bb3d003",
+      "evidence_hash": "a495731b678d4b942e88d951150dbe877e7d17bebd32276c594d725c261f9040",
+      "label": "relevant",
+      "reason": "Location elenca citta dei sistemi tranviari, con molte localita del Maine presenti nella query. Mantenere anche lo stato per disambiguare i nomi statunitensi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "791d573c362a08da09c67845038827b7",
+      "evidence_hash": "683883bdebb2de65c68437d15e1fd2ffe337d39bcb05601e0090f3ae9204751a",
+      "label": "relevant",
+      "reason": "Former Incumbent e Winner identificano parlamentari britannici in periodi contigui. Titoli e nomi devono essere normalizzati senza confondere persona ed evento elettorale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ac39d8fc9f8ebaaaadff54f147963bf2",
+      "evidence_hash": "65e01b335cf5313aa6313ec37510af0bf03a0427b2297eaf33b5418219816caa",
+      "label": "relevant",
+      "reason": "La candidata contiene ex titolari di seggi britannici, come William Cust. Stesso dominio personale dei vincitori; le cariche e le date restano relazioni separate.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0b5a663195f79a911cb87411e0fd0efa",
+      "evidence_hash": "856f6301f32def6e522d911e43e279560f5dcd9dc2e5aeacd25244f0588426b3",
+      "label": "relevant",
+      "reason": "Entrambe Winner riguardano persone elette nello stesso periodo britannico. Titoli nobiliari e nomi estesi richiedono disambiguazione personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6d41b7156dd9cec40d5ca30c12ee4132",
+      "evidence_hash": "ea68fa2b6026e07993e394a6e39340571c794ac32026b8b8e4282c58230651b4",
+      "label": "relevant",
+      "reason": "Former incumbent contiene persone del medesimo contesto parlamentare, fra cui John Leslie Foster. Ruoli prima e dopo lelezione sono compatibili sulla persona.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dfe313d7ba94c31fbb622cf990cc689a",
+      "evidence_hash": "ed0156385a39d4c933c50b82be8fcb551a92352bac25a6a8b21fc8354916655d",
+      "label": "relevant",
+      "reason": "Winner identifica eletti britannici anche nella candidata. Collegare le persone, preservando la diversa elezione e distinguendo i titoli omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1455049a287eea8276d1004b152cd733",
+      "evidence_hash": "cf996670459895ebfc18341ad876ff21681f4eaeb80828004bae882f4962843d",
+      "label": "relevant",
+      "reason": "Entrambe riportano vincitori di suppletive britanniche in periodi vicini. I nomi sono chiavi personali candidate, da disambiguare con date e titoli.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0e911de1a268a6b5585cf5e1fb60f201",
+      "evidence_hash": "9784ade8e0df1c7ce1dda3fe5637853fe5b2b72e53e0b6a88b6a65b42cc0fa30",
+      "label": "relevant",
+      "reason": "La candidata elenca vincitori parlamentari, inclusi titoli nobiliari. E semanticamente compatibile sulla persona; non basta il titolo per unidentita certa.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "82b264e6787a09aa91c9e6485e8305da",
+      "evidence_hash": "9863a9b505f73aca7780129440547e2dbcf40fae1ea436d0bd6a7aa91a51e990",
+      "label": "relevant",
+      "reason": "Winner contiene parlamentari come William Huskisson e Lord John Russell, coerenti col dominio della query. Separare lidentita personale dal mandato.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6783d9edc0670ffb06d14f853b5cf5b3",
+      "evidence_hash": "3369bbcaff4a386568742a54d3f2cb2884da45bbcee4f2bf769ba4ebe94ef541",
+      "label": "relevant",
+      "reason": "Former Incumbent identifica gli stessi tipi di persone della sorgente, in un periodo precedente. Gestire titoli e varianti onomastiche.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f58190cd8684284b5f1f2165bfc4efca",
+      "evidence_hash": "923b4e5cbc9ca807b8cee3acfc2be3bb8a7d2ee0eb0895e4458eaae3308fb7ea",
+      "label": "relevant",
+      "reason": "La candidata riguarda ex titolari nel medesimo intervallo di suppletive; Winner e Former Incumbent possono collegarsi sulla persona, non sullesito elettorale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "25aec4b52ff6bf6997460dd0dc5dcecc",
+      "evidence_hash": "0fc97e06f65e93fa104a3b61b361333a05556a1bcb4f0f00303b1a7012b9da84",
+      "label": "relevant",
+      "reason": "Sydney, Maebashi ed Edmonton compaiono come sedi in entrambe le colonne. Stesso dominio e granularita citta-paese.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "444808a19258961cbf190d2936f59ba4",
+      "evidence_hash": "3a1f20baa5e0eb5bcc0901ea61995d840cec9996d8a79433b8af5bae225b01d6",
+      "label": "relevant",
+      "reason": "Venue identifica sedi cittadine di competizioni atletiche come nella sorgente. Normalizzare accenti e denominazioni, senza dedurre identita di evento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "38c2f36772148320a93f89a74119968b",
+      "evidence_hash": "9a1a8f33979695204c2656c7012f37a376818bd8b003e01ff4d472cbf9d10816",
+      "label": "relevant",
+      "reason": "Edmonton e Berlin sono sedi citta-paese coerenti in entrambe le colonne. I diversi atleti non cambiano la compatibilita del luogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7c9560dda08a4567a8b0296e2bc8dd5e",
+      "evidence_hash": "7f2264cfe032edebe082f1031ad41b492f3fd950699163a80fad9e27cc2ab2d7",
+      "label": "relevant",
+      "reason": "La candidata descrive citta e paesi delle gare, inclusa Seville. Allineare le varianti del paese e mantenere il luogo distinto dallevento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "625ff53a0571356113337c05b896c528",
+      "evidence_hash": "54361ae2d33e45b2dcf84c27c423444fb849f620ff7a88ce17d085e449d61b71",
+      "label": "relevant",
+      "reason": "Entrambe contengono sedi citta-paese, come Sydney. Normalizzare United Kingdom rispetto a England quando necessario.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7b6cdbdf0279021e5658115eb1f4be32",
+      "evidence_hash": "51eb279a72fbc24408417c72853bff283d3debe457bacf21e3e51c3a6341e037",
+      "label": "relevant",
+      "reason": "Le colonne rappresentano citta-paese delle gare; Seville e presente in entrambe. Il diverso atleta non impedisce lassociazione geografica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "331471fbdbfc77422a1659431c9287b9",
+      "evidence_hash": "544315fdbdac6908e60f6112ba041cba5d479f5299fad1b760c95568bce227f3",
+      "label": "relevant",
+      "reason": "Team identifica scuderie della stessa stagione V8; Garry Rogers Motorsport e Perkins Engineering sono condivise. Stessa entita organizzazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6789edcab1bd42edb8f39fe28283795a",
+      "evidence_hash": "b22604c6fd425764c7d3f1ea7eed53909720119be6afea296df621b1fb1acd79",
+      "label": "relevant",
+      "reason": "Team contiene le medesime scuderie del campionato, tra cui Garry Rogers Motorsport. Collegamento coerente sulle organizzazioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c5c7cb5d18188559607cc3541ea5b21b",
+      "evidence_hash": "41bbc4f0075b89e24423b6580162ff3b5b43ea754385b77c134245169d7bf96c",
+      "label": "relevant",
+      "reason": "Lansvale Racing Team e Team Kiwi Racing identificano scuderie presenti anche nella query. Stessa granularita di squadra, non di vettura o pilota.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "343ae8887d901540dbf8af5f14ab8b50",
+      "evidence_hash": "ae7343d6bfb37c5248407f8bd7e492d6acc1db9d89d0f88041629c3512aebc9e",
+      "label": "relevant",
+      "reason": "Team del campionato identifica le scuderie delle singole gare. Normalizzare Gibson Motorsport rispetto a Gibson Motor Sport e preservare la stagione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5f27cb1b806079a369c69ef11216e780",
+      "evidence_hash": "17400e87d882b20fec33104a2f50727138eba618dc6401ef2360e9eebda64c42",
+      "label": "relevant",
+      "reason": "Team riguarda unaltra tabella dello stesso round e riporta le stesse scuderie. Duplicati per pilota o gara non negano la compatibilita.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1d5b5301a1dcc02dce08630c9985c1a9",
+      "evidence_hash": "5cee60fe275dc851cb29cc8e21552760ef340fa77e52ed5378009809a9ed821c",
+      "label": "relevant",
+      "reason": "I team della GMC 400 e di Winton appartengono allo stesso contesto V8 del 2001. I nomi delle scuderie hanno ruolo e granularita compatibili.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "fd78899fb978c56435963294a1f1967e",
+      "evidence_hash": "7f63dfbb22ccd51dbf35b3bd886d3f88431d0c17d2df1cd238d12166e04c36a6",
+      "label": "relevant",
+      "reason": "La candidata contiene scuderie del medesimo round, come Lansvale e McDougall. Il collegamento identifica il team, non automaticamente la stessa iscrizione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f867dc4353079305484abb4eec981038",
+      "evidence_hash": "90c6fad912815939713a01f19c6c29c58698e99248c9448bae1dc86f233f2e26",
+      "label": "relevant",
+      "reason": "Entrambe riportano categorie di peso della boxe olimpica. Per confronti fra edizioni verificare sesso, regolamento e limiti di peso, non solo il nome.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e983c7f2118562e4d71cbe3f9139d4e5",
+      "evidence_hash": "4bea179589d6f513a8a0f64cccfbdd76134547da7fcd8ec02db5dee076b4f7fe",
+      "label": "relevant",
+      "reason": "Event contiene classi di boxe come Flyweight e Super heavyweight. Il dominio e coerente; distinguere ledizione e le specifiche del limite di peso.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7883924c8e5c099d6beb30cef3913774",
+      "evidence_hash": "c69a026c0b432962b32768a12113846935c66c8295de92e93621c380122a222e",
+      "label": "relevant",
+      "reason": "Le classi nominali della boxe sono compatibili con la sorgente. Fra 2000 e 2012 serve controllare eventuali variazioni dei limiti o delle categorie.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "fe607aa5a0b32e0400dbc42e58b1b48f",
+      "evidence_hash": "c294b44c1e6e304aac713b7ca0cb109027b0b5670153d49ba5312f6280113008",
+      "label": "relevant",
+      "reason": "Boxing at the 2012 Summer Olympics contiene le stesse categorie della query del 2012. Conservare sesso e disciplina per identificare la gara specifica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "03b62b5a39ba78a9b5c6f6ffa1d649f5",
+      "evidence_hash": "6adf4d018c7494dc911247527c4e799cdd783f87bbbc4b711f1c6194049793c4",
+      "label": "relevant",
+      "reason": "Event rappresenta categorie di boxe, non misure arbitrarie. Un collegamento fra edizioni richiede verifica delle definizioni delle classi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "8db9a397e357351878d4c5f43a2a240b",
+      "evidence_hash": "28f51730a68968c09f94ebb8613b0880d24a5283c3c30d34a9d1d8a850fb0466",
+      "label": "relevant",
+      "reason": "I record sono categorie di peso dei pugili olimpici del Marocco, coerenti con quelle italiane. Allineare edizione e regolamento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "54615ca999e6a757cb92bf9d3435adba",
+      "evidence_hash": "7151f62c7a2a10f1b8293d049e1643950f15c33ec6d35c281b61616ef954ad18",
+      "label": "relevant",
+      "reason": "La candidata contiene categorie di boxe olimpica come Light flyweight e Heavyweight. Paese dei partecipanti diverso, stessa classificazione nominale da verificare per anno.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "34b13685a41cf7c393d1e6f0d638b621",
+      "evidence_hash": "eb7b2684095640dfee394841552e1b4a8bb50bfadf0876cbd6dd672321d8563f",
+      "label": "relevant",
+      "reason": "Event elenca categorie della boxe olimpica. La compatibilita e sulla categoria, subordinata al controllo di sesso e limiti fra edizioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "59746aa15317fd6bd6d5ffc0eeccece1",
+      "evidence_hash": "f430b5ffdaf89255aeece0227c7f903ecb054df6352f9d54c7c70d2c56b013d2",
+      "label": "relevant",
+      "reason": "Le classi della boxe cubana sono semanticamente dello stesso tipo di quelle italiane. Non equiparare gare di anni diversi senza la definizione della categoria.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ef8360ed246878c00e224776e9a3688e",
+      "evidence_hash": "dc3bb87ac6e7093193f09f51cfa4fc2a98f5ad8aac606fbeb6aa6282fb692659",
+      "label": "relevant",
+      "reason": "Flyweight, Bantamweight e Heavyweight sono categorie di boxe anche nella sorgente. Per il collegamento preciso aggiungere sesso, anno e regolamento.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f4b1739f415fb5e96058d952fb9cf2a8",
+      "evidence_hash": "a135df11ad11704958e6b051a9319a8136b7a8fbd84b39a8be045b70c2e10453",
+      "label": "relevant",
+      "reason": "Athlete identifica partecipanti ai 110 metri ostacoli, stesso dominio della query. Collegare la persona attraverso edizioni diverse, verificando gli omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "475c7c8b10a6f854a217172930d5664f",
+      "evidence_hash": "6613cac03de8be63f6b030aff59066df0072898d08848c334bc97bd217453ae4",
+      "label": "relevant",
+      "reason": "Name contiene ostacolisti dei 60 metri indoor; la diversa distanza non cambia lentita atleta. Verificare varianti dei nomi e identita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "06abc3192c85f89ce1beb6896f80ec4c",
+      "evidence_hash": "f67fefcbbd77a8e502e31647ac2083191021a605b51b661d701f4028489900e3",
+      "label": "relevant",
+      "reason": "Ahmad Hazer compare nella candidata e nella sorgente, entrambe liste di ostacolisti. La gara indoor e un attributo distinto dalla persona.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b9bb9b6353e3d3ad7db41c72af40de75",
+      "evidence_hash": "908c8928885e0b40f7097babb086fd1cfee2fd89a5d29ee0cd874649003b2b07",
+      "label": "relevant",
+      "reason": "Entrambe Name rappresentano partecipanti ai 110 metri ostacoli. Ruolo e granularita personale sono compatibili anche in campionati differenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "825c7b3e2a9faacf8c9c61dc56ae474f",
+      "evidence_hash": "fc8b90b7a1a34301e9df81408936129d186441ae1c245516153e75daf0b782bd",
+      "label": "relevant",
+      "reason": "Jurica Grabusć e Nenad Loncar identificano ostacolisti nel medesimo dominio. Conservare grafia originale e normalizzare diacritici soltanto con verifica dellidentita.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "9d094006a363d5c7a1ea60b678ab6182",
+      "evidence_hash": "a2aa83663260fab1ec039f0f3d86ab775408b29aaed4529a9e7c19897b0625e0",
+      "label": "relevant",
+      "reason": "La candidata elenca ostacolisti delle Universiadi, inclusi Ahmad Hazer e Yin Jing. Stessa chiave personale fra edizioni differenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "34119a6145817b92c64f199656006db5",
+      "evidence_hash": "62e1520244caef7a8ed04fc3b8695384a8223e04bd6488577bfd12b24cefc2c2",
+      "label": "relevant",
+      "reason": "Ahmad Hazer e presente nelle due colonne di partecipanti a gare di ostacoli. Non confondere lidentita dellatleta con quella della gara.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5bcab821df7ed79533dbd951dcd36875",
+      "evidence_hash": "3f039f9fa60b9b5001e068040b6501c1804c8a9ca386689da179d3db1e3ffff4",
+      "label": "relevant",
+      "reason": "Athlete contiene nomi di persone dellatletica, come Name della query. Escludere la riga che elenca discipline anziche una persona e disambiguare i nomi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "69c4c908b9eec561a14108d8067a0ac3",
+      "evidence_hash": "8d3f00ce94dca3898e6cbb9614e79d5e57e8b7f37edeff7512230a8f26192088",
+      "label": "relevant",
+      "reason": "Name contiene ostacolisti come Nenad Loncar e Jurica Grabusć, compatibili con la query. Il collegamento e sulla persona, con controllo dei nomi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "97908b5c92169a11edd8bf04a011231f",
+      "evidence_hash": "c20a751c4c4581d9fdaa60dbb49602f85534095810831faa7618cbcc7a5b5fab",
+      "label": "relevant",
+      "reason": "I nomi Howard Hawks e Francois Truffaut identificano registi anche nella query. Stessa entita persona e ruolo cinematografico.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "87f52e6d31a432fc7507c74c1a789dd6",
+      "evidence_hash": "dca91413e5b5c90e1e6fb5c3c284995a2709f835ef568b6e4d29b79520908efc",
+      "label": "relevant",
+      "reason": "Director contiene registi come Robert Bresson e Alain Resnais, condivisi con la sorgente. Collegamento nominale coerente.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ae5b2a9105cc2ff5a4958e22dc42e6c7",
+      "evidence_hash": "a4b33d0c222328f290cb7fc54889ec08e4ea914c0f863d164d54dcc781332cd5",
+      "label": "relevant",
+      "reason": "Director delle uscite Tartan identifica registi cinematografici, come nella sorgente. Normalizzare varianti dei nomi e verificare eventuali omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "05e1740d2368f2206cdba0fc30b16d5c",
+      "evidence_hash": "4786ac59e8677b09cb86d6e9531481979e6b4cbe9ec2382a739d3ead8fa141d5",
+      "label": "relevant",
+      "reason": "Director(s) contiene persone che dirigono film, incluso Robert Bresson. Separare i crediti multipli, come Maurice Cloche Ralph Smart.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "75959d1f0aba02905dd7c6c69385c7a6",
+      "evidence_hash": "3bdb5d3a227e497ed273e604172cda65accb696169ada4cd62b35e25805e2533",
+      "label": "relevant",
+      "reason": "Fritz Lang e Kenji Mizoguchi confermano il dominio dei registi. Separare co-regie con ampersand e armonizzare Francois con Francois accentato.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ba60a3d7fc724c710f6689583a70cd20",
+      "evidence_hash": "3794286fa1087b98e41b01b6064a9be65171e8672b06558ab40b2f42699e29ee",
+      "label": "relevant",
+      "reason": "La candidata identifica registi di film francesi; Robert Bresson e Fritz Lang sono coerenti. Separare i nomi multipli conservando le identita.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e1fa631b6b472dd9394b1acc84942e8f",
+      "evidence_hash": "1c595124a9244183caf392a986ccd0aec64194f265dc245fc17caefea6294685",
+      "label": "relevant",
+      "reason": "Director contiene registi, fra cui Howard Hawks, Robert Bresson e Alfred Hitchcock. Il contesto editoriale coincide con quello della query.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4b02fd60022ae14d0f2246864d7a51e0",
+      "evidence_hash": "cc45dbcd0af85bf6335a6c635902e36aa870fce8463c77b59eb676b76e7121a6",
+      "label": "relevant",
+      "reason": "Il contesto del campionato panamense e i nomi Chepo e Tauro identificano club anche senza header. Escludere Home Away, che e unetichetta della matrice.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "58c8ccf6e351a8c19ff1202cc4f4f394",
+      "evidence_hash": "4051ea7ef00f15aac75719c7f19caed2175045b69e839245206a76a4bc6ab719",
+      "label": "relevant",
+      "reason": "I record sono club della stessa lega panamense, come Plaza Amador e Chorrillo. Rimuovere la voce strutturale Home Away.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b3449f8647011238ff08064aa5931852",
+      "evidence_hash": "29b3c56a0085bc1696d5bd569538d1c60ec0aa7a54d1735362f22b5788b50a92",
+      "label": "relevant",
+      "reason": "Entrambe Team elencano gli stessi club della stagione 2014-15. Stesso dominio organizzativo e granularita di squadra.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "676a7b0e0be1ec906aa5874b030333f0",
+      "evidence_hash": "4759e16add4421f1f4543470bc565f341c9f6ed2b2dc60fb81791fdbd3ae2d70",
+      "label": "relevant",
+      "reason": "Club contiene squadre panamensi come Alianza e San Francisco. La stagione diversa non impedisce un collegamento sullidentita del club.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1c49e8f3545dcf8c9b0137c9429dd649",
+      "evidence_hash": "a5449d09e54f09709fc88eec5c8fb90de8a43d1ac2650f1e9aa83788f1bbfec7",
+      "label": "relevant",
+      "reason": "Club e Team identificano squadre della lega panamense. Conservare anno e paese per distinguere omonimi e cambi di denominazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "93c9384364c9c3d968bf4f5021bbe29a",
+      "evidence_hash": "b2d24d9612f351b1735b922a23022d11e186b46482ef421b427adee6d9eac031",
+      "label": "relevant",
+      "reason": "I nomi indicano squadre del medesimo campionato nazionale. La riga Home Away e una contaminazione strutturale da escludere.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "090057a01707daee236c8f1abd636a88",
+      "evidence_hash": "1736617f82dbea7f040340aaac0c458470ac080ea0be4e789bccbebd796e7f5c",
+      "label": "relevant",
+      "reason": "La tabella della stessa stagione mostra le squadre della sorgente. Scartare Home Away e preservare la chiave di squadra.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "528a16806905be443d913931d515e696",
+      "evidence_hash": "47613e6bc9c43588a03e9697f457f5eefcb935d6b170c6d3c3a716047d199e43",
+      "label": "relevant",
+      "reason": "La candidata elenca club della lega panamense, coerenti con Team. Gestire la dimensione temporale separatamente dallidentita del club.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3bee82c5975ca912a1ca193655696882",
+      "evidence_hash": "1d2f95feaf54be4cc296da1fbe65993d6c721759207c75222e9837563a24a3a4",
+      "label": "relevant",
+      "reason": "Nonostante lheader assente, contesto e nomi identificano i club della stessa stagione. Escludere il testo della matrice Home Away.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f5c4a42097114c3fc96ed03e965832be",
+      "evidence_hash": "082d3b7720baf688a6b16fb00d05cf943ccb632e10b70fdf3e4ef0c2af3e282e",
+      "label": "relevant",
+      "reason": "Entrambe identificano citta sudcoreane. Icheon e una corrispondenza esplicita; mantenere paese e suddivisione per eventuali omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0a2d8e5caefaf0a6b6ab2ff722a2d44b",
+      "evidence_hash": "9176da8c8d33873cb777e45348758740cebdd5ec337c0a8806c71fc1f2fe0786",
+      "label": "relevant",
+      "reason": "City delle squadre K3 del 2015 ha lo stesso ruolo geografico della query. Seoul e Gimpo sono localita coerenti fra stagioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1ac38058ad69e6d1d94be53893586236",
+      "evidence_hash": "2948460025f36cf82209eb5825b82a3e82798d6555ba77c616cb166df121aa7c",
+      "label": "relevant",
+      "reason": "Le due City riguardano le sedi delle squadre della Challengers League in anni contigui. Stessa entita citta.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "bd5cb9a050b3f4573fce057b318d735f",
+      "evidence_hash": "a1421dd1e27873e5a201124edb2782dcdf92e715a343a79901e1e84d1b6bd7ce",
+      "label": "relevant",
+      "reason": "Municipal include citta sudcoreane come Asan e Cheongju, compatibili con la sorgente. Distinguere le contee e le localita subordinate quando necessario.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "db0dd250b48a0b6cab0deb2512e37096",
+      "evidence_hash": "48dc6b9c34652a7d2c4c83e4c7036407f0aeb313287b431c041f2dd06b1e8b8b",
+      "label": "relevant",
+      "reason": "City del campionato 2014 identifica le stesse localita delle squadre della query 2013, tra cui Seoul e Gyeongju.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d460298dc37eae126fd1d3817c8583d6",
+      "evidence_hash": "b3041206a403e6ce786be951c087e0bb3bb3c730f6381950894e5004768bf9d5",
+      "label": "relevant",
+      "reason": "City identifica la localita degli stadi coreani, non lo stadio stesso. E quindi compatibile con le citta delle squadre.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "9171fec932433805652725071df92216",
+      "evidence_hash": "27c0feddb0bd0935ab49fca726150771b7811da3787cbcdc165d5ad7f634abbd",
+      "label": "relevant",
+      "reason": "Name contiene citta della provincia Gyeonggi, incluse Yangju e Uijeongbu. Escludere i separatori City e County dai record.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f813f86baa32b192d4672db09b1aab8a",
+      "evidence_hash": "fdd33bd7a539b206e2d8b00e513c29282d4d8f4bc0d1070ff4221d2d1dd9c40d",
+      "label": "relevant",
+      "reason": "Entrambe City indicano localita delle squadre K3. Le stagioni sono diverse ma il collegamento sulla citta e sensato.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e78058440466ea6757be02f6c6d76183",
+      "evidence_hash": "155d9733727e180484d2fc19c72aceaea3fefd7b0c0b0427e492b523feef663c",
+      "label": "relevant",
+      "reason": "Municipal elenca citta e contee di Gyeonggi, con Paju e Yangju coerenti con la sorgente. Distinguere il livello amministrativo nei casi di contea.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "263aa0279aa8bc81f52a04816e0312b2",
+      "evidence_hash": "f5b820e2967a80ec13a01b3cd636299d2005fe81aa98402f99c3178b7e4912ec",
+      "label": "relevant",
+      "reason": "City degli stadi asiatici ha la stessa granularita di citta della query, con Jeonju esplicita. Aggiungere il paese per evitare omonimi internazionali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "8b247402f82809e831a151448560e7ea",
+      "evidence_hash": "33db34a9374b0935278e2904858c21a21c6631cd014682ed7d9a7e8993641b18",
+      "label": "relevant",
+      "reason": "Name contiene coppie di pattinatori, come Zoe Blanc e Pierre-Loup Bouquet. La chiave deve conservare entrambi i componenti, non un singolo atleta.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "073a09019578a559e179c1b4757b4fda",
+      "evidence_hash": "76a2c83671fbdd4ddd4c93e428321219b7f89ac5532ccfd0d2b16dcda7f3e826",
+      "label": "relevant",
+      "reason": "Entrambe descrivono coppie di pattinaggio; Allie Hann-McCurdy e Michael Coreno sono una coppia condivisa. Mantenere unita la coppia.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "87cd18092da4accb33a5945f864004fe",
+      "evidence_hash": "ade54cb5408b6845d4e15d76bd481788ad524c125a0531bcdaa4b62918d4dccf",
+      "label": "relevant",
+      "reason": "Le colonne hanno la stessa granularita di coppia, con Anna Cappellini e Luca Lanotte in comune. Normalizzare nomi e separatore preservando i due componenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "311b8fdf378a990257164dd2dc2f4859",
+      "evidence_hash": "c3f3a11e490d2a1f565c7b59e277bc4980c1d9b20ae0c21fb60e0548fde5d6a2",
+      "label": "relevant",
+      "reason": "Oksana Domnina e Maxim Shabalin compaiono come coppia in entrambe le colonne. Il diverso campionato non altera lidentita della coppia.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e86481103cb8281a966508bd34342317",
+      "evidence_hash": "edb759d8a5cf1fa1955c7f1a6df38c43be5ca33b7c06d1cbd07bc2f52ef3321c",
+      "label": "relevant",
+      "reason": "Skaters contiene coppie di pattinatori per associare musiche stagionali. Dominio e granularita sono compatibili; verificare entrambi i partner e la stagione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "44ea0ef4aeda53087bf0e48fa95b2914",
+      "evidence_hash": "c5323a69d86443fb7ae7d6d1a9c2b09dc7b4ee8c2a1db456a67999047ca43852",
+      "label": "relevant",
+      "reason": "Name del mondiale contiene coppie come Jana Khokhlova e Sergei Novitski. Collegamento coerente sulla coppia, distinto dalla singola partecipazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4d6cfea57d17eef147fc02af0dcfcfbd",
+      "evidence_hash": "a1e05d24f0920c4c0bea245c0c8b3d444e63c56c18072519573f0d11a590da02",
+      "label": "relevant",
+      "reason": "Meryl Davis e Charlie White identificano la medesima coppia della sorgente. Conservare entrambi i nomi per evitare collegamenti con partner differenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a12fd848c7dfa289f6bfa8f72ba6eab7",
+      "evidence_hash": "3098ba07befea7fa9a28f0458d70ca8e8d7bdf4efb38f4e61f90379da278fec0",
+      "label": "relevant",
+      "reason": "La candidata rappresenta coppie della stagione di pattinaggio, incluse Anastasia Platonova e Alexander Grachev. Stessa granularita della query.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "da5085c08efb87a9f4ec3d817658266c",
+      "evidence_hash": "7bede976b7bef2cfb50f889eabbb36afc4d2e0ef0b697f10335d78cc293dc87d",
+      "label": "relevant",
+      "reason": "Anna Cappellini e Luca Lanotte compaiono con la stessa struttura di coppia. I risultati di gara restano associati alle rispettive edizioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b1a31713e61f9dfe3227f5cacd8c3045",
+      "evidence_hash": "7c53a55c02c61232fc07dd067ae86b7449c6807b7953d37e8d6d7ca92aae7d6a",
+      "label": "relevant",
+      "reason": "La candidata contiene coppie europee, incluse Alexandra e Roman Zaretski. Il collegamento richiede il mantenimento della coppia completa.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7850bdaf23155c6e4599e1540e3f63f1",
+      "evidence_hash": "88cd6db105a71d930d4b09718c2bae6e5130916e2e8f4c23f7ef1130e5220fc8",
+      "label": "relevant",
+      "reason": "Player identifica giocatori di football universitario dello stesso periodo; Bill James e presente anche nella sorgente. Disambiguare con squadra e anni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "63007ec882f632f7e42eb42cc81ab472",
+      "evidence_hash": "dab08baa101498bc01f7e00157370e3489b5ddb9459cb9a8df0e525edea48903",
+      "label": "relevant",
+      "reason": "Name rappresenta giocatori della Southern Conference, come Red Barron e Oscar Davis. Stesso dominio personale della query.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5452d4e630b8d8d6d5ecdf14e026df66",
+      "evidence_hash": "a4d325f61a2ab180efc912b07c225612fe2242af108a70c3bb1a77314d835fea",
+      "label": "relevant",
+      "reason": "Player contiene giocatori Georgia Tech, inclusi Bill Fincher e Albert Staton. Il diverso anno non cambia la compatibilita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "69268795a80cfc6a871b695190938318",
+      "evidence_hash": "41727f0bdf73eff94871ad3b197f5475f442286d40bb55780506da1b9425ba61",
+      "label": "relevant",
+      "reason": "La candidata elenca giocatori All-Southern, inclusi Ed Sherling e James Pearce. Disambiguare i soli cognomi, come Johnson, usando contesto aggiuntivo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f8d473548b14d8cd4b93c054f281fcc1",
+      "evidence_hash": "7e05c005dae2bbb61343a67432dc817200a684e3174604f3807381ad381d2e17",
+      "label": "relevant",
+      "reason": "Artie Pew, Bum Day e Bo McMillin confermano il medesimo dominio di giocatori universitari. I riconoscimenti stagionali non sono identita diverse.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a8fa324341d8793f6db43e35af23ab0a",
+      "evidence_hash": "2a4a7f167ff5c38e6bb1faba462dd79b4bb4b35d8083db300a5a50fb5cfa44f0",
+      "label": "relevant",
+      "reason": "La candidata contiene gli stessi giocatori del football meridionale del 1920, fra cui Red Barron e Riggs Stephenson. Collegamento personale coerente.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "07e0bbe224ad864e00abab5f3a3bb024",
+      "evidence_hash": "ca1e7e5f2ed37f00ef8a2e195dc81408a366eb260310752aa71ef67ff749e256",
+      "label": "relevant",
+      "reason": "Name identifica atleti Georgia Tech, compatibili col dominio delle persone della sorgente. Verificare squadra, epoca e omonimi invece di collegare solo nomi comuni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0c8557bbbd2587b61f291e9e3c341001",
+      "evidence_hash": "8140b0132d59c98458af59330d92e37f0c6b9b84ef585696390941d17555d2b0",
+      "label": "relevant",
+      "reason": "La candidata elenca giocatori del football universitario, come Bum Day e Bill Fincher. Stessa granularita personale fra stagioni vicine.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "97ea7413285613f5c316b7759b85425e",
+      "evidence_hash": "9920d4e292828b80dfa8979d6f91b1025808a528be92380faef58ba99b6b460f",
+      "label": "relevant",
+      "reason": "Name dei premi All-Southern del 1921 identifica giocatori presenti anche nel 1920. Conservare ledizione come attributo separato.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dda0720cfa07e686877f4653cc0e23c4",
+      "evidence_hash": "05265ef509998eedb491c486c33db96ad97a6beea6e6cdb9a8f98967fab86e53",
+      "label": "relevant",
+      "reason": "Player contiene giocatori Georgia Tech del 1920 come Oscar Davis e Dummy Lebey. Allineare Al Staton e Albert Staton soltanto dopo verifica della variante.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "eafbd67dfcf2906184e51be6b239efe8",
+      "evidence_hash": "22bb79df6d6406df2074316823395f25487d7282ad52c734eedf5b1ab1d914bb",
+      "label": "relevant",
+      "reason": "Entrambe elencano persone decedute, con musicisti nella candidata. Separare dal nome i gruppi aggiunti, come The Ruts, prima dellassociazione personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0a3a5ddf5bbbbe16279f3fecbc84bb6b",
+      "evidence_hash": "00ec5b7fa799f627d0b368d07dc9361c90fa9ee47237a84ed41eea6fb4404228",
+      "label": "relevant",
+      "reason": "Actor contiene persone del cinema; Richard Burton e compatibile con il dominio personale della query. Rimuovere simboli di premio e verificare gli omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "07bab6d36a872e9f8e0c5fc34e631f4c",
+      "evidence_hash": "cf7d15c9eba4ec3044ef4ba8753511950de871814af42af005b657cf6554451f",
+      "label": "relevant",
+      "reason": "Leading man contiene attori come Charles Boyer. Il diverso ruolo nella filmografia non cambia il tipo di entita persona collegabile alla sorgente.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e0f8adcd5fa32f6e4dbf1b272d0fcefd",
+      "evidence_hash": "b9799630bb69682e418ebb0a7a0044c19ef131fff7ffa566ff4ce2a36a10aaa6",
+      "label": "relevant",
+      "reason": "Subject indica persone cui si ispirano film, fra cui Chet Baker della query. Separare i soggetti multipli mantenendo ogni identita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ee24fd88c232939bce05e1b929b31ff2",
+      "evidence_hash": "a4deeffa0a202bd21e2bba0f7718731cd6a9b1fcf43dc225ff28fec4e757081c",
+      "label": "relevant",
+      "reason": "Actor identifica persone del teatro, semanticamente compatibili con Name. Verificare nomi e biografia per gli omonimi, senza dedurre il decesso dal premio.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "026e6ae609637fb26bb2027451281347",
+      "evidence_hash": "31c9e39695e08870c9db5bb9e4c58824f68431c9830c0beb4bf4991072161496",
+      "label": "relevant",
+      "reason": "Le due Name contengono persone decedute; le diverse condizioni di inclusione non cambiano la chiave personale. Nessuna deduzione automatica della causa di morte.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c2559ee372bdcffebce12b9d83c3a64d",
+      "evidence_hash": "8793301ab937b0efae236726d8c313804a5e84e539af83894ba4890b88b9c62d",
+      "label": "relevant",
+      "reason": "Institution identifica istituzioni accademiche, come Affiliation. Distinguere sistemi universitari e singoli campus, preservando eventuali qualifiche di fondazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5ad18579217e13bd2ce8c19c489babdc",
+      "evidence_hash": "f8b5514ceb3bf898fc57c2b96a04bce64a08395398aeb8bcfacb5653e4582500",
+      "label": "relevant",
+      "reason": "University contiene universita nominate, tra cui Stanford. Le affiliazioni dei premiati possono collegarsi alle stesse istituzioni, non ai singoli corsi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f02635c66eca5d9d92730236177c6609",
+      "evidence_hash": "2552a27fbed21ca48811c3be4868afee17421ca8c4d1a5f3c5035d6eee40db5c",
+      "label": "relevant",
+      "reason": "College contiene prevalentemente universita e college. Collegare listituzione al livello corretto e chiarire forme abbreviate come Boston prima delluso operativo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "6bd3d48ff51ab63d867b6ee85e8444f5",
+      "evidence_hash": "95ab99e90ebd7cf0c9d4017a2c52bb7d464317fe4e0aa72731ab35d287262857",
+      "label": "relevant",
+      "reason": "Education contiene istituzioni accademiche, spesso concatenate. Separare gli atenei e distinguere law school da universita madre per allineare la granularita.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "0a43710c2c44556d7bbe1be7af09df83",
+      "evidence_hash": "7135ea19036ed1f63c172463088602346ada63b9edb29edd74d24d55bda3c62d",
+      "label": "relevant",
+      "reason": "From contiene organizzazioni di provenienza, incluse universita come University of Connecticut. Limitare labbinamento alle istituzioni accademiche ed escludere club come KK Split.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ba37be4d7957939ffceb4b157c143282",
+      "evidence_hash": "9996eab317f9327d2cc453247ee7a5c82072bf89bb85885a91b79abd01be9e20",
+      "label": "relevant",
+      "reason": "Administration contiene organizzazioni amministratrici, fra cui universita compatibili con Affiliation. Limitarsi ai nomi di istituti e distinguere enti locali e descrizioni testuali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "023efd43b524bfd2941511c0c5d7ba55",
+      "evidence_hash": "157bdaf30b4369fc693ee6466ff0cc01b361e6cf35b18e6817f32ad8396afee4",
+      "label": "relevant",
+      "reason": "University identifica atenei nei ranking di business school. E compatibile con le affiliazioni istituzionali, distinguendo lateneo dalla sua singola scuola.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "8605e5e14736f1bd34f4d17468282f54",
+      "evidence_hash": "e50b0b41295a0c3c8c947d87f2fa3c65fe7797cd399ecd9b5c0ede82146396c3",
+      "label": "relevant",
+      "reason": "Institution indica atenei cui appartengono squadre universitarie. Stessa entita istituzione della query, con disambiguazione geografica dei nomi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "72129f90b75f838875995f226c343d03",
+      "evidence_hash": "f3908a2a6a2eaa20a08923fd28146cdb811f2f30ca2232a159d424b90d12054b",
+      "label": "relevant",
+      "reason": "Alma mater e Affiliation fanno riferimento a istituzioni accademiche, incluse Harvard e Columbia. Il rapporto studio o lavoro resta un attributo distinto.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dd2ccfa4a6e41565bfaa961ec16ddb60",
+      "evidence_hash": "35dbabbd832e20158ab17a5839097bdabdf4cf233e47ec7c7252cb0d403a6e3b",
+      "label": "relevant",
+      "reason": "Director contiene registi greci, incluso Pantelis Voulgaris della sorgente. Il decennio del film e distinto dallidentita del regista.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1b7bdb6d2bed1f47d2d48bafd36f6726",
+      "evidence_hash": "eae1dd5d4dc8afc73912f1fd52d7c5f690d1cb02d0e2b252b9e66e5548069782",
+      "label": "relevant",
+      "reason": "Giannis Dalianidis e altri nomi identificano registi greci. Allineare le varianti di traslitterazione e mantenere il decennio come attributo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c9378626846320a7f093f5003e4e6db6",
+      "evidence_hash": "16ff59ebeca5ec21323fa507deaed8b588e1f517eea349eda3c5f8845bb5f63f",
+      "label": "relevant",
+      "reason": "Nikos Nikolaidis e Theo Angelopoulos sono registi condivisi fra le selezioni greche. Stessa entita personale, anni dei film separati.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "99538425ece11fc8fb7d7f026706b220",
+      "evidence_hash": "d17e826d4e65cead0094824dd5573057429c1f9a3f57fb91373321810acce623",
+      "label": "relevant",
+      "reason": "Pantelis Voulgaris e Nikos Nikolaidis sono espliciti in entrambe le selezioni. Il collegamento sui registi e coerente fra decenni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1da21d6249c9d6c1e85e64150fe03f88",
+      "evidence_hash": "e4fb04d305348f06f42ce5248b9e6db844362f66693de2f6c289f90e85ec293e",
+      "label": "relevant",
+      "reason": "Theodoros Angelopoulos e Pantelis Voulgaris identificano gli stessi tipi di registi della query. Separare crediti multipli e normalizzare traslitterazioni con verifica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3c03f2d59d83b01f652ab3ee13b59ab8",
+      "evidence_hash": "158d13736dc51a1142a449df34914062b6b7e5643fb0c996daa26fcec13babaa",
+      "label": "relevant",
+      "reason": "Genre contiene generi cinematografici come comedy e drama, coerenti con la sorgente. Uniformare maiuscole e distinguere generi composti e sottogeneri.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5efa0bfbaf3ba2f9cbfac61461e464b6",
+      "evidence_hash": "8103f0d20a2c76992e08b5cd6e3652d81174721ca1a1b3eb84489e77caadbfb2",
+      "label": "relevant",
+      "reason": "Le due Genre descrivono classificazioni di film, incluse Comedy e Historical. Armonizzare la tassonomia senza equiparare automaticamente genere generale e sottogenere.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e817c4f3bc060d5099d472c9c780e6dd",
+      "evidence_hash": "e88c823d3f46142b9f7fcfe37ee872c02c9dee0d4c98adaf8bfc0250e174fed7",
+      "label": "relevant",
+      "reason": "La candidata contiene generi cinematografici, inclusi Spaghetti Western e drama. Escludere N/A e normalizzare maiuscole e combinazioni di generi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f66db849cadc4472113c4b7a2cee18eb",
+      "evidence_hash": "62bf86cdd94069be3d6bffb409e0b460adea6c5d57fe2c55eb32335dcd16788b",
+      "label": "relevant",
+      "reason": "Spaghetti western e Comedy sono categorie dello stesso dominio. Gestire la gerarchia dei sottogeneri e le differenze di capitalizzazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "374e3c49347655e3f2d02ea4600a4b02",
+      "evidence_hash": "87c546f2a76d7a4e69c153fabff94e10696b078230f60dd12196301e2a4615c5",
+      "label": "relevant",
+      "reason": "Genre identifica generi di film, come nella query. Separare categorie multiple, come Action science fiction, preservando la tassonomia.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7ee138ee360d4d46a12a83676c127a37",
+      "evidence_hash": "fd5951e25b10b8e9ebdc2f0738dd9a3a56a5a062352a59c8d6be01c5192a8e5f",
+      "label": "relevant",
+      "reason": "La candidata contiene generi e sottogeneri cinematografici. Allineare Historical Drama con la tassonomia della sorgente senza perdere la specificita.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "8841e207c20c65bdcc35c843462ee191",
+      "evidence_hash": "1b4021ea14a247e691d882786e7a2876964e167b487aad332e356efd51cd36e6",
+      "label": "relevant",
+      "reason": "Comedy, drama e spaghetti western sono categorie coerenti con Genre della query. Richiesta normalizzazione della capitalizzazione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "455b07c4597832d09b55542e676d67cf",
+      "evidence_hash": "cc1034714b21f4420f45805aa107865591fc11866f731c87e5e7b4d16bb19649",
+      "label": "relevant",
+      "reason": "Genre indica categorie di film come comedy e Drama. Le etichette specifiche italiane richiedono un allineamento di tassonomia, non unidentificazione del film.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "acb5ff5de8a66721c54d05ee54493bd3",
+      "evidence_hash": "31cadad316feb5723b53be8ab62df2571e5af9221493d950969b65c2d9300fcd",
+      "label": "relevant",
+      "reason": "Adventure e Drama hanno stesso ruolo classificatorio della sorgente. Uniformare maiuscole e gestire le combinazioni di generi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c7c5ba803f4af6c51733d241a6041a3c",
+      "evidence_hash": "2d420993b9715c904773300ae60a2237cc977fb075a69dd3c5db4f6088d9623f",
+      "label": "relevant",
+      "reason": "County identifica contee della California in entrambe le elezioni. Stessa entita territoriale; conservare anno e tipo di elezione per gli attributi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "5c58ff60e1dffa912a629d0142ba31cc",
+      "evidence_hash": "364507079e0d65c9689053d77cdda2401018542d721b71876a5704a94c8b0387",
+      "label": "relevant",
+      "reason": "Le contee californiane, come Orange e Merced, hanno identita e granularita coerenti con la sorgente. Gli esiti delle elezioni restano separati.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f1727e1ec3407c85830d66b4c40db4de",
+      "evidence_hash": "b5abeb227bfdf4db121e189dbf624941fed583364255ba9a26376e9e2a375a83",
+      "label": "relevant",
+      "reason": "County delle elezioni senatoriali contiene le stesse contee dello stato. Il diverso ufficio elettivo non cambia la chiave territoriale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "fd9aa8ac9cea1361e852693675829edf",
+      "evidence_hash": "4c8f8b840720bd34a11ca9dac9f5b1da92546ea03c9bd74e5004fcdaebae92e5",
+      "label": "relevant",
+      "reason": "La candidata elenca contee californiane, fra cui Sacramento e Siskiyou. Verificare eventuali confini storici se si collegano misure nel tempo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b981e430dce9bbe47f58097a4f74bd3e",
+      "evidence_hash": "6465016a61a7237febe17bb0419abab3f8d54df33fba30b1d662d3b9a4be9403",
+      "label": "relevant",
+      "reason": "County ha stessa granularita territoriale e stesso stato della sorgente. Lanno elettorale e un attributo da mantenere.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "560b0abce106a6089b939a7ae352cfea",
+      "evidence_hash": "a657a1419a3194b8aa28cebb7256d8257cf31cd7d2149a824fe42244cbd9061a",
+      "label": "relevant",
+      "reason": "Butte e altre contee identificano le stesse entita amministrative della query. Il collegamento geografico e coerente fra gli anni elettorali.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7de09bf639e85e0b60e9704c05dc9ccf",
+      "evidence_hash": "5534b10b964e4d7a051b9fc846ffd9f9c84e62ea99ceecfe503754f7f258e421",
+      "label": "relevant",
+      "reason": "Le contee dei risultati presidenziali californiani sono compatibili con quelle dellelezione statale. Conservare anno e carica per i risultati.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4bf198f470b21e7066680f2db8841564",
+      "evidence_hash": "af70426db94d59dd741007804658940692ee235ace35093ea52c4a17126d6944",
+      "label": "relevant",
+      "reason": "County identifica contee della California anche nella candidata. Stessa chiave geografica, con validita temporale da preservare.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3b168ab8ce20405ec48aa4c05f16b226",
+      "evidence_hash": "f4d5b9a73e8911d131eef677a2640eadea0575469f4caacc7209d59d44b69964",
+      "label": "relevant",
+      "reason": "Amador, Solano e altre contee appartengono allo stesso dominio amministrativo della query. Gli anni diversi non negano la compatibilita del luogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "39b8d500e6e203da7cafa341642adf1c",
+      "evidence_hash": "042fc824c4877214ac5f7d699e41a8285fe58bc9cb1aae786e310e739ffd7f3f",
+      "label": "relevant",
+      "reason": "Le due elezioni del 2002 sono aggregate per le stesse contee californiane. Ruolo e granularita della chiave coincidono.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "ff539011131a067a56b76b6f1ae9c93b",
+      "evidence_hash": "e5a857a4143c37c76bbd6ed9721ab5594aca22779fd5a479a611fe3c5c7f98f9",
+      "label": "relevant",
+      "reason": "City identifica la localita degli stadi asiatici, come Host city del torneo. New Delhi e coerente; qualificare con paese per gli omonimi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4db7fcc0ef8fa9148f60c3cc52df1306",
+      "evidence_hash": "7397d5c219c3da079c8429bae2d9a7450c6b72f601982fbe52c38ffdf70943d7",
+      "label": "relevant",
+      "reason": "Location descrive localita di arene, fra cui Mumbai. E compatibile con le citta ospitanti; allineare eventuali localita subordinate e paese.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "cc551e84578915e25fe93a072e3fba29",
+      "evidence_hash": "89269b36f95f67153f4094bd7998967731cb9bc0ee412e98debbd69cfa906d70",
+      "label": "relevant",
+      "reason": "City contiene destinazioni cittadine, incluse Wuhan e Wuxi. Il ruolo aeroportuale o sportivo cambia la relazione, non lentita citta.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "218411a444c2f7f243d85b027800ecf2",
+      "evidence_hash": "e422b5426702ba4835f8d6b6ed0a1ee585c3b8687639980d2aab0777f1931e28",
+      "label": "relevant",
+      "reason": "La candidata riporta citta degli stadi, come Wuhan, e non nomi degli impianti. Stessa granularita della query, con qualifiche geografiche da conservare.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "466f7f1b04758281f3acdc56e45eed0a",
+      "evidence_hash": "73882c9384948487eec7fc61f910580fee2f6febee77eea607300bdad699cc48",
+      "label": "relevant",
+      "reason": "Entrambe Host city identificano le sedi dello stesso torneo. New Delhi e Wuhan sono esempi espliciti; ledizione resta una dimensione separata.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "f5fe288e9e0d9087138655065a31f208",
+      "evidence_hash": "3ba5f5b0e2e70fe355e81b3e24db5d2c26d086114c9b2810b6539b4845262c45",
+      "label": "relevant",
+      "reason": "City dei sistemi metropolitani identifica localita urbane, come Host city. Disambiguare con paese e non interpretare il luogo come identita dellimpianto.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "7c751404a6eccca2423162362e344945",
+      "evidence_hash": "079edb180a8019dcc0dbd7a58e28abf60fa0c48f03ac0db276d1050e88b52fe2",
+      "label": "relevant",
+      "reason": "City identifica citta propriamente dette, incluse Hanoi e Tokyo. Collegamento geografico coerente, con verifica dei confini amministrativi se necessario.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "00621c526513f6fe0a71de8f503681a3",
+      "evidence_hash": "6912e9e5f57408cc8a0e6ec9b85cf686fa38871583ff3c519c83d388dfc98557",
+      "label": "relevant",
+      "reason": "City delle destinazioni aeree e Host city condividono il dominio delle citta. Le compagnie e le competizioni sono relazioni distinte sulla stessa chiave geografica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3b2bba525581232d90f487ca53dfc647",
+      "evidence_hash": "0d46ac8354760c95b653d349f3c7e029b7e86bab951dc4ea0a36e20cbc966024",
+      "label": "relevant",
+      "reason": "La candidata elenca citta, con Hangzhou esplicita, dello stesso tipo delle sedi del torneo. Normalizzare nomi e qualificare il paese.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "3a7af2062ac906200f55cc187505877b",
+      "evidence_hash": "54ba100c17ffaf5f46d13aef519c3ce1350452d7136bac22da2a25bb292c7135",
+      "label": "relevant",
+      "reason": "Athlete identifica persone dellatletica, incluso Roba Gari presente nella query. Stessa entita personale, competizione e anno separati.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "bf32d8b9d7f1caedf893002b369dad18",
+      "evidence_hash": "a766ddd998ca80fa05ae5e93d3db018ddf121ca25a2d09cf0b18213914963046",
+      "label": "relevant",
+      "reason": "Roberto Mandje compare in entrambe le colonne di atleti. La diversa specialita, 1500 metri o siepi, non cambia lidentita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "29f352f2544a05dc26a52b2f76b811fb",
+      "evidence_hash": "72ff032b701a264150be40fe129adf5e317a4ea102f46b0e502c1b164c697d76",
+      "label": "relevant",
+      "reason": "Myiramsabimama Angelime compare tra gli atleti in entrambe le colonne. Separare le righe di staffetta dai singoli atleti e rimuovere il testo spurio delle immagini.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "77f336d1fc6e48ffcf4fd14cf535a607",
+      "evidence_hash": "1925ddab626fa767c66ea8e56cf885a7d18326a71ce4ae60782c32f438444c40",
+      "label": "relevant",
+      "reason": "La candidata e una lista di partecipanti ai 3000 metri siepi, inclusi Roba Gari e Jacob Araptany. Stesso dominio personale e sportivo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "680e6f711dddebffa6bd983860d4cdee",
+      "evidence_hash": "0ba26aca2ca5cf6b1c275bc7cb10c9c94d80d77e1e3999cee195d16014b6a768",
+      "label": "relevant",
+      "reason": "Athlete contiene persone della stessa specialita della sorgente. Collegamento sulla persona, con disambiguazione dei nomi e senza equiparare le prestazioni.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "b05a9c1774f521e021cf142d3ccfe58b",
+      "evidence_hash": "3626894a263d433586b38119d4e9fc81f71a8a5bd97561b315ac1c153b97a8dd",
+      "label": "relevant",
+      "reason": "Roberto Mandje e esplicito in entrambe le colonne. I due record duplicati della candidata non negano la compatibilita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "00b5d80a4212ae359fa8d6a0d1593049",
+      "evidence_hash": "2a041e5e6b54312468158d13fcf46dd749560927f7ff8ddc75686d3746e419be",
+      "label": "relevant",
+      "reason": "Home city indica le citta delle squadre ecuadoriane in entrambe le stagioni. Quito, Guayaquil e Sangolqui sono localita coerenti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "e4092d15ca5661846526a77b00f28df2",
+      "evidence_hash": "4514ec5f1da8eab3ab1aa82b05a0e8b26a0834f36a86d56d9f08aa46278c2d74",
+      "label": "relevant",
+      "reason": "Home city contiene sedi cittadine dello stesso campionato nazionale. La ripetizione di Quito per squadre diverse non cambia la rilevanza della chiave citta.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "464ea20ebf27ed65e9bd39c515125091",
+      "evidence_hash": "feda5b05e6901f92c891e4411f62cc40f7eec9acad26919a7f301d4107c686af",
+      "label": "relevant",
+      "reason": "Hometown identifica citta ecuadoriane, come le sedi delle squadre. Il diverso rapporto con concorrenti e club non cambia lentita geografica.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "90e2b10023e882aaca479a4fbbcc1ee3",
+      "evidence_hash": "172f16ac1f0412d0cc8dda1a1d2a74b7c04f483dc4f7de573726a1d7af2bfa25",
+      "label": "relevant",
+      "reason": "Entrambe Home city riguardano le citta delle squadre della Serie A ecuadoriana. Stesso dominio e granularita territoriale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "dcb90189ff106374b3cec6ad696337b8",
+      "evidence_hash": "0178dc8b7e1cbaf85c6a51263a572d291ff0c8741a0504809ca30ecd2323163b",
+      "label": "relevant",
+      "reason": "Le citta di sede del campionato 2016 sono compatibili con quelle del 2013. Tenere stagione e identita della squadra separate dalla citta.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "314f25ee8f889415573fc9c3f1b6b9b8",
+      "evidence_hash": "ec05a76dbed3d2f538affd4fcd02c8b2e3ee4bffe51fd14931ffe60db9368464",
+      "label": "relevant",
+      "reason": "Le due colonne indicano le stesse citta delle squadre ecuadoriane in anni contigui, con Quito e Guayaquil esplicite.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "64602749b410e7cb1ac607292fc89f25",
+      "evidence_hash": "649c258d07131a3839f47e24e4c6569f79831fdeba30e2cfaf5daf4962869de4",
+      "label": "relevant",
+      "reason": "Home city del 2015 ha la stessa granularita di citta della query. Le squadre e le stagioni restano relazioni separate sul luogo.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "bcc88800f750ff773c116e1b2fe50ecb",
+      "evidence_hash": "d16a56b8af498f6dc2288dbe1009a3b01a18d459b7960a7a742e0d6e76ec8af2",
+      "label": "relevant",
+      "reason": "Home city della stagione 2012 e semanticamente compatibile con quella del 2013. Collegare la citta, non automaticamente la medesima squadra.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "4f1c2f36efe6f09c91666eeb41dc5090",
+      "evidence_hash": "9f33d865bdbac507478f061a697a2f254bacf228c8c24e1032f4497822937988",
+      "label": "relevant",
+      "reason": "Directed by contiene registi televisivi come Liz Friedlander e Wendey Stanzler, presenti nella query. Il programma diverso non cambia lidentita personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "c5e1e670a862fccbe7ac2591d8f5218c",
+      "evidence_hash": "f78c6995bf97c92042b64cf55c507a9e0eac0a31ac139c400a1791f67ddbd67e",
+      "label": "relevant",
+      "reason": "La candidata della prima stagione contiene gli stessi registi della sorgente, inclusi Norman Buckley e Jamie Babbit. Stessa chiave personale.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "275bf8ea5ffcb3c29a8c1c7c63318ae3",
+      "evidence_hash": "08c9088bcfc4404fb436568fb42d8266f22b29aef2f73226be3b69327e34467a",
+      "label": "relevant",
+      "reason": "Directed by riguarda gli episodi della stessa serie e contiene Ron Lagomarsino e Norman Buckley. Gli episodi restano entita separate dai registi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "1ca4e4cfb5bd357c4385b8556a2cabd4",
+      "evidence_hash": "7a6f36854b9165bd6f6a838b210c23afc2327d5d838fe683389ad6384e5f7fa7",
+      "label": "relevant",
+      "reason": "La candidata di 90210 contiene registi condivisi, come Wendey Stanzler e Paul Lazarus. Stessa entita persona e ruolo di regia.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "a4318878c35485cf66e3edf3e09f2901",
+      "evidence_hash": "11a36e507330d21c536853afa41a1d358ff9f3c82ddfa6d2f546e8280d7ded9a",
+      "label": "relevant",
+      "reason": "Norman Buckley e Ron Lagomarsino identificano registi anche nella quinta stagione. Il collegamento sulla persona non dipende dal numero della stagione.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "40d3bd01870057b74844c1d1d55f25b6",
+      "evidence_hash": "69f11f0f93ea68ce64135375dd99d0e786c7a9facfc6ee9fb0f0da01aede38e7",
+      "label": "relevant",
+      "reason": "Directed by contiene registi della stessa serie, inclusi Norman Buckley e Ron Lagomarsino. Dominio e granularita personale coincidono.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "2d8e310f5df9acf6f07f1a44e2f6e909",
+      "evidence_hash": "63950379a65211ba20fa84acbad0ad20b3e44e8eecbe505e9fc72344edd49bbb",
+      "label": "relevant",
+      "reason": "Arlene Sanford e Norman Buckley compaiono fra i registi come nella sorgente. E una corrispondenza personale, distinta dallidentita dellepisodio.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "d54ffc73f5d78ab1e2982101ece4ddd7",
+      "evidence_hash": "540b5c0029f689e71761f827d16b9c27b94dd6063563d5550d71b5ae35329ae4",
+      "label": "relevant",
+      "reason": "I registi della sesta stagione appartengono allo stesso dominio personale della query, con Ron Lagomarsino e Norman Buckley espliciti.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    },
+    {
+      "pair_id": "8ed834ce8e1faaf8481f8ac75ce8e430",
+      "evidence_hash": "1ee56167f62b26e82308b6697a29f811d9cf8cf2eeb3888cf92d8ca81c0befe0",
+      "label": "relevant",
+      "reason": "La candidata contiene registi di Pretty Little Liars, inclusi Michael Grossman e Norman Buckley. Collegamento coerente sulle persone fra episodi diversi.",
+      "evidence_refs": [
+        "source.header",
+        "source.context",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

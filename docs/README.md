@@ -7,6 +7,7 @@ L'Explorer apre il catalogo Mentor e cerca colonne e tabelle candidate per arric
 - [Architettura](ARCHITECTURE.md)
 - [Protocollo di validazione](VALIDATION.md)
 - [Statistiche del corpus e figure per la presentazione](DATA_ANALYSIS.md)
+- [Analisi e valutazioni lessicali del 13 dicembre 2026](ANALYSIS_RESULTS_20261213.md): risultati della branch di analisi e relativi limiti.
 
 ## Stato verificato
 

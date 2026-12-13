@@ -1,0 +1,24 @@
+{
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "rubric_sha256": "4a4028aa44a26e278134e6bb1812fc909d67683f2b800efb73688742f39af752",
+  "judge": {
+    "session_id": "codex-mini-semantic-20261213",
+    "model": "unknown"
+  },
+  "judgments": [
+    {
+      "pair_id": "5ef8515790db279288e3ca512f607991",
+      "evidence_hash": "78a68d7238d7f344b7a805ec25a36c2e9bb8c5aece99df48c01aa31e931d3bf2",
+      "label": "relevant",
+      "reason": "Entrambe le colonne osservate contengono esattamente categorie di riepilogo elettorale Majority e Turnout. Il ruolo delle categorie è compatibile; elezione e indicatore vanno mantenuti distinti per collegare eventuali misure.",
+      "evidence_refs": [
+        "source.header",
+        "source.examples",
+        "candidate.header",
+        "candidate.context",
+        "candidate.examples"
+      ]
+    }
+  ]
+}

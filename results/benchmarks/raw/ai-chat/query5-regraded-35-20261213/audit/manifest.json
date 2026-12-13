@@ -1,0 +1,54 @@
+{
+  "kind": "semantic-relevance-audit",
+  "protocol": "mentor-semantic-relevance-v2",
+  "evaluation_id": "93d10503de2d7c3659920b576490935ed73a870b6ea4d97fffecb1db8027885f",
+  "evaluation_manifest_sha256": "cb31688bce64586177f26fc62e48693c2aa2956cff507bb3346122dad216bd89",
+  "split": "mini",
+  "primary_labels_sha256": "83dc064b1ac65c66161ce71fa21783890a5ca72a75d21ebbe6d3bcaeb5bd4f1a",
+  "environment": {
+    "created_at_utc": "2026-12-13T10:37:49.239424+00:00",
+    "python": "3.12.10",
+    "platform": "Windows-11-10.0.26300-SP0",
+    "resources": {
+      "logical_cpus": 16,
+      "cpu": "AMD64 Family 26 Model 96 Stepping 0, AuthenticAMD",
+      "disk_free_bytes": 641914957824,
+      "total_physical_bytes": 16279846912,
+      "available_physical_bytes": 1188798464,
+      "process_peak_working_set_bytes": 95875072,
+      "process_working_set_bytes": 94969856
+    },
+    "git_revision": "fb5e56742598954e92a46250b4e030a395d8a8a9",
+    "code_sha256": {
+      "experiments\\ai_binary.py": "56269c854ec1f4350098fb3b62fc1c69519cd0ce48c3267ac1524b99ffed2f69",
+      "experiments\\ai_campaign.py": "45d3f404f76d37a8acbf964d0ac60fa3c5b0b3366bd58397dbc05801c1db387b",
+      "experiments\\ai_common.py": "cbdaf1e68321c35fe73ecaf1db0d5ffa2ac9cdabb246401f9de661d3d495c1eb",
+      "experiments\\ai_join.py": "412de1aeaeb4d895d37516c3827ab7026e9552666bcc6e83fdaadbaa237c80aa",
+      "experiments\\ai_metrics.py": "57ded8bdea97f105f73e6b1609cabde3ba47146037ef3e82f057c12bb5f9557f",
+      "experiments\\ai_refresh.py": "43c8102a296dd3750c9ea9467c458b30c2fde1c54640a1c9e132946fe88d2d31",
+      "experiments\\ai_regrade.py": "dca46812794e8cd8e50895f0a9eafbcba532975685b6cadb2417689926d2afb4",
+      "experiments\\ai_rerank.py": "30fe72035d502cbf263bba8842005a6f43bebf167af37d0b67b609ed0d9de911",
+      "experiments\\ai_source_policy.py": "ad1db8ffcac917200d05a2e740e9f0a7a2642f15454895358ff3129c4008b259",
+      "experiments\\ai_source_pool.py": "4dc05fe2ec094b2637f9a6fa2e78e293dbc2885afc57517c543f2b80aafa8a1c",
+      "experiments\\ai_text_expansion.py": "5a851eed32cfbe5004d9c8ce8792b6230597a8214351fea38efb874d22e3bee0",
+      "experiments\\ai_v2.py": "fdcd10262790a963a07572845b81b5809471831526236f65fb144b90e677a61f",
+      "experiments\\ai_v2_columns.py": "6daaf8e5ad4b9b1444c1cc1672e9a338f1a1b3dc2cc2c2f7ae72b993c377e3fd",
+      "experiments\\ai_v2_metrics.py": "b3691380ec80b57fe0b13e84dd202320abf3e3ef15d7af8e991317fb029645e2",
+      "experiments\\ai_v2_report.py": "ef6cf70cf820be33b8e2e7c269b19dbe24da0f4d0e5161bbb1ab91b386ef7358",
+      "experiments\\ai_v2_revise.py": "8962bad61efd731e76a70b320cbde88741b98b6e3ad25c328861e8f636fdd24e",
+      "experiments\\ai_v2_synthetic.py": "984f7fd126b9a9abbc59f9e704ead4ea6f48cd69f636637c9075a93abf26ab65"
+    }
+  },
+  "files": {
+    "assigned.json": "d8726c6159f9dfd6cb8285a13687a2c55f8cb724f5ee2dbcaade8da41116fc64",
+    "packets/audit-mini-001.md": "cc91ceb0ec7576d004d6db0e66dfab988beacee3a8f79426401e41970499c647",
+    "packets/audit-mini-002.md": "595aa40cab85b564a4e6a84c25ed505bb43caf7e5971c0deee98a34bab5ce48a",
+    "packets/audit-mini-003.md": "13c417ed67501aab157f17c0bc2d4988cc4cce47d9007801dea3ca6379330f85",
+    "packets/audit-mini-004.md": "a45706b03fcb3333eec9bac1878d16ef4d669aac4dfff9df7a37c8f489b58eb7",
+    "packets/audit-mini-005.md": "c4b0249eb00806c436da0f511a705598fbcf2ae8b8ad3a8b8ffe37376b24c778",
+    "packets/audit-mini-006.md": "eeeb4c9e6bb88e3df24ca064e262d4c81171b1cb507e70f85d90aca69448a90e",
+    "packets/audit-mini-007.md": "c52a91ad0f572e04d8ce68de618c8b372a159f13b9baf975dfe6fd58ea006e81",
+    "packets/audit-mini-008.md": "798e97273b01b4569d623fc85395a5cac2d8b9139a426de69018e4d713fc0196",
+    "primary-originals.json": "4f0c792950285d2c96b3f02b27bc628095bb3cda01c2c4aff1c180e29fbbb5f7"
+  }
+}
