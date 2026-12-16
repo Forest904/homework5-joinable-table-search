@@ -11,7 +11,7 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 ### Avviare il sito e capire cosa manca
 
 - **OPS-1 · Avvio riproducibile.** Da un checkout Windows con i prerequisiti dichiarati, un comando prepara ambiente, corpus, artefatti e indici, avvia il sito e mostra URL ed esito. Un secondo avvio con stato compatibile riusa la generazione validata. L'operatore può rigenerare dal raw e riattivare una generazione precedente.
-- **OPS-2 · Checklist.** Il sito mostra lo stato di catalogo, ricerca testuale, ricerca esatta e grafo. Per ogni problema indica il prerequisito mancante, incompatibile o temporaneamente indisponibile e l'azione di ripristino. Se l'indice di ricerca manca e il catalogo è disponibile, l'analista può sfogliare le tabelle.
+- **OPS-2 · Checklist.** La pagina diagnostica `/stato`, accessibile direttamente via URL, mostra lo stato di catalogo, ricerca testuale, ricerca esatta e grafo. Per ogni problema indica il prerequisito mancante, incompatibile o temporaneamente indisponibile e l'azione di ripristino. Se l'indice di ricerca manca e il catalogo è disponibile, l'analista può sfogliare le tabelle.
 
 ### Trovare una tabella dalla home
 
@@ -19,6 +19,7 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 - **CAT-2 · Ricerca testuale.** Una richiesta coerente con il lessico dei metadati, per esempio «population» nel corpus Mentor, restituisce tabelle del catalogo. I risultati mostrano gli indizi disponibili nei titoli, nelle intestazioni o nel contesto. Ogni risultato consente di aprire la tabella, vedere intestazioni ed esempi e selezionare una colonna.
 - **CAT-3 · Stati della ricerca.** Una query vuota mostra le scorciatoie. Per una query senza risultati, la pagina esplicita l'esito e consente di riformularla. Se la ricerca fallisce, mostra un errore distinto e permette di riprovare con la stessa richiesta.
 - **CAT-4 · Reranking tramite metadati.** La home permette di confrontare l'ordine lessicale con quello riordinato dal grafo. Per i risultati che ricevono un bonus, mostra il rango lessicale e le evidenze di collegamento a una tabella di riferimento: link verso un articolo, articolo condiviso o intestazione condivisa. Se il grafo è indisponibile, la home restituisce l'ordine lessicale e indica lo stato del grafo.
+- **CAT-5 · Cluster.** L’header apre una mappa interattiva delle comunità del grafo e dei gruppi semantici di tabelle. La mappa si può espandere a schermo intero. La scheda del cluster mostra termini ed esempi e consente di scorrere tutte le tabelle. Nella vista semantica, la selezione di una tabella mostra la posizione delle sue colonne e segnala eventuali colonne prive di embedding.
 
 ### Esplorare tabelle a partire da una colonna
 

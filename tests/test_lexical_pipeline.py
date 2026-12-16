@@ -149,6 +149,9 @@ def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
             "pairs": [[0, 0]], "attributes": [2]}
     with TestClient(web.app()) as client:
         assert client.get("/stato").status_code == 200
+        assert client.get("/cluster").status_code == 200
+        sample = client.get("/api/clusters", params={"snapshot": "join-demo", "view": "kg"})
+        assert sample.status_code == 503 and sample.json()["code"] == "missing"
         columns = client.post("/api/exact", json={"snapshot": "join-demo", "column_id": "mentor:join-demo-source:0"})
         assert columns.status_code == 503 and columns.json()["code"] == "missing"
         tables = client.post("/api/matches", json={"snapshot": "join-demo", "selections": [

@@ -21,7 +21,7 @@ Il launcher Windows usa Python 3.12 e Docker Compose oppure un Elasticsearch 8.1
 3. Validare artefatti, indici e grafo prima di attivare una build del sito. Cambiare atomicamente il riferimento alla generazione attiva a verifiche concluse. Ripristinare una generazione conservata dopo aver verificato hash e identità degli indici. Le generazioni interrotte restano disponibili per la diagnosi.
 4. Avviare backend ed Explorer web, controllarne versione, configurazione e disponibilità. Mostrare URL e stato. All'avvio ordinario verificare manifest, presenza e identità degli artefatti. Ricalcolare gli hash dei file grandi e riconciliare il contenuto durante la build o una verifica esplicita.
 
-Il backend espone in `/status` gli stati e i dettagli di ripristino. La pagina **Stato** presenta catalogo, ricerca testuale, ricerca esatta e grafo, con prerequisito e azione correttiva. La UI segnala un'interruzione di connessione all'API con un messaggio dedicato. Il launcher riporta la fase fallita e un'indicazione di ripristino.
+Il backend espone in `/status` gli stati e i dettagli di ripristino. La pagina **Stato** presenta catalogo, ricerca testuale, ricerca esatta e grafo, con prerequisito e azione correttiva. Il campo `clustering` riporta per ciascuna vista la disponibilità e la copertura del campione pubblicato, distinguendo il campione iniziale, le tabelle aggiunte dal grafo, le assegnate, le isolate e quelle prive di embedding. La UI segnala un'interruzione di connessione all'API con un messaggio dedicato. Il launcher riporta la fase fallita e un'indicazione di ripristino.
 
 ## Dati e identità
 
@@ -202,12 +202,20 @@ dati per ricerca. `/exact` mantiene il contratto JOIN-1 per il ranking per colon
 complete sulle righe e restituisce perimetro e limiti di scansione. Se la parte candidata
 è incompleta, un match osservato singolo o nullo su una chiave completa resta indeterminato.
 
-La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Stato.
+La [UI Explorer](../demo/web.py) serve Home, Risultati, Knowledge Graph e Cluster. La pagina diagnostica resta accessibile direttamente su `/stato`.
 Le schede di ricerca per colonna mostrano overlap ed esempi. Quelle di ricerca per tabella
 mostrano copertura media, abbinamenti ed evidenze consultabili. Il proxy del sito inoltra
 `POST /exact` e `POST /matches`. Il componente tabella riusa `/viewport`
 per le schede, la proiezione della query e la vista a schermo intero.
 La baseline V2 resta accessibile per i confronti. [Avvio e ripristino](README.md#7-avviare-la-pipeline-lessicale-e-lexplorer-via-http)
+
+### Campione Cluster
+
+La build pubblica due database SQLite immutabili, uno per versione di ciascuna vista, con un puntatore atomico per vista. Verifica gli input prima di attivare il puntatore. Il manifesto collega ogni database allo snapshot lessicale e al digest della sorgente. La vista semantica usa i frammenti locali già archiviati, con controllo di identità e integrità tramite il checkpoint Batch. La consultazione legge gli artefatti locali e verifica lo snapshot, la versione dell’artefatto e, per la mappa semantica, il digest della pubblicazione degli embedding.
+
+`GET /clusters` restituisce copertura, prima mappa e una pagina dell’indice. Il parametro facoltativo `limit` controlla la lunghezza della pagina da 1 a 30. `GET /clusters/detail` aggiunge descrizione, termini, tabelle rappresentative e membri paginati. La scheda legge i membri in blocchi e li aggiunge alla stessa lista scorrevole. `GET /clusters/table` restituisce le colonne di una tabella del cluster semantico, con coordinate locali assenti se manca il vettore. Le pagine successive e le richieste di dettaglio includono l’identificatore della build osservata.
+
+Leiden usa un grafo eterogeneo, con archi pesati verso articoli di origine, destinazioni risolte e intestazioni condivise. Il peso di un’intestazione decresce con il suo grado nel KG. MiniBatch K-Means usa i vettori di tabella normalizzati, con assegnazione ai centroidi secondo la similarità coseno. La proiezione PCA serve alla mappa degli embedding e al dettaglio locale delle colonne. Canvas gestisce il disegno e la fisica. La scheda overlay usa i dati descrittivi e comunica le azioni al controller della pagina.
 
 ### Derivato per le descrizioni Ollama
 

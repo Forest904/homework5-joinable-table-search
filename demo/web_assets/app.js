@@ -2,6 +2,7 @@ import {api, dimensions, empty, header, icon, iconButton, message, node, number,
 import {tableViewport} from './table.js';
 import {graphChooser, graphView} from './graph.js';
 import {coverageLabel, semanticJoinActions, semanticSignals} from './semantic.js';
+import {clusterView} from './clusters.js';
 
 const main = document.querySelector('#content');
 const topbar = document.querySelector('#topbar');
@@ -87,7 +88,6 @@ function navigate(url, {replace = false, searchDraft} = {}) {
   history[replace ? 'replaceState' : 'pushState']({searchDraft}, '', url);
   window.scrollTo(0, 0);
   render();
-  if (path() === '/stato') refresh();
   main.focus({preventScroll: true});
 }
 
@@ -263,7 +263,7 @@ function expand(groups, titleText, subtitle, trigger, snapshot = state.snapshot)
 
 function searchHeader() {
   const graphPage = path() === '/grafo';
-  const statusPage = path() === '/stato';
+  const clustersPage = path() === '/cluster';
   const label = graphPage ? 'Trova una tabella nel grafo' : 'Cerca tabelle';
   searchField = node('input', {type: 'search', name: 'q', maxlength: graphPage ? queryLength : queryLength + ' /semantic'.length,
     autocomplete: 'off', oninput: event => event.currentTarget.setCustomValidity(''),
@@ -286,11 +286,11 @@ function searchHeader() {
   brand.setAttribute('aria-label', 'Source Discovery · Home');
   brand.append(node('span', {class: 'brand-mark'}, icon('logo', 22)), node('span', {}, 'Source Discovery'));
   topbar.replaceChildren(node('div', {class: 'topbar-inner'}, brand,
-    node('div', {class: 'search-controls', hidden: statusPage}, form,
+    node('div', {class: 'search-controls', hidden: path() === '/stato'}, form,
       path() === '/' && node('label', {class: 'result-limit', for: limits.id}, 'Risultati', limits)),
     node('nav', {'aria-label': 'Navigazione principale'}, link('Home', '/', 'home', path() === '/'),
       link('Risultati', lastResult ? `/risultati?id=${encodeURIComponent(lastResult)}` : '/risultati', 'results', path() === '/risultati'),
-      link('Grafo', '/grafo', 'graph', graphPage), link('Stato', '/stato', null, statusPage))));
+      link('Grafo', '/grafo', 'graph', graphPage), link('Cluster', '/cluster', 'grid', clustersPage))));
 }
 
 function heading(name, description, meta) {
@@ -521,6 +521,30 @@ async function renderGraph(content, signal) {
   content.replaceChildren(view);
 }
 
+function clusteringStatus(views, activeSnapshot) {
+  const actions = {missing: 'Genera il campione Cluster per la generazione attiva.',
+    incompatible: 'Ricostruisci la mappa per la generazione attiva.',
+    unavailable: 'Verifica l’accesso agli artefatti Cluster e riprova.'};
+  return node('section', {class: 'semantic-status', 'aria-labelledby': 'clustering-status'},
+    node('h2', {id: 'clustering-status'}, 'Copertura del clustering'),
+    node('dl', {}, Object.entries({kg: 'Grafo dei metadati', embedding: 'Embedding'}).map(([view, label]) => {
+      const {state: availability, coverage} = views[view] ?? {};
+      if (!coverage) return node('div', {class: 'status-row'}, node('dt', {}, label), node('dd', {},
+        node('strong', {class: 'status-problem'}, caps[availability] ?? 'Indisponibile'),
+        activeSnapshot && actions[availability] && node('p', {}, actions[availability])));
+      const {seeds, considered, assigned, isolated, missing_vectors: missing, total, catalog_tables: catalog} = coverage;
+      const eligible = considered + missing;
+      const share = eligible ? ` (${percent.format(assigned / eligible)})` : '';
+      return node('div', {class: 'status-row'}, node('dt', {}, label), node('dd', {},
+        node('strong', {class: 'status-ready'}, 'Disponibile'),
+        node('p', {}, `Campione iniziale · ${number.format(seeds)} su ${number.format(catalog)} tabelle del catalogo`),
+        node('p', {}, `${number.format(assigned)} su ${number.format(eligible)} tabelle assegnate${share}`),
+        node('span', {}, `${number.format(total)} cluster · ${view === 'kg'
+          ? `${number.format(considered - seeds)} tabelle aggiunte dal grafo · ${number.format(isolated)} isolate`
+          : `${number.format(missing)} tabelle senza embedding`}`)));
+    })));
+}
+
 function statusPanel() {
   const refreshButton = node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Aggiorna stato');
   if (state?.connectionError) {
@@ -546,7 +570,8 @@ function statusPanel() {
     coverage && node('div', {class: 'semantic-status'}, node('h2', {}, 'Copertura semantica'),
       node('p', {}, coverageLabel(coverage)),
       counts && node('p', {}, `${number.format(counts.columns)} colonne indicizzate`),
-      phase && node('p', {}, `${phase} · ${number.format(progress.saved)} / ${number.format(progress.total)} vettori salvati · ${number.format(progress.indexed ?? 0)} indicizzati · ${number.format(progress.running_batches)} batch attivi`)));
+      phase && node('p', {}, `${phase} · ${number.format(progress.saved)} / ${number.format(progress.total)} vettori salvati · ${number.format(progress.indexed ?? 0)} indicizzati · ${number.format(progress.running_batches)} batch attivi`)),
+    clusteringStatus(state.clustering ?? {}, state.snapshot));
 }
 
 async function render() {
@@ -558,6 +583,7 @@ async function render() {
   selectionBar = null;
   document.title = path() === '/grafo' ? 'Knowledge Graph · Source Discovery' :
     path() === '/risultati' ? 'Risultati · Source Discovery' :
+    path() === '/cluster' ? 'Cluster · Source Discovery' :
     path() === '/stato' ? 'Stato · Source Discovery' : 'Source Discovery';
   if (path() === '/') {
     const requested = Number(params().get('limite'));
@@ -569,6 +595,12 @@ async function render() {
   const content = node('div', {class: 'page-content'});
   if (path() === '/stato') {
     main.replaceChildren(notice, heading('Stato del sistema', 'Disponibilità dei servizi per la generazione attiva.'), statusPanel());
+    return;
+  }
+  if (path() === '/cluster' && state?.snapshot) {
+    const view = clusterView(state.snapshot, {signal, goGraph, refresh: () => refresh({stale: true})});
+    views.add(view);
+    main.replaceChildren(notice, view.root);
     return;
   }
   if (state?.snapshot && path() !== '/grafo') {
@@ -644,7 +676,6 @@ async function render() {
       node('div', {class: 'catalog-actions'},
         node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova'),
         q && apiMode !== 'catalog' && link('Passa alla ricerca lessicale', homeSearchUrl(q, 'lessicale', limit), 'search', false),
-        apiMode === 'semantic' && q && link('Vedi lo stato', '/stato', null, false),
         q && apiMode === 'catalog' && link('Sfoglia il catalogo', '/', 'grid', false))));
     if (error.code === 'stale_snapshot') reportedError(error);
   }

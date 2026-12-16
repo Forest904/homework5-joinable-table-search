@@ -208,3 +208,14 @@ del derivato registra spazio e tempo di preparazione. Includere tabelle larghe,
 intestazioni generiche, valori ripetuti e colonne temporali. L’adozione del
 derivato come default richiede un miglioramento di almeno uno dei due output,
 assenza di aumento degli errori fattuali e rispetto del budget concordato.
+
+## Campione Cluster di Explorer
+
+Su `mentor-full-02`, il pilot parte dalle prime 4.096 tabelle ordinate per SHA-256 di `42:<table_id>`. Per il KG aggiunge fino a tre vicini per seme scegliendo gli articoli risolti e le tabelle di destinazione in ordine deterministico. Per Embedding usa le tabelle del campione con un vettore pubblicato. Il report locale conserva gli ID, l’identità delle sorgenti e la distribuzione completa delle dimensioni.
+
+| Vista | Copertura del pilot | Gruppi | Build locale | Picco memoria del processo | Panoramica JSON |
+| --- | --- | --- | --- | --- | --- |
+| Grafo dei metadati | 9.470 tabelle, 92 isolate | 188, da 2 a 1.012 tabelle | 8,33 s | 213 MiB | 18,7 kB |
+| Embedding | 4.037 tabelle, 59 senza vettore di tabella, 16.944 colonne proiettate | 16, da 70 a 396 tabelle | 10,38 s | 581 MiB | 3,8 kB |
+
+Due build consecutive con lo stesso input hanno prodotto gli stessi digest SQLite. Sul sottoinsieme deterministico di 1.024 vettori, la silhouette coseno è stata 0,0913 con `k = 16`, 0,0906 con `k = 24` e 0,0903 con `k = 32`. La separazione è debole e i gruppi si prestano all’esplorazione. L’esecuzione locale su Windows e Python 3.12 ha usato quattro thread. Le misure si riferiscono al campione e la silhouette è una misura interna sugli embedding.

@@ -68,7 +68,8 @@ Avviare **Mentor · Avvia progetto e apri Explorer** da VS Code, oppure eseguire
 
 - **Home.** Cerca nei metadati o seleziona una colonna da una tabella proposta. **Ordine testuale** e **Con grafo** confrontano gli ordini della stessa ricerca. Tieni premuto Ctrl (Cmd su Mac) per aggiungere colonne di altre tabelle. L'angolo della griglia seleziona la tabella intera.
 - **Risultati.** **Trova colonne per un join** mostra il top-k esatto di una sola colonna. **Cerca tabelle per corrispondenze** ordina le tabelle per copertura media della selezione, fino a 32 colonne con dati. Apri **Colonne abbinate** per vedere coppie ed esempi.
-- **Stato.** Controlla prerequisiti e azioni di ripristino per catalogo, ricerca testuale, ricerca esatta e grafo. **Aggiorna stato** ripete le verifiche di disponibilità.
+- **Cluster.** Esplora le comunità del grafo e i gruppi di tabelle per affinità semantica. I controlli in alto a destra regolano lo zoom e aprono la mappa a schermo intero. Seleziona un’isola e scorri l’elenco della scheda per raggiungere tutte le sue tabelle. Su desktop puoi spostare la scheda dalla barra del titolo e regolarne le dimensioni dall’angolo inferiore sinistro. Su telefono, la maniglia superiore regola l’altezza. In **Embedding**, scegli una tabella per vedere le sue colonne nella mappa.
+- **Stato.** Apri direttamente <http://127.0.0.1:8503/stato> per controllare prerequisiti, azioni di ripristino e copertura del clustering per Grafo dei metadati ed Embedding. **Aggiorna stato** ripete le verifiche di disponibilità.
 - **Grafo.** Apri un esempio dal menu, cerca una tabella o usa l'icona grafo su una scheda. Con **Grafo a schermo intero**, fai clic su una tabella per aggiungere i collegamenti alla mappa o su un articolo per aggiungere le sue tabelle. `Esc` torna alla pagina del grafo.
 - **Espandi tabella.** L'icona di espansione apre una vista a schermo intero di sola lettura. Scorri in orizzontale e verticale. Trascina il bordo destro di un'intestazione per adattare la colonna al testo. Con la maniglia a fuoco puoi usare anche le frecce. Usa **Chiudi** o `Esc` per tornare alla pagina.
 
@@ -82,6 +83,16 @@ Aprire <http://127.0.0.1:8502>. Compare **Table Explorer**, con **Cerca tabelle*
 
 
 Codespaces/devcontainer usa Python 3.12 e avvia lo stesso Explorer sulla porta 8502. Il corpus e il servizio del PC non diventano disponibili nel cloud: occorre trasferirli/configurarli separatamente; senza artefatti compare un avviso. La configurazione non attesta un'installazione Linux riuscita.
+
+### Generare il campione Cluster
+
+Con il KG e l’archivio locale degli embedding della generazione attiva, eseguire dalla root:
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.build mentor-full-02
+```
+
+Cambiare il nome se si usa un’altra generazione. Usare `--view kg` o `--view embedding` per ricostruire una sola mappa, `--embedding-work-dir` se i frammenti Parquet e il checkpoint degli embedding si trovano su un altro volume. La build legge gli artefatti esistenti in locale e pubblica il campione sotto `data/processed/clusters/<generazione>/`, con un report per vista. Ricaricare **Cluster** dopo la pubblicazione.
 
 ## 4. Verifiche offline
 
