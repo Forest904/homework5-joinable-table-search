@@ -61,7 +61,7 @@ L’integrazione usa indici temporanei su Elasticsearch 8.19 e vettori controlla
 .\.venv\Scripts\python.exe -m pytest tests/test_semantic_embeddings.py -m integration --tb=short
 ```
 
-La prova copre ricostruzione da archivio, ricerca ibrida con encoder simulato, esplorazione per tabella e join per significato con zero valori condivisi. Il dry-run di `mentor-full-02` verifica il perimetro degli input e conta i token. La qualità e le latenze sul full richiedono gli embedding reali e i giudizi di pertinenza del protocollo.
+La prova copre ricostruzione da archivio, ricerca lessicale, semantica da testo e ibrida con encoder simulato, esplorazione per tabella e join per significato con zero valori condivisi. La fixture verifica l’ordine dei risultati, la deduplicazione e il ripiego su Lessicale quando l’encoder è indisponibile. Sullo snapshot attivo `mentor-full-02`, la query «risultati elettorali per comune» ha restituito sei tabelle in ciascuna modalità usando gli embedding pubblicati e, per Ibrida e Semantica, un embedding OpenAI della query. È una verifica operativa. La valutazione della pertinenza sul full richiede i giudizi del protocollo.
 
 Per calibrare lo spazio, una prova su Elasticsearch 8.19.0 ha usato le prime 4.096 tabelle descritte di `mentor-full-02` ordinate per SHA-256 della stringa `42:<table_id>`, con 17.159 colonne. I vettori float32 unitari sono stati simulati con seed 42. Il piano e i vettori Parquet occupavano complessivamente 23,0 MB. Dopo refresh e flush, gli indici primari occupavano 88,8 MB. Il preflight del full usa un margine per la crescita e le fusioni dei segmenti.
 

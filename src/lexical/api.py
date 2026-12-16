@@ -1,6 +1,7 @@
 ﻿"""Local HTTP interface for the lexical Explorer."""
 from __future__ import annotations
 
+from contextlib import contextmanager
 from dataclasses import asdict
 from functools import lru_cache
 from itertools import islice
@@ -35,7 +36,7 @@ from src.semantic import vector_index
 
 LOG = logging.getLogger(__name__)
 API_VERSION = 2
-SERVICE_VERSION = 4
+SERVICE_VERSION = 6
 MAX_MATCH_COLUMNS = 32
 FEATURED_TABLES = ("5a70d850c868a712fd79bb18", "5a708aebc868a712fd72aed5", "5a708b2cc868a712fd72b2de")
 RECOVERY = {
@@ -49,8 +50,12 @@ RECOVERY = {
                 "Verifica manifest, celle e metadati della generazione.", "Verifica l’accesso alle celle locali e riprova."),
     "kg": ("Grafo dei metadati dello snapshot", "Esegui python -m src.lexical build-kg <GENERAZIONE>.",
            "Rigenera il grafo per lo snapshot attivo.", "Verifica l’accesso al grafo locale e riprova."),
-    "hybrid": ("Indice semantico delle tabelle e chiave OpenAI", "Genera gli embedding della generazione attiva.",
-               "Verifica manifest e identità dell’indice semantico.", "Verifica Elasticsearch e OPENAI_API_KEY."),
+    "hybrid": ("Indice testuale, indice semantico delle tabelle e chiave OpenAI",
+               "Verifica gli indici della generazione attiva.", "Verifica manifest e identità degli indici.",
+               "Verifica Elasticsearch e OPENAI_API_KEY."),
+    "semantic_text": ("Indice semantico delle tabelle e chiave OpenAI",
+                      "Verifica la pubblicazione degli embedding delle tabelle.",
+                      "Verifica manifest e identità dell’indice delle tabelle.", "Verifica Elasticsearch e OPENAI_API_KEY."),
     "semantic": ("Indici semantici dello snapshot", "Genera gli embedding della generazione attiva.",
                  "Verifica manifest e identità degli indici semantici.", "Verifica la connessione a Elasticsearch."),
 }
@@ -181,8 +186,13 @@ class Explorer:
             capabilities.update(lexical=snapshot.index_state(self.client, "catalog")[0],
                                 exact=snapshot.index_state(self.client, "exact")[0], kg=snapshot.graph_state())
             semantic_state, publication = self.semantic_state(snapshot)
-            capabilities.update(semantic=semantic_state,
-                                hybrid="unavailable" if semantic_state == "ready" and not api_key() else semantic_state)
+            table_state = semantic_state
+            if semantic_state != "ready":
+                table_state, publication = self.semantic_state(snapshot, roles=("tables",))
+            if table_state == "ready" and not api_key():
+                table_state = "unavailable"
+            capabilities.update(semantic=semantic_state, semantic_text=table_state,
+                                hybrid=capabilities["lexical"] if table_state == "ready" else table_state)
             semantic = self.embedding_status(snapshot, publication)
         payload = {"api_version": API_VERSION, "snapshot": None, "capabilities": capabilities,
                    "embeddings": semantic, "capability_details": {
@@ -195,12 +205,12 @@ class Explorer:
     def semantic_directory(self, snapshot):
         return vector_index.directory(self.root, snapshot.manifest["generation"])
 
-    def semantic_state(self, snapshot):
+    def semantic_state(self, snapshot, *, roles=vector_index.ROLES):
         try:
             publication = vector_index.load_publication(self.semantic_directory(snapshot), snapshot.manifest["generation"],
                                                         snapshot.manifest_sha256)
             vector_index.verify(self.client.options(request_timeout=3, max_retries=0),
-                                publication["identity"], publication["indexes"])
+                                publication["identity"], publication["indexes"], roles=roles)
         except FileNotFoundError:
             return "missing", None
         except (ValueError, KeyError, TypeError):
@@ -234,55 +244,92 @@ class Explorer:
                 pass
         return summaries
 
+    def text_candidates(self, snapshot, query, window):
+        state, publication = self.semantic_state(snapshot, roles=("tables",))
+        if state != "ready":
+            raise Problem(503, state, recovery("semantic_text", state))
+        key = api_key()
+        if not key:
+            raise Problem(503, "unavailable", "Configura OPENAI_API_KEY per cercare per significato.")
+        try:
+            with OpenAI(key, timeout=12) as provider:
+                vector = provider.embed(query)
+        except (httpx.HTTPError, RuntimeError, ValueError) as error:
+            raise Problem(503, "unavailable", "OpenAI non ha restituito l’embedding della ricerca.") from error
+        index = publication["indexes"]["tables"]
+        try:
+            hits = vector_index.vector_hits(self.client, index, vector, window)
+            self.assert_current(index)
+        except (ApiError, TransportError, TimeoutError, OSError, RuntimeError) as error:
+            raise Problem(503, "unavailable", "Elasticsearch non ha completato la ricerca per significato.") from error
+        if any(hit["_id"] != hit["_source"].get("table_id") for hit in hits):
+            raise Problem(503, "incompatible", "L’indice semantico contiene riferimenti a tabelle incompatibili.")
+        return hits, publication["coverage"]
+
+    def text_discovery(self, snapshot, query, limit, *, mode, stats):
+        started = time.perf_counter()
+        window = vector_index.candidate_window(limit)
+        try:
+            with self.semantic_slot():
+                vector, coverage = self.text_candidates(snapshot, query, window)
+        except Problem as error:
+            if mode != "hybrid" or error.status != 503:
+                raise
+            return self.home(snapshot, query, limit, kg=False, stats=stats) | {
+                "effective_mode": "catalog", "fallback": {"code": error.code, "message": str(error)},
+                "elapsed_ms": (time.perf_counter() - started) * 1000,
+            }
+
+        catalog = {}
+        if mode == "hybrid":
+            result = self.catalog_hits(snapshot, query, window, article_boost=stats, count=False)
+            catalog = {hit["_id"]: hit for hit in result["hits"]["hits"]}
+        lexical = [hit | {"_source": {"table_id": oid}} for oid, hit in catalog.items()]
+        ranking = vector_index.rrf(lexical, vector)
+        items = []
+        for rank, item in enumerate(ranking[:limit], 1):
+            document = item.pop("document")
+            oid = document["table_id"]
+            items.append(summary(snapshot.store, snapshot.store.table(oid)) | {
+                "profile": semantic_profile(document), "signals": item, "rank": rank,
+                "evidence": catalog.get(oid, {}).get("highlight", {}),
+            })
+        return {"items": items, "source": None, "coverage": coverage, "ranked_window": len(ranking),
+                "effective_mode": mode, "elapsed_ms": (time.perf_counter() - started) * 1000}
+
     def semantic_search(self, snapshot, fields, action):
         started = time.perf_counter()
         limit = integer(fields.get("limit", 12), 1, 25)
         state, publication = self.semantic_state(snapshot)
-        capability = "hybrid" if action == "home" else "semantic"
         if state != "ready":
-            raise Problem(503, state, recovery(capability, state))
+            raise Problem(503, state, recovery("semantic", state))
         indexes = publication["indexes"]
         store = snapshot.store
-        reference = None
-        source_table = None
         joinable = action == "semantic/join"
-        if action == "home":
-            text = fields["q"]
-            role = "tables"
-            key = api_key()
-            if not key:
-                raise Problem(503, "unavailable", recovery("hybrid", "unavailable"))
-            try:
-                with OpenAI(key, timeout=12) as provider:
-                    vector = provider.embed(text)
-            except (httpx.HTTPError, RuntimeError, ValueError) as error:
-                raise Problem(503, "unavailable", "OpenAI non ha restituito l’embedding della ricerca. Riprova "
-                              "o usa il catalogo testuale.") from error
+        has_column = "column_id" in fields
+        if has_column == ("table_id" in fields) or (joinable and not has_column):
+            raise ValueError("Indica una sola sorgente. Per il join serve una colonna.")
+        if has_column:
+            identifier = string(fields["column_id"], "column_id")
+            column = store.column(identifier)
+            source_table, role = column["table_id"], "columns"
+            if joinable and not column["distinct_count"]:
+                raise Problem(422, "empty_column", "Seleziona una colonna con valori validi per il join.")
+            reference = {"column": public_column(column)}
         else:
-            has_column = "column_id" in fields
-            if has_column == ("table_id" in fields) or (joinable and not has_column):
-                raise ValueError("Indica una sola sorgente. Per il join serve una colonna.")
-            if has_column:
-                identifier = string(fields["column_id"], "column_id")
-                column = store.column(identifier)
-                source_table, role = column["table_id"], "columns"
-                if joinable and not column["distinct_count"]:
-                    raise Problem(422, "empty_column", "Seleziona una colonna con valori validi per il join.")
-                reference = {"column": public_column(column)}
-            else:
-                identifier = string(fields["table_id"], "table_id")
-                source_table, role = identifier, "tables"
-                reference = {}
-            reference["table"] = summary(store, store.table(source_table))
-            source = vector_index.source_vector(self.client, indexes[role]["index"], identifier)
-            if source is None:
-                raise Problem(422, "unprofiled", "La sorgente non ha un profilo indicizzato per questa generazione.")
-            document, vector = source
-            if document["table_id"] != source_table:
-                raise IncompatibleStore("Il vettore sorgente appartiene a un’altra tabella.")
-            reference["profile"] = semantic_profile(document)
-            searchable = ("header", "label") if has_column else ("title", "description")
-            text = " ".join(dict.fromkeys(document[key] for key in searchable if document.get(key)))[:500]
+            identifier = string(fields["table_id"], "table_id")
+            source_table, role = identifier, "tables"
+            reference = {}
+        reference["table"] = summary(store, store.table(source_table))
+        source = vector_index.source_vector(self.client, indexes[role]["index"], identifier)
+        if source is None:
+            raise Problem(422, "unprofiled", "La sorgente non ha un profilo indicizzato per questa generazione.")
+        document, vector = source
+        if document["table_id"] != source_table:
+            raise IncompatibleStore("Il vettore sorgente appartiene a un’altra tabella.")
+        reference["profile"] = semantic_profile(document)
+        searchable = ("header", "label") if has_column else ("title", "description")
+        text = " ".join(dict.fromkeys(document[key] for key in searchable if document.get(key)))[:500]
         ranking = vector_index.retrieve(self.client, indexes[role], role, text, vector, limit,
                                         source_table=source_table, joinable=joinable)
         self.assert_current(indexes[role])
@@ -343,24 +390,9 @@ class Explorer:
             pool.extend(shortcuts)
             featured = list({table["table_id"]: table for table in pool}.values())[:limit]
             return {"items": [summary(store, table) for table in featured]}
-        identity = self.identity(snapshot, "catalog")
         graph_state = snapshot.graph_state() if kg else "disabled"
-        size = max(50, 4 * limit) if graph_state == "ready" else limit
-        text_query = {"multi_match": {"query": query, "fields": ["title^3", "headers^2", "context", "source"]}}
-        # Mentor's reference context often stores the article name as one underscore-delimited token.
-        article_name = "_".join(query.replace("_", " ").split())
-        if stats and article_name != query:
-            text_query = {"bool": {"should": [text_query, {"match_phrase": {
-                "context": {"query": article_name, "boost": 5}}}], "minimum_should_match": 1}}
-        result = self.client.search(
-            index=identity["index"], allow_partial_search_results=False, size=size, track_total_hits=stats,
-            source=False, sort=[{"_score": "desc"}, {"table_id": "asc"}],
-            query=text_query,
-            highlight={"encoder": "html", "fields": {
-                field: {"number_of_fragments": 1, "fragment_size": 160} for field in TEXT_FIELDS}},
-        )
-        require_complete(result)
-        self.assert_current(identity)
+        size = vector_index.candidate_window(limit) if graph_state == "ready" else limit
+        result = self.catalog_hits(snapshot, query, size, article_boost=stats, count=stats)
         hits = {hit["_id"]: hit for hit in result["hits"]["hits"]}
         ranking = [(oid, None) for oid in hits]
         if graph_state == "ready":
@@ -382,6 +414,25 @@ class Explorer:
                 raise RuntimeError("Incomplete catalog hit count")
             payload.update(total=total["value"], elapsed_ms=(time.perf_counter() - started) * 1000)
         return payload
+
+    def catalog_hits(self, snapshot, query, size, *, article_boost, count):
+        identity = self.identity(snapshot, "catalog")
+        text_query = {"multi_match": {"query": query, "fields": ["title^3", "headers^2", "context", "source"]}}
+        # Mentor's reference context often stores the article name as one underscore-delimited token.
+        article_name = "_".join(query.replace("_", " ").split())
+        if article_boost and article_name != query:
+            text_query = {"bool": {"should": [text_query, {"match_phrase": {
+                "context": {"query": article_name, "boost": 5}}}], "minimum_should_match": 1}}
+        result = self.client.search(
+            index=identity["index"], allow_partial_search_results=False, size=size, track_total_hits=count,
+            source=False, sort=[{"_score": "desc"}, {"table_id": "asc"}],
+            query=text_query,
+            highlight={"encoder": "html", "fields": {
+                field: {"number_of_fragments": 1, "fragment_size": 160} for field in TEXT_FIELDS}},
+        )
+        require_complete(result)
+        self.assert_current(identity)
+        return result
 
     def matches(self, snapshot, body):
         started = time.perf_counter()
@@ -535,15 +586,18 @@ class Explorer:
             if kg not in ("true", "false"):
                 raise ValueError("Il parametro kg accetta true o false.")
             mode = fields.get("mode", "catalog")
-            if mode not in ("catalog", "hybrid"):
+            if mode not in ("catalog", "hybrid", "semantic"):
                 raise ValueError("Modalità di ricerca sconosciuta.")
-            if mode == "hybrid" and q.strip():
-                payload = self.search_semantic(snapshot, fields | {"q": q.strip()}, action)
+            q = q.strip()
+            limit = integer(fields.get("limit", 12), 1, 25)
+            stats = fields.get("stats") == "true"
+            if q and mode != "catalog":
+                payload = self.text_discovery(snapshot, q, limit, mode=mode, stats=stats)
             else:
-                payload = self.home(snapshot, q.strip(), integer(fields.get("limit", "12"), 1, 25),
-                                    kg=kg == "true", stats=fields.get("stats") == "true")
+                payload = self.home(snapshot, q, limit, kg=kg == "true", stats=stats)
         elif action in {"semantic/similar", "semantic/join"}:
-            payload = self.search_semantic(snapshot, fields, action)
+            with self.semantic_slot():
+                payload = self.semantic_search(snapshot, fields, action)
         elif action in {"table", "viewport"}:
             table = store.table(string(fields.get("table_id"), "table_id"))
             start = integer(fields.get("column_offset", "0"), 0, table["column_count"])
@@ -561,11 +615,20 @@ class Explorer:
                                          "reference_context": excerpt(table["reference_context"], 500)},
                        "columns": headers}
             if action == "table":
-                payload["table"]["searchable_count"] = store.searchable_count(table["table_id"])
+                payload["table"].update(searchable_count=store.searchable_count(table["table_id"]),
+                                        data_row_count=store.data_row_count(table))
             else:
                 row = integer(fields.get("row_offset", "0"), 0, table["row_count"])
-                stop = min(table["row_count"], row + integer(fields.get("row_limit", "25"), 1, 100))
-                cells = store.cells(table["table_id"], row, stop, [col["column_index"] for col in headers])
+                rows = integer(fields.get("row_limit", "25"), 1, 100)
+                columns = [col["column_index"] for col in headers]
+                if fields.get("data_rows") == "true":
+                    row, count, indexes, cells = store.data_window(table, row, rows, columns)
+                    stop = row + len(indexes)
+                    payload["table"]["data_row_count"] = count
+                    payload["row_indexes"] = indexes
+                else:
+                    stop = min(table["row_count"], row + rows)
+                    cells = store.cells(table["table_id"], row, stop, columns)
                 if fields.get("full_text") != "true":
                     for cell in cells:
                         cell["text"] = excerpt(cell["text"], 500)
@@ -619,11 +682,12 @@ class Explorer:
             raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ricaricare e riconfermare la selezione.")
         return payload | {"snapshot": generation}
 
-    def search_semantic(self, snapshot, fields, action):
+    @contextmanager
+    def semantic_slot(self):
         if not self.semantic_slots.acquire(blocking=False):
             raise Problem(503, "busy", "Ricerca semantica occupata. Riprovare.")
         try:
-            return self.semantic_search(snapshot, fields, action)
+            yield
         finally:
             self.semantic_slots.release()
 
@@ -672,6 +736,7 @@ def semantic_profile(document):
 
 def summary(store, table):
     return {"table_id": table["table_id"], "label": title(table), "row_count": table["row_count"],
+            "data_row_count": store.data_row_count(table),
             "column_count": table["column_count"], "columns": display_headers(store, table["table_id"], 0, 6)}
 
 

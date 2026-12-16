@@ -222,7 +222,7 @@ try {
     New-Item -ItemType Directory -Force -Path "$root/logs" | Out-Null
     $api = @{
         Port = $ApiPort; LogName = "api-$ApiPort"
-        Expected = @{ service_version = 4; root = $root; elastic_url = $env:MENTOR_ELASTIC_URL }
+        Expected = @{ service_version = 6; root = $root; elastic_url = $env:MENTOR_ELASTIC_URL }
         Arguments = "-m uvicorn src.lexical.api:app --factory --host 127.0.0.1 --port $ApiPort"
         OwnedCommand = "uvicorn\s+src\.lexical\.api:app\s.*--port\s+$ApiPort(?:\s|$)"
     }

@@ -137,7 +137,7 @@ Dalla root del checkout, esegui il controllo di copertura, costo e spazio stimat
 .\.venv\Scripts\python.exe -m src.semantic.embeddings --elastic-url http://127.0.0.1:9220 --dry-run
 ```
 
-Il controllo su `mentor-full-02` ha contato **106.982.193 token**, **541.945 tabelle** e **2.301.650 colonne**, per una stima Batch di **$6,95** alla tariffa di **$0,065 per milione di token** al netto di imposte. Ci sono 7.501 tabelle escluse per copertura e 825 pendenti. La ricerca ibrida codifica anche la query testuale al prezzo dell’API sincrona. [Modello OpenAI](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Batch API](https://developers.openai.com/api/docs/guides/batch)
+Il controllo su `mentor-full-02` ha contato **106.982.193 token**, **541.945 tabelle** e **2.301.650 colonne**, per una stima Batch di **$6,95** alla tariffa di **$0,065 per milione di token** al netto di imposte. Ci sono 7.501 tabelle escluse per copertura e 825 pendenti. [Modello OpenAI](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Batch API](https://developers.openai.com/api/docs/guides/batch)
 
 Inserisci `OPENAI_API_KEY` nel `.env` della root. Una variabile d’ambiente omonima ha precedenza. Usa un progetto OpenAI con credito e quota Batch. Dopo il preflight il comando genera, archivia, indicizza e pubblica gli embedding.
 
@@ -151,7 +151,13 @@ Inserisci `OPENAI_API_KEY` nel `.env` della root. Una variabile d’ambiente omo
 - Conserva insieme `plan/`, `fragments/` e `checkpoint.sqlite` dalla directory di lavoro, a generazione ferma. Per ricostruire gli indici dal solo archivio, usa lo stesso comando con `--index-only`. Elasticsearch pubblica una nuova coppia di indici dopo la verifica.
 - Usa una nuova `--work-dir` se parti da un export di profili aggiornato per lo stesso snapshot.
 
-Nella Home dell’Explorer, scegli **Ricerca lessicale** per cercare parole nel catalogo o **Ricerca ibrida** per combinare parole e affinità di significato. Usa **Ricerca semantica** per scegliere una tabella o una colonna di partenza e trovare sorgenti affini. Per verificare una proposta di join, seleziona una colonna, scegli **Trova colonne per significato**, verifica i valori condivisi e conferma la coppia con gli attributi da aggiungere. Le ricerche esatte si avviano dalla selezione delle colonne. **Stato** mostra la copertura, il lavoro archiviato, i batch attivi e la disponibilità della ricerca.
+Se la generazione attiva ha già un manifest `embeddings.json` compatibile e gli indici pubblicati, configura `OPENAI_API_KEY` per usare gli embedding esistenti dalla Home. Per **Ibrida** e **Semantica**, l’API OpenAI riceve il solo testo della query e genera un vettore da 256 dimensioni alla tariffa sincrona. Le ricerche da tabella o colonna usano i vettori salvati.
+
+Nella Home, scrivi il nome o l’argomento che cerchi e scegli **6**, **12** o **25** nel menu **Risultati**. La ricerca parte in modalità **Ibrida**, che combina parole e significato. Sopra l’elenco, **Lessicale** cerca per parole nel catalogo e **Semantica** cerca per affinità con lo stesso testo tra le tabelle con embedding. Se la ricerca per significato è indisponibile, la modalità Ibrida mostra i risultati lessicali e un avviso.
+
+Per scegliere la modalità già dal campo di ricerca, aggiungi il tag come parola separata. Per esempio, `/semantic elezioni comunali` cerca per significato e `elezioni comunali /lexical` cerca per parole. Il tag viene rimosso dal testo prima della ricerca. Se usi entrambi i tag, vale l’ultimo.
+
+Dalla scheda di una tabella, **Esplora tabelle simili** usa la tabella come sorgente. Per verificare una proposta di join, seleziona una colonna, scegli **Trova colonne per significato**, verifica i valori condivisi e conferma la coppia con gli attributi da aggiungere. Le ricerche esatte si avviano dalla selezione delle colonne. **Stato** mostra la copertura, il lavoro archiviato, i batch attivi e la disponibilità della ricerca.
 
 ## 7. Avviare la pipeline lessicale e l’Explorer via HTTP
 

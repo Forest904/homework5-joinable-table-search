@@ -42,10 +42,11 @@ def mappings(identity, role):
             "_meta": identity | {"role": role, "index_version": INDEX_VERSION}}
 
 
-def verify(client, identity, indexes):
+def verify(client, identity, indexes, *, roles=ROLES):
     if set(indexes) != set(ROLES):
         raise ValueError("Il manifest deve identificare entrambi gli indici semantici.")
-    for role, index in indexes.items():
+    for role in roles:
+        index = indexes[role]
         assert_identity(client, index)
         name = index["index"]
         response = client.indices.get_mapping(index=name)
@@ -201,6 +202,7 @@ def rrf(text, vector):
             item = ranked.setdefault(hit["_id"], {"document": hit["_source"], "score": 0.0})
             evidence = {"rank": rank, "score": hit["_score"]}
             if label == "vector":
+                item["document"] = hit["_source"]
                 evidence["cosine"] = max(-1.0, min(1.0, 2 * hit["_score"] - 1))
             item[label] = evidence
             item["score"] += 1 / (60 + rank)
@@ -222,17 +224,31 @@ def source_vector(client, name, oid):
     return result["_source"], points
 
 
+def candidate_window(limit):
+    return max(50, 4 * limit)
+
+
+def search_options(index, window):
+    return {"index": index["index"], "size": window, "allow_partial_search_results": False,
+            "track_total_hits": False, "sort": [{"_score": "desc"}, {"id": "asc"}]}
+
+
+def vector_hits(client, index, vector, window, *, filters=()):
+    return hits(client.search(**search_options(index, window), knn={
+        "field": "vector", "query_vector": vector, "k": window,
+        "num_candidates": 5 * window, "filter": list(filters),
+    }))
+
+
 def retrieve(client, index, role, text, vector, limit, *, source_table=None, joinable=False):
-    window = max(50, 4 * limit)
+    window = candidate_window(limit)
     filters = []
     if source_table:
         filters.append({"bool": {"must_not": [{"term": {"table_id": source_table}}]}})
     if joinable:
         filters.append({"range": {"distinct_count": {"gt": 0}}})
     query = {"multi_match": {"query": text, "fields": TABLE_FIELDS if role == "tables" else COLUMN_FIELDS}}
-    options = {"index": index["index"], "size": window, "allow_partial_search_results": False,
-               "track_total_hits": False, "sort": [{"_score": "desc"}, {"id": "asc"}]}
-    lexical = hits(client.search(**options, query={"bool": {"must": [query], "filter": filters}})) if text else []
-    semantic = hits(client.search(**options, knn={"field": "vector", "query_vector": vector, "k": window,
-                                                   "num_candidates": 5 * window, "filter": filters}))
+    lexical = hits(client.search(**search_options(index, window),
+                                 query={"bool": {"must": [query], "filter": filters}})) if text else []
+    semantic = vector_hits(client, index, vector, window, filters=filters)
     return rrf(lexical, semantic)

@@ -11,17 +11,19 @@ const views = new Set();
 const homeCache = new Map();
 const caps = {missing: 'mancante', incompatible: 'incompatibile', unavailable: 'temporaneamente indisponibile'};
 const capabilityLabels = {browse: 'Catalogo', lexical: 'Ricerca lessicale', exact: 'Ricerca esatta', kg: 'Grafo dei metadati',
-  hybrid: 'Ricerca ibrida', semantic: 'Ricerca semantica da tabella o colonna'};
+  hybrid: 'Ricerca ibrida', semantic_text: 'Ricerca semantica da testo', semantic: 'Ricerca da tabella o colonna'};
 const searchModes = {
-  lessicale: {label: 'Ricerca lessicale', description: 'Cerca parole nei titoli, nelle intestazioni e nei metadati.'},
-  semantica: {label: 'Ricerca semantica', description: 'Parti da una tabella o da una colonna per trovare sorgenti affini.'},
-  ibrida: {label: 'Ricerca ibrida', description: 'Cerca per parole e significato a partire dalla stessa richiesta.'},
+  ibrida: {label: 'Ibrida', apiMode: 'hybrid'},
+  lessicale: {label: 'Lessicale', apiMode: 'catalog'},
+  semantica: {label: 'Semantica', apiMode: 'semantic'},
 };
+const resultLimits = [6, 12, 25];
+const defaultLimit = 12;
+const queryLength = 500;
 const maxColumns = 32;
 const selectionTip = 'Tieni premuto Ctrl (Cmd su Mac) per selezionare più colonne.';
 let state;
-let limit = 12;
-let useGraph = true;
+let limit = defaultLimit;
 let graphHeaders = false;
 let cartExpanded = true;
 let busy = false;
@@ -54,7 +56,13 @@ function path() { return location.pathname; }
 function params() { return new URLSearchParams(location.search); }
 function homeMode() {
   const requested = params().get('modo');
-  return Object.hasOwn(searchModes, requested) ? requested : 'lessicale';
+  return Object.hasOwn(searchModes, requested) ? requested : 'ibrida';
+}
+function homeSearchUrl(q, mode, size) {
+  const query = new URLSearchParams(q ? {q} : {});
+  if (q && mode !== 'ibrida') query.set('modo', mode);
+  if (size !== defaultLimit) query.set('limite', size);
+  return query.size ? `/?${query}` : '/';
 }
 function resultId() { return params().get('id') || lastResult; }
 function currentResult() {
@@ -256,38 +264,30 @@ function expand(groups, titleText, subtitle, trigger, snapshot = state.snapshot)
 function searchHeader() {
   const graphPage = path() === '/grafo';
   const statusPage = path() === '/stato';
-  const label = graphPage ? 'Trova una tabella nel grafo' : path() === '/' && homeMode() === 'semantica'
-    ? 'Trova una tabella di partenza' : 'Cerca tabelle';
-  searchField = node('input', {type: 'search', name: 'q', maxlength: 500, autocomplete: 'off',
+  const label = graphPage ? 'Trova una tabella nel grafo' : 'Cerca tabelle';
+  searchField = node('input', {type: 'search', name: 'q', maxlength: graphPage ? queryLength : queryLength + ' /semantic'.length,
+    autocomplete: 'off', oninput: event => event.currentTarget.setCustomValidity(''),
     value: history.state?.searchDraft ?? params().get('q') ?? '', 'aria-label': label,
-    'aria-describedby': path() === '/' && state?.snapshot ? `search-mode-${homeMode()}-description` : null,
+    title: graphPage ? null : 'Usa /semantic o /lexical per scegliere la modalità di ricerca.',
     placeholder: label === 'Cerca tabelle' ? 'Cerca tabelle per nome o argomento…' : `${label}…`});
   searchButton = iconButton('search', label, null, {type: 'submit'});
   const form = node('form', {class: 'search-form', role: 'search', onsubmit: event => {
     event.preventDefault();
     submitText(graphPage);
   }}, searchField, searchButton);
-  const limits = node('select', {'aria-label': 'Numero di tabelle', onchange: event => { limit = Number(event.target.value); }},
-    [6, 12, 25].map(size => node('option', {value: size}, size.toString())));
+  const limits = node('select', {id: 'result-limit', onchange: event => {
+    const url = homeSearchUrl((params().get('q') || '').trim(), homeMode(), Number(event.target.value));
+    navigate(url, {searchDraft: searchField.value});
+    document.getElementById('result-limit')?.focus({preventScroll: true});
+  }}, resultLimits.map(size => node('option', {value: size}, String(size))));
   limits.value = limit;
-  const menu = node('div', {class: 'filter-menu', id: 'filter-menu', hidden: true},
-    node('h2', {}, 'Filtri di ricerca'), node('label', {}, 'Risultati da mostrare', limits));
-  const toggle = iconButton('filters', 'Filtri', () => {
-    menu.hidden = !menu.hidden;
-    toggle.setAttribute('aria-expanded', String(!menu.hidden));
-    if (!menu.hidden) limits.focus();
-  }, {'aria-controls': menu.id, 'aria-expanded': 'false'});
-  const filters = node('div', {class: 'filters', onkeydown: event => {
-    if (event.key === 'Escape' && !menu.hidden) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); toggle.focus(); }
-  }, onfocusout: event => {
-    if (!event.currentTarget.contains(event.relatedTarget) && !menu.hidden) { menu.hidden = true; toggle.setAttribute('aria-expanded', 'false'); }
-  }}, toggle, menu);
   const brand = link('', '/', null, false);
   brand.className = 'brand';
   brand.setAttribute('aria-label', 'Source Discovery · Home');
   brand.append(node('span', {class: 'brand-mark'}, icon('logo', 22)), node('span', {}, 'Source Discovery'));
   topbar.replaceChildren(node('div', {class: 'topbar-inner'}, brand,
-    node('div', {class: 'search-controls', hidden: statusPage}, form, !graphPage && filters),
+    node('div', {class: 'search-controls', hidden: statusPage}, form,
+      path() === '/' && node('label', {class: 'result-limit', for: limits.id}, 'Risultati', limits)),
     node('nav', {'aria-label': 'Navigazione principale'}, link('Home', '/', 'home', path() === '/'),
       link('Risultati', lastResult ? `/risultati?id=${encodeURIComponent(lastResult)}` : '/risultati', 'results', path() === '/risultati'),
       link('Grafo', '/grafo', 'graph', graphPage), link('Stato', '/stato', null, statusPage))));
@@ -359,7 +359,7 @@ function card(item, result, exactHit) {
     node('div', {class: 'card-actions'}, iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id)),
       iconButton('expand', `Espandi tabella · ${title(item)}`, event => expand([{table: item}], title(item), dimensions(item), event.currentTarget)))),
   grid, item.signals ? node('footer', {class: 'card-footer semantic-footer'},
-    semanticSignals(item), result?.kind === 'join' && semanticJoinActions(item, result, reportedError)) :
+    semanticSignals(item), catalogEvidence(item), result?.kind === 'join' && semanticJoinActions(item, result, reportedError)) :
     exactHit ? exactDetails(exactHit, result) : result ? node('footer', {class: 'card-footer'},
     node('div', {class: 'card-score'}, node('strong', {}, percent.format(item.coverage)),
       node('span', {}, `copertura media · ${item.matches.length}/${result.query_columns} colonne`)),
@@ -389,31 +389,34 @@ function queryPanel(result) {
 }
 
 function submitText(graphPage) {
-  const q = searchField.value.trim();
-  if (graphPage && !q) { navigate('/grafo'); return; }
-  const query = new URLSearchParams(q ? {q} : {});
-  const selectedMode = homeMode();
-  if (!graphPage && selectedMode !== 'lessicale') query.set('modo', selectedMode);
-  if (!graphPage && limit !== 12) query.set('limite', limit);
-  if (!graphPage && !useGraph) query.set('kg', 'false');
-  navigate(`${graphPage ? '/grafo' : '/'}${query.size ? `?${query}` : ''}`);
+  const text = searchField.value.trim();
+  if (graphPage) {
+    navigate(text ? `/grafo?${new URLSearchParams({q: text})}` : '/grafo');
+    return;
+  }
+  let mode = 'ibrida';
+  const q = text.replace(/(?:^|\s+)\/(semantic|lexical)(?=\s|$)/gi, (_, tag) => {
+    mode = tag.toLowerCase() === 'semantic' ? 'semantica' : 'lessicale';
+    return '';
+  }).trim();
+  if ((!q && mode !== 'ibrida') || q.length > queryLength) {
+    searchField.setCustomValidity(q ? `La ricerca accetta fino a ${queryLength} caratteri.` : 'Scrivi un argomento da cercare.');
+    searchField.reportValidity();
+    return;
+  }
+  navigate(homeSearchUrl(q, mode, limit));
 }
 
-function searchModePicker(selected) {
+function searchModePicker(q, selected) {
   return node('div', {class: 'search-modes', role: 'group', 'aria-label': 'Modalità di ricerca'},
-    Object.entries(searchModes).map(([key, {label, description}]) => node('button', {
+    Object.entries(searchModes).map(([key, {label}]) => node('button', {
       class: 'search-mode', type: 'button', 'aria-pressed': String(key === selected),
       onclick: () => {
         if (key === selected) return;
-        const query = params();
-        query.delete('q');
-        if (key === 'lessicale') query.delete('modo');
-        else query.set('modo', key);
-        if (limit !== 12) query.set('limite', limit);
-        navigate(query.size ? `/?${query}` : '/', {searchDraft: searchField.value});
-        document.querySelector('.search-mode[aria-pressed="true"]')?.focus();
+        navigate(homeSearchUrl(q, key, limit), {searchDraft: searchField.value});
+        document.querySelector('.search-mode[aria-pressed="true"]')?.focus({preventScroll: true});
       },
-    }, node('strong', {}, label), node('small', {id: `search-mode-${key}-description`}, description))));
+    }, label)));
 }
 
 function discover(kind, ids) {
@@ -423,7 +426,7 @@ function discover(kind, ids) {
 async function renderDiscovery(kind, intro, content, signal) {
   const name = kind === 'join' ? 'Colonne per significato' : 'Tabelle simili';
   const query = params();
-  const back = () => link('Ricerca semantica', '/?modo=semantica', 'search', false);
+  const back = () => link('Esplora il catalogo', '/', 'search', false);
   intro.replaceChildren(back(), heading(name, ''));
   if (query.get('snapshot') !== state.snapshot) {
     content.replaceChildren(empty('La sorgente appartiene a un altro snapshot', 'Selezionala di nuovo nel catalogo attivo.',
@@ -437,8 +440,7 @@ async function renderDiscovery(kind, intro, content, signal) {
     const {source} = data;
     const label = [title(source.table), source.column && header(source.column)].filter(Boolean).join(' · ');
     intro.replaceChildren(back(), heading(name, `Sorgente · ${label}`,
-      node('p', {class: 'result-meta'}, `${number.format(data.items.length)} proposte · ${seconds.format(data.elapsed_ms / 1000)} s`)),
-      node('p', {class: 'muted'}, coverageLabel(data.coverage)));
+      node('p', {class: 'result-meta'}, `${number.format(data.items.length)} proposte · ${seconds.format(data.elapsed_ms / 1000)} s`)));
     content.replaceChildren(data.items.length ? grid(data.items, {...data, kind}) :
       empty('Nessuna proposta', 'Scegli una sorgente diversa nel catalogo.'));
   } catch (error) {
@@ -547,20 +549,6 @@ function statusPanel() {
       phase && node('p', {}, `${phase} · ${number.format(progress.saved)} / ${number.format(progress.total)} vettori salvati · ${number.format(progress.indexed ?? 0)} indicizzati · ${number.format(progress.running_batches)} batch attivi`)));
 }
 
-function catalogOrder() {
-  return node('div', {class: 'catalog-order', role: 'group', 'aria-label': 'Ordine dei risultati'},
-    [[false, 'Ordine testuale'], [true, 'Con grafo']].map(([kg, label]) => node('button', {
-      class: 'button secondary', type: 'button', 'aria-pressed': String(kg === useGraph), onclick: () => {
-        if (kg === useGraph) return;
-        const query = params();
-        if (kg) query.delete('kg');
-        else query.set('kg', 'false');
-        navigate(`/?${query}`);
-        document.querySelector('.catalog-order button[aria-pressed="true"]')?.focus();
-      },
-    }, label)));
-}
-
 async function render() {
   renderController?.abort();
   renderController = new AbortController();
@@ -573,8 +561,7 @@ async function render() {
     path() === '/stato' ? 'Stato · Source Discovery' : 'Source Discovery';
   if (path() === '/') {
     const requested = Number(params().get('limite'));
-    limit = [6, 12, 25].includes(requested) ? requested : 12;
-    useGraph = params().get('kg') !== 'false';
+    limit = resultLimits.includes(requested) ? requested : defaultLimit;
   }
   searchHeader();
   const notice = node('div', {id: 'page-notice'});
@@ -624,51 +611,41 @@ async function render() {
     }
     return;
   }
-  const q = params().get('q') || '';
+  const q = (params().get('q') || '').trim();
   const selectedMode = homeMode();
-  const semantic = selectedMode === 'semantica';
-  const hybrid = selectedMode === 'ibrida';
-  const subtitle = semantic
-    ? (q ? `Sorgenti trovate per parole chiave · ${q}` : 'Apri «Esplora tabelle simili» su una scheda, oppure seleziona una colonna.')
-    : q ? q : selectionTip;
+  const {label, apiMode} = searchModes[selectedMode];
+  const subtitle = q || selectionTip;
   const snapshot = state.snapshot;
-  const lookup = JSON.stringify([snapshot, q, limit, useGraph && !semantic]);
-  const pageTitle = semantic ? 'Scegli una sorgente' : q ? `Risultati della ricerca ${selectedMode}` : 'Esplora il catalogo';
+  const lookup = JSON.stringify([snapshot, limit]);
+  const pageTitle = q ? 'Risultati della ricerca' : 'Esplora il catalogo';
   const pageHeading = heading(pageTitle, subtitle);
-  intro.append(pageHeading, searchModePicker(selectedMode));
-  if (q && selectedMode === 'lessicale') intro.append(catalogOrder());
-  const capability = semantic ? 'semantic' : hybrid ? 'hybrid' : null;
-  if (capability && state.capabilities[capability] !== 'ready') {
-    content.append(empty(`${searchModes[selectedMode].label} indisponibile`, state.capability_details?.[capability]?.action,
-      link('Vedi lo stato', '/stato', null, false)));
-    return;
-  }
+  intro.append(pageHeading);
+  if (q) intro.append(searchModePicker(q, selectedMode));
   content.append(message('Caricamento delle tabelle…'));
   try {
-    const data = homeCache.get(lookup) || await api('home', {params: {snapshot, q, limit, stats: true, kg: useGraph && !semantic,
-      mode: hybrid ? 'hybrid' : 'catalog'}, signal});
+    const data = (!q && homeCache.get(lookup)) || await api('home', {
+      params: {snapshot, q, limit, stats: true, kg: false, mode: q ? apiMode : 'catalog'}, signal,
+    });
     if (signal.aborted) return;
-    if (homeCache.size > 12) homeCache.delete(homeCache.keys().next().value);
     if (!q) homeCache.set(lookup, data);
-    const meta = q && hybrid ? node('p', {class: 'result-meta'}, `${number.format(data.items.length)} proposte · ${seconds.format(data.elapsed_ms / 1000)} s`) :
-      q ? resultMeta(data) : state.scope !== 'full' &&
+    const meta = q ? (data.total != null ? resultMeta(data) : node('p', {class: 'result-meta', 'aria-live': 'polite'},
+      `${number.format(data.items.length)} ${data.items.length === 1 ? 'tabella mostrata' : 'tabelle mostrate'} · ${seconds.format(data.elapsed_ms / 1000)} s`)) :
+      state.scope !== 'full' &&
       node('span', {class: 'scope'}, state.scope === 'sample' ? 'Campione' : 'Fixture');
     pageHeading.replaceWith(heading(pageTitle, subtitle, meta));
-    if (q && hybrid) intro.append(node('p', {class: 'muted'}, coverageLabel(data.coverage)));
-    if (q && selectedMode === 'lessicale' && useGraph && caps[data.kg]) intro.append(message(`Grafo ${caps[data.kg]}. Le tabelle seguono l’ordine testuale.`));
+    if (data.fallback) intro.append(message(`Ricerca per significato indisponibile. Mostriamo i risultati lessicali. ${data.fallback.message}`));
     content.replaceChildren(data.items.length ? grid(data.items) : empty(q ? 'Nessuna tabella trovata' : 'Catalogo vuoto',
       q ? 'Prova un nome, un’intestazione o un argomento diverso.' : 'Attiva una generazione che contenga tabelle.'));
     updateSelection();
   } catch (error) {
     if (signal.aborted) return;
-    const textFallback = new URLSearchParams(params());
-    textFallback.delete('modo');
-    const headingText = hybrid ? 'Ricerca ibrida indisponibile' : q ? 'Ricerca lessicale indisponibile' : 'Catalogo indisponibile';
+    const headingText = q ? `Ricerca ${label.toLowerCase()} indisponibile` : 'Catalogo indisponibile';
     content.replaceChildren(empty(headingText, error.message,
       node('div', {class: 'catalog-actions'},
         node('button', {class: 'button secondary', type: 'button', onclick: () => refresh()}, 'Riprova'),
-        hybrid ? link('Usa il catalogo testuale', `/?${textFallback}`, 'search', false) :
-          q && link('Sfoglia il catalogo', '/', 'grid', false))));
+        q && apiMode !== 'catalog' && link('Passa alla ricerca lessicale', homeSearchUrl(q, 'lessicale', limit), 'search', false),
+        apiMode === 'semantic' && q && link('Vedi lo stato', '/stato', null, false),
+        q && apiMode === 'catalog' && link('Sfoglia il catalogo', '/', 'grid', false))));
     if (error.code === 'stale_snapshot') reportedError(error);
   }
 }

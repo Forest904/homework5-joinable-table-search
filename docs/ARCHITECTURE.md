@@ -120,6 +120,8 @@ Il generatore Ollama produce i profili. L’encoder OpenAI `text-embedding-3-lar
 
 SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](README.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
 
+La Home invia `GET /home` con `mode=hybrid` per una nuova query testuale. Il tag Lessicale usa `mode=catalog&kg=false` sul catalogo e il tag Semantica usa `mode=semantic` sull’indice vettoriale delle tabelle. Il default HTTP resta `catalog` per le chiamate senza modalità. Le due modalità che cercano per significato codificano la query con il modello e le dimensioni della pubblicazione attiva. In Ibrida, il backend fonde con RRF fino a `max(50, 4 × limit)` candidati per graduatoria, anche se alcune tabelle hanno solo evidenza lessicale. Il limite si applica al risultato fuso. In Semantica, il recupero usa il solo ranking kNN. La risposta indica la copertura vettoriale e, in caso di ripiego dalla modalità Ibrida, restituisce `effective_mode=catalog` e la causa in `fallback`.
+
 La Home codifica la query con lo stesso modello. L’esplorazione a partire da una tabella o colonna usa il vettore indicizzato della sorgente. L’API fonde shortlist BM25 e coseno approssimato su `int8_hnsw` con *Reciprocal Rank Fusion* (RRF, costante 60 e parità risolta per ID). L’overlap viene misurato sui distinti locali per la coppia scelta. I conteggi dell’anteprima derivano dalle righe e dichiarano se la scansione è completa o campionata. [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) · [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf)
 
 ## Grafo delle fonti e ranking
@@ -180,8 +182,12 @@ la richiesta porta uno snapshot superato o se la generazione cambia prima della 
 `GET /home` con `stats=true` restituisce
 il totale esatto dei risultati testuali e i millisecondi di elaborazione. `GET /viewport`
 accetta intervalli di righe e colonne oppure un elenco ordinato `column_indexes` di
-posizioni fisiche. La vista a schermo intero usa `full_text=true` per ricevere il testo
-integrale delle celle nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
+posizioni fisiche. Le griglie dell’Explorer usano `data_rows=true` per numerare il corpo
+senza le righe composte interamente da intestazioni. In questa modalità, offset e limite
+si riferiscono alle righe visualizzate, `row_indexes` le associa alle coordinate originali
+e `data_row_count` ne indica il numero. Le righe miste o sparse conservano celle e posizioni.
+La vista a schermo intero usa `full_text=true` per ricevere il testo integrale delle celle
+nella finestra. `GET /graph` apre l'intorno uscente di una tabella e
 `GET /graph/article` sfoglia le tabelle dell'articolo. Entrambe le letture del grafo
 verificano l'identità di `metadata-kg.sqlite` e limitano il numero di nodi restituiti.
 

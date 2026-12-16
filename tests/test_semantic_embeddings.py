@@ -16,9 +16,9 @@ import pytest
 from starlette.testclient import TestClient
 
 from src.index.identity import client_for
-from src.lexical.api import create_app
+from src.lexical.api import Explorer, create_app
 from src.lexical.generation import build, write_json
-from src.lexical.indexes import sqlite_lookup
+from src.lexical.indexes import build_indexes, sqlite_lookup
 from src.semantic import embedding_batches, vector_index
 from src.semantic.descriptions import PROFILE_VERSION, SCHEMA, file_digest
 from src.semantic.embedding_batches import initialize, run_batches, fragments
@@ -192,6 +192,87 @@ def test_fixture_plan_preserves_table_and_column_refs(tmp_path):
     assert column["profile_sha256"] and column["input_sha256"] and column["origin"] == "ollama"
 
 
+def test_text_search_modes_and_fallback(tmp_path, monkeypatch):
+    name = "text-discovery-fixture"
+    build(Path("data/synthetic/join_demo.jsonl"), tmp_path, name)
+    write_json(tmp_path / "active.json", {"generation": name})
+    source, target, reference = "join-demo-source", "join-demo-target", "join-demo-reference"
+    coverage = {"profiled_tables": 2, "catalog_tables": 3}
+    publication = {"indexes": {"tables": {"index": "tables"}}, "coverage": coverage}
+    availability = "ready"
+    queries = []
+    windows = []
+
+    def catalog_hits(self, snapshot, query, size, *, article_boost, count):
+        assert query in ("population survey", "provider offline") and article_boost
+        windows.append(size)
+        hits = [{"_id": oid, "_score": score, "highlight": {"title": [oid]}}
+                for oid, score in [(reference, 5), (source, 4)]]
+        return {"hits": {"hits": hits[:size], "total": {"relation": "eq", "value": len(hits)}}}
+
+    def vector_hits(client, index, vector, window):
+        assert index == publication["indexes"]["tables"] and vector == tuple(points(0))
+        windows.append(window)
+        return [
+            {"_id": oid, "_score": score, "_source": {"table_id": oid, "description": "Profilo"}}
+            for oid, score in [(target, .9), (source, .8)]
+        ]
+
+    def embed(request):
+        query = json.loads(request.content)["input"]
+        queries.append(query)
+        if query == "provider offline":
+            return httpx.Response(503, json={"error": {"code": "unavailable"}})
+        return httpx.Response(200, json=response([points(0)]))
+
+    monkeypatch.setattr(Explorer, "catalog_hits", catalog_hits)
+    monkeypatch.setattr(Explorer, "assert_current", lambda *_: None)
+    monkeypatch.setattr(Explorer, "semantic_state", lambda *_args, **_kwargs: (availability, publication))
+    monkeypatch.setattr(vector_index, "vector_hits", vector_hits)
+    monkeypatch.setattr("src.lexical.api.OpenAI", lambda key, **options:
+                        OpenAI(key, transport=httpx.MockTransport(embed), **options))
+    monkeypatch.setenv("OPENAI_API_KEY", "fixture")
+    with TestClient(create_app(tmp_path, client=object())) as api:
+        params = {"q": " population survey ", "snapshot": name, "stats": "true", "kg": "false"}
+        lexical = api.get("/home", params=params).json()
+        assert [item["table_id"] for item in lexical["items"]] == [reference, source]
+        assert lexical["total"] == 2 and not queries
+
+        semantic = api.get("/home", params=params | {"mode": "semantic"}).json()
+        assert [item["table_id"] for item in semantic["items"]] == [target, source]
+        assert semantic["coverage"] == coverage
+        assert all(set(item["signals"]) == {"score", "vector"} for item in semantic["items"])
+
+        hybrid = api.get("/home", params=params | {"mode": "hybrid"}).json()
+        assert [item["table_id"] for item in hybrid["items"]] == [source, reference, target]
+        assert hybrid["items"][0]["profile"]["description"] == "Profilo"
+        assert hybrid["items"][0]["signals"]["lexical"]["rank"] == 2
+        assert hybrid["items"][0]["signals"]["vector"]["rank"] == 2
+        assert hybrid["items"][1]["evidence"]["title"] == [reference]
+        limited = api.get("/home", params=params | {"mode": "hybrid", "limit": 1}).json()
+        assert [item["table_id"] for item in limited["items"]] == [source]
+        assert limited["ranked_window"] == 3 and windows[-2:] == [50, 50]
+        assert queries == ["population survey"] * 3
+
+        failed = api.get("/home", params=params | {"mode": "semantic", "q": "provider offline"})
+        assert failed.status_code == 503 and failed.json()["code"] == "unavailable"
+        fallback = api.get("/home", params=params | {"mode": "hybrid", "q": "provider offline"}).json()
+        assert fallback["effective_mode"] == "catalog" and fallback["items"] == lexical["items"]
+        stale = api.get("/home", params=params | {"mode": "semantic", "snapshot": "other"})
+        assert stale.status_code == 409 and queries == ["population survey"] * 3 + ["provider offline"] * 2
+
+        monkeypatch.setenv("OPENAI_API_KEY", "")
+        unavailable = api.get("/home", params=params | {"mode": "semantic"})
+        assert unavailable.status_code == 503 and "OPENAI_API_KEY" in unavailable.json()["message"]
+        fallback = api.get("/home", params=params | {"mode": "hybrid"}).json()
+        assert fallback["effective_mode"] == "catalog" and fallback["fallback"]["code"] == "unavailable"
+        assert fallback["items"] == lexical["items"]
+
+        availability = "incompatible"
+        incompatible = api.get("/home", params=params | {"mode": "semantic"})
+        assert incompatible.status_code == 503 and incompatible.json()["code"] == "incompatible"
+
+
 @pytest.mark.integration
 def test_rebuild_semantic_indexes_and_search_with_zero_overlap(tmp_path, monkeypatch):
     url = os.environ.get("MENTOR_SEMANTIC_TEST_URL")
@@ -216,11 +297,13 @@ def test_rebuild_semantic_indexes_and_search_with_zero_overlap(tmp_path, monkeyp
             pass
 
         def embed(self, query):
-            assert query == "settlement figures"
+            assert query == "survey"
             return points(0)
 
     with client_for(url) as es:
         try:
+            seen.extend(f"mentor-lexical-{name}-{role}" for role in ("exact", "catalog"))
+            build_indexes(es, root / name)
             monkeypatch.setenv("OPENAI_API_KEY", "")
             run(settings)
             public = vector_index.directory(root, name)
@@ -229,6 +312,7 @@ def test_rebuild_semantic_indexes_and_search_with_zero_overlap(tmp_path, monkeyp
             with TestClient(create_app(root, url=url)) as api:
                 status = api.get("/status").json()
                 assert status["capabilities"]["semantic"] == "ready"
+                assert status["capabilities"]["semantic_text"] == "unavailable"
                 assert status["capabilities"]["hybrid"] == "unavailable"
                 assert status["embeddings"]["counts"] == plan["counts"]
                 query = {"snapshot": name, "column_id": "mentor:join-demo-source:0"}
@@ -251,12 +335,18 @@ def test_rebuild_semantic_indexes_and_search_with_zero_overlap(tmp_path, monkeyp
                 assert api.get("/semantic/similar", params=query | {"snapshot": "other"}).status_code == 409
                 monkeypatch.setenv("OPENAI_API_KEY", "fixture")
                 monkeypatch.setattr("src.lexical.api.OpenAI", QueryEmbedder)
-                hybrid = api.get("/home", params={"snapshot": name, "mode": "hybrid", "q": "settlement figures"})
-                assert hybrid.status_code == 200 and len(hybrid.json()["items"]) == 2
+                text = {"snapshot": name, "q": "survey", "kg": "false"}
+                lexical = api.get("/home", params=text | {"mode": "catalog"}).json()
+                assert [item["table_id"] for item in lexical["items"]] == ["join-demo-reference"]
+                semantic = api.get("/home", params=text | {"mode": "semantic"}).json()
+                assert [item["table_id"] for item in semantic["items"]] == ["join-demo-source", "join-demo-target"]
+                hybrid = api.get("/home", params=text | {"mode": "hybrid"}).json()
+                assert [item["table_id"] for item in hybrid["items"]] == [
+                    "join-demo-reference", "join-demo-source", "join-demo-target"]
             run(settings)
             rebuilt = vector_index.load_publication(public, name, plan["identity"]["snapshot_sha256"])
             seen.extend(index["index"] for index in rebuilt["indexes"].values())
             assert rebuilt["indexes"] != saved["indexes"]
         finally:
             if seen:
-                es.indices.delete(index=",".join(seen))
+                es.indices.delete(index=",".join(seen), ignore_unavailable=True)
