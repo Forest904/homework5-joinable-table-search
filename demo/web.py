@@ -12,8 +12,9 @@ from starlette.staticfiles import StaticFiles
 
 
 ASSETS = Path(__file__).with_name("web_assets")
-GET = {"status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence"}
-POST = {"exact", "matches"}
+GET = {"status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence",
+       "semantic/similar", "semantic/join"}
+POST = {"exact", "matches", "preview"}
 
 
 def app():
@@ -29,7 +30,7 @@ def app():
         return FileResponse(ASSETS / "index.html", headers={"Cache-Control": "no-cache"})
 
     async def health(request):
-        return JSONResponse({"explorer_version": 4, "api_url": upstream})
+        return JSONResponse({"explorer_version": 5, "api_url": upstream})
 
     async def proxy(request):
         action = request.path_params["action"]

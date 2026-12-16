@@ -36,7 +36,7 @@ Il catalogo deriva da Mentor Tables. Tutte le tabelle di partenza e candidate pr
 
 ## Evoluzione semantica
 
-Il completamento del motore semantico abilita nel sito la ricerca ibrida dalla Home, «Esplora tabelle simili», la modalità di join per significato e i relativi stati nella checklist. Le proposte espongono intestazioni, tipi o descrizioni e possono includere colonne affini con overlap basso o nullo. La conferma della coppia precede il join, che verifica l'uguaglianza dichiarata anche in casi come nomi di paesi e codici. La pertinenza si verifica su parafrasi e coppie annotate, inclusi falsi positivi con valori simili e significati diversi. L'estensione del grafo ai flussi da colonna richiede una valutazione dedicata.
+La pubblicazione degli embedding abilita nell’Explorer web la ricerca ibrida dalla Home, «Esplora tabelle simili», la modalità di join per significato e i relativi stati nella checklist. La generazione usa i profili validati e mostra il perimetro di copertura. Ogni batch riuscito viene archiviato con riferimenti allo snapshot e può alimentare una ricostruzione dell’indice. Le proposte espongono intestazioni, tipi o descrizioni e possono includere colonne affini con overlap basso o nullo. La conferma della coppia precede il join, che verifica l'uguaglianza dichiarata anche in casi come nomi di paesi e codici. La pertinenza si verifica su parafrasi e coppie annotate, inclusi falsi positivi con valori simili e significati diversi. L'estensione del grafo ai flussi da colonna richiede una valutazione dedicata.
 
 ## Come valutiamo il prodotto
 

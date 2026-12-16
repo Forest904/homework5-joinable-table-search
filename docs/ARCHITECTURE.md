@@ -89,10 +89,10 @@ Registrare hash di input e Parquet, versioni di schema, normalizzazione, mapping
 
 | Servizio | Ingresso | Risultato e responsabilità |
 |---|---|---|
-| Catalogo ibrido | Richiesta testuale | ID di tabelle ordinati, punteggi e segnali di pertinenza. Elasticsearch combina segnali lessicali e rappresentazioni semantiche calcolate in locale su titoli, intestazioni e descrizioni disponibili. Le citazioni dei metadati derivano dalle tabelle reali. |
+| Catalogo ibrido | Richiesta testuale e snapshot | Tabelle ordinate con segnali BM25 e vettoriali. L’API codifica la query con OpenAI e fonde le due graduatorie di Elasticsearch. |
 | Join esatto | Snapshot, ID della tabella e della colonna, k | ID di colonne diverse dalla colonna interrogata, overlap positivo, denominatore della copertura ed esempi. MergeList legge le posting complete e incrementa una volta per valore distinto condiviso. Ordina per overlap decrescente e ID in caso di parità. k limita solo il risultato finale. |
-| Join semantico | ID della tabella e della colonna | Coppie di colonne candidate, segnali semantici ispezionabili ed evidenza distinta sui match effettivi. La compatibilità suggerita resta una decisione da confermare nell'interfaccia. |
-| Esplorazione semantica | ID della tabella e della colonna | Tabelle ordinate con colonne affini, evidenze di contenuto e relazioni di provenienza. Il recupero ammette candidati senza overlap. |
+| Join semantico | Snapshot e ID della colonna sorgente | Coppie candidate con posizione lessicale, coseno approssimato e verifica dei valori distinti su richiesta. L’anteprima usa la coppia confermata e gli attributi selezionati. |
+| Esplorazione semantica | Snapshot e ID della tabella o della colonna sorgente | Tabelle ordinate per affinità con la sorgente. Ogni tabella proposta da una colonna è rappresentata dalla colonna più alta nel ranking. Il recupero ammette candidati senza overlap. |
 
 Il punteggio di navigazione del catalogo resta separato da quello di join. La ricerca esatta usa Elasticsearch per le posting logiche con query esatte paginate in una vista coerente. Verifica l'identità di indice e artefatti. Retry e cursori preservano completezza e unicità. Brute Force resta un oracolo indipendente. Le eventuali viste aggregate per tabella dichiarano il proprio ordinamento separatamente. [Manifest dell'indice](../results/benchmarks/mentor-m3-full-v1-index.json)
 
@@ -116,9 +116,11 @@ Il manifest di selezione congela il full oppure il campione rappresentativo dime
 
 ### Encoder e recupero ibrido
 
-Il generatore e l'encoder sono modelli separati. Il pilot confronta un checkpoint Qwen generativo piccolo e uno più capace ammesso dal budget del server. Per gli embedding il riferimento iniziale è Qwen3-Embedding-0.6B. Confrontare il 4B solo se le risorse lo consentono. Scegliere la configurazione meno costosa che soddisfa i criteri di fedeltà e recupero fissati sul pilot. [Qwen3 Embedding](https://arxiv.org/abs/2506.05176)
+Il generatore Ollama produce i profili. L’encoder OpenAI `text-embedding-3-large` produce vettori da 256 dimensioni. La rappresentazione versionata usa descrizione, titolo e intestazioni per la tabella e, per la colonna, intestazione reale, etichetta, tipo e contesto. Le richieste Batch usano sequenze di token già contate localmente. Gli ID del catalogo, la provenienza e gli hash del profilo e dell’input sono conservati nei documenti locali.
 
-Elasticsearch indicizza profili ed embedding di tabelle e colonne in indici separati con ID riferiti allo snapshot. La home interroga l'indice delle tabelle. La ricerca da colonna usa il profilo della colonna e il contesto della tabella. Entrambe fondono liste lessicali e vettoriali limitate con *Reciprocal Rank Fusion* (RRF). Il ranking online usa encoding della query, lookup indicizzati e combinazione di punteggi. La UI mostra i profili e le evidenze recuperati. Per la progettazione delle rappresentazioni di colonna si vedano [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) e [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf).
+SQLite registra i batch inviati e il loro stato. Ogni batch concluso, anche parzialmente, produce un frammento Parquet con vettori float32, ID e checksum. La pipeline può completare l’importazione di un frammento già scaricato dopo un riavvio. I due indici Elasticsearch sono fisici, versionati e separati per tabelle e colonne. La pubblicazione collega entrambi allo snapshot lessicale, all’encoder e all’export dei profili dopo verifica di conteggi, mapping e UUID e blocco in scrittura. [Procedura operativa](README.md#6-generare-gli-embedding-e-attivare-la-ricerca-semantica)
+
+La Home codifica la query con lo stesso modello. L’esplorazione a partire da una tabella o colonna usa il vettore indicizzato della sorgente. L’API fonde shortlist BM25 e coseno approssimato su `int8_hnsw` con *Reciprocal Rank Fusion* (RRF, costante 60 e parità risolta per ID). L’overlap viene misurato sui distinti locali per la coppia scelta. I conteggi dell’anteprima derivano dalle righe e dichiarano se la scansione è completa o campionata. [DeepJoin](https://www.vldb.org/pvldb/vol16/p2458-dong.pdf) · [WarpGate](https://www.vldb.org/cidrdb/papers/2023/p75-cong.pdf)
 
 ## Grafo delle fonti e ranking
 

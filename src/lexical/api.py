@@ -13,12 +13,14 @@ from threading import BoundedSemaphore, RLock
 import time
 
 from elasticsearch import ApiError, TransportError
+import httpx
 from starlette.applications import Starlette
 from starlette.concurrency import run_in_threadpool
 from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from src.data.preprocessing import normalize_value
+from src.data.pipeline import sha256_file
 from src.index.identity import assert_identity, client_for
 from src.index.postings import require_complete
 from src.lexical.generation import generation_path, read_manifest
@@ -27,10 +29,13 @@ from src.lexical.metadata_graph import article_tables, IncompatibleGraph, identi
 from src.lexical.store import IncompatibleStore, join_preview, Store
 from src.lexical.table_matches import rank_tables
 from src.search.mergelist import search
+from src.semantic.embedding_batches import load_json
+from src.semantic.openai_embeddings import OpenAI, api_key
+from src.semantic import vector_index
 
 LOG = logging.getLogger(__name__)
 API_VERSION = 2
-SERVICE_VERSION = 3
+SERVICE_VERSION = 4
 MAX_MATCH_COLUMNS = 32
 FEATURED_TABLES = ("5a70d850c868a712fd79bb18", "5a708aebc868a712fd72aed5", "5a708b2cc868a712fd72b2de")
 RECOVERY = {
@@ -44,6 +49,10 @@ RECOVERY = {
                 "Verifica manifest, celle e metadati della generazione.", "Verifica l’accesso alle celle locali e riprova."),
     "kg": ("Grafo dei metadati dello snapshot", "Esegui python -m src.lexical build-kg <GENERAZIONE>.",
            "Rigenera il grafo per lo snapshot attivo.", "Verifica l’accesso al grafo locale e riprova."),
+    "hybrid": ("Indice semantico delle tabelle e chiave OpenAI", "Genera gli embedding della generazione attiva.",
+               "Verifica manifest e identità dell’indice semantico.", "Verifica Elasticsearch e OPENAI_API_KEY."),
+    "semantic": ("Indici semantici dello snapshot", "Genera gli embedding della generazione attiva.",
+                 "Verifica manifest e identità degli indici semantici.", "Verifica la connessione a Elasticsearch."),
 }
 
 
@@ -57,6 +66,7 @@ class Snapshot:
     def __init__(self, path, _manifest_stamp):
         self.path = path
         self.manifest = read_manifest(path)
+        self.manifest_sha256 = sha256_file(path / "manifest.json")
         self.graph_identity = graph_identity(path, self.manifest)
         self.store = Store(path)
         self.lock = RLock()
@@ -121,6 +131,7 @@ class Explorer:
         self.batch_size = batch_size
         self.match_batch_size = batch_size if match_batch_size is None else match_batch_size
         self.exact_slots = BoundedSemaphore(2)
+        self.semantic_slots = BoundedSemaphore(4)
         self.open_snapshot = lru_cache(maxsize=2)(Snapshot)
 
     def active_generation(self):
@@ -165,16 +176,137 @@ class Explorer:
         else:
             state = "ready"
         capabilities = dict.fromkeys(RECOVERY, state)
+        semantic = {}
         if state == "ready":
             capabilities.update(lexical=snapshot.index_state(self.client, "catalog")[0],
                                 exact=snapshot.index_state(self.client, "exact")[0], kg=snapshot.graph_state())
-        payload = {"api_version": API_VERSION, "snapshot": None, "capabilities": capabilities | {
-            "hybrid": "missing", "semantic": "missing"}, "capability_details": {
+            semantic_state, publication = self.semantic_state(snapshot)
+            capabilities.update(semantic=semantic_state,
+                                hybrid="unavailable" if semantic_state == "ready" and not api_key() else semantic_state)
+            semantic = self.embedding_status(snapshot, publication)
+        payload = {"api_version": API_VERSION, "snapshot": None, "capabilities": capabilities,
+                   "embeddings": semantic, "capability_details": {
                 role: {"prerequisite": RECOVERY[role][0], "action": recovery(role, value)}
                 for role, value in capabilities.items()}}
         if state != "ready":
             return payload | {"action": action or recovery("browse", state)}
         return payload | {"snapshot": snapshot.manifest["generation"], "scope": snapshot.manifest["input"]["scope"]}
+
+    def semantic_directory(self, snapshot):
+        return vector_index.directory(self.root, snapshot.manifest["generation"])
+
+    def semantic_state(self, snapshot):
+        try:
+            publication = vector_index.load_publication(self.semantic_directory(snapshot), snapshot.manifest["generation"],
+                                                        snapshot.manifest_sha256)
+            vector_index.verify(self.client.options(request_timeout=3, max_retries=0),
+                                publication["identity"], publication["indexes"])
+        except FileNotFoundError:
+            return "missing", None
+        except (ValueError, KeyError, TypeError):
+            return "incompatible", None
+        except ApiError as error:
+            return ("missing" if error.status_code == 404 else "unavailable"), None
+        except (TransportError, OSError):
+            return "unavailable", None
+        return "ready", publication
+
+    def embedding_status(self, snapshot, publication):
+        path = self.semantic_directory(snapshot)
+        summaries = {}
+        if publication:
+            summaries["coverage"] = publication["coverage"]
+            summaries["counts"] = publication["counts"]
+        try:
+            progress = load_json(path / vector_index.PROGRESS)
+            if progress["snapshot_sha256"] == snapshot.manifest_sha256:
+                summaries["progress"] = progress
+                summaries.setdefault("coverage", progress["coverage"])
+        except (OSError, KeyError, ValueError, TypeError):
+            pass
+        if "coverage" not in summaries:
+            try:
+                report = load_json(path / "report.json")
+                if report["identity"]["snapshot"] == snapshot.manifest_sha256:
+                    summaries["coverage"] = {"catalog_tables": report["corpus_tables"], "profiled_tables": report["valid"],
+                                             "skipped_tables": report["skipped"], "pending_tables": len(report["missing_ids"])}
+            except (OSError, KeyError, ValueError, TypeError):
+                pass
+        return summaries
+
+    def semantic_search(self, snapshot, fields, action):
+        started = time.perf_counter()
+        limit = integer(fields.get("limit", 12), 1, 25)
+        state, publication = self.semantic_state(snapshot)
+        capability = "hybrid" if action == "home" else "semantic"
+        if state != "ready":
+            raise Problem(503, state, recovery(capability, state))
+        indexes = publication["indexes"]
+        store = snapshot.store
+        reference = None
+        source_table = None
+        joinable = action == "semantic/join"
+        if action == "home":
+            text = fields["q"]
+            role = "tables"
+            key = api_key()
+            if not key:
+                raise Problem(503, "unavailable", recovery("hybrid", "unavailable"))
+            try:
+                with OpenAI(key, timeout=12) as provider:
+                    vector = provider.embed(text)
+            except (httpx.HTTPError, RuntimeError, ValueError) as error:
+                raise Problem(503, "unavailable", "OpenAI non ha restituito l’embedding della ricerca. Riprova "
+                              "o usa il catalogo testuale.") from error
+        else:
+            has_column = "column_id" in fields
+            if has_column == ("table_id" in fields) or (joinable and not has_column):
+                raise ValueError("Indica una sola sorgente. Per il join serve una colonna.")
+            if has_column:
+                identifier = string(fields["column_id"], "column_id")
+                column = store.column(identifier)
+                source_table, role = column["table_id"], "columns"
+                if joinable and not column["distinct_count"]:
+                    raise Problem(422, "empty_column", "Seleziona una colonna con valori validi per il join.")
+                reference = {"column": public_column(column)}
+            else:
+                identifier = string(fields["table_id"], "table_id")
+                source_table, role = identifier, "tables"
+                reference = {}
+            reference["table"] = summary(store, store.table(source_table))
+            source = vector_index.source_vector(self.client, indexes[role]["index"], identifier)
+            if source is None:
+                raise Problem(422, "unprofiled", "La sorgente non ha un profilo indicizzato per questa generazione.")
+            document, vector = source
+            if document["table_id"] != source_table:
+                raise IncompatibleStore("Il vettore sorgente appartiene a un’altra tabella.")
+            reference["profile"] = semantic_profile(document)
+            searchable = ("header", "label") if has_column else ("title", "description")
+            text = " ".join(dict.fromkeys(document[key] for key in searchable if document.get(key)))[:500]
+        ranking = vector_index.retrieve(self.client, indexes[role], role, text, vector, limit,
+                                        source_table=source_table, joinable=joinable)
+        self.assert_current(indexes[role])
+        items = []
+        seen = set()
+        candidates = store.columns_by_id(item["document"]["column_id"] for item in ranking) if role == "columns" else {}
+        for item in ranking:
+            document = item.pop("document")
+            oid = document["table_id"]
+            if not joinable and oid in seen:
+                continue
+            seen.add(oid)
+            record = summary(store, store.table(oid)) | {"profile": semantic_profile(document),
+                                                         "signals": item, "rank": len(items) + 1}
+            if role == "columns":
+                column = candidates[document["column_id"]]
+                if column["table_id"] != oid:
+                    raise IncompatibleStore("La colonna semantica appartiene a un’altra tabella.")
+                record["column"] = public_column(column)
+            items.append(record)
+            if len(items) == limit:
+                break
+        return {"items": items, "source": reference, "coverage": publication["coverage"], "ranked_window": len(ranking),
+                "elapsed_ms": (time.perf_counter() - started) * 1000}
 
     def identity(self, snapshot, role):
         state, identity = snapshot.index_state(self.client, role)
@@ -402,8 +534,16 @@ class Explorer:
             kg = fields.get("kg", "true")
             if kg not in ("true", "false"):
                 raise ValueError("Il parametro kg accetta true o false.")
-            payload = self.home(snapshot, q.strip(), integer(fields.get("limit", "12"), 1, 25),
-                                kg=kg == "true", stats=fields.get("stats") == "true")
+            mode = fields.get("mode", "catalog")
+            if mode not in ("catalog", "hybrid"):
+                raise ValueError("Modalità di ricerca sconosciuta.")
+            if mode == "hybrid" and q.strip():
+                payload = self.search_semantic(snapshot, fields | {"q": q.strip()}, action)
+            else:
+                payload = self.home(snapshot, q.strip(), integer(fields.get("limit", "12"), 1, 25),
+                                    kg=kg == "true", stats=fields.get("stats") == "true")
+        elif action in {"semantic/similar", "semantic/join"}:
+            payload = self.search_semantic(snapshot, fields, action)
         elif action in {"table", "viewport"}:
             table = store.table(string(fields.get("table_id"), "table_id"))
             start = integer(fields.get("column_offset", "0"), 0, table["column_count"])
@@ -435,9 +575,17 @@ class Explorer:
         elif action == "matches/evidence":
             source = store.column(string(fields.get("source_column_id"), "source_column_id"))
             target = store.column(string(fields.get("target_column_id"), "target_column_id"))
-            values, candidate = store.distinct(source), set(store.distinct(target))
-            payload = {"shared": [excerpt(value, 240) for value in islice((v for v in values if v in candidate), 5)],
-                       "missing": [excerpt(value, 240) for value in islice((v for v in values if v not in candidate), 5)]}
+            if not self.exact_slots.acquire(blocking=False):
+                raise Problem(503, "busy", "Verifica dei valori occupata. Riprovare.")
+            try:
+                values, candidate = store.distinct(source), set(store.distinct(target))
+                payload = {"shared": [excerpt(value, 240) for value in islice((v for v in values if v in candidate), 5)],
+                           "missing": [excerpt(value, 240) for value in islice((v for v in values if v not in candidate), 5)]}
+                if fields.get("counts") == "true":
+                    payload.update(overlap=sum(value in candidate for value in values),
+                                   source_distinct=len(values), target_distinct=len(candidate))
+            finally:
+                self.exact_slots.release()
         elif action in {"exact", "matches"}:
             if not self.exact_slots.acquire(blocking=False):
                 raise Problem(503, "busy", "Ricerca esatta occupata. Riprovare.")
@@ -470,6 +618,14 @@ class Explorer:
         if active != snapshot.path:
             raise Problem(409, "stale_snapshot", "Il catalogo è cambiato. Ricaricare e riconfermare la selezione.")
         return payload | {"snapshot": generation}
+
+    def search_semantic(self, snapshot, fields, action):
+        if not self.semantic_slots.acquire(blocking=False):
+            raise Problem(503, "busy", "Ricerca semantica occupata. Riprovare.")
+        try:
+            return self.semantic_search(snapshot, fields, action)
+        finally:
+            self.semantic_slots.release()
 
 
 def recovery(role, state):
@@ -509,6 +665,11 @@ def public_column(column):
         "header": excerpt(column["header"], 240)}
 
 
+def semantic_profile(document):
+    return {key: excerpt(document[key], 500) for key in ("description", "label", "type", "origin")
+            if document.get(key)}
+
+
 def summary(store, table):
     return {"table_id": table["table_id"], "label": title(table), "row_count": table["row_count"],
             "column_count": table["column_count"], "columns": display_headers(store, table["table_id"], 0, 6)}
@@ -546,7 +707,8 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
                                 status_code=503)
 
     get = [Route(f"/{action}", dispatch, methods=["GET"]) for action in
-           ("status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence")]
+           ("status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence",
+            "semantic/similar", "semantic/join")]
     post = [Route(f"/{action}", dispatch, methods=["POST"]) for action in ("exact", "preview", "matches")]
     async def health(request):
         return JSONResponse({"service_version": SERVICE_VERSION, "api_version": API_VERSION,

@@ -110,7 +110,8 @@ def test_web_proxy_searches_and_local_preview_contract(tmp_path, monkeypatch):
             {"table_id": "join-demo-source", "columns": ["mentor:join-demo-source:0"]},
         ]})
         assert tables.status_code == 503 and tables.json()["code"] == "missing"
-        assert client.post("/api/preview", json=plan).status_code == 404
+        preview = client.post("/api/preview", json=plan)
+        assert preview.status_code == 200 and preview.json()["measurement"] == "complete"
 
     with TestClient(backend) as client:
         single = client.post("/preview", json=plan).json()

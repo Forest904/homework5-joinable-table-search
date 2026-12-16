@@ -127,6 +127,32 @@ Il comando di prova lavora soltanto sulla fixture se `mentor_input` punta a quel
 
 A fine lavoro, `selection.json` elenca le candidate, `profiles.parquet` contiene le descrizioni validate e `report.json` distingue descritte, saltate per copertura e pendenti. Le pendenti producono un codice di uscita diverso da zero. Usare un output nuovo per il formato `mentor-ollama-profile-v2`. [Protocollo di validazione](VALIDATION.md#pilot-ollama-e-budget)
 
+## 6. Generare gli embedding e attivare la ricerca semantica
+
+Usa Python 3.12 con le dipendenze in `requirements.txt`, lo snapshot lessicale attivo e i corrispondenti `profiles.parquet` e `report.json` in `data/processed/semantic/<generazione>/`. Il comando legge il catalogo SQLite dello snapshot. Il raw JSON serve alla pipeline lessicale. Avvia l’istanza Elasticsearch 8.19 dell’Explorer, sulla porta 9220 nella configurazione VS Code.
+
+Dalla root del checkout, esegui il controllo di copertura, costo e spazio stimati.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.semantic.embeddings --elastic-url http://127.0.0.1:9220 --dry-run
+```
+
+Il controllo su `mentor-full-02` ha contato **106.982.193 token**, **541.945 tabelle** e **2.301.650 colonne**, per una stima Batch di **$6,95** alla tariffa di **$0,065 per milione di token** al netto di imposte. Ci sono 7.501 tabelle escluse per copertura e 825 pendenti. La ricerca ibrida codifica anche la query testuale al prezzo dell’API sincrona. [Modello OpenAI](https://developers.openai.com/api/docs/models/text-embedding-3-large) · [Batch API](https://developers.openai.com/api/docs/guides/batch)
+
+Inserisci `OPENAI_API_KEY` nel `.env` della root. Una variabile d’ambiente omonima ha precedenza. Usa un progetto OpenAI con credito e quota Batch. Dopo il preflight il comando genera, archivia, indicizza e pubblica gli embedding.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.semantic.embeddings --elastic-url http://127.0.0.1:9220
+```
+
+- Il tetto locale predefinito è **$8,50** prima di imposte. `--budget-usd` imposta un altro tetto. `--queue-tokens` controlla i token contemporaneamente in coda, con un default di 15 milioni. Una finestra Batch può durare fino a 24 ore e la generazione può richiedere più finestre.
+- Il preflight controlla le riserve disco su host e cluster. Sul full stima **3,7 GiB per piano e archivio** e **15,4 GiB per indici e margine di indicizzazione**, più 1 GiB di riserva locale se condividono il volume. Usa `--work-dir 'D:\Mentor\embeddings-full-02'` se hai un altro volume per l’archivio. Se hai spostato il disco dati di Docker Desktop, specifica la sua directory con `--elastic-storage-dir`. Il volume Elasticsearch deve avere spazio anche sopra la propria soglia di allocazione. La pubblicazione e lo stato restano nella directory semantica della generazione.
+- Per interrompere, usa Ctrl+C. I job già accettati continuano in OpenAI. Ripeti il comando **con la stessa directory di lavoro, generazione, URL Elastic e progetto OpenAI** per scaricare i job conclusi e continuare. I risultati Batch remoti sono richiesti con scadenza a 30 giorni. I frammenti locali archiviati restano disponibili. In caso di timeout durante l’invio, il comando cerca il job per file e metadati. Se il progetto conferma che l’invio non è stato accettato, aggiungi il `--retry-unconfirmed` e l’ID riportato nel messaggio.
+- Conserva insieme `plan/`, `fragments/` e `checkpoint.sqlite` dalla directory di lavoro, a generazione ferma. Per ricostruire gli indici dal solo archivio, usa lo stesso comando con `--index-only`. Elasticsearch pubblica una nuova coppia di indici dopo la verifica.
+- Usa una nuova `--work-dir` se parti da un export di profili aggiornato per lo stesso snapshot.
+
+Nella Home dell’Explorer, scegli **Ricerca lessicale** per cercare parole nel catalogo o **Ricerca ibrida** per combinare parole e affinità di significato. Usa **Ricerca semantica** per scegliere una tabella o una colonna di partenza e trovare sorgenti affini. Per verificare una proposta di join, seleziona una colonna, scegli **Trova colonne per significato**, verifica i valori condivisi e conferma la coppia con gli attributi da aggiungere. Le ricerche esatte si avviano dalla selezione delle colonne. **Stato** mostra la copertura, il lavoro archiviato, i batch attivi e la disponibilità della ricerca.
+
 ## 7. Avviare la pipeline lessicale e l’Explorer via HTTP
 
 Da PowerShell, il launcher prepara l'ambiente se necessario, costruisce Parquet, indici

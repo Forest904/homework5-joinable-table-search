@@ -51,6 +51,20 @@ Registrare tempi, memoria, scarti e copertura dei profili. Controllare le corris
 
 ## Contributo della semantica e del grafo
 
+### Generazione e indici semantici
+
+La suite offline usa un provider Batch simulato. Copre la risposta fuori ordine, un timeout dopo l’accettazione, il recupero del batch remoto alla ripresa, l’archiviazione di una risposta parziale, il reinvio dei soli mancanti, il blocco prima dell’upload se il budget è insufficiente e il rifiuto di un frammento alterato. La fixture verifica i riferimenti di tabella e colonna e i segnali del ranking.
+
+L’integrazione usa indici temporanei su Elasticsearch 8.19 e vettori controllati. Impostare `MENTOR_SEMANTIC_TEST_URL` su un’istanza di prova ed eseguire il comando seguente.
+
+```powershell
+.\.venv\Scripts\python.exe -m pytest tests/test_semantic_embeddings.py -m integration --tb=short
+```
+
+La prova copre ricostruzione da archivio, ricerca ibrida con encoder simulato, esplorazione per tabella e join per significato con zero valori condivisi. Il dry-run di `mentor-full-02` verifica il perimetro degli input e conta i token. La qualità e le latenze sul full richiedono gli embedding reali e i giudizi di pertinenza del protocollo.
+
+Per calibrare lo spazio, una prova su Elasticsearch 8.19.0 ha usato le prime 4.096 tabelle descritte di `mentor-full-02` ordinate per SHA-256 della stringa `42:<table_id>`, con 17.159 colonne. I vettori float32 unitari sono stati simulati con seed 42. Il piano e i vettori Parquet occupavano complessivamente 23,0 MB. Dopo refresh e flush, gli indici primari occupavano 88,8 MB. Il preflight del full usa un margine per la crescita e le fusioni dei segmenti.
+
 ### Pilot del KG sul catalogo lessicale
 
 Il campione uniforme Mentor da 200 tabelle, seed 42, ha SHA-256
