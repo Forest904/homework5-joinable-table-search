@@ -1,11 +1,20 @@
 import json
+import sqlite3
+from contextlib import closing
 
 import numpy as np
+import pytest
 from starlette.testclient import TestClient
 from threadpoolctl import threadpool_limits
 
 from src.clustering.algorithms import semantic_partition, unit
+from src.clustering.activate import activate
+from src.clustering.artifact import directory
 from src.clustering.build import build_view, column_rows, graph_inputs
+from src.clustering.build_hierarchy import build as build_hierarchy, subdivide
+from src.clustering.full import build_full
+from src.clustering.hierarchy import SCHEMA as HIERARCHY_SCHEMA, validate
+from src.data.pipeline import sha256_file
 from src.lexical.api import Explorer, create_app
 from src.lexical.generation import build, read_manifest, write_json
 from src.lexical.metadata_graph import build_graph
@@ -38,6 +47,12 @@ def test_kg_build_resolves_duplicates_and_preserves_communities(tmp_path):
         ("river0", ("article", "Airport"), "link")]
     first = build_view(path, manifest, seeds, "kg")
     assert build_view(path, manifest, seeds, "kg")["build"] == first["build"]
+    full_dir = directory(path) / "full"
+    full_dir.mkdir()
+    full = build_full(path, manifest, "kg", full_dir)
+    assert full["observed_relations"]["link"] == 1
+    assert full["counts"]["assigned"] == 8
+    assert full["counts"]["isolated"] == 1
     with TestClient(create_app(root, client=object())) as client:
         params = {"snapshot": "fixture", "view": "kg"}
         clustering = client.get("/status").json()["clustering"]
@@ -111,3 +126,105 @@ def test_semantic_partition_and_local_column_projection(tmp_path, monkeypatch):
     _, columns = next(column_rows(path, [target], {
         target: {"mentor:join-demo-target:0": {"vector": points(0), "label": "City"}}}))
     assert [row["position"] for row in columns] == [(0., 0.), None, None]
+
+
+def test_full_candidates_switch_together_and_restore_sample(tmp_path, monkeypatch):
+    root = tmp_path / "lexical"
+    name = "full-fixture"
+    work, plan = prepare_fixture(root, name)
+    publication = work.parent / "embeddings.json"
+    identity = {key: plan[key] for key in ("run", "identity", "counts", "coverage")}
+    write_json(publication, identity)
+    path = root / name
+    build_graph(path)
+    manifest = read_manifest(path)
+    location = directory(path) / "full"
+    location.mkdir(parents=True)
+    seeds = ["join-demo-source", "join-demo-target", "join-demo-reference"]
+    with threadpool_limits(limits=1):
+        sample = build_view(path, manifest, seeds, "embedding")
+        kg = build_full(path, manifest, "kg", location)
+        semantic = build_full(path, manifest, "embedding", location)
+    assert semantic["columns_with_vectors"] == 5
+    assert semantic["counts"]["assigned"] == 2
+    assert semantic["counts"]["missing_vectors"] == 1
+    monkeypatch.setattr(Explorer, "semantic_state", lambda *args, **kwargs: ("unavailable", None))
+    with TestClient(create_app(root, client=object())) as client:
+        params = {"snapshot": name, "view": "embedding"}
+        assert client.get("/clusters", params=params).json()["build"] == sample["build"]
+        activate(path, kg=kg["build"], embedding=semantic["build"])
+        status = client.get("/status").json()["clustering"]
+        assert status["kg"]["coverage"]["scope"] == status["embedding"]["coverage"]["scope"] == "full"
+        assert status["embedding"]["coverage"]["skipped_tables"] == 1
+        overview = client.get("/clusters", params=params).json()
+        fields = params | {"build": overview["build"], "cluster": overview["map"][0]["id"]}
+        with threadpool_limits(limits=1):
+            report = build_hierarchy(path, work=work)
+        assert report["split_parents"] == 0
+        assert client.get("/clusters/detail", params=fields).json()["children"] == []
+
+        # Exercise the API with a small, hand-authored hierarchy where each leaf owns one table.
+        staged = location / "fixture-hierarchy.sqlite"
+        with closing(sqlite3.connect(staged, uri=True)) as db:
+            db.executescript(HIERARCHY_SCHEMA)
+            parent = fields["cluster"]
+            with db:
+                db.execute("INSERT INTO parents VALUES (?, 1)", (parent,))
+                for rank, oid in enumerate(seeds[:2]):
+                    child = f"sub-{rank}"
+                    summary = json.dumps({"id": child, "title": oid, "count": 1})
+                    db.execute("INSERT INTO children VALUES (?, ?, ?, ?, ?)", (parent, child, rank, summary, summary))
+                    db.execute("INSERT INTO members VALUES (?, ?, 0, ?, ?)",
+                               (parent, child, oid, json.dumps({"id": oid, "title": oid})))
+            validate(db, location / f"embedding-{semantic['build']}.sqlite")
+            with db:
+                db.execute("UPDATE members SET table_id = ? WHERE child = 'sub-0'", ("not-in-parent",))
+        with closing(sqlite3.connect(staged, uri=True)) as db:
+            with pytest.raises(ValueError, match="mappa padre"):
+                validate(db, location / f"embedding-{semantic['build']}.sqlite")
+            with db:
+                db.executemany("UPDATE members SET table_id = ? WHERE child = ?",
+                               ((oid, f"sub-{rank}") for rank, oid in enumerate(seeds[:2])))
+        revision = sha256_file(staged)
+        staged.rename(location / f"hierarchy-{revision}.sqlite")
+        active_path = directory(path) / "active.json"
+        active = json.loads(active_path.read_bytes())
+        active["hierarchy"]["build"] = revision
+        write_json(active_path, active)
+        parent_detail = client.get("/clusters/detail", params=fields).json()
+        assert [child["id"] for child in parent_detail["children"]] == ["sub-0", "sub-1"]
+        locate = params | {"build": overview["build"], "table_id": seeds[1]}
+        located = client.get("/clusters/locate", params=locate).json()
+        assert located["cluster"]["id"] == parent and located["child"]["id"] == "sub-1"
+        assert located["table"]["id"] == seeds[1] and located["hierarchy"] == revision
+        assert client.get("/clusters/locate", params=locate | {"table_id": seeds[2]}).json()["cluster"] is None
+        child_fields = fields | {"child": "sub-1", "hierarchy": revision}
+        assert client.get("/clusters/detail", params=child_fields).json()["items"][0]["id"] == seeds[1]
+        assert client.get("/clusters/detail", params=child_fields | {"offset": 1}).json()["items"] == []
+        assert client.get("/clusters/detail", params=child_fields | {"hierarchy": "old"}).status_code == 409
+        assert client.get("/clusters/detail", params=child_fields | {"child": "unknown"}).status_code == 404
+        table = client.get("/clusters/table", params=fields | {"table_id": "join-demo-target"}).json()
+        assert [column["title"] for column in table["items"]] == ["City", "Province", "Service"]
+        candidate = location / f"kg-{kg['build']}.sqlite"
+        with candidate.open("ab") as file:
+            file.write(b"corruption")
+        with pytest.raises(ValueError, match="digest"):
+            activate(path, kg=kg["build"], embedding=semantic["build"])
+        assert client.get("/clusters", params=params).json()["build"] == semantic["build"]
+        activate(path)
+        assert client.get("/clusters", params=params).json()["build"] == sample["build"]
+
+
+def test_subdivision_prefers_separated_and_reproducible_groups():
+    rng = np.random.default_rng(42)
+    matrix = rng.normal(0, .025, (160, 4))
+    matrix[:80, 0] += 1
+    matrix[80:, 1] += 1
+    with threadpool_limits(limits=1):
+        best, candidates = subdivide(unit(matrix))
+        uniform, _ = subdivide(unit(np.ones((100, 4))))
+    assert best is not None
+    _, labels, _, centers = best
+    assert len(centers) == 2 and np.bincount(labels).tolist() == [80, 80]
+    assert candidates[0]["stability"] == 1
+    assert uniform is None

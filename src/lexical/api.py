@@ -21,7 +21,7 @@ from starlette.responses import JSONResponse
 from starlette.routing import Route
 
 from src.clustering.artifact import (IncompatibleClusters, PAGE_SIZE as CLUSTER_PAGE_SIZE, StaleClusters,
-                                     VIEWS as CLUSTER_VIEWS, open_map, read_coverage, read_detail, read_overview,
+                                     VIEWS as CLUSTER_VIEWS, locate_table, open_map, read_coverage, read_detail, read_overview,
                                      read_table)
 from src.data.preprocessing import normalize_value
 from src.data.pipeline import sha256_file
@@ -39,7 +39,7 @@ from src.semantic import vector_index
 
 LOG = logging.getLogger(__name__)
 API_VERSION = 2
-SERVICE_VERSION = 9
+SERVICE_VERSION = 12
 MAX_MATCH_COLUMNS = 32
 FEATURED_TABLES = ("5a70d850c868a712fd79bb18", "5a708aebc868a712fd72aed5", "5a708b2cc868a712fd72b2de")
 RECOVERY = {
@@ -653,7 +653,7 @@ class Explorer:
                 payload.update(row_offset=row, row_stop=stop, cells=cells)
         elif action in {"graph", "graph/article"}:
             payload = self.graph(snapshot, action, fields)
-        elif action in {"clusters", "clusters/detail", "clusters/table"}:
+        elif action in {"clusters", "clusters/detail", "clusters/table", "clusters/locate"}:
             payload = self.clusters(snapshot, action, fields)
         elif action == "matches/evidence":
             source = store.column(string(fields.get("source_column_id"), "source_column_id"))
@@ -704,9 +704,9 @@ class Explorer:
 
     def clusters(self, snapshot, action, fields):
         view = fields.get("view")
-        if view not in CLUSTER_VIEWS or (action == "clusters/table" and view != "embedding"):
+        if view not in CLUSTER_VIEWS or (action in {"clusters/table", "clusters/locate"} and view != "embedding"):
             raise ValueError("Vista Cluster non valida.")
-        offset = integer(fields.get("offset", 0), 0, 100000)
+        offset = integer(fields.get("offset", 0), 0, 2_147_483_647)
         build = string(fields.get("build"), "build") if action != "clusters" or offset or "build" in fields else None
         limit = (integer(fields.get("limit", CLUSTER_PAGE_SIZE), 1, CLUSTER_PAGE_SIZE)
                  if action == "clusters" else CLUSTER_PAGE_SIZE)
@@ -714,14 +714,39 @@ class Explorer:
             with open_map(snapshot.path, snapshot.manifest_sha256, view, build) as (db, current):
                 if action == "clusters":
                     payload = read_overview(db, offset, limit)
+                elif action == "clusters/locate":
+                    from src.clustering.hierarchy import locate_child, open_hierarchy
+
+                    table = string(fields.get("table_id"), "table_id")
+                    payload = locate_table(db, table)
+                    if payload["cluster"] is not None:
+                        with open_hierarchy(snapshot.path, current) as (hierarchy, version):
+                            payload |= {"child": locate_child(hierarchy, payload["cluster"]["id"], table),
+                                        "hierarchy": version}
                 else:
                     cluster = string(fields.get("cluster"), "cluster")
-                    payload = (read_detail(db, cluster, offset) if action == "clusters/detail" else
-                               read_table(db, cluster, string(fields.get("table_id"), "table_id"), offset))
+                    if action == "clusters/detail" and view == "embedding":
+                        from src.clustering.hierarchy import child_detail, children, open_hierarchy
+
+                        child = string(fields["child"], "child") if "child" in fields else None
+                        revision = string(fields["hierarchy"], "hierarchy") if "hierarchy" in fields else None
+                        if child and not revision:
+                            raise ValueError("Specificare la revisione dei sottocluster.")
+                        with open_hierarchy(snapshot.path, current, revision) as (hierarchy, version):
+                            if child:
+                                payload = child_detail(hierarchy, cluster, child, offset) | {"hierarchy": version}
+                            else:
+                                payload = read_detail(db, cluster, offset)
+                                if hierarchy is not None:
+                                    payload |= {"children": children(hierarchy, cluster), "hierarchy": version}
+                    elif action == "clusters/detail":
+                        payload = read_detail(db, cluster, offset)
+                    else:
+                        payload = read_table(db, cluster, string(fields.get("table_id"), "table_id"), offset)
         except KeyError as error:
             raise Problem(404, "not_found", "Elemento assente dalla mappa Cluster.") from error
         except FileNotFoundError as error:
-            raise Problem(503, "missing", "La vista non è ancora disponibile. Genera il campione Cluster.") from error
+            raise Problem(503, "missing", "La vista non è ancora disponibile. Genera una mappa Cluster.") from error
         except IncompatibleClusters as error:
             raise Problem(503, "incompatible", str(error)) from error
         except StaleClusters as error:
@@ -819,7 +844,7 @@ def create_app(root, url="http://127.0.0.1:9200", *, client=None, page_size=4000
 
     get = [Route(f"/{action}", dispatch, methods=["GET"]) for action in
            ("status", "home", "table", "viewport", "graph", "graph/article", "matches/evidence",
-            "semantic/similar", "semantic/join", "clusters", "clusters/detail", "clusters/table")]
+            "semantic/similar", "semantic/join", "clusters", "clusters/detail", "clusters/table", "clusters/locate")]
     post = [Route(f"/{action}", dispatch, methods=["POST"]) for action in ("exact", "preview", "matches")]
     async def health(request):
         return JSONResponse({"service_version": SERVICE_VERSION, "api_version": API_VERSION,

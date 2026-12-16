@@ -71,15 +71,20 @@ def semantic_partition(vectors):
         if not len(centers):
             continue
         centers = unit(centers)
-        similarities = vectors @ centers.T
-        labels = similarities.argmax(axis=1)
+        labels = np.empty(n, dtype=np.intp)
+        strengths = np.empty(n, dtype=np.float32)
+        for start in range(0, n, 8192):
+            batch = slice(start, start + 8192)
+            similarities = vectors[batch] @ centers.T
+            labels[batch] = similarities.argmax(axis=1)
+            strengths[batch] = similarities.max(axis=1)
         used, labels = np.unique(labels, return_inverse=True)
         evaluated = labels[sample]
         score = (float(silhouette_score(vectors[sample], evaluated, metric="cosine"))
                  if 1 < len(set(evaluated)) < len(sample) else -1.)
         scores[str(k)] = round(score, 6)
         if best is None or score > best[0]:
-            best = score, labels, similarities.max(axis=1), centers[used]
+            best = score, labels, strengths, centers[used]
     if best is None:
         return np.zeros(n, dtype=int), np.zeros(n), [(0., 0.)], scores
     _, labels, strengths, centers = best

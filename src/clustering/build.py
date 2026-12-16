@@ -80,13 +80,10 @@ def graph_inputs(path, manifest, seeds):
     return ids, titles, relations
 
 
-def archive_sample(work, publication, seeds):
+def archive_batches(work, publication, counts):
     plan = load_json(work / "plan" / "manifest.json")
     if any(plan[key] != publication[key] for key in ("run", "identity", "counts")):
         raise ValueError("L’archivio locale appartiene a un’altra pubblicazione semantica.")
-    selected = pa.array(seeds, type=pa.string())
-    tables, columns = {}, defaultdict(dict)
-    counts = Counter()
     fields = ["role", "table_id", "column_id", "title", "headers", "description", "label", "vector"]
     with closing(sqlite_lookup(work / "checkpoint.sqlite")) as db:
         for filename, count in fragments(work, db, plan):
@@ -97,20 +94,29 @@ def archive_sample(work, publication, seeds):
                         or metadata.get(b"model", b"").decode() != publication["identity"]["model"]
                         or metadata.get(b"representation", b"").decode() != publication["identity"]["representation"]):
                     raise ValueError(f"Frammento semantico incompatibile: {filename.name}")
-                for batch in file.iter_batches(batch_size=2048, columns=fields):
-                    match = pc.is_in(batch.column("table_id"), value_set=selected)
-                    for row in batch.filter(match).to_pylist():
-                        oid = row.pop("table_id")
-                        role = row.pop("role")
-                        if role == "tables" and oid not in tables:
-                            tables[oid] = row
-                        elif role == "columns" and row["column_id"] and row["column_id"] not in columns[oid]:
-                            columns[oid][row["column_id"]] = row
-                        else:
-                            raise ValueError(f"Record semantico duplicato o incompatibile: {oid}.")
+                yield from file.iter_batches(batch_size=2048, columns=fields)
             counts["records"] += count
             counts["fragments"] += 1
-    if counts["records"] != sum(publication["counts"].values()) or not set(columns) <= tables.keys():
+    if counts["records"] != sum(publication["counts"].values()):
+        raise ValueError("I frammenti non coprono i record attesi nella pubblicazione.")
+
+
+def archive_sample(work, publication, seeds):
+    selected = pa.array(seeds, type=pa.string())
+    tables, columns = {}, defaultdict(dict)
+    counts = Counter()
+    for batch in archive_batches(work, publication, counts):
+        match = pc.is_in(batch.column("table_id"), value_set=selected)
+        for row in batch.filter(match).to_pylist():
+            oid = row.pop("table_id")
+            role = row.pop("role")
+            if role == "tables" and oid not in tables:
+                tables[oid] = row
+            elif role == "columns" and row["column_id"] and row["column_id"] not in columns[oid]:
+                columns[oid][row["column_id"]] = row
+            else:
+                raise ValueError(f"Record semantico duplicato o incompatibile: {oid}.")
+    if not set(columns) <= tables.keys():
         raise ValueError("I frammenti non coprono i record attesi nella pubblicazione.")
     if not tables:
         raise ValueError("Il campione non contiene tabelle con embedding.")
@@ -127,15 +133,19 @@ def column_rows(path, ids, embeddings):
     for oid in ids:
         vectors = embeddings.get(oid, {})
         existing = rows[oid]
-        with_vectors = [row["column_id"] for row in existing if row["column_id"] in vectors]
-        if set(with_vectors) != vectors.keys():
-            raise ValueError(f"Colonne semantiche fuori catalogo: {oid}.")
-        coordinates = dict(zip(with_vectors, algo.positions(algo.unit(
-            [vectors[column]["vector"] for column in with_vectors])) if with_vectors else [], strict=True))
-        yield oid, [{"id": row["column_id"], "index": row["column_index"],
-                     "title": short(row["header"] or vectors.get(row["column_id"], {}).get("label")
-                                    or f"Colonna {row['column_index'] + 1}"),
-                     "position": coordinates.get(row["column_id"])} for row in existing]
+        yield oid, project_columns(oid, existing, vectors)
+
+
+def project_columns(oid, existing, vectors):
+    with_vectors = [row["column_id"] for row in existing if row["column_id"] in vectors]
+    if set(with_vectors) != vectors.keys():
+        raise ValueError(f"Colonne semantiche fuori catalogo: {oid}.")
+    coordinates = dict(zip(with_vectors, algo.positions(algo.unit(
+        [vectors[column]["vector"] for column in with_vectors])) if with_vectors else [], strict=True))
+    return [{"id": row["column_id"], "index": row["column_index"],
+             "title": short(row["header"] or vectors.get(row["column_id"], {}).get("label")
+                            or f"Colonna {row['column_index'] + 1}"),
+             "position": coordinates.get(row["column_id"])} for row in existing]
 
 
 def short(text, limit=120):

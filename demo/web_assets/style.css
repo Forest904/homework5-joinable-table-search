@@ -267,7 +267,8 @@ nav a:hover, nav a[aria-current="page"] { color: var(--blue-dark); background: v
 .semantic-footer, .semantic-signals, .semantic-join-actions, .semantic-preview, .semantic-status { display: grid; gap: 8px; }
 .semantic-signals p, .semantic-evidence p { margin: 0; overflow-wrap: anywhere; }
 .semantic-signals small, .semantic-evidence small { color: var(--muted); }
-.semantic-card-action { padding: 0 13px 10px; }
+.semantic-card-action { display: flex; align-items: center; gap: 6px; padding: 0 13px 10px; }
+.card-destinations { display: flex; flex: none; gap: 1px; margin-inline-start: auto; }
 .semantic-status { margin-top: 12px; padding-top: 12px; border-top: 1px solid var(--line); }
 .semantic-status > * { margin: 0; }
 .semantic-preview { overflow: auto; width: min(940px, calc(100vw - 42px)); padding: 14px; }

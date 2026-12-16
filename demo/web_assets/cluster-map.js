@@ -314,6 +314,7 @@ export function clusterMap() {
   }, options);
 
   return {surface, toolbar, fullscreen, overview, select, columns, announce: text => { hint.textContent = text; },
+    island: id => baseIslands.find(item => item.id === id)?.button,
     marker: id => dots.find(dot => dot.item.id === id)?.button,
     highlight(item) {
       for (const dot of dots) dot.button.setAttribute('aria-pressed', String(dot.item.id === item.id));

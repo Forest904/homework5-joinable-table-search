@@ -15,7 +15,7 @@ function pagination(data, count, load) {
   action('Successiva', () => load(data.offset + data.page_size), {disabled: page >= pages}));
 }
 
-export function clusterView(snapshot, {signal, goGraph, refresh}) {
+export function clusterView(snapshot, {signal, goGraph, refresh, tableId}) {
   const stage = clusterMap();
   const panel = clusterPanel(closePanel);
   const root = node('section', {class: 'cluster-page', 'aria-label': 'Esplorazione dei cluster'});
@@ -30,6 +30,7 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
   const fullscreenDialog = node('dialog', {class: 'cluster-fullscreen', 'aria-label': 'Mappa dei cluster a schermo intero'});
   let mode = 'kg';
   let overview;
+  let parent;
   let selected;
   let table;
   let restoreFocus;
@@ -121,6 +122,9 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
       table = null;
       stage.select(selected, pickTable);
       renderBreadcrumbs();
+    } else if (parent) {
+      showChildren(parent, selected?.parent ? selected.id : null);
+      return;
     } else {
       selected = null;
       if (overview) stage.select(null);
@@ -135,6 +139,26 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
 
   function renderBreadcrumbs() {
     breadcrumbs.replaceChildren();
+    if (parent) {
+      breadcrumbs.append(action('Panoramica', returnToOverview), node('span', {'aria-hidden': 'true'}, '›'),
+        selected ? action(parent.title, () => showChildren(parent))
+          : node('span', {class: 'cluster-crumb-current'}, parent.title));
+      if (selected && selected.id !== parent.id) {
+        breadcrumbs.append(node('span', {'aria-hidden': 'true'}, '›'),
+          table ? action(selected.title, backToCluster) : node('span', {class: 'cluster-crumb-current'}, selected.title));
+      }
+      if (table) {
+        breadcrumbs.append(node('span', {'aria-hidden': 'true'}, '›'),
+          node('span', {class: 'cluster-crumb-current'}, table.title),
+          action('Mostra colonne', () => renderTable(table)));
+      } else {
+        breadcrumbs.append(action('Tutte le tabelle', showParentMembers));
+        if (selected && selected.id !== parent.id) {
+          breadcrumbs.append(action('Mostra scheda', () => renderDetail(selected, true)));
+        }
+      }
+      return;
+    }
     if (!selected) return;
     breadcrumbs.append(action('Panoramica', () => {
       table = null;
@@ -157,7 +181,7 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
     stage.overview(data, openCluster);
     renderIndex(data);
     if (data.page_size !== listLimit()) openIndex(0, false);
-    if (!data.total) stateMessage.replaceChildren(message('Il campione non contiene gruppi da visualizzare.'));
+    if (!data.total) stateMessage.replaceChildren(message('Nessun gruppo da visualizzare.'));
   }
 
   function renderIndex(data) {
@@ -180,7 +204,7 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
     listing.querySelector('.cluster-error')?.remove();
     try {
       const data = await call('clusters', {offset, limit, build: overview.build}, current);
-      if (current.aborted) return;
+      if (current.aborted || parent) return;
       renderIndex(data);
       if (focus) listing.querySelector('button')?.focus({preventScroll: true});
     } catch (error) {
@@ -190,7 +214,7 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
   }
 
   function resizeIndex() {
-    if (!indexPage) return;
+    if (!indexPage || parent) return;
     const limit = listLimit();
     const offset = Math.floor(indexPage.offset / limit) * limit;
     openIndex(offset, listing.contains(document.activeElement));
@@ -199,12 +223,12 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
   tablet.addEventListener('change', resizeIndex, {signal});
   desktop.addEventListener('change', resizeIndex, {signal});
 
-  async function openMode(name) {
+  async function openMode(name, target = null) {
     const current = ticket();
     indexRequest?.abort();
     indexPage = null;
     mode = name;
-    overview = selected = table = clusterTrigger = restoreFocus = null;
+    overview = parent = selected = table = clusterTrigger = restoreFocus = null;
     panel.hide();
     stage.announce('');
     stage.overview({map: [], edges: []}, openCluster);
@@ -219,13 +243,19 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
       overview = data;
       stateMessage.replaceChildren();
       renderOverview(data);
+      if (target) {
+        const hit = await call('clusters/locate', {table_id: target, build: data.build}, current);
+        if (current.aborted) return;
+        if (hit.cluster) openCluster(hit.cluster, null, hit);
+        else stateMessage.replaceChildren(message('Questa tabella non è assegnata a un cluster nella vista Embedding.'));
+      }
     } catch (error) {
-      const issue = errorMessage(error, current, () => openMode(name));
+      const issue = errorMessage(error, current, () => openMode(name, target));
       if (issue) stateMessage.replaceChildren(issue);
     }
   }
 
-  async function openCluster(item, trigger) {
+  async function openCluster(item, trigger, target = null) {
     const current = ticket();
     table = null;
     restoreFocus = clusterTrigger = trigger ?? clusterTrigger;
@@ -233,20 +263,88 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
     if (listing.contains(trigger)) board.scrollIntoView({block: 'start', behavior: 'instant'});
     panel.show(item.title, message('Caricamento della scheda…'), true);
     try {
-      const data = await call('clusters/detail', {cluster: item.id, build: overview.build}, current);
+      const data = await call('clusters/detail', {cluster: item.id, build: overview.build,
+        ...(target?.hierarchy ? {hierarchy: target.hierarchy} : {})}, current);
+      if (current.aborted) return;
+      if (data.children?.length) {
+        showChildren(data);
+        if (target?.child) openChild(target.child, null, target);
+        return;
+      }
+      selected = data;
+      stage.select(data, pickTable);
+      renderBreadcrumbs();
+      renderDetail(data, true);
+      if (target) openTable(target.table, null, 0, true);
+    } catch (error) {
+      const issue = errorMessage(error, current, () => openCluster(item, trigger, target));
+      if (issue) panel.show(item.title, issue);
+    }
+  }
+
+  function returnToOverview() {
+    ticket();
+    const target = parent?.id;
+    parent = selected = table = clusterTrigger = restoreFocus = null;
+    panel.hide();
+    stage.announce('');
+    renderBreadcrumbs();
+    renderOverview(overview);
+    if (indexPage) renderIndex(indexPage);
+    (stage.island(target) ?? stage.surface).focus({preventScroll: true});
+  }
+
+  function showChildren(data, focusChild = null) {
+    ticket();
+    indexRequest?.abort();
+    parent = data;
+    selected = table = null;
+    panel.hide();
+    stage.announce('Seleziona un sottocluster.');
+    stage.overview({map: data.children, edges: []}, openChild);
+    renderBreadcrumbs();
+    listing.replaceChildren(node('header', {}, node('h2', {}, 'Sottocluster')),
+      node('ul', {}, data.children.map((item, index) => node('li', {}, action([
+        node('i', {style: {'--island-color': colorAt(index)}, 'aria-hidden': 'true'}),
+        node('span', {}, item.title), node('small', {}, `${number.format(item.count)} tabelle`),
+        icon('chevronRight', 15),
+      ], event => openChild(item, event.currentTarget))))));
+    (stage.island(focusChild) ?? stage.surface).focus({preventScroll: true});
+  }
+
+  function showParentMembers() {
+    ticket();
+    selected = parent;
+    table = null;
+    stage.select(selected, pickTable);
+    renderBreadcrumbs();
+    renderDetail(selected, true);
+  }
+
+  async function openChild(item, trigger, target = null) {
+    const current = ticket();
+    table = null;
+    restoreFocus = trigger;
+    panel.show(item.title, message('Caricamento della scheda…'), true);
+    try {
+      const data = await call('clusters/detail',
+        {cluster: parent.id, child: item.id, build: overview.build, hierarchy: parent.hierarchy}, current);
       if (current.aborted) return;
       selected = data;
       stage.select(data, pickTable);
       renderBreadcrumbs();
       renderDetail(data, true);
+      if (target) openTable(target.table, null, 0, true);
     } catch (error) {
-      const issue = errorMessage(error, current, () => openCluster(item, trigger));
+      const issue = errorMessage(error, current, () => openChild(item, trigger, target));
       if (issue) panel.show(item.title, issue);
     }
   }
 
   function renderDetail(data, focus = false) {
-    const fields = {cluster: data.id, build: data.build};
+    const fields = data.parent
+      ? {cluster: data.parent, child: data.id, hierarchy: data.hierarchy, build: data.build}
+      : {cluster: data.id, build: data.build, ...(data.hierarchy ? {hierarchy: data.hierarchy} : {})};
     panel.cluster(data, {onTable: pickTable, focus, onError: errorMessage,
       loadMembers: (offset, current) => call('clusters/detail', {...fields, offset}, AbortSignal.any([signal, current]))});
   }
@@ -271,7 +369,7 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
     if (panel.dialog.open) panel.show(item.title, message('Caricamento delle colonne…'));
     try {
       const data = await call('clusters/table',
-        {offset, cluster: selected.id, table_id: item.id, build: overview.build}, current);
+        {offset, cluster: selected.parent ?? selected.id, table_id: item.id, build: overview.build}, current);
       if (current.aborted) return;
       table = data;
       stage.columns(data, showColumn);
@@ -299,14 +397,15 @@ export function clusterView(snapshot, {signal, goGraph, refresh}) {
   }
 
   function escape(event) {
-    if (event.key === 'Escape' && !isFullscreen() && !panel.dialog.open && selected) {
+    if (event.key === 'Escape' && !isFullscreen() && !panel.dialog.open && (selected || parent)) {
       event.preventDefault();
-      closePanel();
+      if (parent && !selected) returnToOverview();
+      else closePanel();
     }
   }
 
   root.addEventListener('keydown', escape, {signal});
-  queueMicrotask(() => { if (!signal.aborted) openMode(mode); });
+  queueMicrotask(() => { if (!signal.aborted) openMode(tableId ? 'embedding' : mode, tableId); });
   return {root, dispose() {
     request?.abort();
     indexRequest?.abort();

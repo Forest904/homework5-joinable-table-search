@@ -1,4 +1,4 @@
-"""Publish and read immutable sample maps independently of the search indexes."""
+"""Publish and read immutable cluster maps independently of the search indexes."""
 
 from contextlib import closing, contextmanager
 import json
@@ -42,9 +42,9 @@ def encode(value):
 
 
 @contextmanager
-def publish(snapshot, identity, overview, clusters, tables):
+def publish(snapshot, identity, overview, clusters, tables, *, staged=None):
     """Stage a build, letting the caller validate its input before activation."""
-    location = directory(snapshot)
+    location = staged if staged is not None else directory(snapshot)
     location.mkdir(parents=True, exist_ok=True)
     view = identity["view"]
     temporary = location / f".{view}-{uuid4().hex}.sqlite"
@@ -71,7 +71,8 @@ def publish(snapshot, identity, overview, clusters, tables):
         target = location / f"{view}-{build}.sqlite"
         if not target.is_file() or sha256_file(target) != build:
             temporary.replace(target)
-        write_json(location / f"{view}.json", identity | {"version": VERSION, "build": build})
+        name = f"{view}-{build}.json" if staged is not None else f"{view}.json"
+        write_json(location / name, identity | {"version": VERSION, "build": build})
     finally:
         temporary.unlink(missing_ok=True)
 
@@ -79,9 +80,18 @@ def publish(snapshot, identity, overview, clusters, tables):
 @contextmanager
 def open_map(snapshot, snapshot_hash, view, build=None):
     location = directory(snapshot)
-    publication = location / f"{view}.json"
     try:
-        identity = json.loads(publication.read_bytes())
+        try:
+            active = json.loads((location / "active.json").read_bytes())
+        except FileNotFoundError:
+            active = {"scope": "sample"}
+        if active["scope"] == "full":
+            identity = active["views"][view]
+            location = location / "full"
+        elif active["scope"] == "sample":
+            identity = json.loads((location / f"{view}.json").read_bytes())
+        else:
+            raise IncompatibleClusters("Selezione Cluster incompatibile.")
         current = identity["build"]
         if (identity["version"] != VERSION or identity["view"] != view
                 or identity["snapshot_sha256"] != snapshot_hash or identity["generation"] != snapshot.name
@@ -93,6 +103,12 @@ def open_map(snapshot, snapshot_hash, view, build=None):
             source = snapshot.parent.parent / "semantic" / snapshot.name / "embeddings.json"
             if sha256_file(source) != identity["embeddings_sha256"]:
                 raise IncompatibleClusters("Gli embedding della mappa appartengono a un’altra pubblicazione.")
+        elif active["scope"] == "full":
+            from src.lexical.metadata_graph import FILE
+
+            source = (snapshot / FILE).stat()
+            if identity["source_stamp"] != [source.st_size, source.st_mtime_ns]:
+                raise IncompatibleClusters("Il grafo della mappa è cambiato.")
         path = location / f"{view}-{current}.sqlite"
         if not path.is_file():
             raise IncompatibleClusters("Il file della mappa pubblicata è assente.")
@@ -112,7 +128,9 @@ def overview_data(db):
 def read_coverage(db):
     result = overview_data(db)
     counts = {key: result[key] for key in ("seeds", "considered", "assigned", "isolated", "missing_vectors", "total")}
-    if (result["scope"] != "sample" or any(type(value) is not int or value < 0 for value in counts.values())
+    if result["scope"] == "full" and "pending_tables" in result:
+        counts.update(pending_tables=result["pending_tables"], skipped_tables=result["skipped_tables"])
+    if (result["scope"] not in ("sample", "full") or any(type(value) is not int or value < 0 for value in counts.values())
             or counts["assigned"] + counts["isolated"] != counts["considered"]):
         raise IncompatibleClusters("La mappa non contiene conteggi di copertura validi.")
     return {"scope": result["scope"], **counts}
@@ -138,6 +156,14 @@ def read_table(db, cluster, table, offset):
     total = db.execute("SELECT COUNT(*) FROM columns WHERE table_id = ?", (table,)).fetchone()[0]
     return {"table_id": table, "title": row[0], "total": total, "items": read_page(
         db, "SELECT payload FROM columns WHERE table_id = ? ORDER BY position", (table,), offset)}
+
+
+def locate_table(db, table):
+    row = db.execute("""SELECT t.title, c.summary FROM tables t JOIN clusters c ON c.id = t.cluster
+                        WHERE t.id = ?""", (table,)).fetchone()
+    if row is None:
+        return {"cluster": None}
+    return {"table": {"id": table, "title": row[0]}, "cluster": json.loads(row[1])}
 
 
 def read_page(db, statement, params, offset, limit=PAGE_SIZE):

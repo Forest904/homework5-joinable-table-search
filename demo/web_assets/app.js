@@ -352,11 +352,14 @@ function catalogEvidence(item) {
 
 function card(item, result, exactHit) {
   const grid = viewport([{table: item}], 'select', title(item));
+  const home = path() === '/';
+  const similar = state?.capabilities.semantic === 'ready' && result?.kind !== 'join';
+  const graph = () => iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id));
   views.add(grid);
   return node('article', {class: 'table-card'}, node('header', {class: 'table-card-header'},
     item.rank && node('span', {class: 'rank', 'aria-label': `Posizione ${item.rank}`}, `#${item.rank}`),
     node('div', {class: 'table-title'}, node('h2', {title: title(item)}, title(item)), node('p', {}, dimensions(item))),
-    node('div', {class: 'card-actions'}, iconButton('graph', `Apri nel grafo · ${title(item)}`, () => goGraph(item.table_id)),
+    node('div', {class: 'card-actions'}, home ? null : graph(),
       iconButton('expand', `Espandi tabella · ${title(item)}`, event => expand([{table: item}], title(item), dimensions(item), event.currentTarget)))),
   grid, item.signals ? node('footer', {class: 'card-footer semantic-footer'},
     semanticSignals(item), catalogEvidence(item), result?.kind === 'join' && semanticJoinActions(item, result, reportedError)) :
@@ -365,9 +368,12 @@ function card(item, result, exactHit) {
       node('span', {}, `copertura media · ${item.matches.length}/${result.query_columns} colonne`)),
     matchDetails(item, result)) :
     node('div', {class: 'card-evidence'}, catalogEvidence(item)),
-  state?.capabilities.semantic === 'ready' && result?.kind !== 'join' && node('div', {class: 'semantic-card-action'},
-    node('button', {class: 'text-button', type: 'button', onclick: () => discover('similar', {table_id: item.table_id})},
-      'Esplora tabelle simili')));
+  (home || similar) && node('div', {class: 'semantic-card-action'},
+    similar && node('button', {class: 'text-button', type: 'button', onclick: () => discover('similar', {table_id: item.table_id})},
+      'Esplora tabelle simili'),
+    home && node('div', {class: 'card-destinations'}, graph(),
+      iconButton('grid', `Apri nel clustering · ${title(item)}`,
+        () => navigate(`/cluster?${new URLSearchParams({tabella: item.table_id})}`)))));
 }
 
 function grid(items, result) {
@@ -522,7 +528,7 @@ async function renderGraph(content, signal) {
 }
 
 function clusteringStatus(views, activeSnapshot) {
-  const actions = {missing: 'Genera il campione Cluster per la generazione attiva.',
+  const actions = {missing: 'Genera una mappa Cluster per la generazione attiva.',
     incompatible: 'Ricostruisci la mappa per la generazione attiva.',
     unavailable: 'Verifica l’accesso agli artefatti Cluster e riprova.'};
   return node('section', {class: 'semantic-status', 'aria-labelledby': 'clustering-status'},
@@ -533,15 +539,19 @@ function clusteringStatus(views, activeSnapshot) {
         node('strong', {class: 'status-problem'}, caps[availability] ?? 'Indisponibile'),
         activeSnapshot && actions[availability] && node('p', {}, actions[availability])));
       const {seeds, considered, assigned, isolated, missing_vectors: missing, total, catalog_tables: catalog} = coverage;
+      const full = coverage.scope === 'full';
       const eligible = considered + missing;
       const share = eligible ? ` (${percent.format(assigned / eligible)})` : '';
       return node('div', {class: 'status-row'}, node('dt', {}, label), node('dd', {},
         node('strong', {class: 'status-ready'}, 'Disponibile'),
-        node('p', {}, `Campione iniziale · ${number.format(seeds)} su ${number.format(catalog)} tabelle del catalogo`),
+        node('p', {}, full ? `Corpus completo · ${number.format(catalog)} tabelle del catalogo`
+          : `Campione iniziale · ${number.format(seeds)} su ${number.format(catalog)} tabelle del catalogo`),
         node('p', {}, `${number.format(assigned)} su ${number.format(eligible)} tabelle assegnate${share}`),
         node('span', {}, `${number.format(total)} cluster · ${view === 'kg'
-          ? `${number.format(considered - seeds)} tabelle aggiunte dal grafo · ${number.format(isolated)} isolate`
-          : `${number.format(missing)} tabelle senza embedding`}`)));
+          ? `${full ? '' : `${number.format(considered - seeds)} tabelle aggiunte dal grafo · `}${number.format(isolated)} isolate`
+          : `${number.format(missing)} tabelle senza embedding`}`),
+        full && view === 'embedding' && coverage.pending_tables !== undefined && node('p', {},
+          `${number.format(coverage.pending_tables)} pendenti · ${number.format(coverage.skipped_tables)} escluse`)));
     })));
 }
 
@@ -598,7 +608,8 @@ async function render() {
     return;
   }
   if (path() === '/cluster' && state?.snapshot) {
-    const view = clusterView(state.snapshot, {signal, goGraph, refresh: () => refresh({stale: true})});
+    const view = clusterView(state.snapshot, {signal, goGraph, tableId: params().get('tabella'),
+      refresh: () => refresh({stale: true})});
     views.add(view);
     main.replaceChildren(notice, view.root);
     return;

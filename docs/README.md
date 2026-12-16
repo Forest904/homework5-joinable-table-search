@@ -94,6 +94,51 @@ Con il KG e l’archivio locale degli embedding della generazione attiva, esegui
 
 Cambiare il nome se si usa un’altra generazione. Usare `--view kg` o `--view embedding` per ricostruire una sola mappa, `--embedding-work-dir` se i frammenti Parquet e il checkpoint degli embedding si trovano su un altro volume. La build legge gli artefatti esistenti in locale e pubblica il campione sotto `data/processed/clusters/<generazione>/`, con un report per vista. Ricaricare **Cluster** dopo la pubblicazione.
 
+### Generare e attivare le mappe Cluster full
+
+Eseguire i comandi seguenti dalla root del repository, ciascuno in un terminale PowerShell distinto.
+
+```powershell
+.\scripts\clustering\Build-FullKg.ps1 -Generation mentor-full-02
+.\scripts\clustering\Build-FullEmbedding.ps1 -Generation mentor-full-02
+```
+
+Il KG considera tutte le tabelle del catalogo. La vista semantica usa gli embedding pubblicati e riporta tabelle assegnate, pendenti ed escluse. Entrambi leggono gli artefatti locali e scrivono candidati con report per fase in `data/processed/clusters/<generazione>/full/`. Usare `-PilotSize 50000` su entrambi i comandi per misurare un campione deterministico in `pilot-50000/`. Lo script semantico accetta anche `-EmbeddingWorkDir` per indicare un archivio su un altro volume. Se una build si interrompe, rilanciare il suo comando.
+
+Su `mentor-full-02` il pilot in parallelo ha richiesto 34,89 secondi per il KG e 48,89 secondi per gli embedding, con picchi RSS rispettivamente di circa 262 e 535 MiB. La fase semantica di scansione ha già letto l’intero archivio. Il tempo della build full cresce anche con l’estrazione delle relazioni, le anteprime delle colonne e le scritture SQLite.
+
+La build full verificata del KG ha richiesto 3 minuti e 59 secondi. Quella semantica ha richiesto 12 minuti e 54 secondi al rilancio, di cui 10 minuti e 27 secondi per scrivere le anteprime e pubblicare il candidato. Per ripetere entrambe sullo stesso PC, riservare indicativamente 13–17 minuti in parallelo. I tempi dipendono soprattutto dalla lettura e scrittura degli artefatti locali.
+
+Dopo aver controllato i due report, passare gli ID stampati dai comandi all’attivazione congiunta.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.activate mentor-full-02 --kg-build <id-kg> --embedding-build <id-embedding>
+```
+
+L’attivazione verifica entrambi i candidati prima di aggiornare la selezione dell’Explorer. Ricaricare **Cluster** e verificare la copertura in **Stato**. Il comando seguente ripristina il campione.
+
+```powershell
+.\.venv\Scripts\python.exe -m src.clustering.activate mentor-full-02 --sample
+```
+
+### Preparare i sottocluster Embedding
+
+Con una mappa Embedding full attiva, avviare lo script dalla root del repository.
+
+```powershell
+.\scripts\clustering\Build-EmbeddingSubclusters.ps1 -Generation mentor-full-02
+```
+
+La build prova da 2 a 8 sottocluster per gruppo e valuta separazione, stabilità tra due addestramenti e dimensione minima dei figli. Salva il report per gruppo in `data/processed/clusters/<generazione>/full/` e attiva la gerarchia dopo aver verificato la copertura e l'identità della mappa padre. Usare `-EmbeddingWorkDir` per un archivio su un altro volume.
+
+Su `mentor-full-02` la build ha impiegato circa 1 minuto e 47 secondi e ha prodotto 64 sottocluster in 18 dei 24 gruppi, per 387.509 tabelle.
+
+Nella vista **Embedding**, il clic su un gruppo suddiviso apre la mappa dei figli. **Tutte le tabelle** apre l’elenco del gruppo padre. Per tornare alla navigazione a un livello, eseguire il comando seguente e ricaricare la pagina.
+
+```powershell
+.\scripts\clustering\Build-EmbeddingSubclusters.ps1 -Generation mentor-full-02 -Disable
+```
+
 ## 4. Verifiche offline
 
 ```powershell
